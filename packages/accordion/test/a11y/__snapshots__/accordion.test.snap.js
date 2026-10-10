@@ -28,6 +28,6 @@ snapshots["vaadin-accordion disabled panel"] =
 - region "Panel 1":
   - text: Content 1
 - button "Panel 2"
-- heading "Panel 3" [disabled, level=2]`;
+- heading "Panel 3" [disabled, level=3]`;
 /* end snapshot vaadin-accordion disabled panel */
 
