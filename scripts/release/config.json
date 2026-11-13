@@ -1,0 +1,36 @@
+{
+  "repository": "vaadin/web-components",
+  "branches": ["25.3", "24.10", "24.9", "24.7", "24.4", "23.6"],
+  "soakMinutes": 0,
+  "pendingPickMaxAgeDays": null,
+  "docsUrl": "https://cdn.vaadin.com/vaadin-web-components/{version}/",
+  "docsOriginUrl": "https://cdn-origin.vaadin.com/vaadin-web-components/{version}/",
+  "pollSeconds": 20,
+  "teamcity": {
+    "url": "https://bender.vaadin.com",
+    "releaseBuild": "VaadinWebComponents_ReleaseVaadinWebComponents",
+    "resumeBuild": null,
+    "apiDocsBuild": "VaadinWebComponents_PublishWebComponentsApiDocs",
+    "flowUpdateBuild": "VaadinFlowComponents_FlowComponentsUpdateNpmPackagesWebjarsVersions",
+    "fixDistTagBuild": "VaadinWebComponents_FixDistTag"
+  },
+  "flow": {
+    "repository": "vaadin/flow-components",
+    "pullRequestTitle": "chore: Update NpmPackages Webjars versions ({branch})",
+    "versionPackage": "@vaadin/button",
+    "versionFiles": [
+      "vaadin-button-flow-parent/vaadin-button-flow/src/main/java/com/vaadin/flow/component/button/Button.java",
+      "vaadin-button-flow-parent/vaadin-button-flow/src/main/java/com/vaadin/flow/component/button/GeneratedVaadinButton.java"
+    ],
+    "attempts": 2,
+    "retryMinutes": 3
+  },
+  "timeouts": {
+    "releaseBuild": 45,
+    "registry": 15,
+    "apiDocsBuild": 30,
+    "docsUrl": 10,
+    "flowUpdateBuild": 90,
+    "fixDistTagBuild": 30
+  }
+}

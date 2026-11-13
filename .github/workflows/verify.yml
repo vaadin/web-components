@@ -27,6 +27,9 @@ jobs:
       - name: Test manifest tooling
         run: yarn test:manifest
 
+      - name: Test release tooling
+        run: yarn test:release
+
       - name: Lint CSS
         run: yarn lint:css
 
