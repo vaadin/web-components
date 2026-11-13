@@ -1,9 +1,18 @@
-import { collectBranch, describeEntry, getDocsOriginUrl, getDocsUrl, getFlowState, getSteps } from './plan.js';
-import { compareBranches, compareVersions, highestVersion, isStable, parseVersion, tagToVersion } from './version.js';
+import { DOCS_ORIGIN_URL, DOCS_URL, isStable, planBranch } from './plan.js';
 
-/** A step result that is not a failure: the step had nothing to do. */
-const skipped = (detail, url) => ({ status: 'skipped', detail, url });
-const done = (detail, url) => ({ status: 'done', detail, url });
+/** Ids of the TeamCity build configurations. */
+export const BUILDS = {
+  release: 'VaadinWebComponents_ReleaseVaadinWebComponents',
+  docs: 'VaadinWebComponents_PublishWebComponentsApiDocs',
+  flow: 'VaadinFlowComponents_FlowComponentsUpdateNpmPackagesWebjarsVersions',
+  distTag: 'VaadinWebComponents_FixDistTag',
+};
+
+/** How long to wait for a build or a page, in minutes. A build can wait in the TeamCity queue. */
+export const TIMEOUTS = { release: 45, registry: 15, docs: 30, docsUrl: 10, flow: 90, distTag: 30 };
+
+const FLOW_REPOSITORY = 'vaadin/flow-components';
+const POLL_SECONDS = 20;
 
 /**
  * Checks the notes of a draft release before it is published. Returns the
@@ -24,167 +33,108 @@ export function checkReleaseNotes(body, docsUrl) {
   return problems;
 }
 
-/** Whether the version is the highest stable version among the release tags. */
-export function isHighestStable(version, tagNames) {
-  const stable = tagNames.map(tagToVersion).filter(isStable);
-  return isStable(version) && compareVersions(version, highestVersion([...stable, version])) === 0;
-}
-
-/** Calls `check` until it returns a truthy value, and returns it; `null` after the timeout. */
-async function poll(check, { timeoutMinutes, intervalSeconds, sleep, now }) {
-  const deadline = now().getTime() + timeoutMinutes * 60000;
-  for (;;) {
-    const result = await check();
-    if (result) {
-      return result;
+/** Calls `check` until it returns true. Returns false after the timeout. */
+async function poll(check, timeoutMinutes, { sleep, now }) {
+  const deadline = now() + timeoutMinutes * 60000;
+  while (!(await check())) {
+    if (now() >= deadline) {
+      return false;
     }
-    if (now().getTime() >= deadline) {
-      return null;
-    }
-    await sleep(intervalSeconds * 1000);
+    await sleep(POLL_SECONDS * 1000);
   }
+  return true;
 }
 
 /**
- * Creates the functions that execute the steps of a branch release. Each one
- * checks first whether its result already exists, so that a run can start at
- * any step and a repeated run does nothing twice.
+ * The steps of a branch release. Each one returns what it did as
+ * `{ detail, url }`, and throws when the branch cannot continue.
  */
 function createSteps(deps) {
-  const { teamcity, registry, github, urlExists, git, config, sleep, now, log } = deps;
-  const { timeouts } = config;
-  const comment = `Started by the release workflow${deps.runUrl ? `: ${deps.runUrl}` : ''}`;
-  const pollOptions = { intervalSeconds: config.pollSeconds, sleep, now };
+  const { teamcity, registry, github, urlExists, latestBranch, comment } = deps;
 
   return {
     async release({ branch, version }) {
       const build = await teamcity.runBuild({
-        buildType: config.teamcity.releaseBuild,
+        buildType: BUILDS.release,
         properties: { CheckoutBranch: branch, version },
         comment,
-        timeoutMinutes: timeouts.releaseBuild,
+        timeoutMinutes: TIMEOUTS.release,
       });
-      return done(`TeamCity build #${build.number}`, build.webUrl);
-    },
-
-    async publish({ branch, version }) {
-      if (!config.teamcity.resumeBuild) {
-        throw new Error(
-          'TeamCity has no build that publishes only the missing packages. Publish them manually, then start the workflow again',
-        );
-      }
-      const build = await teamcity.runBuild({
-        buildType: config.teamcity.resumeBuild,
-        properties: { CheckoutBranch: branch, version },
-        comment,
-        timeoutMinutes: timeouts.releaseBuild,
-      });
-      return done(`TeamCity build #${build.number}`, build.webUrl);
+      return { detail: `TeamCity build #${build.number}`, url: build.webUrl };
     },
 
     async registry({ version, packages }) {
-      let state;
+      let missing;
       const complete = await poll(
         async () => {
-          state = await registry.getPublishState(packages, version);
-          log(`NPM registry has ${state.published.length} of ${packages.length} packages with version ${version}`);
-          return state.missing.length === 0;
+          missing = await registry.getMissing(packages, version);
+          return missing.length === 0;
         },
-        { ...pollOptions, timeoutMinutes: timeouts.registry },
+        TIMEOUTS.registry,
+        deps,
       );
       if (!complete) {
         throw new Error(
-          `${state.missing.length} of ${packages.length} packages are not on NPM after ${timeouts.registry} min: ${state.missing.join(', ')}`,
+          `${missing.length} of ${packages.length} packages are not on NPM after ${TIMEOUTS.registry} min: ${missing.join(', ')}`,
         );
       }
-      return done(`${packages.length} packages on NPM`);
+      return { detail: `${packages.length} packages on NPM` };
     },
 
     async docs({ branch, version }) {
-      const originUrl = getDocsOriginUrl(config, version);
+      const url = `${DOCS_URL}/${version}/`;
+      const originUrl = `${DOCS_ORIGIN_URL}/${version}/`;
       if (await urlExists(originUrl)) {
-        return skipped('already published', getDocsUrl(config, version));
+        return { detail: 'already published', url };
       }
       const build = await teamcity.runBuild({
-        buildType: config.teamcity.apiDocsBuild,
+        buildType: BUILDS.docs,
         properties: { CheckoutBranch: branch, version, tag: `v${version}` },
         comment,
-        timeoutMinutes: timeouts.apiDocsBuild,
+        timeoutMinutes: TIMEOUTS.docs,
       });
-      if (!(await poll(() => urlExists(originUrl), { ...pollOptions, timeoutMinutes: timeouts.docsUrl }))) {
+      if (!(await poll(() => urlExists(originUrl), TIMEOUTS.docsUrl, deps))) {
         throw new Error(`TeamCity build #${build.number} passed, but ${originUrl} does not respond`);
       }
-      return done(`TeamCity build #${build.number}`, getDocsUrl(config, version));
+      return { detail: `TeamCity build #${build.number}`, url };
     },
 
-    async 'github-release'({ version }) {
-      const tag = `v${version}`;
-      const release = await github.findRelease(tag);
+    async 'github-release'({ branch, version }) {
+      const release = await github.findRelease(`v${version}`);
       if (!release) {
-        throw new Error(`Found no GitHub release for ${tag}. Create it manually`);
+        throw new Error(`Found no GitHub release for v${version}`);
       }
       if (!release.draft) {
-        return skipped('already published', release.html_url);
+        return { detail: 'already published', url: release.html_url };
       }
-      const docsUrl = getDocsUrl(config, version);
+      const docsUrl = `${DOCS_URL}/${version}/`;
       const problems = checkReleaseNotes(release.body, docsUrl);
       // Ask the CDN only when the docs exist, because it caches a missing page.
-      if (!(await urlExists(getDocsOriginUrl(config, version)))) {
+      if (!(await urlExists(`${DOCS_ORIGIN_URL}/${version}/`))) {
         problems.push('the API docs are not published');
-      } else if (!(await poll(() => urlExists(docsUrl), { ...pollOptions, timeoutMinutes: timeouts.docsUrl }))) {
+      } else if (!(await poll(() => urlExists(docsUrl), TIMEOUTS.docsUrl, deps))) {
         problems.push(`${docsUrl} does not respond`);
       }
       if (problems.length > 0) {
         throw new Error(`The draft release was not published: ${problems.join('; ')}. See ${release.html_url}`);
       }
-      const makeLatest = isHighestStable(version, [...(await git.listRemoteTags()).keys()]);
+      const makeLatest = branch === latestBranch && isStable(version);
       const published = await github.publishRelease(release.id, { makeLatest });
-      return done(makeLatest ? 'published as latest' : 'published', published.html_url);
+      return { detail: makeLatest ? 'published as latest' : 'published', url: published.html_url };
     },
 
-    async flow({ branch, version }) {
-      let flow = await getFlowState(branch, version, deps);
-      if (flow.state === 'updated') {
-        return skipped('Flow components already use this version');
-      }
-      if (flow.state === 'pr-open') {
-        return skipped('a pull request is already open; the build does not change it', flow.url);
-      }
-      // The build reads the version list of NPM, which can lag behind the
-      // registry entries of the single versions. It then fails, or finds
-      // nothing to update, so start it again a bit later.
-      let build;
-      let failure;
-      for (let attempt = 1; attempt <= config.flow.attempts && flow.state === 'outdated'; attempt++) {
-        if (attempt > 1) {
-          await sleep(config.flow.retryMinutes * 60000);
-        }
-        try {
-          build = await teamcity.runBuild({
-            buildType: config.teamcity.flowUpdateBuild,
-            branch,
-            comment,
-            timeoutMinutes: timeouts.flowUpdateBuild,
-          });
-          failure = null;
-          flow = await getFlowState(branch, version, deps);
-        } catch (error) {
-          if (!error.build) {
-            throw error;
-          }
-          failure = error;
-        }
-      }
-      if (failure) {
-        throw failure;
-      }
-      if (flow.state === 'pr-open') {
-        return done('pull request opened; review and merge it', flow.url);
-      }
-      if (flow.state === 'outdated') {
-        throw new Error(`TeamCity build passed without a pull request (${build.statusText}). See ${build.webUrl}`);
-      }
-      return done(`TeamCity build #${build.number}: ${build.statusText}`, build.webUrl);
+    /**
+     * The TeamCity build opens the pull request. It does nothing when one is
+     * already open, and it also runs every day, so a failure here repairs
+     * itself.
+     */
+    async flow({ branch }) {
+      const build = await teamcity.runBuild({ buildType: BUILDS.flow, branch, comment, timeoutMinutes: TIMEOUTS.flow });
+      const title = `chore: Update NpmPackages Webjars versions (${branch})`;
+      const pull = await github.findOpenPull(FLOW_REPOSITORY, branch, title);
+      return pull
+        ? { detail: 'pull request is open; review and merge it', url: pull.html_url }
+        : { detail: `TeamCity build #${build.number}: ${build.statusText}`, url: build.webUrl };
     },
   };
 }
@@ -193,122 +143,73 @@ function createSteps(deps) {
  * Releases one branch. Never throws: a failure ends the branch and is part of
  * the result, so that the other branches still run.
  *
- * @returns {Promise<{ branch: string, version?: string, status: 'released' | 'continued' | 'failed' | 'skipped', failedStep?: string, detail?: string, published: boolean, steps: object[] }>}
+ * @returns {Promise<{ branch: string, version?: string, status: 'done' | 'nothing to do' | 'failed', failedStep?: string, detail?: string, steps: object[] }>}
  */
-async function runBranch(planned, steps, deps) {
-  const { log } = deps;
-  const result = { branch: planned.branch, version: planned.version, status: 'skipped', published: false, steps: [] };
-
-  // The plan can be an hour old when the turn of this branch comes.
-  let entry;
+async function runBranch(branch, steps, deps) {
+  const result = { branch, status: 'failed', steps: [] };
+  let name = 'plan';
   try {
-    await deps.git.fetchBranches([planned.branch]);
-    entry = await collectBranch(planned.branch, { ...deps, tags: await deps.git.listRemoteTags() });
+    // Plan when the turn of the branch comes, not at the start of the run
+    const plan = await planBranch(branch, deps);
+    result.version = plan.version;
+    result.detail = plan.reason;
+    for (name of plan.steps) {
+      deps.log(`[${branch}] ${name}`);
+      result.steps.push({ name, ...(await steps[name](plan)) });
+    }
+    result.status = plan.steps.length > 0 ? 'done' : 'nothing to do';
   } catch (error) {
-    return { ...result, status: 'failed', detail: `Could not read the state of the branch: ${error.message}` };
+    result.steps.push({ name, failed: true, detail: error.message, url: error.build?.webUrl });
+    result.failedStep = name;
+    result.detail = error.message;
   }
-  if (!entry.action || entry.state !== planned.state || entry.version !== planned.version) {
-    return { ...result, detail: `The state changed since the plan: ${describeEntry(entry)}` };
-  }
-
-  for (const name of getSteps(entry)) {
-    log(`[${entry.branch}] ${name}`);
-    const publishes = name === 'release' || name === 'publish';
-    try {
-      const step = await steps[name](entry);
-      result.steps.push({ name, ...step });
-      result.published ||= publishes;
-    } catch (error) {
-      // A build that started can have published some packages before it failed.
-      result.published ||= publishes && error.build !== undefined;
-      result.steps.push({ name, status: 'failed', detail: error.message, url: error.build?.webUrl });
-      return { ...result, status: 'failed', failedStep: name, detail: error.message };
-    }
-  }
-  return { ...result, status: entry.state === 'candidate' ? 'released' : 'continued' };
+  return result;
 }
 
 /**
- * Finds the plan entry of the newest stable version line. Returns `null` when
- * the state of a newer line is not known, because a guess could move the
- * dist-tag to an older line.
+ * Every stable release moves the `latest` dist-tag of NPM to its version.
+ * After the release of an older branch, the fix build moves it back to the
+ * version of the newest stable branch.
  */
-function findNewestStable(plan) {
-  const newestFirst = [...plan].sort((a, b) => compareBranches(b.branch, a.branch));
-  for (const entry of newestFirst) {
-    if (entry.current) {
-      return entry;
-    }
-    if (!parseVersion(entry.lernaVersion)?.preRelease) {
-      return null;
-    }
+async function fixDistTag(results, { teamcity, latestBranch, comment }) {
+  const ranRelease = (result) => result.steps.some((step) => step.name === 'release');
+  const movedLatest = results.some(
+    (result) => ranRelease(result) && result.branch !== latestBranch && isStable(result.version),
+  );
+  const latestReleasedLast = results.some(
+    (result) => result.branch === latestBranch && ranRelease(result) && result.status === 'done',
+  );
+  if (!movedLatest || latestReleasedLast) {
+    return null;
   }
-  return null;
-}
-
-/**
- * Moves the `latest` dist-tag back to the newest stable version line, when
- * this run published an older line after it. Every publish moves the tag to
- * the version it publishes.
- */
-async function fixDistTag(plan, results, deps) {
-  const { teamcity, git, config } = deps;
-  const published = results.filter((result) => result.published);
-  if (published.length === 0) {
-    return { status: 'skipped', detail: 'this run published nothing' };
-  }
-  const manual = 'Run the Fix npm dist-tag build manually on the newest stable branch';
-  const newest = findNewestStable(plan);
-  if (!newest) {
-    return { status: 'failed', detail: `Could not find the newest stable version line. ${manual}` };
-  }
-  const last = published.at(-1);
-  const lastPassed = last.steps.some((step) => step.name === 'registry' && step.status === 'done');
-  if (last.branch === newest.branch && lastPassed) {
-    return { status: 'skipped', detail: `${newest.branch}, the newest version line, was published last` };
-  }
-
   try {
-    // The fix build tags the version in `lerna.json` of the branch, which
-    // must be complete on NPM for that. Read it again: this run can have
-    // changed the branch.
-    await git.fetchBranches([newest.branch]);
-    const entry = await collectBranch(newest.branch, { ...deps, tags: await git.listRemoteTags() });
-    if (!entry.current || (entry.state === 'incomplete' && entry.resumeFrom === 'publish')) {
-      return {
-        status: 'failed',
-        detail: `The release of ${newest.branch} is not complete on NPM (${describeEntry(entry)}), so the latest dist-tag was not moved. ${manual} after you complete the release`,
-      };
-    }
     const build = await teamcity.runBuild({
-      buildType: config.teamcity.fixDistTagBuild,
-      properties: { CheckoutBranch: newest.branch },
-      comment: `Started by the release workflow${deps.runUrl ? `: ${deps.runUrl}` : ''}`,
-      timeoutMinutes: config.timeouts.fixDistTagBuild,
+      buildType: BUILDS.distTag,
+      properties: { CheckoutBranch: latestBranch },
+      comment,
+      timeoutMinutes: TIMEOUTS.distTag,
     });
-    return { status: 'done', detail: `latest moved to ${entry.current} (${newest.branch})`, url: build.webUrl };
+    return { detail: `latest moved back to ${latestBranch}`, url: build.webUrl };
   } catch (error) {
-    return { status: 'failed', detail: `${error.message}. ${manual}`, url: error.build?.webUrl };
+    return { failed: true, detail: error.message, url: error.build?.webUrl };
   }
 }
 
 /**
- * Releases the selected branches one after the other, then fixes the `latest`
- * dist-tag if needed.
+ * Releases the branches one after the other, in the given order, then fixes
+ * the `latest` dist-tag if needed.
  *
- * @param {object[]} plan entries of all branches, from `createPlan`
- * @param {object[]} selected the entries to work on, in the order to run them
- * @param {object} deps sources, TeamCity client, configuration, `sleep`, `now`, `log`
- * @returns {Promise<{ results: object[], distTag: object }>}
+ * @param {string[]} branches
+ * @param {object} deps sources, TeamCity client, `latestBranch`, `sleep`, `now`, `log`
+ * @returns {Promise<{ results: object[], distTag: object | null }>}
  */
-export async function runReleases(plan, selected, deps) {
+export async function runReleases(branches, deps) {
   const steps = createSteps(deps);
   const results = [];
-  for (const entry of selected) {
-    const result = await runBranch(entry, steps, deps);
-    deps.log(`[${result.branch}] ${result.status}${result.detail ? `: ${result.detail}` : ''}`);
+  for (const branch of branches) {
+    const result = await runBranch(branch, steps, deps);
+    deps.log(`[${branch}] ${result.status}: ${result.detail}`);
     results.push(result);
   }
-  const distTag = await fixDistTag(plan, results, deps);
-  return { results, distTag };
+  return { results, distTag: await fixDistTag(results, deps) };
 }

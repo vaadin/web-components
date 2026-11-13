@@ -273,7 +273,7 @@ The script requires:
    - [Release build](https://bender.vaadin.com/admin/editBuildParams.html?id=buildType:VaadinWebComponents_ReleaseVaadinWebComponents)
    - [API docs build](https://bender.vaadin.com/admin/editBuildParams.html?id=buildType:VaadinWebComponents_PublishWebComponentsApiDocs)
 3. Update [`check-branches.js`](https://github.com/vaadin/components-team-tasks/blob/master/release-app/check-branches.js) in the release app to include the new version branch
-4. Add the new version branch to [`scripts/release/config.json`](scripts/release/config.json) on `main`, which is the branch list of the [release workflow](scripts/release/README.md)
+4. Add a checkbox for the new version branch to the [release workflow](.github/workflows/release.yml) on `main`, see [release automation](scripts/release/README.md)
 
 ## Miscellaneous
 

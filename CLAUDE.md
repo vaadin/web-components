@@ -131,10 +131,10 @@ yarn test:manifest      # Node unit tests of the manifest tooling
 yarn workspace @vaadin/manifest-tools compare --base main  # Report how the working tree changes the public API
 ```
 
-### Patch Release Automation
+### Release Automation
 
 ```bash
-node scripts/release/release.js --dry-run  # Show the release state of the maintenance branches, changes nothing
+node scripts/release/release.js --dry-run  # Show what a release run does for each branch, changes nothing
 yarn test:release                          # Node unit tests of the release tooling
 ```
 

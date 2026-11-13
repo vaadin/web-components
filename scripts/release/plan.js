@@ -1,234 +1,161 @@
-import { checkReadiness, evaluateChecks, getShippedCommits } from './readiness.js';
-import { deriveState, deriveVersions, STEPS } from './state.js';
-import { compareBranches, compareVersions, parseVersion } from './version.js';
+const VERSION_REGEX = /^(\d+)\.(\d+)\.(\d+)(?:-(alpha|beta|rc)(\d+))?$/u;
+const PRE_RELEASES = ['alpha', 'beta', 'rc'];
 
-function escapeRegExp(text) {
-  return text.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
-}
-
-/** The public URL of the API docs, which the release notes link to. */
-export function getDocsUrl(config, version) {
-  return config.docsUrl.replace('{version}', version);
-}
-
+export const DOCS_URL = 'https://cdn.vaadin.com/vaadin-web-components';
 /**
- * The URL of the API docs on the server behind the CDN. Use it to find out
- * whether the docs exist: the CDN caches the answer for a missing page, so a
- * request to the public URL before the docs are published breaks that URL for
- * some time.
+ * The server behind the CDN. Ask it whether the docs of a version exist: the
+ * CDN caches the answer for a missing page, so a request to the public URL
+ * before the docs are published breaks that URL for some time.
  */
-export function getDocsOriginUrl(config, version) {
-  return config.docsOriginUrl.replace('{version}', version);
+export const DOCS_ORIGIN_URL = 'https://cdn-origin.vaadin.com/vaadin-web-components';
+
+function parse(version) {
+  const match = VERSION_REGEX.exec(version ?? '');
+  if (!match) {
+    throw new Error(`Not a release version: ${version}`);
+  }
+  // A stable version sorts after its pre-releases
+  const stage = match[4] ? PRE_RELEASES.indexOf(match[4]) : PRE_RELEASES.length;
+  return {
+    numbers: [Number(match[1]), Number(match[2]), Number(match[3]), stage, Number(match[5] ?? 0)],
+    stage: match[4],
+  };
+}
+
+export function isStable(version) {
+  return parse(version).stage === undefined;
+}
+
+export function compareVersions(a, b) {
+  const left = parse(a).numbers;
+  const right = parse(b).numbers;
+  const index = left.findIndex((number, i) => number !== right[i]);
+  return index === -1 ? 0 : left[index] - right[index];
 }
 
 /**
- * Finds out whether the Flow components of the branch use the version.
+ * The version that follows: the next patch of a stable version, the next
+ * number of a pre-release (`25.4.0-alpha6` → `25.4.0-alpha7`). Any other
+ * step, like the first beta or the stable version, is a decision of a person.
+ */
+export function nextVersion(version) {
+  const { numbers, stage } = parse(version);
+  const [major, minor, patch, , number] = numbers;
+  return stage ? `${major}.${minor}.${patch}-${stage}${number + 1}` : `${major}.${minor}.${patch + 1}`;
+}
+
+/**
+ * The newest version of the branch: the version in `lerna.json`, or a higher
+ * release tag of the same version line. A release that failed after the push
+ * leaves such a tag, and its version cannot be used again.
+ */
+export function currentVersion(lernaVersion, tagNames) {
+  const line = parse(lernaVersion).numbers.slice(0, 2).join('.');
+  return tagNames
+    .filter((tag) => tag.startsWith(`v${line}.`) && VERSION_REGEX.test(tag.slice(1)))
+    .map((tag) => tag.slice(1))
+    .reduce((highest, version) => (compareVersions(version, highest) > 0 ? version : highest), lernaVersion);
+}
+
+/** Whether a changed file ends up in a published package: any file of a package, except its tests. */
+export function isShippedFile(path) {
+  const segments = path.split('/');
+  return segments[0] === 'packages' && segments.length > 2 && !segments.slice(2).includes('test');
+}
+
+/**
+ * The branch checkboxes of the release workflow are the list of branches. The
+ * id of an input cannot contain a dot, so `v24_10` stands for `24.10`.
+ */
+export function inputToBranch(id) {
+  return id === 'main' ? 'main' : id.slice(1).replace('_', '.');
+}
+
+/** Reads the branches from the text of the release workflow file. */
+export function readWorkflowBranches(workflow) {
+  return [...workflow.matchAll(/^ {6}(main|v\d+_\d+):$/gmu)].map((match) => inputToBranch(match[1]));
+}
+
+/** Orders branches oldest version line first, `main` last. */
+export function compareBranches(a, b) {
+  const key = (branch) => (branch === 'main' ? [Infinity, 0] : branch.split('.').map(Number));
+  const [left, right] = [key(a), key(b)];
+  return left[0] === right[0] ? left[1] - right[1] : left[0] - right[0];
+}
+
+/**
+ * Reads what to do from the inputs of the workflow run and from the command
+ * line. The run is a dry-run when either of them says so.
  *
- * - `updated`: they do.
- * - `pr-open`: the pull request of the update build is open. The build does
- *   nothing while that is the case, even when the pull request has an older
- *   version.
- * - `outdated`: they use an older version and no pull request is open.
- * - `unknown`: the version was not found in the configured files.
+ * @param {Record<string, boolean | string>} inputs the inputs of the workflow run: one per branch, and `dry-run`
+ * @param {{ 'dry-run': boolean }} flags
+ * @param {string[]} args branches given on the command line
+ * @returns {{ dryRun: boolean, selected: string[] }}
  */
-export async function getFlowState(branch, version, { github, config }) {
-  const { repository, versionFiles, versionPackage, pullRequestTitle } = config.flow;
-  const pattern = new RegExp(`"${escapeRegExp(versionPackage)}",\\s*version\\s*=\\s*"([^"]+)"`, 'u');
-
-  let flowVersion = null;
-  for (const file of versionFiles) {
-    const match = pattern.exec((await github.readFile(repository, file, branch)) ?? '');
-    if (match) {
-      flowVersion = match[1];
-      break;
-    }
-  }
-  if (parseVersion(flowVersion) && compareVersions(flowVersion, version) >= 0) {
-    return { state: 'updated', version: flowVersion };
-  }
-
-  const title = pullRequestTitle.replace('{branch}', branch);
-  const pull = (await github.listOpenPulls(branch, repository)).find((candidate) => candidate.title === title);
-  if (pull) {
-    return { state: 'pr-open', version: flowVersion, url: pull.html_url };
-  }
-  return { state: flowVersion ? 'outdated' : 'unknown', version: flowVersion };
+export function readSelection(inputs, flags, args) {
+  const isTicked = (id) => String(inputs[id]) === 'true';
+  const ticked = Object.keys(inputs).filter((id) => id !== 'dry-run' && isTicked(id));
+  return {
+    dryRun: flags['dry-run'] || isTicked('dry-run'),
+    selected: [...ticked.map(inputToBranch), ...args].sort(compareBranches),
+  };
 }
 
 /**
- * Reads the CI result of the branch head. The workflows of this repository
- * only run for pull requests, so a commit on a branch has no result of its
- * own; the result of the pull request it was merged from is used instead.
- */
-async function getHeadCi(branch, sha, github) {
-  let checks = await github.getChecks(sha);
-  if (checks.checkRuns.length === 0 && checks.statuses.length === 0) {
-    const pull = await github.getMergedPull(sha, branch);
-    if (pull) {
-      checks = await github.getChecks(pull.head.sha);
-    }
-  }
-  return evaluateChecks(checks.checkRuns, checks.statuses);
-}
-
-async function getReadiness(branch, head, commits, { github, config, now }) {
-  let mergedSince = '';
-  if (config.pendingPickMaxAgeDays) {
-    const since = new Date(now().getTime() - config.pendingPickMaxAgeDays * 24 * 60 * 60000);
-    mergedSince = ` merged:>=${since.toISOString().slice(0, 10)}`;
-  }
-  const ci = await getHeadCi(branch, head.sha, github);
-  const openPulls = await github.listOpenPulls(branch);
-  const pendingPicks = await github.searchPulls(
-    `is:merged label:"target/${branch}" -label:"cherry-picked-${branch}"${mergedSince}`,
-  );
-  const manualPicks = await github.searchPulls(`is:merged label:"need to pick manually ${branch}"${mergedSince}`);
-  return checkReadiness({
-    commits,
-    ci,
-    openPulls,
-    pendingPicks,
-    manualPicks,
-    headDate: head.date,
-    soakMinutes: config.soakMinutes,
-    now: now(),
-  });
-}
-
-/**
- * Collects the facts of one branch and derives its state from them.
+ * Finds out what a run does for a branch. There is no stored state: every
+ * step is in the list when its result does not exist. That is also how a new
+ * run continues a release that stopped part-way.
  *
- * @param {string} branch
- * @param {object} deps
- * @param {Map<string, string>} deps.tags release tags of the remote, from `git.listRemoteTags()`
- * @returns the plan entry of the branch
+ * A branch gets a new release when commits since the last release change
+ * shipped files, or when the newest version is not complete on NPM. In the
+ * second case the last release failed, and the fix is a new version.
+ *
+ * @returns {Promise<{ branch: string, current: string, version: string, steps: string[], reason: string, commits: object[], packages: string[] }>}
  */
-export async function collectBranch(branch, deps) {
-  const { git, registry, github, urlExists, config, tags } = deps;
-  const head = await git.getHead(branch);
+export async function planBranch(branch, { git, registry, github, urlExists }) {
+  await git.fetchBranch(branch);
+  const tags = await git.listRemoteTags();
   const { version: lernaVersion } = await git.readJson(branch, 'lerna.json');
-  const tagNames = [...tags.keys()];
-  const entry = {
-    branch,
-    headSha: head.sha,
-    headDate: head.date,
-    lernaVersion,
-    commits: [],
-    shippedCommits: 0,
-    packages: [],
-    readiness: null,
-    flow: null,
-    action: null,
-  };
-
-  const { current, next, problem } = deriveVersions({ branch, lernaVersion, tags: tagNames });
-  if (problem) {
-    return { ...entry, ...deriveState({ branch, lernaVersion, tags: tagNames }) };
-  }
-
+  const current = currentVersion(lernaVersion, [...tags.keys()]);
   const tagSha = tags.get(`v${current}`);
-  const packages = await git.listPublicPackages(branch);
-  if (packages.length === 0) {
-    throw new Error(`Found no public package on ${branch}`);
-  }
-  const facts = {
-    branch,
-    lernaVersion,
-    tags: tagNames,
-    tagOnBranch: await git.isAncestor(tagSha, branch),
-    npmCurrent: await registry.getPublishState(packages, current),
-    npmNext: { published: [], missing: packages },
-    docsPublished: await urlExists(getDocsOriginUrl(config, current)),
-    githubRelease: 'missing',
-    flow: 'unknown',
-    unreleasedCommits: [],
-  };
-  const release = await github.findRelease(`v${current}`);
-  if (release) {
-    facts.githubRelease = release.draft ? 'draft' : 'published';
-  }
-  if (facts.tagOnBranch) {
-    facts.unreleasedCommits = await git.listCommits(tagSha, branch);
-  }
-  if (facts.unreleasedCommits.length > 0) {
-    facts.npmNext = await registry.getPublishState(packages, next);
+  const plan = { branch, current, version: current, steps: [], reason: 'nothing to do', commits: [], packages: [] };
+
+  let reason;
+  if (!tagSha) {
+    reason = `${current} has no release tag`;
   } else {
-    entry.flow = await getFlowState(branch, current, deps);
-    facts.flow = entry.flow.state;
-  }
-
-  const result = {
-    ...entry,
-    ...deriveState(facts),
-    commits: facts.unreleasedCommits,
-    shippedCommits: getShippedCommits(facts.unreleasedCommits).length,
-    packages,
-  };
-  if (result.state === 'candidate') {
-    result.readiness = await getReadiness(branch, head, result.commits, deps);
-    result.action = result.readiness.ready ? 'release' : null;
-  } else if (result.state === 'incomplete') {
-    result.action = 'continue';
-  }
-  return result;
-}
-
-/**
- * Collects the state of every branch. A branch whose facts cannot be read gets
- * the state `error`, so that it does not hide the other branches.
- */
-export async function createPlan(branches, deps) {
-  const ordered = [...branches].sort(compareBranches);
-  await deps.git.fetchBranches(ordered);
-  const tags = await deps.git.listRemoteTags();
-  const plan = [];
-  for (const branch of ordered) {
-    try {
-      plan.push(await collectBranch(branch, { ...deps, tags }));
-    } catch (error) {
-      plan.push({ branch, state: 'error', reason: error.message, commits: [], shippedCommits: 0, action: null });
+    plan.commits = await git.listCommits(tagSha, branch);
+    const shipped = plan.commits.filter((commit) => commit.files.some(isShippedFile)).length;
+    const missing = await registry.getMissing(await git.listPublicPackages(tagSha), current);
+    if (missing.length > 0) {
+      reason = `${current} is not complete on NPM (${missing.length} packages missing)`;
+    } else if (shipped > 0) {
+      reason = `${shipped} of ${plan.commits.length} unreleased commits change shipped files`;
+    } else if (plan.commits.length > 0) {
+      plan.reason = 'no unreleased commit changes shipped files';
     }
+  }
+
+  if (reason) {
+    return {
+      ...plan,
+      version: nextVersion(current),
+      steps: ['release', 'registry', 'docs', 'github-release', 'flow'],
+      reason,
+      packages: await git.listPublicPackages(branch),
+    };
+  }
+
+  // Nothing new to release. Complete what a previous run did not finish.
+  if (!(await urlExists(`${DOCS_ORIGIN_URL}/${current}/`))) {
+    plan.steps.push('docs');
+  }
+  if ((await github.findRelease(`v${current}`))?.draft) {
+    plan.steps.push('github-release');
+  }
+  if (plan.steps.length > 0) {
+    plan.steps.push('flow');
+    plan.reason = `release of ${current} is not complete`;
   }
   return plan;
-}
-
-/** One sentence that says whether the branch is released, and why not. */
-export function describeEntry(entry) {
-  switch (entry.state) {
-    case 'up-to-date':
-      return 'nothing to release';
-    case 'candidate':
-      return entry.readiness.ready ? 'ready' : `not ready: ${entry.readiness.reasons.join('; ')}`;
-    case 'incomplete':
-      return `continue from ${entry.resumeFrom}: ${entry.reason}`;
-    default:
-      return entry.reason;
-  }
-}
-
-/**
- * Picks the branches that a run works on: every branch with an action, or
- * only the requested ones among them. Returns them oldest version line first,
- * so that the newest line is published last and keeps the `latest` dist-tag.
- *
- * @returns {{ selected: object[], skipped: Array<{ branch: string, reason: string }> }}
- */
-export function selectBranches(plan, requested = []) {
-  const skipped = [];
-  for (const branch of requested) {
-    const entry = plan.find((candidate) => candidate.branch === branch);
-    if (!entry) {
-      skipped.push({ branch, reason: 'not in the branch list of the configuration' });
-    } else if (!entry.action) {
-      skipped.push({ branch, reason: describeEntry(entry) });
-    }
-  }
-  const selected = plan.filter((entry) => entry.action && (requested.length === 0 || requested.includes(entry.branch)));
-  return { selected, skipped };
-}
-
-/** The steps that a run executes for the entry, in order. */
-export function getSteps(entry) {
-  const first = entry.state === 'candidate' ? 'release' : entry.resumeFrom;
-  return STEPS.slice(STEPS.indexOf(first)).filter((step) => step !== 'publish' || first === 'publish');
 }

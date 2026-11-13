@@ -167,7 +167,7 @@ test('mapLimit keeps the order of the results', async () => {
   assert.equal(maxActive, 2);
 });
 
-test('registry checks every package for the version', async () => {
+test('registry asks for every package and returns those without the version', async () => {
   const requests = [];
   const registry = createRegistry({
     fetch: (url, options) => {
@@ -175,8 +175,7 @@ test('registry checks every package for the version', async () => {
       return Promise.resolve(new Response(null, { status: url.includes('grid') ? 404 : 200 }));
     },
   });
-  const state = await registry.getPublishState(['@vaadin/button', '@vaadin/grid'], '24.10.11');
-  assert.deepEqual(state, { published: ['@vaadin/button'], missing: ['@vaadin/grid'] });
+  assert.deepEqual(await registry.getMissing(['@vaadin/button', '@vaadin/grid'], '24.10.11'), ['@vaadin/grid']);
   assert.deepEqual(requests, [
     'HEAD https://registry.npmjs.org/@vaadin/button/24.10.11',
     'HEAD https://registry.npmjs.org/@vaadin/grid/24.10.11',
@@ -185,10 +184,7 @@ test('registry checks every package for the version', async () => {
 
 test('registry does not take an error for a missing package', async () => {
   const registry = createRegistry({ fetch: () => Promise.resolve(new Response(null, { status: 500 })) });
-  await assert.rejects(
-    registry.getPublishState(['@vaadin/button'], '24.10.11'),
-    /HTTP 500 for @vaadin\/button@24\.10\.11/u,
-  );
+  await assert.rejects(registry.getMissing(['@vaadin/button'], '24.10.11'), /HTTP 500 for @vaadin\/button@24\.10\.11/u);
 });
 
 test('a read-only GitHub client rejects the publish of a release', async () => {
@@ -216,4 +212,17 @@ test('GitHub client finds a draft release by its tag', async () => {
   );
   const github = createGitHub({ repository: 'vaadin/web-components', token: 't', fetch });
   assert.deepEqual(await github.findRelease('v25.3.6'), { tag_name: 'v25.3.6', draft: true });
+});
+
+test('GitHub client finds an open pull request by base and title', async () => {
+  const { fetch, requests } = fakeFetch(json([{ title: 'other' }, { title: 'wanted', html_url: 'url' }]));
+  const github = createGitHub({ repository: 'vaadin/web-components', token: 't', fetch });
+  assert.deepEqual(await github.findOpenPull('vaadin/flow-components', '24.10', 'wanted'), {
+    title: 'wanted',
+    html_url: 'url',
+  });
+  assert.equal(
+    requests[0].url,
+    'https://api.github.com/repos/vaadin/flow-components/pulls?state=open&base=24.10&per_page=100',
+  );
 });

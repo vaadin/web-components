@@ -1,27 +1,58 @@
-# Releases patch versions of the maintenance branches.
+# Releases the selected branches, one after the other.
 #
-# One run releases every selected branch, one after the other: release build,
-# wait for the NPM registry, API docs, GitHub release, Flow components update.
-# The builds themselves run on TeamCity; this workflow starts them, waits for
-# them and does the checks between them. A failed branch does not stop the
-# other branches, and a new run continues a release that stopped part-way.
+# For each branch: release build, wait for the NPM registry, API docs, GitHub
+# release, Flow components update. The builds run on TeamCity; this workflow
+# starts them, waits for them and does the checks between them. A failed
+# branch does not stop the other branches, and a new run continues a release
+# that stopped part-way. The summary of the run shows the result of each
+# branch. See scripts/release/README.md.
 #
-# The summary of the run shows the state of all branches and the result of
-# each one. See scripts/release/README.md.
+# The checkboxes below are the list of branches. For a new version branch,
+# add a checkbox. The id of an input cannot contain a dot, so `v24_10` stands
+# for the branch `24.10`.
 
 name: Release
 
 on:
   workflow_dispatch:
     inputs:
-      branches:
-        description: 'Branches to release, separated by spaces, e.g. "25.3 24.10". Empty: every branch that is ready.'
-        type: string
-        default: ''
-      dry-run:
-        description: 'Only show the state of the branches and what a run would do'
+      v25_3:
+        description: '25.3'
+        type: boolean
+        default: true
+      v24_10:
+        description: '24.10'
+        type: boolean
+        default: true
+      v24_9:
+        description: '24.9'
+        type: boolean
+        default: true
+      v24_7:
+        description: '24.7'
+        type: boolean
+        default: true
+      v24_4:
+        description: '24.4'
+        type: boolean
+        default: true
+      v23_6:
+        description: '23.6'
+        type: boolean
+        default: true
+      main:
+        description: 'main (next pre-release, e.g. alpha6 → alpha7)'
         type: boolean
         default: false
+      dry-run:
+        description: 'Dry-run: only show what a run does, for all branches'
+        type: boolean
+        default: false
+
+env:
+  # The newest stable branch. Its releases become the latest GitHub release,
+  # and the latest dist-tag of NPM goes back to it after an older release.
+  LATEST_BRANCH: '25.3'
 
 # Only one release run at a time. A dry-run changes nothing, so it does not
 # wait for a release run.
@@ -35,26 +66,23 @@ permissions:
 jobs:
   release:
     name: ${{ inputs.dry-run && 'Plan' || 'Release' }}
-    # The scripts and the branch list are those of main
+    # The script and the branch list are those of main
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-26.04
-    # Six branches take about an hour; a slow TeamCity queue can add to that
+    # A branch takes about ten minutes; a slow TeamCity queue can add to that
     timeout-minutes: 360
     permissions:
       # Publishes the draft GitHub release. Also needed to see a draft.
       contents: write
-      pull-requests: read
-      checks: read
-      statuses: read
 
     steps:
-      # The state of a branch is derived from its history, so fetch all of it
+      # The unreleased commits of a branch are read from its history
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
 
-      # The scripts only use Node, so no dependencies are installed
+      # The script only uses Node, so no dependencies are installed
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
@@ -63,5 +91,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           TEAMCITY_TOKEN: ${{ !inputs.dry-run && secrets.TEAMCITY_TOKEN || '' }}
-          BRANCHES: ${{ inputs.branches }}
-        run: node scripts/release/release.js --branches="$BRANCHES" ${{ inputs.dry-run && '--dry-run' || '' }}
+          RELEASE_INPUTS: ${{ toJSON(inputs) }}
+        run: node scripts/release/release.js
