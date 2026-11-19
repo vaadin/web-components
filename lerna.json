@@ -6,7 +6,8 @@
     "api-docs",
     "dev",
     "manifest",
-    "react"
+    "react",
+    "storybook"
   ],
   "npmClient": "yarn",
   "version": "25.5.0-alpha0"
