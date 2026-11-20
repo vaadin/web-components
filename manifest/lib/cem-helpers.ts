@@ -129,9 +129,24 @@ export function isElement(declaration: Declaration): declaration is ElementDecla
   );
 }
 
+export interface ElementEntry {
+  declaration: ElementDeclaration;
+  /** The path of the module that declares the element */
+  path: string;
+}
+
+/**
+ * @return the custom element declarations with the paths of their modules
+ */
+export function getElementEntries(manifest: Package): ElementEntry[] {
+  return manifest.modules.flatMap((module) =>
+    (module.declarations || []).filter(isElement).map((declaration) => ({ declaration, path: module.path })),
+  );
+}
+
 /**
  * @return the custom element declarations
  */
 export function getElements(manifest: Package): ElementDeclaration[] {
-  return manifest.modules.flatMap((module) => (module.declarations || []).filter(isElement));
+  return getElementEntries(manifest).map((entry) => entry.declaration);
 }
