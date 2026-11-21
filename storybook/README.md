@@ -75,6 +75,18 @@ The docs page adds these features:
 Storybook reads the API again only after a story file changes.
 After a change of a `.d.ts` file, run `yarn release:cem` and restart Storybook.
 
+## MCP server
+
+The `@storybook/addon-mcp` addon serves an MCP server at `http://localhost:6006/mcp` while Storybook runs.
+To connect Claude Code, run this command:
+
+```sh
+claude mcp add --transport http vaadin-storybook http://localhost:6006/mcp
+```
+
+The docs tools return the API reference of the docgen middleware.
+The test tool runs the story tests with the Vitest addon.
+
 ## Docs
 
 Storybook reads the API of each component on the server, from the root `custom-elements.json`.

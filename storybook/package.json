@@ -35,6 +35,7 @@
   "devDependencies": {
     "@storybook/addon-a11y": "^11.0.0-beta.3",
     "@storybook/addon-docs": "^11.0.0-beta.3",
+    "@storybook/addon-mcp": "^11.0.0-beta.3",
     "@storybook/addon-vitest": "^11.0.0-beta.3",
     "@storybook/icons": "^2.0.2",
     "@storybook/web-components-vite": "^11.0.0-beta.3",

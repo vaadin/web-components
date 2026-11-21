@@ -2201,6 +2201,11 @@
     "@sinonjs/commons" "^3.0.1"
     type-detect "^4.1.0"
 
+"@standard-schema/spec@^1.0.0":
+  version "1.1.0"
+  resolved "https://registry.yarnpkg.com/@standard-schema/spec/-/spec-1.1.0.tgz#a79b55dbaf8604812f52d140b2c9ab41bc150bb8"
+  integrity sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==
+
 "@storybook/addon-a11y@^11.0.0-beta.3":
   version "11.0.0"
   resolved "https://registry.yarnpkg.com/@storybook/addon-a11y/-/addon-a11y-11.0.0.tgz#75a3172c0e4eb55b83a1da392686add46e2de993"
@@ -2218,6 +2223,16 @@
     react "^18.0.0 || ^19.0.0"
     react-dom "^18.0.0 || ^19.0.0"
     unplugin "^2.3.5"
+
+"@storybook/addon-mcp@^11.0.0-beta.3":
+  version "11.0.0-beta.3"
+  resolved "https://registry.yarnpkg.com/@storybook/addon-mcp/-/addon-mcp-11.0.0-beta.3.tgz#a7e85e71c5385215e86dd5acbfe815a3a5462e11"
+  integrity sha512-H0Kf+v+rmox0cfigB8JDtramyN5ApbG9kGADdee8wwl7H4OhouR/bBTQ7L5G0nr0pKbsDMtn7gY7KpdCjnRfjQ==
+  dependencies:
+    "@tmcp/adapter-valibot" "^0.1.5"
+    "@tmcp/transport-http" "^0.8.5"
+    tmcp "^1.19.4"
+    valibot "^1.4.0"
 
 "@storybook/addon-vitest@^11.0.0-beta.3":
   version "11.0.0"
@@ -2259,6 +2274,28 @@
     custom-elements-manifest "^2.1.0"
     tiny-invariant "^1.3.1"
     ts-dedent "^2.2.0"
+
+"@tmcp/adapter-valibot@^0.1.5":
+  version "0.1.7"
+  resolved "https://registry.yarnpkg.com/@tmcp/adapter-valibot/-/adapter-valibot-0.1.7.tgz#491467f86e293c2542926433d80fed54eddca85d"
+  integrity sha512-MkY4yiyx6k/eeft7Ktnp3RSWrflwWF2PvhmVBSSSGjclJLdIOhhIY1wgp7LVKWwHKiYjOnaL8fQqx1kfdk4xkA==
+  dependencies:
+    "@standard-schema/spec" "^1.0.0"
+    "@valibot/to-json-schema" "^1.3.0"
+    valibot "^1.1.0"
+
+"@tmcp/session-manager@^0.2.2":
+  version "0.2.2"
+  resolved "https://registry.yarnpkg.com/@tmcp/session-manager/-/session-manager-0.2.2.tgz#b953f0d19e8162dfaad5483bb27c39cf14dce975"
+  integrity sha512-UrCRpTsxh5XnMbplspvftEYboiZWgAiXqqAUbyFTHoHMJ0LoNDy8bQd0+7qtxtT4S5Qsnv650gvs/Nbec5NTCQ==
+
+"@tmcp/transport-http@^0.8.5":
+  version "0.8.6"
+  resolved "https://registry.yarnpkg.com/@tmcp/transport-http/-/transport-http-0.8.6.tgz#9057d10b6cf8650ec27ecf0905964405e0e8a8e7"
+  integrity sha512-iLcxu+tEMbkVHbhFfyXQhxfPDDTfm+F0kEw8Xg/a1rm29s4cBg1vwcpbtk02XTxsdDh8RJ1AZkQwF9WDGeb/IA==
+  dependencies:
+    "@tmcp/session-manager" "^0.2.2"
+    esm-env "^1.2.2"
 
 "@tufjs/canonical-json@2.0.0":
   version "2.0.0"
@@ -3113,6 +3150,11 @@
   integrity sha512-8r4TNknD7OJQADe3VygeofFR7UNAXZ2/jjBFP5dgI8+2uMfnuGYgbuHivasKr9WSQ64sPej6m8rDoM1uSllXjQ==
   dependencies:
     "@vaadin/vaadin-development-mode-detector" "^2.0.0"
+
+"@valibot/to-json-schema@^1.3.0":
+  version "1.8.0"
+  resolved "https://registry.yarnpkg.com/@valibot/to-json-schema/-/to-json-schema-1.8.0.tgz#c8f267dd8556ada802c07fa1c8c3c201d9a45ca3"
+  integrity sha512-a0M+uwCuQZEPAo65NYkFSJ14O5c213KoSZmPdoCfuFvUhfULi4T2Z6Tpjv6lTVMW9RoLm74RpRAjNEa43KcN+g==
 
 "@vitejs/plugin-react@^6.3.0":
   version "6.3.0"
@@ -5525,6 +5567,11 @@ eslint@^10.15.0:
     natural-compare "^1.4.0"
     optionator "^0.9.3"
 
+esm-env@^1.2.2:
+  version "1.2.2"
+  resolved "https://registry.yarnpkg.com/esm-env/-/esm-env-1.2.2.tgz#263c9455c55861f41618df31b20cb571fc20b75e"
+  integrity sha512-Epxrv+Nr/CaL4ZcFGPJIYLWFom+YeV1DqMLHJoEd9SYRxNbaFruBwfEX/kkHUJf55j2+TUbmDcmuilbP1TmXHA==
+
 esm-import-transformer@^3.0.3:
   version "3.0.5"
   resolved "https://registry.yarnpkg.com/esm-import-transformer/-/esm-import-transformer-3.0.5.tgz#ad66aa1bd94e85fc655f1f354978846af173e107"
@@ -6992,6 +7039,11 @@ json-parse-even-better-errors@^6.0.0:
   version "6.0.0"
   resolved "https://registry.yarnpkg.com/json-parse-even-better-errors/-/json-parse-even-better-errors-6.0.0.tgz#9e5289a06286e65d5be15cb4dc178aecbf222196"
   integrity sha512-2/8adwnK1/+Fdjyts4r6wSpfANWw8zdNhU9U/Llk59c6O+DjSisPWPykwoL8gZmocP9Dy64S7oie2g+Mia123A==
+
+json-rpc-2.0@^1.7.1:
+  version "1.8.1"
+  resolved "https://registry.yarnpkg.com/json-rpc-2.0/-/json-rpc-2.0-1.8.1.tgz#3b6ee0d81bf82ea7e153da5b2a814c9f18e5670d"
+  integrity sha512-BmN42JKn6FI36pcMMzHCXQhpKNEfbeqgSIcUYHKnifq0/4Ey6PDinovwUOgajT7NsgUtpWdDXaCWlpI4LHXN3g==
 
 json-schema-traverse@^0.4.1:
   version "0.4.1"
@@ -10092,6 +10144,11 @@ spdx-license-ids@^3.0.0:
   resolved "https://registry.yarnpkg.com/spdx-license-ids/-/spdx-license-ids-3.0.12.tgz#69077835abe2710b65f03969898b6637b505a779"
   integrity sha512-rr+VVSXtRhO4OHbXUiAF7xW3Bo9DuuF6C5jH+q/x15j2jniycgKbxU09Hr0WqlSLUs4i4ltHGXqTe7VHclYWyA==
 
+sqids@^0.3.0:
+  version "0.3.0"
+  resolved "https://registry.yarnpkg.com/sqids/-/sqids-0.3.0.tgz#969eabe54a362682e44cb73fce2bfea84e504dec"
+  integrity sha512-lOQK1ucVg+W6n3FhRwwSeUijxe93b51Bfz5PMRMihVf1iVkl82ePQG7V5vwrhzB11v0NtsR25PSZRGiSomJaJw==
+
 ssri@14.0.0, ssri@^14.0.0:
   version "14.0.0"
   resolved "https://registry.yarnpkg.com/ssri/-/ssri-14.0.0.tgz#15bbac0d3cc6beafd21e28ef4059c3f5d40e6a7a"
@@ -10542,6 +10599,18 @@ tinyrainbow@^3.2.0:
   resolved "https://registry.yarnpkg.com/tinyrainbow/-/tinyrainbow-3.2.0.tgz#f62df4fda24415b353c08b9c38934b4b13877655"
   integrity sha512-LgO3D9yZJjApUiuUfl9iFAwrtaX4+lok3wJIqttGoKCHlWUqHqbQpnxCf82L8FjgKsh4iGo78hqJwgL8F6To2A==
 
+tmcp@^1.19.4:
+  version "1.20.1"
+  resolved "https://registry.yarnpkg.com/tmcp/-/tmcp-1.20.1.tgz#76302e5606600202189128f4322be0912615b3da"
+  integrity sha512-fpUliSYZnYOlFbgpUtUAdyKWoLsjyyt1DZc/zvpY5r0aUUUwcp57od4iJGemLcrEQrRF2V7Niktmt7S5DYIqhw==
+  dependencies:
+    "@standard-schema/spec" "^1.0.0"
+    "@types/json-schema" "^7.0.15"
+    json-rpc-2.0 "^1.7.1"
+    sqids "^0.3.0"
+    uri-template-matcher "^1.1.1"
+    valibot "^1.1.0"
+
 tmp@0.2.7, tmp@^0.2.4:
   version "0.2.7"
   resolved "https://registry.yarnpkg.com/tmp/-/tmp-0.2.7.tgz#26f4db11d1601ce8012dcb8a798ece1c06a99059"
@@ -10867,6 +10936,11 @@ uri-js@^4.2.2:
   dependencies:
     punycode "^2.1.0"
 
+uri-template-matcher@^1.1.1:
+  version "1.1.2"
+  resolved "https://registry.yarnpkg.com/uri-template-matcher/-/uri-template-matcher-1.1.2.tgz#fccf60653828f2c3d21a0ebdbf9aa2b7daaf16bd"
+  integrity sha512-uZc1h12jdO3m/R77SfTEOuo6VbMhgWznaawKpBjRGSJb7i91x5PgI37NQJtG+Cerxkk0yr1pylBY2qG1kQ+aEQ==
+
 urlpattern-polyfill@^10.0.0:
   version "10.0.0"
   resolved "https://registry.yarnpkg.com/urlpattern-polyfill/-/urlpattern-polyfill-10.0.0.tgz#f0a03a97bfb03cdf33553e5e79a2aadd22cac8ec"
@@ -10885,6 +10959,11 @@ v8-to-istanbul@^9.0.1:
     "@jridgewell/trace-mapping" "^0.3.12"
     "@types/istanbul-lib-coverage" "^2.0.1"
     convert-source-map "^1.6.0"
+
+valibot@^1.1.0, valibot@^1.4.0:
+  version "1.5.0"
+  resolved "https://registry.yarnpkg.com/valibot/-/valibot-1.5.0.tgz#c05adda6b2823807bb0248e2952c35e1a50046fd"
+  integrity sha512-nil6AkP2TChWL43Z5uJ6GTxX01CUA+g8LWUM+N/rB9NBbkUMaUsi9PUNzlUPgoKASgmx9f7eGOYpJ04/fSa6FQ==
 
 validate-npm-package-license@^3.0.1:
   version "3.0.4"

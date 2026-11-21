@@ -17,6 +17,7 @@ export default defineMain({
     '../addons/rtl-direction/preset.ts',
     '../addons/api-reference/preset.ts',
     '@storybook/addon-vitest',
+    '@storybook/addon-mcp',
   ],
   core: {
     disableTelemetry: true,
