@@ -41,11 +41,6 @@ export type SideNavMode = 'icon-only' | 'icon-on-top';
  *
  * You can configure the item by using `slot` names.
  *
- * Slot name | Description
- * ----------|-------------
- * `prefix`  | A slot for content before the label (e.g. an icon).
- * `suffix`  | A slot for content after the label (e.g. an icon).
- *
  * #### Example
  *
  * ```html
@@ -100,6 +95,8 @@ export type SideNavMode = 'icon-only' | 'icon-on-top';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot prefix - A slot for content before the label (e.g. an icon).
+ * @slot suffix - A slot for content after the label (e.g. an icon).
  * @fires {CustomEvent} expanded-changed - Fired when the `expanded` property changes.
  */
 declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixin(ThemableMixin(HTMLElement)))) {

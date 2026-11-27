@@ -57,17 +57,10 @@ export * from './vaadin-confirm-dialog-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
- * ### Custom content
- *
- * The following slots are available for providing custom content:
- *
- * Slot name         | Description
- * ------------------|---------------------------
- * `header`          | Slot for header element
- * `cancel-button`   | Slot for "Cancel" button
- * `confirm-button`  | Slot for "Confirm" button
- * `reject-button`   | Slot for "Reject" button
- *
+ * @slot header - Slot for header element
+ * @slot cancel-button - Slot for "Cancel" button
+ * @slot confirm-button - Slot for "Confirm" button
+ * @slot reject-button - Slot for "Reject" button
  * @fires {Event} confirm - Fired when Confirm button was pressed.
  * @fires {Event} cancel - Fired when Cancel button or Escape key was pressed.
  * @fires {Event} reject - Fired when Reject button was pressed.

@@ -116,10 +116,6 @@ export interface PdfViewerEventMap extends HTMLElementEventMap, PdfViewerCustomE
  *
  * You can add application controls to the toolbar by using `slot` names.
  *
- * Slot name         | Description
- * ------------------|-------------
- * `toolbar-actions` | Application controls, e.g. buttons, at the end of the toolbar, before the download button.
- *
  * #### Example
  *
  * A custom button that replaces the download button:
@@ -188,6 +184,7 @@ export interface PdfViewerEventMap extends HTMLElementEventMap, PdfViewerCustomE
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot toolbar-actions - Application controls, e.g. buttons, at the end of the toolbar, before the download button.
  * @fires {CustomEvent} document-error - Fired when the document could not be loaded.
  * @fires {CustomEvent} document-load - Fired when the document has loaded.
  * @fires {CustomEvent} page-changed - Fired when the `page` property changes.

@@ -32,10 +32,6 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  *
  * You can configure the component by using `slot` names.
  *
- * Slot name | Description
- * ----------|-------------
- * `label`   | The label (text) inside the side nav.
- *
  * #### Example
  *
  * ```html
@@ -77,6 +73,7 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot label - The label (text) inside the side nav.
  * @fires {CustomEvent} collapsed-changed - Fired when the `collapsed` property changes.
  *
  * @attr {string} theme - The theme variants to apply to the component.

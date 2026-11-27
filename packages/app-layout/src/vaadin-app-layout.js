@@ -84,18 +84,7 @@ import { AppLayoutMixin } from './vaadin-app-layout-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
- * ### Component's slots
- *
- * The following slots are available to be set
- *
- * Slot name          | Description
- * -------------------|---------------------------------------------------|
- * no name            | Default container for the page content
- * `navbar `          | Container for the top navbar area
- * `drawer`           | Container for an application menu
- * `touch-optimized`  | Container for the bottom navbar area (only visible for mobile devices)
- *
- * #### Touch optimized
+ * ### Touch optimized
  *
  * App Layout has a pseudo-slot `touch-optimized` in order to give more control of the presentation of
  * elements with `slot[navbar]`. Internally, when the user is interacting with App Layout from a
@@ -123,6 +112,10 @@ import { AppLayoutMixin } from './vaadin-app-layout-mixin.js';
  * That makes the content part of App Layout scrollable.
  * In that case, the toolbars on mobile device won't collapse.
  *
+ * @slot - Default container for the page content
+ * @slot navbar - Container for the top navbar area
+ * @slot drawer - Container for an application menu
+ * @slot touch-optimized - Container for the bottom navbar area (only visible for mobile devices)
  * @fires {CustomEvent} drawer-opened-changed - Fired when the `drawerOpened` property changes.
  * @fires {CustomEvent} overlay-changed - Fired when the `overlay` property changes.
  * @fires {CustomEvent} primary-section-changed - Fired when the `primarySection` property changes.
