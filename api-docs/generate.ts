@@ -68,6 +68,15 @@ function renderElement(element: any) {
     );
   }
 
+  // Parts
+  if (element.cssParts.length > 0) {
+    mdContent += `## Parts\n\n`;
+    mdContent += renderTable(
+      ['Part', 'Description'],
+      element.cssParts.map((part: any) => [`\`${part.name}\``, sanitizeDescription(part.description)]),
+    );
+  }
+
   // Custom CSS properties
   if (element.cssProperties.length > 0) {
     // A column only shows when a row has a value for it
@@ -197,6 +206,7 @@ function generate() {
         staticMethods: members.filter((m: any) => m.kind === 'method' && m.static),
         events: decl.events || [],
         slots: decl.slots || [],
+        cssParts: decl.cssParts || [],
         cssProperties: decl.cssProperties || [],
       });
     }
