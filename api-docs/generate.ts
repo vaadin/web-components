@@ -28,6 +28,16 @@ function renderRelatedTypes(typeContext: TypeContext, typeString: string) {
   return '';
 }
 
+/**
+ * Renders a Markdown table. A row must stay on one line, so the lines of a
+ * cell are joined with a space, and a `|` in a cell is escaped.
+ */
+function renderTable(headers: string[], rows: string[][]) {
+  const cell = (text: string) => text.replace(/\s*\n\s*/gu, ' ').replace(/\|/gu, '\\|');
+  const lines = [headers, headers.map(() => '---'), ...rows].map((row) => `| ${row.map(cell).join(' | ')} |`);
+  return `${lines.join('\n')}\n\n`;
+}
+
 function renderElement(element: any) {
   const typeContext = new TypeContext(element);
 
@@ -44,6 +54,18 @@ function renderElement(element: any) {
   if (element.description) {
     mdContent += `## Description\n\n`;
     mdContent += `${sanitizeDescription(element.description)}\n\n`;
+  }
+
+  // Slots
+  if (element.slots.length > 0) {
+    mdContent += `## Slots\n\n`;
+    mdContent += renderTable(
+      ['Slot', 'Description'],
+      element.slots.map((slot: any) => [
+        slot.name ? `\`${slot.name}\`` : '(default)',
+        sanitizeDescription(slot.description),
+      ]),
+    );
   }
 
   // Properties
@@ -159,6 +181,7 @@ function generate() {
         methods: members.filter((m: any) => m.kind === 'method' && !m.static),
         staticMethods: members.filter((m: any) => m.kind === 'method' && m.static),
         events: decl.events || [],
+        slots: decl.slots || [],
       });
     }
   }
