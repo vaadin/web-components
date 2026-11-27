@@ -85,16 +85,6 @@ export type DialogEventMap = DialogCustomEventMap & HTMLElementEventMap;
  * </vaadin-dialog>
  * ```
  *
- * ### Slots
- *
- * Dialog supports following slots for providing content:
- *
- * Name             | Description
- * -----------------|-------------
- * (none)           | Default slot for the content
- * `header-content` | Slot for the header content
- * `footer`         | Slot for the footer content
- *
  * ### Renderer (deprecated)
  *
  * The content of the dialog can also be populated by using the renderer callback functions,
@@ -167,6 +157,9 @@ export type DialogEventMap = DialogCustomEventMap & HTMLElementEventMap;
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - Default slot for the content
+ * @slot header-content - Slot for the header content
+ * @slot footer - Slot for the footer content
  * @fires {CustomEvent} resize-start - Fired when the dialog resize is started.
  * @fires {CustomEvent} resize - Fired when the dialog resize is finished.
  * @fires {CustomEvent} drag-start - Fired when the dialog drag is started.

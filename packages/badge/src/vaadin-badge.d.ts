@@ -13,13 +13,6 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * <vaadin-badge>New</vaadin-badge>
  * ```
  *
- * ### Slots
- *
- * Name     | Description
- * ---------|-------------
- * (none)   | Default slot for the badge text content
- * `icon`   | Slot for an icon to place before the text
- *
  * ### Styling
  *
  * The following shadow DOM parts are available for styling:
@@ -55,6 +48,9 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * `--vaadin-badge-text-color`      |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - Default slot for the badge text content
+ * @slot icon - Slot for an icon to place before the text
  */
 declare class Badge extends ElementMixin(ThemableMixin(HTMLElement)) {
   /**
