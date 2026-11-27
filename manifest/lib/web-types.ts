@@ -118,6 +118,7 @@ function createPlainElementDefinition(
   }));
 
   const slots = createStylingItems(packageJson, elementDeclaration.slots);
+  const cssProperties = createStylingItems(packageJson, elementDeclaration.cssProperties);
 
   return {
     name: elementDeclaration.tagName!,
@@ -129,6 +130,7 @@ function createPlainElementDefinition(
       properties,
       events,
     },
+    ...(cssProperties.length ? { css: { properties: cssProperties } } : {}),
   };
 }
 

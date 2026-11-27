@@ -88,6 +88,14 @@ describe('createPlainWebTypes', () => {
     ]);
   });
 
+  test('should write the custom CSS properties of an element as css properties', () => {
+    const cssProperties = [{ name: '--vaadin-x-gap', description: 'The gap' }, { name: '--vaadin-x-background' }];
+    const webTypes = createPlainWebTypes(PACKAGE_JSON, [{ ...element(), cssProperties }]);
+    assert.deepEqual(webTypes.contributions.html!.elements![0].css, {
+      properties: [{ name: '--vaadin-x-background' }, { name: '--vaadin-x-gap', description: 'The gap' }],
+    });
+  });
+
   test('should mark a deprecated element', () => {
     const webTypes = createPlainWebTypes(PACKAGE_JSON, [{ ...element(), deprecated: true }]);
     assert.equal(webTypes.contributions.html!.elements![0].deprecated, true);
