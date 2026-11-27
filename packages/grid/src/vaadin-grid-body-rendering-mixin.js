@@ -60,6 +60,25 @@ export const BodyRenderingMixin = (superClass) =>
         cell.__parentRow = row;
       });
       row.__cells = cells.filter((cell) => cell.classList.contains('body-cell'));
+
+      this.#renderBodyRowCellContent(row);
+    }
+
+    /** @private */
+    __invalidateBodyCellContent({ cell, row, column } = {}) {
+      let target;
+      if (cell) {
+        target = cell;
+      } else if (row && column) {
+        target = column._cells?.find((columnCell) => columnCell.__parentRow === row);
+      } else {
+        target = row ?? column ?? this;
+      }
+
+      if (target) {
+        target.__bodyCellContentRev ??= 0;
+        target.__bodyCellContentRev += 1;
+      }
     }
 
     /** @private */
@@ -222,7 +241,6 @@ export const BodyRenderingMixin = (superClass) =>
                     tabindex="-1"
                     frozen
                     ?hidden="${!isDetailsOpened}"
-                    ._renderer="${isDetailsOpened ? this.rowDetailsRenderer : undefined}"
                     @keydown="${this.__onCellKeyDown}"
                     @mousedown="${this.__onCellMouseDown}"
                     @mouseenter="${this.__onCellMouseEnter}"
@@ -249,4 +267,35 @@ export const BodyRenderingMixin = (superClass) =>
         `,
       );
     };
+
+    #renderBodyRowCellContent(row) {
+      if (row.hidden || !row._item) {
+        return;
+      }
+
+      const model = this.__getRowModel(row);
+
+      [...row.children].forEach((cell) => {
+        const column = cell._column;
+        const renderer = column ? column._getBodyCellRenderer?.(cell) : this.rowDetailsRenderer;
+        if (!renderer || cell.hidden || column?.isConnected === false) {
+          return;
+        }
+
+        const rev = [this, column, row, cell].map((target) => target?.__bodyCellContentRev).join(':');
+        if (rev === cell._renderedRev) {
+          return;
+        }
+
+        if (column && cell._renderer !== renderer) {
+          column._clearCellContent(cell);
+        }
+
+        cell._renderer = renderer;
+        cell._renderedRev = rev;
+
+        const owner = column ?? this;
+        renderer.call(owner, cell._content, owner, model);
+      });
+    }
   };
