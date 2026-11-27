@@ -3,7 +3,7 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { html, noChange, nothing, render } from 'lit';
+import { html, nothing, render } from 'lit';
 import { cache } from 'lit/directives/cache.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
@@ -56,6 +56,10 @@ export const BodyRenderingMixin = (superClass) =>
       if (item) {
         // Set the item before rendering, the row template reads the row model
         row._item = item;
+
+        if (runRenderers) {
+          this.__invalidateBodyCellContent({ row });
+        }
       }
 
       const state = this.#getRowState(row);
@@ -66,6 +70,8 @@ export const BodyRenderingMixin = (superClass) =>
         cell.__parentRow = row;
       });
       row.__cells = cells.filter((cell) => cell.classList.contains('body-cell'));
+
+      this.#renderBodyRowCellContent(row);
 
       if (!item) {
         return;
@@ -78,21 +84,26 @@ export const BodyRenderingMixin = (superClass) =>
       this._filterDragAndDrop(row, model);
       this.__updateDragSourceParts(row, model);
 
-      if (runRenderers) {
-        cells.forEach((cell) => {
-          if (cell._column && !cell._column.isConnected) {
-            return;
-          }
-          if (cell._renderer) {
-            const owner = cell._column || this;
-            cell._renderer.call(owner, cell._content, owner, model);
-          }
-        });
-      }
-
       this._updateDetailsCellHeight(row);
 
       this.__a11yUpdateRowExpanded(row, model.expanded);
+    }
+
+    /** @private */
+    __invalidateBodyCellContent({ cell, row, column } = {}) {
+      let target;
+      if (cell) {
+        target = cell;
+      } else if (row && column) {
+        target = column._cells?.find((columnCell) => columnCell.__parentRow === row);
+      } else {
+        target = row ?? column ?? this;
+      }
+
+      if (target) {
+        target.__bodyCellContentRev ??= 0;
+        target.__bodyCellContentRev += 1;
+      }
     }
 
     /** @private */
@@ -255,7 +266,6 @@ export const BodyRenderingMixin = (superClass) =>
                     tabindex="-1"
                     frozen
                     ?hidden="${!isDetailsOpened}"
-                    ._renderer="${isDetailsOpened ? this.rowDetailsRenderer : noChange}"
                     @keydown="${this.__onCellKeyDown}"
                     @mousedown="${this.__onCellMouseDown}"
                     @mouseenter="${this.__onCellMouseEnter}"
@@ -282,4 +292,35 @@ export const BodyRenderingMixin = (superClass) =>
         `,
       );
     };
+
+    #renderBodyRowCellContent(row) {
+      if (row.hidden || !row._item) {
+        return;
+      }
+
+      const model = this.__getRowModel(row);
+
+      [...row.children].forEach((cell) => {
+        const column = cell._column;
+        const renderer = column ? column._getBodyCellRenderer?.(cell) : this.rowDetailsRenderer;
+        if (!renderer || cell.hidden || column?.isConnected === false) {
+          return;
+        }
+
+        const rev = [this, column, row, cell].map((target) => target?.__bodyCellContentRev).join(':');
+        if (rev === cell._renderedRev) {
+          return;
+        }
+
+        if (column && cell._renderer !== renderer) {
+          column._clearCellContent(cell);
+        }
+
+        cell._renderer = renderer;
+        cell._renderedRev = rev;
+
+        const owner = column ?? this;
+        renderer.call(owner, cell._content, owner, model);
+      });
+    }
   };

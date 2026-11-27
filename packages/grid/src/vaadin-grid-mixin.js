@@ -411,21 +411,19 @@ export const GridMixin = (superClass) =>
       this.__renderBodyDebouncer?.cancel();
 
       iterateChildren(this.$.items, (row) => {
-        this.__renderBodyRow(row, { runRenderers: true });
+        this.__renderBodyRow(row);
       });
 
       this.__renderHeaderFooter();
       this.__renderSizer();
 
       this._columnTree.at(-1).forEach((column) => {
-        column._cells = [...(column._cells ?? [])];
         column.performUpdate?.();
       });
 
       this.__updateHorizontalScrollPosition();
       this.__a11yUpdateHeaderRows();
       this.__a11yUpdateFooterRows();
-      this.__updateHeaderAndFooter();
     }
 
     /**
@@ -484,21 +482,12 @@ export const GridMixin = (superClass) =>
      */
     requestContentUpdate() {
       // Header and footer renderers
-      this.__updateHeaderAndFooter();
+      this.__invalidateHeaderCellContent();
+      this.__invalidateFooterCellContent();
+      this.__renderHeaderFooter();
 
       // Body and row details renderers
       this.__updateVisibleRows();
-    }
-
-    /** @private */
-    __updateHeaderAndFooter() {
-      (this._columnTree || []).forEach((level) => {
-        level.forEach((column) => {
-          if (column._renderHeaderAndFooter) {
-            column._renderHeaderAndFooter();
-          }
-        });
-      });
     }
 
     /** @protected */
