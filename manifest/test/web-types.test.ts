@@ -71,6 +71,23 @@ describe('createPlainWebTypes', () => {
     });
   });
 
+  test('should write the slots of an element sorted by name', () => {
+    const slots = [
+      { name: 'suffix', description: 'See [`<vaadin-y>`](#/elements/vaadin-y).' },
+      { name: '', description: 'The content' },
+      { name: 'prefix', deprecated: 'Use `start`' },
+    ];
+    const webTypes = createPlainWebTypes(PACKAGE_JSON, [{ ...element(), slots }]);
+    assert.deepEqual(webTypes.contributions.html!.elements![0].slots, [
+      { name: '', description: 'The content' },
+      { name: 'prefix', deprecated: 'Use `start`' },
+      {
+        name: 'suffix',
+        description: 'See [`<vaadin-y>`](https://cdn.vaadin.com/vaadin-web-components/1.2.3/#/elements/vaadin-y).',
+      },
+    ]);
+  });
+
   test('should mark a deprecated element', () => {
     const webTypes = createPlainWebTypes(PACKAGE_JSON, [{ ...element(), deprecated: true }]);
     assert.equal(webTypes.contributions.html!.elements![0].deprecated, true);
