@@ -68,6 +68,21 @@ function renderElement(element: any) {
     );
   }
 
+  // Custom CSS properties
+  if (element.cssProperties.length > 0) {
+    // A column only shows when a row has a value for it
+    const columns = [
+      { header: 'Property', value: (prop: any) => `\`${prop.name}\`` },
+      { header: 'Description', value: (prop: any) => sanitizeDescription(prop.description) },
+      { header: 'Default', value: (prop: any) => (prop.default === undefined ? '' : `\`${prop.default}\``) },
+    ].filter((column) => element.cssProperties.some((prop: any) => column.value(prop)));
+    mdContent += `## Custom CSS properties\n\n`;
+    mdContent += renderTable(
+      columns.map((column) => column.header),
+      element.cssProperties.map((prop: any) => columns.map((column) => column.value(prop))),
+    );
+  }
+
   // Properties
   const properties = sortByName(element.properties);
   if (properties.length > 0) {
@@ -182,6 +197,7 @@ function generate() {
         staticMethods: members.filter((m: any) => m.kind === 'method' && m.static),
         events: decl.events || [],
         slots: decl.slots || [],
+        cssProperties: decl.cssProperties || [],
       });
     }
   }
