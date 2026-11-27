@@ -96,6 +96,16 @@ describe('createPlainWebTypes', () => {
     });
   });
 
+  test('should write the CSS parts of an element as css parts', () => {
+    const cssParts = [{ name: 'label', description: 'The label' }, { name: 'input' }];
+    const cssProperties = [{ name: '--vaadin-x-gap' }];
+    const webTypes = createPlainWebTypes(PACKAGE_JSON, [{ ...element(), cssParts, cssProperties }]);
+    assert.deepEqual(webTypes.contributions.html!.elements![0].css, {
+      parts: [{ name: 'input' }, { name: 'label', description: 'The label' }],
+      properties: [{ name: '--vaadin-x-gap' }],
+    });
+  });
+
   test('should mark a deprecated element', () => {
     const webTypes = createPlainWebTypes(PACKAGE_JSON, [{ ...element(), deprecated: true }]);
     assert.equal(webTypes.contributions.html!.elements![0].deprecated, true);
