@@ -126,6 +126,8 @@ The class JSDoc of a public component must carry `@customElement {tag}` and `@ex
 
 Elements that only exist as an implementation detail (internal renderers, helper hosts) must carry `@private` or `@protected` on the class JSDoc to keep them out of the generated API docs. Public components must not carry either tag.
 
+Every slot that is part of the public API must be documented with a `@slot` tag in the component's class JSDoc.
+
 Every shadow part, state attribute, and CSS custom property that is part of the public API must be documented in the styling tables of the component's class JSDoc.
 
 Every member that is not part of the public API must have a visibility JSDoc tag, such as `/** @private */` or `/** @protected */`. This includes overrides for custom code as well as overrides for lifecycle methods (e.g. `render()`, `ready()`, `updated()`).
