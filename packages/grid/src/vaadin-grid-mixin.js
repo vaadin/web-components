@@ -414,8 +414,8 @@ export const GridMixin = (superClass) =>
         this.__renderBodyRow(row, { runRenderers: true });
       });
 
-      this.__invalidateHeaderCellContent();
-      this.__invalidateFooterCellContent();
+      this.__invalidateHeaderRenderers();
+      this.__invalidateFooterRenderers();
       this.__renderHeaderFooter();
       this.__renderSizer();
 
@@ -484,8 +484,8 @@ export const GridMixin = (superClass) =>
      */
     requestContentUpdate() {
       // Header and footer renderers
-      this.__invalidateHeaderCellContent();
-      this.__invalidateFooterCellContent();
+      this.__invalidateHeaderRenderers();
+      this.__invalidateFooterRenderers();
       this.__renderHeaderFooter();
 
       // Body and row details renderers
