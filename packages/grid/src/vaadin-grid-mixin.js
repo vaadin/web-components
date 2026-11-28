@@ -411,9 +411,11 @@ export const GridMixin = (superClass) =>
       this.__renderBodyDebouncer?.cancel();
 
       iterateChildren(this.$.items, (row) => {
-        this.__renderBodyRow(row);
+        this.__renderBodyRow(row, { runRenderers: true });
       });
 
+      this.__invalidateHeaderCellContent();
+      this.__invalidateFooterCellContent();
       this.__renderHeaderFooter();
       this.__renderSizer();
 
