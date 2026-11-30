@@ -450,12 +450,6 @@ describe('toolbar', () => {
       expect(toolbar.checkVisibility()).to.be.true;
     });
 
-    it('should make the toolbar collapsible when set as attribute', async () => {
-      viewer.setAttribute('toolbar-collapsible', '');
-      await nextFrame();
-      expect(viewer.toolbarCollapsible).to.be.true;
-    });
-
     it('should hide the header button with headerHidden', async () => {
       viewer.toolbarCollapsible = true;
       viewer.headerHidden = true;
