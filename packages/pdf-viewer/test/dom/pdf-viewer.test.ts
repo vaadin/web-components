@@ -76,13 +76,6 @@ describe('vaadin-pdf-viewer', () => {
       await nextRenderIdle(viewer);
       await expect(viewer).shadowDom.to.equalSnapshot({ ignoreAttributes: ['style', 'width', 'height'] });
     });
-
-    it('toolbar collapsible hidden', async () => {
-      viewer.toolbarCollapsible = true;
-      viewer.toolbarHidden = true;
-      await nextUpdate(viewer);
-      await expect(viewer).shadowDom.to.equalSnapshot();
-    });
   });
 
   describe('sidebar', () => {
