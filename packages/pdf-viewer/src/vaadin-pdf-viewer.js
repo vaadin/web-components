@@ -91,7 +91,7 @@ const DEFAULT_I18N = {
  *
  * Part name       | Description
  * ----------------|------------
- * `header`        | The header above the toolbar. It is a button when the toolbar is collapsible.
+ * `header`        | The header above the toolbar.
  * `title`         | The title in the header.
  * `header-toggle` | The icon in the header that shows whether the toolbar is collapsed.
  * `toolbar`       | The toolbar above the pages.
