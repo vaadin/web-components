@@ -6,3 +6,4 @@
 import type { CSSResult } from 'lit';
 
 export const viewLayoutStyles: CSSResult;
+export const viewTitleSlotStyles: CSSResult;

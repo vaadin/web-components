@@ -12,10 +12,52 @@
       window.Vaadin.featureFlags.viewLayoutComponent = true;
       await import('@vaadin/view-layout');
       await import('@vaadin/button');
+      await import('@vaadin/grid');
+      const grid = document.querySelector('#bookings');
+      grid.items = [
+        { guest: 'Alex Morgan', room: 'Garden suite', nights: 3 },
+        { guest: 'Sam Rivera', room: 'Courtyard double', nights: 2 },
+        { guest: 'Robin Shah', room: 'Terrace studio', nights: 4 },
+      ];
     </script>
   </head>
 
   <body>
+    <section class="section">
+      <h2 class="heading">Scroll to reveal the header title</h2>
+      <div style="height: 18rem; width: 100%; border: 1px solid #ccc">
+        <vaadin-view-layout header-title="Garden suite">
+          <vaadin-button slot="header-prefix" aria-label="Back">&larr;</vaadin-button>
+          <h2 class="view-title-trigger">Garden suite</h2>
+          <p>A quiet room overlooking the courtyard.</p>
+          <section style="min-height: 12rem"><h3>Arrival</h3><p>Check in at reception from 14:00.</p></section>
+          <section style="min-height: 12rem"><h3>Departure</h3><p>Return your keys before 11:00.</p></section>
+          <vaadin-button slot="footer">Book suite</vaadin-button>
+        </vaadin-view-layout>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="heading">Content width and edge-to-edge children</h2>
+      <div style="width: 100%; border: 1px solid #ccc">
+        <vaadin-view-layout
+          header-title="Guest arrivals"
+          theme="constrain-header constrain-footer"
+          style="--vaadin-view-layout-content-max-width: 36rem"
+        >
+          <p>Three bookings are due to arrive today. Review the room assignments before check-in.</p>
+          <vaadin-grid id="bookings" edge-to-edge all-rows-visible accessible-name="Arrivals">
+            <vaadin-grid-column path="guest"></vaadin-grid-column>
+            <vaadin-grid-column path="room"></vaadin-grid-column>
+            <vaadin-grid-column path="nights" text-align="end"></vaadin-grid-column>
+          </vaadin-grid>
+          <hr edge-to-edge />
+          <p>Check-in opens at 14:00. Keys are available from reception.</p>
+          <vaadin-button slot="footer">Add booking</vaadin-button>
+        </vaadin-view-layout>
+      </div>
+    </section>
+
     <section class="section">
       <h2 class="heading">Header title (string)</h2>
       <div style="height: 300px; width: 100%; border: 1px solid #ccc">
@@ -30,7 +72,7 @@
       <div style="height: 300px; width: 100%; border: 1px solid #ccc">
         <vaadin-view-layout>
           <vaadin-button slot="header-prefix" theme="tertiary" aria-label="Back">&larr;</vaadin-button>
-          <h2 slot="title">Booking Details</h2>
+          <h2 slot="title" theme="view-title">Booking Details</h2>
           <vaadin-button slot="header-suffix" theme="tertiary">Edit</vaadin-button>
 
           <div>

@@ -37,6 +37,7 @@
     "lit": "^3.0.0"
   },
   "devDependencies": {
-    "@vaadin/button": "25.4.0-alpha3"
+    "@vaadin/button": "25.4.0-alpha3",
+    "@vaadin/grid": "25.4.0-alpha3"
   }
 }

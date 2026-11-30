@@ -9,6 +9,7 @@ import { css } from 'lit';
 export const gridStyles = css`
   /* stylelint-disable no-duplicate-selectors */
   :host {
+    --_grid-edge-padding: initial;
     display: flex;
     max-width: 100%;
     height: 400px;
@@ -400,11 +401,25 @@ export const gridStyles = css`
     width: 100%;
   }
 
+  /* Keep the complete padding shorthand as the fallback for each outer edge. */
+  @layer vaadin-grid-cell-padding {
+    ::slotted(vaadin-grid-cell-content) {
+      padding: var(--vaadin-grid-cell-padding, var(--_default-cell-padding));
+    }
+  }
+
+  .first-column-cell ::slotted(vaadin-grid-cell-content) {
+    padding-inline-start: var(--_grid-edge-padding, revert-layer);
+  }
+
+  .last-column-cell ::slotted(vaadin-grid-cell-content) {
+    padding-inline-end: var(--_grid-edge-padding, revert-layer);
+  }
+
   ::slotted(vaadin-grid-cell-content) {
     display: block;
     overflow: hidden;
     text-overflow: var(--vaadin-grid-cell-text-overflow, ellipsis);
-    padding: var(--vaadin-grid-cell-padding, var(--_default-cell-padding));
     flex: 1;
     min-height: 1lh;
     min-width: 0;

@@ -5,6 +5,7 @@
  */
 @media lumo_components_grid {
   :host {
+    --_grid-edge-padding: initial;
     display: flex;
     flex-direction: column;
     height: 400px;
@@ -193,6 +194,21 @@
     padding: 0;
   }
 
+  /* Keep the complete padding shorthand as the fallback for each outer edge. */
+  @layer vaadin-grid-cell-padding {
+    .cell ::slotted(vaadin-grid-cell-content) {
+      padding: var(--_cell-padding);
+    }
+  }
+
+  .first-column-cell ::slotted(vaadin-grid-cell-content) {
+    padding-inline-start: var(--_grid-edge-padding, revert-layer);
+  }
+
+  .last-column-cell ::slotted(vaadin-grid-cell-content) {
+    padding-inline-end: var(--_grid-edge-padding, revert-layer);
+  }
+
   .cell ::slotted(vaadin-grid-cell-content) {
     display: block;
     width: 100%;
@@ -200,7 +216,6 @@
     overflow: hidden;
     text-overflow: var(--vaadin-grid-cell-text-overflow, ellipsis);
     cursor: inherit;
-    padding: var(--_cell-padding);
   }
 
   [hidden] {

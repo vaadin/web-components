@@ -58,6 +58,7 @@ export class TitleController extends SlotChildObserveController {
   initNode(node) {
     if (node === this.defaultNode) {
       node.setAttribute('role', 'heading');
+      node.setAttribute('theme', 'view-title');
     }
 
     this.host.setAttribute('aria-labelledby', node.id);

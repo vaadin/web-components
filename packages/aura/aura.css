@@ -45,6 +45,7 @@
 @import './src/components/tabs.css';
 @import './src/components/tooltip.css';
 @import './src/components/upload.css';
+@import './src/components/view-layout.css';
 
 :where(:root),
 :where(:host) {
