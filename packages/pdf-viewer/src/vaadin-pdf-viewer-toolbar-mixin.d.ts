@@ -40,12 +40,12 @@ export declare class PdfViewerToolbarMixinClass {
   headerTitle: string | null | undefined;
 
   /**
-   * Whether the toolbar is hidden. The `download()` method, the `zoom`
-   * and `sidebarOpened` properties and the keyboard shortcuts work also
-   * while it is hidden.
+   * Whether the toolbar is hidden. By default, the controls of a hidden
+   * toolbar are not rendered in the DOM.
    *
    * To let the user hide and show the toolbar by clicking the header,
-   * set `toolbarCollapsible`.
+   * set `toolbarCollapsible`. A collapsible toolbar always renders its
+   * controls, also while it is hidden.
    *
    * @attr {boolean} toolbar-hidden
    */
