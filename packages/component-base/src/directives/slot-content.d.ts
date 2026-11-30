@@ -17,8 +17,8 @@ import type { DirectiveResult } from 'lit/directive.js';
  * the content, and children added later go after the marker, so rendering again
  * does not move or remove them.
  *
- * When the host no longer renders the `<slot>`, the directive removes the content
- * and the marker from the light DOM. On the first render, the content is connected
- * before the shadow DOM of the host.
+ * Always render the directive: pass `nothing` as content instead of removing it,
+ * which would leave the content in the light DOM. On the first render, the content
+ * is connected before the shadow DOM of the host.
  */
 export declare function slotContent(content: unknown): DirectiveResult;

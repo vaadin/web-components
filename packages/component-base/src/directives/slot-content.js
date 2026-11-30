@@ -3,15 +3,12 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { noChange, nothing, render } from 'lit';
+import { noChange, render } from 'lit';
 import { Directive, directive, PartType } from 'lit/directive.js';
 
 class SlotContentDirective extends Directive {
   // Comment node in the light DOM of the host that the content is rendered before.
   #marker = null;
-
-  // Controller of the host that removes the content once the slot is removed from the template.
-  #controller = null;
 
   constructor(partInfo) {
     super(partInfo);
@@ -42,26 +39,7 @@ class SlotContentDirective extends Directive {
 
     render(content, host, { host, renderBefore: this.#marker });
 
-    if (!this.#controller) {
-      this.#controller = { hostUpdated: () => this.#onHostUpdated(host, part.element) };
-      host.addController(this.#controller);
-    }
-
     return noChange;
-  }
-
-  // Removes the content once the host no longer renders the slot. It checks after each host update,
-  // as Lit does not notify a directive that is removed while the host is disconnected.
-  #onHostUpdated(host, slot) {
-    if (slot.getRootNode() === host.shadowRoot) {
-      return;
-    }
-
-    render(nothing, host, { host, renderBefore: this.#marker });
-    this.#marker.remove();
-    this.#marker = null;
-    host.removeController(this.#controller);
-    this.#controller = null;
   }
 }
 
@@ -77,8 +55,8 @@ class SlotContentDirective extends Directive {
  * the content, and children added later go after the marker, so rendering again
  * does not move or remove them.
  *
- * When the host no longer renders the `<slot>`, the directive removes the content
- * and the marker from the light DOM. On the first render, the content is connected
- * before the shadow DOM of the host.
+ * Always render the directive: pass `nothing` as content instead of removing it,
+ * which would leave the content in the light DOM. On the first render, the content
+ * is connected before the shadow DOM of the host.
  */
 export const slotContent = directive(SlotContentDirective);
