@@ -100,13 +100,7 @@ export const RowDetailsMixin = (superClass) =>
      */
     _toggleDetailsCell(row, detailsOpened) {
       const cell = row.querySelector('.details-cell');
-      if (!cell) {
-        return;
-      }
-
-      cell.hidden = !detailsOpened;
-
-      if (cell.hidden) {
+      if (!cell || !detailsOpened) {
         return;
       }
 
