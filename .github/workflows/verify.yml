@@ -5,6 +5,10 @@ on: pull_request
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   lint:
     name: Lint
@@ -29,6 +33,9 @@ jobs:
 
       - name: Test manifest tooling
         run: yarn test:manifest
+
+      - name: Lint manifest tooling types
+        run: yarn lint:types:manifest
 
       - name: Lint CSS
         run: yarn lint:css
