@@ -442,11 +442,15 @@ describe('toolbar', () => {
       expect(toolbar.checkVisibility()).to.be.true;
     });
 
-    it('should not collapse the toolbar without the header, which expands it', async () => {
+    it('should not make the toolbar collapsible by default', () => {
+      expect(viewer.toolbarCollapsible).to.be.false;
+    });
+
+    it('should collapse the toolbar without the header', async () => {
       viewer.headerHidden = true;
       viewer.toolbarCollapsed = true;
       await nextFrame();
-      expect(toolbar.checkVisibility()).to.be.true;
+      expect(toolbar.checkVisibility()).to.be.false;
     });
 
     it('should collapse the toolbar when set as attribute', async () => {
@@ -456,15 +460,7 @@ describe('toolbar', () => {
       expect(toolbar.checkVisibility()).to.be.false;
     });
 
-    it('should collapse and expand the toolbar on header click', async () => {
-      const spy = sinon.spy();
-      viewer.addEventListener('toolbar-collapsed-changed', spy);
-      header.click();
-      await nextFrame();
-      expect(viewer.toolbarCollapsed).to.be.true;
-      expect(spy).to.be.calledOnce;
-      expect(toolbar.checkVisibility()).to.be.false;
-
+    it('should not collapse the toolbar on header click', async () => {
       header.click();
       await nextFrame();
       expect(viewer.toolbarCollapsed).to.be.false;
@@ -480,6 +476,52 @@ describe('toolbar', () => {
       const page = viewer.shadowRoot!.querySelector<HTMLElement>('[part~="page"]')!;
       expect(page.offsetHeight).to.be.closeTo(getContentBoxSize(content).height, 1);
     });
+  });
+
+  describe('collapsible toolbar', () => {
+    beforeEach(async () => {
+      viewer.toolbarCollapsible = true;
+      await loadAndRender(viewer, fixtureUrl('multi-page.pdf'));
+      header = viewer.shadowRoot!.querySelector<HTMLElement>('[part~="header"]')!;
+    });
+
+    it('should collapse and expand the toolbar on header click', async () => {
+      header.click();
+      await nextFrame();
+      expect(viewer.toolbarCollapsed).to.be.true;
+      expect(toolbar.checkVisibility()).to.be.false;
+
+      header.click();
+      await nextFrame();
+      expect(viewer.toolbarCollapsed).to.be.false;
+      expect(toolbar.checkVisibility()).to.be.true;
+    });
+
+    it('should update aria-expanded on the header on toolbarCollapsed change', async () => {
+      expect(header.getAttribute('aria-expanded')).to.equal('true');
+
+      viewer.toolbarCollapsed = true;
+      await nextFrame();
+      expect(header.getAttribute('aria-expanded')).to.equal('false');
+
+      viewer.toolbarCollapsed = false;
+      await nextFrame();
+      expect(header.getAttribute('aria-expanded')).to.equal('true');
+    });
+
+    it('should fire toolbar-collapsed-changed on header click', async () => {
+      const spy = sinon.spy();
+      viewer.addEventListener('toolbar-collapsed-changed', spy);
+      header.click();
+      await nextFrame();
+      expect(spy).to.be.calledOnce;
+      expect(spy.firstCall.args[0].detail.value).to.be.true;
+
+      header.click();
+      await nextFrame();
+      expect(spy).to.be.calledTwice;
+      expect(spy.secondCall.args[0].detail.value).to.be.false;
+    });
 
     it('should keep focus on the header when it is activated with the keyboard', async () => {
       header.focus();
@@ -487,6 +529,12 @@ describe('toolbar', () => {
       await nextFrame();
       expect(viewer.toolbarCollapsed).to.be.true;
       expect(viewer.shadowRoot!.activeElement).to.equal(header);
+    });
+
+    it('should hide the header with headerHidden', async () => {
+      viewer.headerHidden = true;
+      await nextFrame();
+      expect(header.checkVisibility()).to.be.false;
     });
   });
 
@@ -566,7 +614,10 @@ describe('toolbar', () => {
       viewer.style.maxWidth = '200px';
       viewer.style.maxHeight = '190px';
       viewer.style.fontSize = '32px';
+      // The header is a tab stop only as a button
+      viewer.toolbarCollapsible = true;
       await loadAndRender(viewer, fixtureUrl('multi-page.pdf'));
+      header = viewer.shadowRoot!.querySelector<HTMLElement>('[part~="header"]')!;
     });
 
     it('should keep at least 40% of the viewer for the pages', () => {

@@ -30,8 +30,9 @@ export const PdfViewerToolbarMixin = (superClass) =>
       return {
         /**
          * Whether the header above the toolbar is hidden. The header shows
-         * `headerTitle`, or else the name of the document, and collapses and
-         * expands the toolbar when clicked.
+         * `headerTitle`, or else the name of the document. With
+         * `toolbarCollapsible`, it also collapses and expands the toolbar when
+         * clicked.
          *
          * @attr {boolean} header-hidden
          */
@@ -53,9 +54,10 @@ export const PdfViewerToolbarMixin = (superClass) =>
         },
 
         /**
-         * Whether the toolbar is collapsed. The header collapses and expands
-         * it, so the toolbar collapses only while the header is shown, see
-         * `headerHidden`.
+         * Whether the toolbar is collapsed.
+         *
+         * To let the user collapse and expand the toolbar by clicking the header,
+         * set `toolbarCollapsible`.
          *
          * @attr {boolean} toolbar-collapsed
          */
@@ -63,6 +65,18 @@ export const PdfViewerToolbarMixin = (superClass) =>
           type: Boolean,
           value: false,
           notify: true,
+        },
+
+        /**
+         * Whether the user can collapse and expand the toolbar by clicking the
+         * header, which changes `toolbarCollapsed`. By default, the header only
+         * shows the title.
+         *
+         * @attr {boolean} toolbar-collapsible
+         */
+        toolbarCollapsible: {
+          type: Boolean,
+          value: false,
         },
 
         /**
@@ -90,25 +104,33 @@ export const PdfViewerToolbarMixin = (superClass) =>
     }
 
     /**
-     * Returns the template of the header and the toolbar.
+     * Returns the template of the header.
+     * @protected
+     */
+    _renderHeader() {
+      return this.toolbarCollapsible
+        ? html`
+            <button
+              part="header"
+              aria-controls="toolbar"
+              aria-expanded="${this.toolbarCollapsed ? 'false' : 'true'}"
+              ?hidden="${this.headerHidden}"
+              @click="${this.#onHeaderClick}"
+            >
+              ${this.#renderHeaderTitle()}
+              <span part="header-toggle"></span>
+            </button>
+          `
+        : html`<div part="header" ?hidden="${this.headerHidden}">${this.#renderHeaderTitle()}</div>`;
+    }
+
+    /**
+     * Returns the template of the toolbar.
      * @protected
      */
     _renderToolbar() {
-      const title = this.headerTitle || this._getDocumentName() || this.__effectiveI18n.document;
-      // The toolbar collapses only while the header, which expands it, is shown.
-      const collapsed = this.toolbarCollapsed && !this.headerHidden;
       return html`
-        <button
-          part="header"
-          aria-controls="toolbar"
-          aria-expanded="${collapsed ? 'false' : 'true'}"
-          ?hidden="${this.headerHidden}"
-          @click="${this.#onHeaderClick}"
-        >
-          <span id="title" part="title" dir="auto" title="${title}">${title}</span>
-          <span part="header-toggle"></span>
-        </button>
-        <div id="toolbar" part="toolbar" ?hidden="${collapsed}">
+        <div id="toolbar" part="toolbar" ?hidden="${this.toolbarCollapsed}">
           <div part="toolbar-group">
             <slot name="toolbar-sidebar" ${slotContent(this._renderSidebarButton())}></slot>
             <slot name="toolbar-previous-page" ${slotContent(this._renderPreviousPageButton())}></slot>
@@ -283,6 +305,12 @@ export const PdfViewerToolbarMixin = (superClass) =>
           ></vaadin-tooltip>
         </vaadin-button>
       `;
+    }
+
+    /** @private */
+    #renderHeaderTitle() {
+      const title = this.headerTitle || this._getDocumentName() || this.__effectiveI18n.document;
+      return html`<span id="title" part="title" dir="auto" title="${title}">${title}</span>`;
     }
 
     /** @private */

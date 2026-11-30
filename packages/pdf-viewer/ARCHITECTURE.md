@@ -123,8 +123,11 @@ how to generate them.
 - `PdfViewerToolbarMixin` renders the header and the toolbar. Its controls are in the light DOM, so a theme
   styles the page field like any other `vaadin-integer-field`. The `slotContent()` directive renders them, so
   application children added later keep their place.
-  - The header is a button in the shadow DOM that collapses and expands the toolbar. It shows `headerTitle`,
-    else `_getDocumentName()` of the document mixin, the name that downloads also use.
+  - The header is in the shadow DOM. It shows `headerTitle`, else `_getDocumentName()` of the document mixin,
+    the name that downloads also use.
+  - By default, the header is a `div` with the title. With `toolbarCollapsible`, it is a button that changes
+    `toolbarCollapsed`.
+  - `toolbarCollapsed` hides the toolbar element. The controls stay in the DOM.
   - The controls call the methods of the inner mixins, for example `_scrollToPage()`, `_stepZoom()` and
     `download()`.
   - Each icon button is a `vaadin-button` with the `tertiary icon` theme. Themes style it like any other
