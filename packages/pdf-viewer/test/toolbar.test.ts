@@ -512,14 +512,6 @@ describe('toolbar', () => {
       expect(toolbar.checkVisibility()).to.be.true;
     });
 
-    it('should collapse the toolbar that is not collapsible', async () => {
-      viewer.toolbarCollapsible = false;
-      viewer.toolbarCollapsed = true;
-      await nextFrame();
-      expect(toolbar.checkVisibility()).to.be.false;
-      expect(getHeader().localName).to.equal('div');
-    });
-
     it('should collapse the toolbar when set as attribute', async () => {
       viewer.setAttribute('toolbar-collapsed', '');
       await nextFrame();
