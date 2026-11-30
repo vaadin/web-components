@@ -1965,3 +1965,97 @@ snapshots["vaadin-pdf-viewer shadow toolbar collapsible"] =
 `;
 /* end snapshot vaadin-pdf-viewer shadow toolbar collapsible */
 
+snapshots["vaadin-pdf-viewer shadow toolbar collapsible hidden"] = 
+`<div class="top-area">
+  <button
+    aria-controls="toolbar"
+    aria-expanded="false"
+    part="header"
+  >
+    <span
+      dir="auto"
+      id="title"
+      part="title"
+      title="PDF document"
+    >
+      PDF document
+    </span>
+    <span part="header-toggle">
+    </span>
+  </button>
+  <div
+    hidden=""
+    id="toolbar"
+    part="toolbar"
+  >
+    <div part="toolbar-group">
+      <slot name="toolbar-sidebar">
+      </slot>
+      <slot name="toolbar-previous-page">
+      </slot>
+      <slot name="toolbar-next-page">
+      </slot>
+      <slot name="toolbar-page">
+      </slot>
+    </div>
+    <div part="toolbar-group">
+      <slot name="toolbar-zoom-out">
+      </slot>
+      <slot name="toolbar-zoom">
+      </slot>
+      <slot name="toolbar-zoom-in">
+      </slot>
+    </div>
+    <div part="toolbar-group">
+      <slot name="toolbar-actions">
+      </slot>
+      <slot name="toolbar-download">
+      </slot>
+    </div>
+  </div>
+</div>
+<div
+  aria-label="Loading"
+  part="loader"
+  role="progressbar"
+>
+</div>
+<div class="main-area">
+  <div
+    aria-hidden="true"
+    hidden=""
+    id="backdrop"
+    part="backdrop"
+  >
+  </div>
+  <div
+    hidden=""
+    id="sidebar"
+    part="sidebar"
+  >
+    <div
+      aria-label="Page thumbnails"
+      id="thumbnails"
+      part="thumbnails"
+      role="listbox"
+      tabindex="-1"
+    >
+    </div>
+  </div>
+  <div class="content-area">
+    <div
+      aria-busy="false"
+      aria-labelledby="title"
+      id="content"
+      part="content"
+      role="region"
+      tabindex="-1"
+    >
+      <div id="pages">
+      </div>
+    </div>
+  </div>
+</div>
+`;
+/* end snapshot vaadin-pdf-viewer shadow toolbar collapsible hidden */
+

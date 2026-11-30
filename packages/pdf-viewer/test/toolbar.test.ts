@@ -557,13 +557,11 @@ describe('toolbar', () => {
       await nextFrame();
       expect(viewer.toolbarHidden).to.be.true;
       expect(toolbar.checkVisibility()).to.be.false;
-      expect(getHeader().getAttribute('aria-expanded')).to.equal('false');
 
       getHeader().click();
       await nextFrame();
       expect(viewer.toolbarHidden).to.be.false;
       expect(toolbar.checkVisibility()).to.be.true;
-      expect(getHeader().getAttribute('aria-expanded')).to.equal('true');
     });
 
     it('should fire toolbar-hidden-changed on header click', async () => {
