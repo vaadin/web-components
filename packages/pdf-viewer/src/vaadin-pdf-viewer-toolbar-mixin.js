@@ -112,22 +112,20 @@ export const PdfViewerToolbarMixin = (superClass) =>
     _renderHeader() {
       const title = this.headerTitle || this._getDocumentName() || this.__effectiveI18n.document;
       const titleTemplate = html`<span id="title" part="title" dir="auto" title="${title}">${title}</span>`;
-      if (!this.toolbarCollapsible) {
-        return html`<div part="header" ?hidden="${this.headerHidden}">${titleTemplate}</div>`;
-      }
-
-      return html`
-        <button
-          part="header"
-          aria-controls="toolbar"
-          aria-expanded="${this.toolbarCollapsed ? 'false' : 'true'}"
-          ?hidden="${this.headerHidden}"
-          @click="${this.#onHeaderClick}"
-        >
-          ${titleTemplate}
-          <span part="header-toggle"></span>
-        </button>
-      `;
+      return this.toolbarCollapsible
+        ? html`
+            <button
+              part="header"
+              aria-controls="toolbar"
+              aria-expanded="${this.toolbarCollapsed ? 'false' : 'true'}"
+              ?hidden="${this.headerHidden}"
+              @click="${this.#onHeaderClick}"
+            >
+              ${titleTemplate}
+              <span part="header-toggle"></span>
+            </button>
+          `
+        : html`<div part="header" ?hidden="${this.headerHidden}">${titleTemplate}</div>`;
     }
 
     /**
