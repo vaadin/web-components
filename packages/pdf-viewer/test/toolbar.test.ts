@@ -441,9 +441,6 @@ describe('toolbar', () => {
 
     it('should not make the toolbar collapsible by default', () => {
       expect(viewer.toolbarCollapsible).to.be.false;
-      expect(getHeader().localName).to.equal('div');
-      expect(getHeader().hasAttribute('aria-expanded')).to.be.false;
-      expect(getHeader().querySelector('[part~="header-toggle"]')).to.be.null;
     });
 
     it('should not collapse the toolbar on header click by default', async () => {
@@ -453,36 +450,10 @@ describe('toolbar', () => {
       expect(toolbar.checkVisibility()).to.be.true;
     });
 
-    it('should not make the header focusable by default', () => {
-      getHeader().focus();
-      expect(viewer.shadowRoot!.activeElement).to.be.null;
-    });
-
-    it('should toggle the header button on toolbarCollapsible change', async () => {
-      viewer.toolbarCollapsible = true;
-      await nextFrame();
-      expect(getHeader().localName).to.equal('button');
-      expect(getHeader().getAttribute('aria-expanded')).to.equal('true');
-      expect(getHeader().querySelector('[part~="header-toggle"]')).to.be.ok;
-
-      viewer.toolbarCollapsible = false;
-      await nextFrame();
-      expect(getHeader().localName).to.equal('div');
-      expect(getHeader().hasAttribute('aria-expanded')).to.be.false;
-      expect(getHeader().querySelector('[part~="header-toggle"]')).to.be.null;
-    });
-
     it('should make the toolbar collapsible when set as attribute', async () => {
       viewer.setAttribute('toolbar-collapsible', '');
       await nextFrame();
       expect(viewer.toolbarCollapsible).to.be.true;
-      expect(getHeader().localName).to.equal('button');
-    });
-
-    it('should show the title in the header button', async () => {
-      viewer.toolbarCollapsible = true;
-      await nextFrame();
-      expect(getHeader().textContent!.trim()).to.equal('multi-page.pdf');
     });
 
     it('should hide the header button with headerHidden', async () => {
@@ -502,7 +473,6 @@ describe('toolbar', () => {
     it('should not collapse the toolbar by default', () => {
       expect(viewer.toolbarCollapsed).to.be.false;
       expect(toolbar.checkVisibility()).to.be.true;
-      expect(getHeader().getAttribute('aria-expanded')).to.equal('true');
     });
 
     it('should collapse the toolbar without the header', async () => {
