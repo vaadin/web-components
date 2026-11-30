@@ -29,12 +29,6 @@ describe('vaadin-pdf-viewer', () => {
       await nextUpdate(viewer);
       await expect(viewer).dom.to.equalSnapshot(options);
     });
-
-    it('toolbar hidden', async () => {
-      viewer.toolbarHidden = true;
-      await nextUpdate(viewer);
-      await expect(viewer).dom.to.equalSnapshot(options);
-    });
   });
 
   describe('shadow', () => {

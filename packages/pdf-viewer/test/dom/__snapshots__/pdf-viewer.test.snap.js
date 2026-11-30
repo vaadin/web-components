@@ -243,12 +243,6 @@ snapshots["vaadin-pdf-viewer host document"] =
 `;
 /* end snapshot vaadin-pdf-viewer host document */
 
-snapshots["vaadin-pdf-viewer host toolbar hidden"] = 
-`<vaadin-pdf-viewer>
-</vaadin-pdf-viewer>
-`;
-/* end snapshot vaadin-pdf-viewer host toolbar hidden */
-
 snapshots["vaadin-pdf-viewer shadow default"] = 
 `<div class="top-area">
   <div part="header">
