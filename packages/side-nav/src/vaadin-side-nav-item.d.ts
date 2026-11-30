@@ -67,12 +67,13 @@ export type SideNavItemEventMap = HTMLElementEventMap & SideNavItemCustomEventMa
  *
  * The following state attributes are available for styling:
  *
- * Attribute      | Description
- * ---------------|-------------
- * `disabled`     | Set when the element is disabled.
- * `expanded`     | Set when the element is expanded.
- * `has-children` | Set when the element has child items.
- * `has-tooltip`  | Set when the element has a slotted tooltip.
+ * Attribute          | Description
+ * -------------------|-------------
+ * `disabled`         | Set when the element is disabled.
+ * `expanded`         | Set when the element is expanded.
+ * `has-children`     | Set when the element has child items.
+ * `has-tooltip`      | Set when the element has a slotted tooltip.
+ * `overlay-children` | Set when the element renders its child items in a popover.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -108,6 +109,15 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
    * Whether to show the child items or not
    */
   expanded: boolean;
+
+  /**
+   * When true, the child items are rendered in a popover next to the item
+   * instead of in a list below it. The toggle button opens and closes the
+   * popover. The popover does not change the `expanded` property.
+   *
+   * @attr {boolean} overlay-children
+   */
+  overlayChildren: boolean;
 
   /**
    * Whether to also match nested paths / routes. `false` by default.

@@ -3,7 +3,8 @@
  * Copyright (c) 2023 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { html, LitElement } from 'lit';
+import '@vaadin/popover/src/vaadin-popover.js';
+import { html, LitElement, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
@@ -65,12 +66,13 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  *
  * The following state attributes are available for styling:
  *
- * Attribute      | Description
- * ---------------|-------------
- * `disabled`     | Set when the element is disabled.
- * `expanded`     | Set when the element is expanded.
- * `has-children` | Set when the element has child items.
- * `has-tooltip`  | Set when the element has a slotted tooltip.
+ * Attribute          | Description
+ * -------------------|-------------
+ * `disabled`         | Set when the element is disabled.
+ * `expanded`         | Set when the element is expanded.
+ * `has-children`     | Set when the element has child items.
+ * `has-tooltip`      | Set when the element has a slotted tooltip.
+ * `overlay-children` | Set when the element renders its child items in a popover.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -128,6 +130,19 @@ class SideNavItem extends SideNavChildrenMixin(
         type: Boolean,
         value: false,
         notify: true,
+        reflectToAttribute: true,
+      },
+
+      /**
+       * When true, the child items are rendered in a popover next to the item
+       * instead of in a list below it. The toggle button opens and closes the
+       * popover. The popover does not change the `expanded` property.
+       *
+       * @attr {boolean} overlay-children
+       */
+      overlayChildren: {
+        type: Boolean,
+        value: false,
         reflectToAttribute: true,
       },
 
@@ -234,6 +249,10 @@ class SideNavItem extends SideNavChildrenMixin(
       this.__updateCurrent();
     }
 
+    if (props.has('overlayChildren') && this.overlayChildren) {
+      this.shadowRoot.querySelector('vaadin-popover').target = this._button;
+    }
+
     if (props.has('disabled') || props.has('_items')) {
       this._items.forEach((item) => {
         item.disabled = this.disabled;
@@ -282,20 +301,32 @@ class SideNavItem extends SideNavChildrenMixin(
           part="toggle-button"
           ?disabled="${this.disabled}"
           @click="${this._onButtonClick}"
-          aria-controls="children"
-          aria-expanded="${this.expanded}"
+          aria-controls="${this.overlayChildren ? nothing : 'children'}"
+          aria-expanded="${this.overlayChildren ? nothing : this.expanded}"
           aria-labelledby="link i18n"
         ></button>
       </div>
-      <ul
-        id="children"
-        part="children"
-        role="list"
-        ?hidden="${!this.expanded}"
-        aria-hidden="${this.expanded ? 'false' : 'true'}"
-      >
-        <slot name="children"></slot>
-      </ul>
+      ${
+        this.overlayChildren
+          ? html`
+              <vaadin-popover position="end-top" aria-labelledby="link">
+                <ul id="children" part="children" role="list">
+                  <slot name="children"></slot>
+                </ul>
+              </vaadin-popover>
+            `
+          : html`
+              <ul
+                id="children"
+                part="children"
+                role="list"
+                ?hidden="${!this.expanded}"
+                aria-hidden="${this.expanded ? 'false' : 'true'}"
+              >
+                <slot name="children"></slot>
+              </ul>
+            `
+      }
       <div hidden id="i18n">${this.__effectiveI18n.toggle}</div>
       <slot name="tooltip"></slot>
     `;
@@ -325,7 +356,10 @@ class SideNavItem extends SideNavChildrenMixin(
     // Prevent the event from being handled
     // by the content click listener below
     event.stopPropagation();
-    this.__toggleExpanded();
+    // The popover toggles itself on the button click
+    if (!this.overlayChildren) {
+      this.__toggleExpanded();
+    }
   }
 
   /** @private */
@@ -333,10 +367,13 @@ class SideNavItem extends SideNavChildrenMixin(
     // Navigate if path is defined and not clicking on the link directly
     if (this.path != null && !e.composedPath().find((el) => el === this.$.link)) {
       this.$.link.click();
-    }
-    // Toggle item expanded state unless path is defined
-    else if (this.path == null && this.hasAttribute('has-children') && !this.disabled) {
-      this.__toggleExpanded();
+    } else if (this.path == null && this.hasAttribute('has-children') && !this.disabled) {
+      // Toggle the popover or the expanded state unless path is defined
+      if (this.overlayChildren) {
+        this._button.click();
+      } else {
+        this.__toggleExpanded();
+      }
     }
   }
 
