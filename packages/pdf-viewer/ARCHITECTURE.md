@@ -127,9 +127,9 @@ how to generate them.
     the name that downloads also use.
   - `toolbarHidden` hides the toolbar element. By default only the application changes it, and the header
     is a `div` with the title.
-    - The user then has no way to show a hidden toolbar, so its controls are not rendered, and the styles
-      of an application can not show them again. The toolbar element stays in the shadow DOM with its
-      slots, as `slotContent()` must always render.
+    - The user then has no way to show a hidden toolbar, so it is not rendered, and the styles of an
+      application can not show it again. `slotContent()` removes the controls from the light DOM when their
+      slots are gone.
   - With `toolbarCollapsible`, the header is a button that changes `toolbarHidden`, and the controls of the
     hidden toolbar stay in the DOM.
   - The controls call the methods of the inner mixins, for example `_scrollToPage()`, `_stepZoom()` and
