@@ -487,12 +487,9 @@ describe('toolbar', () => {
     });
 
     it('should collapse and expand the toolbar on header click', async () => {
-      const spy = sinon.spy();
-      viewer.addEventListener('toolbar-collapsed-changed', spy);
       getHeader().click();
       await nextFrame();
       expect(viewer.toolbarCollapsed).to.be.true;
-      expect(spy).to.be.calledOnce;
       expect(toolbar.checkVisibility()).to.be.false;
       expect(getHeader().getAttribute('aria-expanded')).to.equal('false');
 
@@ -501,6 +498,20 @@ describe('toolbar', () => {
       expect(viewer.toolbarCollapsed).to.be.false;
       expect(toolbar.checkVisibility()).to.be.true;
       expect(getHeader().getAttribute('aria-expanded')).to.equal('true');
+    });
+
+    it('should fire toolbar-collapsed-changed on header click', async () => {
+      const spy = sinon.spy();
+      viewer.addEventListener('toolbar-collapsed-changed', spy);
+      getHeader().click();
+      await nextFrame();
+      expect(spy).to.be.calledOnce;
+      expect(spy.firstCall.args[0].detail.value).to.be.true;
+
+      getHeader().click();
+      await nextFrame();
+      expect(spy).to.be.calledTwice;
+      expect(spy.secondCall.args[0].detail.value).to.be.false;
     });
 
     it('should keep focus on the header when it is activated with the keyboard', async () => {
