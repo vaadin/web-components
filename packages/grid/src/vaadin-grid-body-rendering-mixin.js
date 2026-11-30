@@ -222,6 +222,7 @@ export const BodyRenderingMixin = (superClass) =>
                     tabindex="-1"
                     frozen
                     ?hidden="${!isDetailsOpened}"
+                    ._renderer="${isDetailsOpened ? this.rowDetailsRenderer : undefined}"
                     @keydown="${this.__onCellKeyDown}"
                     @mousedown="${this.__onCellMouseDown}"
                     @mouseenter="${this.__onCellMouseEnter}"
