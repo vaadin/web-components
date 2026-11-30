@@ -8,6 +8,7 @@ class SlotContentHost extends LitElement {
     return {
       text: { type: String },
       content: { type: Boolean },
+      slotC: { type: Boolean },
     };
   }
 
@@ -15,12 +16,14 @@ class SlotContentHost extends LitElement {
     super();
     this.text = 'foo';
     this.content = true;
+    this.slotC = false;
   }
 
   render() {
     return html`
       <slot name="a" ${slotContent(html`<span slot="a">${this.text}</span>`)}></slot>
       <slot name="b" ${slotContent(this.content ? html`<b slot="b">bar</b>` : nothing)}></slot>
+      ${this.slotC ? html`<div><slot name="c" ${slotContent(html`<em slot="c">baz</em>`)}></slot></div>` : nothing}
     `;
   }
 }
@@ -86,6 +89,53 @@ describe('slotContent', () => {
     await element.updateComplete;
     expect(getChildren()).to.eql(['span', 'b']);
     expect(element.querySelector('span').textContent).to.equal('baz');
+  });
+
+  describe('slot removed from the template', () => {
+    beforeEach(async () => {
+      element.slotC = true;
+      await element.updateComplete;
+    });
+
+    it('should render the content of a slot added to the template', () => {
+      expect(getChildren()).to.eql(['i', 'span', 'b', 'em']);
+    });
+
+    it('should remove the content and the marker when the slot is removed', async () => {
+      const { length } = element.childNodes;
+      element.slotC = false;
+      await element.updateComplete;
+      expect(getChildren()).to.eql(['i', 'span', 'b']);
+      // The content and its marker
+      expect(element.childNodes).to.have.lengthOf(length - 2);
+    });
+
+    it('should render the content again when the slot is added again', async () => {
+      element.slotC = false;
+      await element.updateComplete;
+      element.slotC = true;
+      await element.updateComplete;
+      expect(getChildren()).to.eql(['i', 'span', 'b', 'em']);
+    });
+
+    it('should keep the content when the host is moved', async () => {
+      const content = element.querySelector('em');
+      const parent = element.parentNode;
+      parent.removeChild(element);
+      parent.appendChild(element);
+      element.text = 'baz';
+      await element.updateComplete;
+      expect(element.querySelector('em')).to.equal(content);
+    });
+
+    it('should remove the content when the slot is removed while the host is disconnected', async () => {
+      const parent = element.parentNode;
+      parent.removeChild(element);
+      element.slotC = false;
+      await element.updateComplete;
+      parent.appendChild(element);
+      expect(getChildren()).to.eql(['i', 'span', 'b']);
+    });
   });
 
   it('should throw when used in a child expression', () => {
