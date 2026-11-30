@@ -105,6 +105,10 @@ const sideNavItem = css`
     --_level: calc(var(--_level-2, 0) + 1);
   }
 
+  :host([compact]) [part='children'] {
+    --_level: 0;
+  }
+
   [part='children'] ::slotted(*) {
     --_level-2: var(--_level);
   }
