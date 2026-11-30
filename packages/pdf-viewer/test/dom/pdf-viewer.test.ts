@@ -70,6 +70,13 @@ describe('vaadin-pdf-viewer', () => {
       await nextRenderIdle(viewer);
       await expect(viewer).shadowDom.to.equalSnapshot({ ignoreAttributes: ['style', 'width', 'height'] });
     });
+
+    it('toolbar collapsible collapsed', async () => {
+      viewer.toolbarCollapsible = true;
+      viewer.toolbarCollapsed = true;
+      await nextUpdate(viewer);
+      await expect(viewer).shadowDom.to.equalSnapshot();
+    });
   });
 
   describe('sidebar', () => {
