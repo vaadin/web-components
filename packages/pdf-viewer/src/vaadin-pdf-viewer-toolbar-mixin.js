@@ -130,8 +130,6 @@ export const PdfViewerToolbarMixin = (superClass) =>
      * @protected
      */
     _renderToolbar() {
-      // The controls are not rendered when the user has no way to show the hidden toolbar. The toolbar
-      // keeps its slots, as `slotContent()` removes the controls only when it renders `nothing`.
       const isToolbarRendered = !this.toolbarHidden || this.toolbarCollapsible;
 
       return html`
