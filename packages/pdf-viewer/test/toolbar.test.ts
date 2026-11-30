@@ -508,6 +508,25 @@ describe('toolbar', () => {
       expect(toolbar.checkVisibility()).to.be.false;
     });
 
+    it('should not make the toolbar collapsible by default', () => {
+      expect(viewer.toolbarCollapsible).to.be.false;
+    });
+
+    it('should not hide the toolbar on header click', async () => {
+      getHeader().click();
+      await nextFrame();
+      expect(viewer.toolbarHidden).to.be.false;
+      expect(toolbar.checkVisibility()).to.be.true;
+    });
+
+    it('should not make the header a tab stop', async () => {
+      viewer.toolbarHidden = true;
+      await nextFrame();
+      content.focus();
+      await sendKeys({ press: 'Shift+Tab' });
+      expect(viewer.contains(getDeepActiveElement())).to.be.false;
+    });
+
     describe('set before attach', () => {
       let detached: PdfViewer;
 
@@ -529,31 +548,11 @@ describe('toolbar', () => {
 
   describe('collapsible toolbar', () => {
     beforeEach(async () => {
+      viewer.toolbarCollapsible = true;
       await loadAndRender(viewer, fixtureUrl('multi-page.pdf'));
     });
 
-    it('should not make the toolbar collapsible by default', () => {
-      expect(viewer.toolbarCollapsible).to.be.false;
-    });
-
-    it('should not hide the toolbar on header click by default', async () => {
-      getHeader().click();
-      await nextFrame();
-      expect(viewer.toolbarHidden).to.be.false;
-      expect(toolbar.checkVisibility()).to.be.true;
-    });
-
-    it('should not make the header a tab stop by default', async () => {
-      viewer.toolbarHidden = true;
-      await nextFrame();
-      content.focus();
-      await sendKeys({ press: 'Shift+Tab' });
-      expect(viewer.contains(getDeepActiveElement())).to.be.false;
-    });
-
     it('should hide and show the toolbar on header click', async () => {
-      viewer.toolbarCollapsible = true;
-      await nextFrame();
       const spy = sinon.spy();
       viewer.addEventListener('toolbar-hidden-changed', spy);
       getHeader().click();
@@ -571,41 +570,34 @@ describe('toolbar', () => {
       expect(getHeader().getAttribute('aria-expanded')).to.equal('true');
     });
 
-    it('should keep the controls of the hidden toolbar in the DOM', async () => {
-      viewer.toolbarCollapsible = true;
-      viewer.toolbarHidden = true;
-      await nextFrame();
-      expect(toolbar.checkVisibility()).to.be.false;
-      expect(getToolbarControls()).to.have.lengthOf(8);
-    });
-
-    it('should toggle the controls of the hidden toolbar on toolbarCollapsible change', async () => {
-      viewer.toolbarHidden = true;
-      viewer.toolbarCollapsible = true;
-      await nextFrame();
-      expect(getToolbarControls()).to.have.lengthOf(8);
-
-      viewer.toolbarCollapsible = false;
-      await nextFrame();
-      expect(toolbar.checkVisibility()).to.be.false;
-      expect(getToolbarControls()).to.be.empty;
-    });
-
-    it('should hide the header button with headerHidden', async () => {
-      viewer.toolbarCollapsible = true;
-      viewer.headerHidden = true;
-      await nextFrame();
-      expect(getHeader().checkVisibility()).to.be.false;
-    });
-
     it('should keep focus on the header when it is activated with the keyboard', async () => {
-      viewer.toolbarCollapsible = true;
-      await nextFrame();
       getHeader().focus();
       await sendKeys({ press: 'Enter' });
       await nextFrame();
       expect(viewer.toolbarHidden).to.be.true;
       expect(viewer.shadowRoot!.activeElement).to.equal(getHeader());
+    });
+
+    it('should hide the header with headerHidden', async () => {
+      viewer.headerHidden = true;
+      await nextFrame();
+      expect(getHeader().checkVisibility()).to.be.false;
+    });
+
+    it('should keep the controls of the hidden toolbar in the DOM', async () => {
+      viewer.toolbarHidden = true;
+      await nextFrame();
+      expect(toolbar.checkVisibility()).to.be.false;
+      expect(getToolbarControls()).to.have.lengthOf(8);
+    });
+
+    it('should remove the controls of the hidden toolbar when it is no longer collapsible', async () => {
+      viewer.toolbarHidden = true;
+      await nextFrame();
+      viewer.toolbarCollapsible = false;
+      await nextFrame();
+      expect(toolbar.checkVisibility()).to.be.false;
+      expect(getToolbarControls()).to.be.empty;
     });
   });
 
