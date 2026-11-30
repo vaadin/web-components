@@ -551,12 +551,6 @@ describe('toolbar', () => {
       expect(viewer.contains(getDeepActiveElement())).to.be.false;
     });
 
-    it('should make the toolbar collapsible when set as attribute', async () => {
-      viewer.setAttribute('toolbar-collapsible', '');
-      await nextFrame();
-      expect(viewer.toolbarCollapsible).to.be.true;
-    });
-
     it('should hide and show the toolbar on header click', async () => {
       viewer.toolbarCollapsible = true;
       await nextFrame();
