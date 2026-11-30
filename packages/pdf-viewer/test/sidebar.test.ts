@@ -309,6 +309,7 @@ describe('sidebar', () => {
     });
 
     it('should move focus to the pages when the sidebar closes with the toolbar collapsed', async () => {
+      viewer.toolbarCollapsible = true;
       viewer.toolbarCollapsed = true;
       await nextRender();
       thumbnails[0].focus();
@@ -451,6 +452,7 @@ describe('sidebar', () => {
         });
 
         it('should move focus to the pages when the sidebar closes on Escape with the toolbar collapsed', async () => {
+          viewer.toolbarCollapsible = true;
           viewer.toolbarCollapsed = true;
           await nextRender();
           thumbnails[0].focus();

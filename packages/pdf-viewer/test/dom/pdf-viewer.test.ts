@@ -58,7 +58,15 @@ describe('vaadin-pdf-viewer', () => {
     });
 
     it('toolbar collapsed', async () => {
+      viewer.toolbarCollapsible = true;
       viewer.toolbarCollapsed = true;
+      viewer.src = fixtureUrl('multi-page.pdf');
+      await nextRenderIdle(viewer);
+      await expect(viewer).shadowDom.to.equalSnapshot({ ignoreAttributes: ['style', 'width', 'height'] });
+    });
+
+    it('toolbar collapsible', async () => {
+      viewer.toolbarCollapsible = true;
       viewer.src = fixtureUrl('multi-page.pdf');
       await nextRenderIdle(viewer);
       await expect(viewer).shadowDom.to.equalSnapshot({ ignoreAttributes: ['style', 'width', 'height'] });

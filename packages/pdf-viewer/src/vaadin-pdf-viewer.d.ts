@@ -143,9 +143,9 @@ export interface PdfViewerEventMap extends HTMLElementEventMap, PdfViewerCustomE
  *
  * Part name       | Description
  * ----------------|------------
- * `header`        | The header above the toolbar, a button that collapses and expands it, see `headerHidden`.
+ * `header`        | The header above the toolbar, see `headerHidden`. With `toolbarCollapsible`, a button that collapses and expands the toolbar.
  * `title`         | The title in the header.
- * `header-toggle` | The icon in the header that shows whether the toolbar is collapsed.
+ * `header-toggle` | The icon in the header that shows whether the toolbar is collapsed, see `toolbarCollapsible`.
  * `toolbar`       | The toolbar above the pages.
  * `toolbar-group` | A group of related controls in the toolbar: sidebar and navigation, zoom, and actions.
  * `sidebar`       | The sidebar with the page thumbnails, see `sidebarOpened`.

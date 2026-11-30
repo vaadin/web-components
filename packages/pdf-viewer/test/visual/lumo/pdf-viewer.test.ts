@@ -56,6 +56,19 @@ describe('pdf-viewer', () => {
     await visualDiff(div, 'actions');
   });
 
+  it('toolbar collapsible', async () => {
+    viewer.toolbarCollapsible = true;
+    await load();
+    await visualDiff(div, 'toolbar-collapsible');
+  });
+
+  it('toolbar collapsed', async () => {
+    viewer.toolbarCollapsible = true;
+    viewer.toolbarCollapsed = true;
+    await load();
+    await visualDiff(div, 'toolbar-collapsed');
+  });
+
   it('sidebar', async () => {
     await load();
     await openSidebar(viewer);
@@ -112,6 +125,7 @@ describe('pdf-viewer', () => {
     });
 
     it('header', async () => {
+      viewer.toolbarCollapsible = true;
       await load();
       viewer.shadowRoot!.querySelector<HTMLElement>('[part="header"]')!.focus({ focusVisible: true });
       await visualDiff(div, 'header-focus');
