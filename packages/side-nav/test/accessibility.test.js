@@ -160,6 +160,17 @@ describe('accessibility', () => {
         expect(item.i18n).to.deep.equal(i18n);
       });
     });
+
+    it('should set i18n on the item added to the side-nav lazily', async () => {
+      const i18n = { toggle: 'Toggle' };
+      sideNav.i18n = i18n;
+      await nextRender();
+
+      const item = document.createElement('vaadin-side-nav-item');
+      sideNav.appendChild(item);
+      await nextRender();
+      expect(item.i18n).to.deep.equal(i18n);
+    });
   });
 
   describe('disabled', () => {
@@ -190,6 +201,17 @@ describe('accessibility', () => {
       await nextRender();
       expect(items[2].disabled).to.be.false;
       expect(items[3].disabled).to.be.false;
+    });
+
+    it('should propagate disabled to the child item that replaced another', async () => {
+      items[1].disabled = true;
+      await nextRender();
+
+      const item = document.createElement('vaadin-side-nav-item');
+      item.setAttribute('slot', 'children');
+      items[2].replaceWith(item);
+      await nextRender();
+      expect(item.disabled).to.be.true;
     });
 
     it('should remove href attribute from the link when disabled is set to true', async () => {
