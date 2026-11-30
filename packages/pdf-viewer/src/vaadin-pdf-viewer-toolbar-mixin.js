@@ -110,8 +110,6 @@ export const PdfViewerToolbarMixin = (superClass) =>
      * @protected
      */
     _renderHeader() {
-      const title = this.headerTitle || this._getDocumentName() || this.__effectiveI18n.document;
-      const titleTemplate = html`<span id="title" part="title" dir="auto" title="${title}">${title}</span>`;
       return this.toolbarCollapsible
         ? html`
             <button
@@ -121,11 +119,11 @@ export const PdfViewerToolbarMixin = (superClass) =>
               ?hidden="${this.headerHidden}"
               @click="${this.#onHeaderClick}"
             >
-              ${titleTemplate}
+              ${this.#renderHeaderTitle()}
               <span part="header-toggle"></span>
             </button>
           `
-        : html`<div part="header" ?hidden="${this.headerHidden}">${titleTemplate}</div>`;
+        : html`<div part="header" ?hidden="${this.headerHidden}">${this.#renderHeaderTitle()}</div>`;
     }
 
     /**
@@ -313,6 +311,12 @@ export const PdfViewerToolbarMixin = (superClass) =>
           ></vaadin-tooltip>
         </vaadin-button>
       `;
+    }
+
+    /** @private */
+    #renderHeaderTitle() {
+      const title = this.headerTitle || this._getDocumentName() || this.__effectiveI18n.document;
+      return html`<span id="title" part="title" dir="auto" title="${title}">${title}</span>`;
     }
 
     /** @private */
