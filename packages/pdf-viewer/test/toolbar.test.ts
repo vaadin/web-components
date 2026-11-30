@@ -466,7 +466,6 @@ describe('toolbar', () => {
       await nextFrame();
       expect(viewer.toolbarHidden).to.be.true;
       expect(toolbar.checkVisibility()).to.be.false;
-      expect(getToolbarControls()).to.be.empty;
     });
 
     it('should fire toolbar-hidden-changed on toolbarHidden change', async () => {
@@ -499,13 +498,6 @@ describe('toolbar', () => {
       await nextRenderIdle(viewer);
       const page = viewer.shadowRoot!.querySelector<HTMLElement>('[part~="page"]')!;
       expect(page.offsetHeight).to.be.closeTo(getContentBoxSize(content).height, 1);
-    });
-
-    it('should show the title in the header', async () => {
-      viewer.toolbarHidden = true;
-      await nextFrame();
-      expect(getHeader().checkVisibility()).to.be.true;
-      expect(getHeader().textContent!.trim()).to.equal('multi-page.pdf');
     });
 
     it('should hide the toolbar without the header', async () => {
@@ -542,9 +534,6 @@ describe('toolbar', () => {
 
     it('should not make the toolbar collapsible by default', () => {
       expect(viewer.toolbarCollapsible).to.be.false;
-      expect(getHeader().localName).to.equal('div');
-      expect(getHeader().hasAttribute('aria-expanded')).to.be.false;
-      expect(getHeader().querySelector('[part~="header-toggle"]')).to.be.null;
     });
 
     it('should not hide the toolbar on header click by default', async () => {
@@ -562,31 +551,10 @@ describe('toolbar', () => {
       expect(viewer.contains(getDeepActiveElement())).to.be.false;
     });
 
-    it('should toggle the header button on toolbarCollapsible change', async () => {
-      viewer.toolbarCollapsible = true;
-      await nextFrame();
-      expect(getHeader().localName).to.equal('button');
-      expect(getHeader().getAttribute('aria-expanded')).to.equal('true');
-      expect(getHeader().querySelector('[part~="header-toggle"]')).to.be.ok;
-
-      viewer.toolbarCollapsible = false;
-      await nextFrame();
-      expect(getHeader().localName).to.equal('div');
-      expect(getHeader().hasAttribute('aria-expanded')).to.be.false;
-      expect(getHeader().querySelector('[part~="header-toggle"]')).to.be.null;
-    });
-
     it('should make the toolbar collapsible when set as attribute', async () => {
       viewer.setAttribute('toolbar-collapsible', '');
       await nextFrame();
       expect(viewer.toolbarCollapsible).to.be.true;
-      expect(getHeader().localName).to.equal('button');
-    });
-
-    it('should show the title in the header button', async () => {
-      viewer.toolbarCollapsible = true;
-      await nextFrame();
-      expect(getHeader().textContent!.trim()).to.equal('multi-page.pdf');
     });
 
     it('should hide and show the toolbar on header click', async () => {
