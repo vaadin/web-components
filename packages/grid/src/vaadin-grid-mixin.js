@@ -335,6 +335,8 @@ export const GridMixin = (superClass) =>
         column.performUpdate?.();
       });
 
+      this._frozenCellsChanged();
+
       return rows;
     }
 
@@ -422,6 +424,7 @@ export const GridMixin = (superClass) =>
         column.performUpdate?.();
       });
 
+      this._frozenCellsChanged();
       this.__updateHorizontalScrollPosition();
       this.__a11yUpdateHeaderRows();
       this.__a11yUpdateFooterRows();
