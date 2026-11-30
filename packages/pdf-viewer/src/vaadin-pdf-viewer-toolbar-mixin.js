@@ -30,9 +30,8 @@ export const PdfViewerToolbarMixin = (superClass) =>
       return {
         /**
          * Whether the header above the toolbar is hidden. The header shows
-         * `headerTitle`, or else the name of the document, and collapses and
-         * expands the toolbar when clicked. While the toolbar is hidden, see
-         * `toolbarHidden`, the header only shows the title.
+         * `headerTitle`, or else the name of the document. With
+         * `toolbarCollapsible`, it also hides and shows the toolbar when clicked.
          *
          * @attr {boolean} header-hidden
          */
@@ -54,35 +53,31 @@ export const PdfViewerToolbarMixin = (superClass) =>
         },
 
         /**
-         * Whether the toolbar is collapsed. The user expands a collapsed toolbar
-         * and collapses it again by clicking the header, so the toolbar collapses
-         * only while the header is shown, see `headerHidden`.
+         * Whether the toolbar is hidden. By default, only the application shows
+         * and hides the toolbar, and the viewer does not offer the controls to
+         * the user while it is hidden: they are not rendered, and the content of
+         * the `toolbar-actions` slot is hidden. To let the user show and hide the
+         * toolbar, set `toolbarCollapsible`.
          *
-         * Use it to save space while the controls stay available to the user.
-         * To remove the controls instead, use `toolbarHidden`.
+         * The `download()` method, the `zoom` and `sidebarOpened` properties
+         * and the keyboard shortcuts work also while the toolbar is hidden.
          *
-         * @attr {boolean} toolbar-collapsed
+         * @attr {boolean} toolbar-hidden
          */
-        toolbarCollapsed: {
+        toolbarHidden: {
           type: Boolean,
           value: false,
           notify: true,
         },
 
         /**
-         * Whether the toolbar is hidden. Unlike a collapsed toolbar, see
-         * `toolbarCollapsed`, the user can not show a hidden toolbar: it has no
-         * controls, the content of the `toolbar-actions` slot is hidden, and the
-         * header only shows the title.
+         * Whether the user can hide and show the toolbar by clicking the header,
+         * which changes `toolbarHidden`. By default, the header only shows the
+         * title.
          *
-         * Use it when the viewer should not offer the controls to the user. The
-         * `download()` method, the `zoom` and `sidebarOpened` properties and the
-         * keyboard shortcuts work also while the toolbar is hidden. While it is
-         * hidden, `toolbarCollapsed` has no effect.
-         *
-         * @attr {boolean} toolbar-hidden
+         * @attr {boolean} toolbar-collapsible
          */
-        toolbarHidden: {
+        toolbarCollapsible: {
           type: Boolean,
           value: false,
         },
@@ -117,13 +112,12 @@ export const PdfViewerToolbarMixin = (superClass) =>
      */
     _renderToolbar() {
       const { toolbarHidden } = this;
-      // The toolbar collapses only while the header, which expands it, is shown.
-      const collapsed = this.toolbarCollapsed && !this.headerHidden;
-      // A hidden toolbar keeps its slots, as `slotContent()` removes the controls only when it renders `nothing`.
-      const content = (template) => slotContent(toolbarHidden ? nothing : template);
+      // The controls are not rendered when the user has no way to show the hidden toolbar. The toolbar
+      // keeps its slots, as `slotContent()` removes the controls only when it renders `nothing`.
+      const content = (template) => slotContent(toolbarHidden && !this.toolbarCollapsible ? nothing : template);
       return html`
-        ${this.#renderHeader(collapsed)}
-        <div id="toolbar" part="toolbar" ?hidden="${collapsed || toolbarHidden}">
+        ${this.#renderHeader()}
+        <div id="toolbar" part="toolbar" ?hidden="${toolbarHidden}">
           <div part="toolbar-group">
             <slot name="toolbar-sidebar" ${content(this._renderSidebarButton())}></slot>
             <slot name="toolbar-previous-page" ${content(this._renderPreviousPageButton())}></slot>
@@ -301,14 +295,14 @@ export const PdfViewerToolbarMixin = (superClass) =>
     }
 
     /**
-     * Returns the template of the header. It is a button that collapses and
-     * expands the toolbar, or only a title while the toolbar is hidden.
+     * Returns the template of the header. It is only a title, or a button
+     * that hides and shows the toolbar with `toolbarCollapsible`.
      * @private
      */
-    #renderHeader(collapsed) {
+    #renderHeader() {
       const title = this.headerTitle || this._getDocumentName() || this.__effectiveI18n.document;
       const titleTemplate = html`<span id="title" part="title" dir="auto" title="${title}">${title}</span>`;
-      if (this.toolbarHidden) {
+      if (!this.toolbarCollapsible) {
         return html`<div part="header" ?hidden="${this.headerHidden}">${titleTemplate}</div>`;
       }
 
@@ -316,7 +310,7 @@ export const PdfViewerToolbarMixin = (superClass) =>
         <button
           part="header"
           aria-controls="toolbar"
-          aria-expanded="${collapsed ? 'false' : 'true'}"
+          aria-expanded="${this.toolbarHidden ? 'false' : 'true'}"
           ?hidden="${this.headerHidden}"
           @click="${this.#onHeaderClick}"
         >
@@ -328,7 +322,7 @@ export const PdfViewerToolbarMixin = (superClass) =>
 
     /** @private */
     #onHeaderClick() {
-      this.toolbarCollapsed = !this.toolbarCollapsed;
+      this.toolbarHidden = !this.toolbarHidden;
     }
 
     /** @private */

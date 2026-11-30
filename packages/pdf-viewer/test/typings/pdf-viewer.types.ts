@@ -12,7 +12,7 @@ import type {
   PdfViewerPageCountChangedEvent,
   PdfViewerSidebarOpenedChangedEvent,
   PdfViewerThumbnailClickEvent,
-  PdfViewerToolbarCollapsedChangedEvent,
+  PdfViewerToolbarHiddenChangedEvent,
   PdfViewerZoom,
   PdfViewerZoomChangedEvent,
 } from '../../src/vaadin-pdf-viewer.js';
@@ -37,8 +37,8 @@ assertType<PdfViewer>(viewer);
 assertType<string | null | undefined>(viewer.src);
 assertType<boolean>(viewer.headerHidden);
 assertType<string | null | undefined>(viewer.headerTitle);
-assertType<boolean>(viewer.toolbarCollapsed);
 assertType<boolean>(viewer.toolbarHidden);
+assertType<boolean>(viewer.toolbarCollapsible);
 assertType<string | null | undefined>(viewer.fileName);
 assertType<boolean>(viewer.downloadButtonHidden);
 assertType<boolean>(viewer.sidebarOpened);
@@ -105,8 +105,8 @@ viewer.addEventListener('sidebar-opened-changed', (event) => {
   assertType<boolean>(event.detail.value);
 });
 
-viewer.addEventListener('toolbar-collapsed-changed', (event) => {
-  assertType<PdfViewerToolbarCollapsedChangedEvent>(event);
+viewer.addEventListener('toolbar-hidden-changed', (event) => {
+  assertType<PdfViewerToolbarHiddenChangedEvent>(event);
   assertType<boolean>(event.detail.value);
 });
 

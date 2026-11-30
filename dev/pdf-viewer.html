@@ -80,8 +80,8 @@
 
       [
         'headerHidden',
-        'toolbarCollapsed',
         'toolbarHidden',
+        'toolbarCollapsible',
         'downloadButtonHidden',
         'sidebarButtonHidden',
         'sidebarOpened',
@@ -90,8 +90,8 @@
           viewer[prop] = e.detail.value;
         });
       });
-      viewer.addEventListener('toolbar-collapsed-changed', (e) => {
-        document.getElementById('toolbarCollapsed').checked = e.detail.value;
+      viewer.addEventListener('toolbar-hidden-changed', (e) => {
+        document.getElementById('toolbarHidden').checked = e.detail.value;
       });
       viewer.addEventListener('sidebar-opened-changed', (e) => {
         document.getElementById('sidebarOpened').checked = e.detail.value;
@@ -170,8 +170,12 @@
       <div class="control-group">
         <vaadin-checkbox-group label="Options">
           <vaadin-checkbox id="headerHidden" value="headerHidden" label="Hide header"></vaadin-checkbox>
-          <vaadin-checkbox id="toolbarCollapsed" value="toolbarCollapsed" label="Collapse toolbar"></vaadin-checkbox>
           <vaadin-checkbox id="toolbarHidden" value="toolbarHidden" label="Hide toolbar"></vaadin-checkbox>
+          <vaadin-checkbox
+            id="toolbarCollapsible"
+            value="toolbarCollapsible"
+            label="Collapsible toolbar"
+          ></vaadin-checkbox>
           <vaadin-checkbox
             id="downloadButtonHidden"
             value="downloadButtonHidden"

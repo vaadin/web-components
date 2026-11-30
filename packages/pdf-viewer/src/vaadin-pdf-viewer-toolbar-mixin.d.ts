@@ -22,9 +22,8 @@ export declare function PdfViewerToolbarMixin<T extends Constructor<HTMLElement>
 export declare class PdfViewerToolbarMixinClass {
   /**
    * Whether the header above the toolbar is hidden. The header shows
-   * `headerTitle`, or else the name of the document, and collapses and
-   * expands the toolbar when clicked. While the toolbar is hidden, see
-   * `toolbarHidden`, the header only shows the title.
+   * `headerTitle`, or else the name of the document. With
+   * `toolbarCollapsible`, it also hides and shows the toolbar when clicked.
    *
    * @attr {boolean} header-hidden
    */
@@ -41,31 +40,27 @@ export declare class PdfViewerToolbarMixinClass {
   headerTitle: string | null | undefined;
 
   /**
-   * Whether the toolbar is collapsed. The user expands a collapsed toolbar
-   * and collapses it again by clicking the header, so the toolbar collapses
-   * only while the header is shown, see `headerHidden`.
+   * Whether the toolbar is hidden. By default, only the application shows
+   * and hides the toolbar, and the viewer does not offer the controls to
+   * the user while it is hidden: they are not rendered, and the content of
+   * the `toolbar-actions` slot is hidden. To let the user show and hide the
+   * toolbar, set `toolbarCollapsible`.
    *
-   * Use it to save space while the controls stay available to the user.
-   * To remove the controls instead, use `toolbarHidden`.
-   *
-   * @attr {boolean} toolbar-collapsed
-   */
-  toolbarCollapsed: boolean;
-
-  /**
-   * Whether the toolbar is hidden. Unlike a collapsed toolbar, see
-   * `toolbarCollapsed`, the user can not show a hidden toolbar: it has no
-   * controls, the content of the `toolbar-actions` slot is hidden, and the
-   * header only shows the title.
-   *
-   * Use it when the viewer should not offer the controls to the user. The
-   * `download()` method, the `zoom` and `sidebarOpened` properties and the
-   * keyboard shortcuts work also while the toolbar is hidden. While it is
-   * hidden, `toolbarCollapsed` has no effect.
+   * The `download()` method, the `zoom` and `sidebarOpened` properties
+   * and the keyboard shortcuts work also while the toolbar is hidden.
    *
    * @attr {boolean} toolbar-hidden
    */
   toolbarHidden: boolean;
+
+  /**
+   * Whether the user can hide and show the toolbar by clicking the header,
+   * which changes `toolbarHidden`. By default, the header only shows the
+   * title.
+   *
+   * @attr {boolean} toolbar-collapsible
+   */
+  toolbarCollapsible: boolean;
 
   /**
    * Whether the button that downloads the document is hidden from the

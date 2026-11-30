@@ -101,14 +101,15 @@ how to generate them.
 - `PdfViewerToolbarMixin` renders the header and the toolbar. Its controls are in the light DOM, so a theme
   styles the page field like any other `vaadin-integer-field`. The `slotContent()` directive renders them, so
   application children added later keep their place.
-  - The header is a button in the shadow DOM that collapses and expands the toolbar. It shows `headerTitle`,
-    else `_getDocumentName()` of the document mixin, the name that downloads also use.
-  - `toolbarCollapsed` and `toolbarHidden` both hide the toolbar element. They differ in who controls it:
-    - `toolbarCollapsed` is a state that the user changes with the header. The controls stay in the DOM.
-    - `toolbarHidden` is set only by the application, and the user has no way to show the toolbar.
-  - With `toolbarHidden`, the controls are not rendered, so the styles of an application can not show them
-    again. The toolbar element stays in the shadow DOM with its slots, as `slotContent()` must always render.
-    - The header is then a `div` with the title, not a button, as it has no toolbar to collapse.
+  - The header is in the shadow DOM. It shows `headerTitle`, else `_getDocumentName()` of the document mixin,
+    the name that downloads also use.
+  - `toolbarHidden` hides the toolbar element. By default only the application changes it, and the header
+    is a `div` with the title.
+    - The user then has no way to show a hidden toolbar, so its controls are not rendered, and the styles
+      of an application can not show them again. The toolbar element stays in the shadow DOM with its
+      slots, as `slotContent()` must always render.
+  - With `toolbarCollapsible`, the header is a button that changes `toolbarHidden`, and the controls of the
+    hidden toolbar stay in the DOM.
   - The controls call the methods of the inner mixins, for example `_scrollToPage()`, `_stepZoom()` and
     `download()`.
   - Each icon button is a `vaadin-button` with the `tertiary icon` theme. Themes style it like any other
