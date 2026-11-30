@@ -4,60 +4,28 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
-import { SlotController } from '@vaadin/component-base/src/slot-controller.js';
 
 const DEFAULT_I18N = {
   toggle: 'Toggle child items',
 };
-
-/**
- * A controller that manages the item content children slot.
- */
-class ChildrenController extends SlotController {
-  constructor(host, slotName) {
-    super(host, slotName, null, { observe: true, multiple: true });
-  }
-
-  /**
-   * @protected
-   * @override
-   */
-  initAddedNode() {
-    this.host.requestUpdate();
-  }
-
-  /**
-   * @protected
-   * @override
-   */
-  teardownNode() {
-    this.host.requestUpdate();
-  }
-}
 
 export const SideNavChildrenMixin = (superClass) =>
   class SideNavChildrenMixin extends I18nMixin(superClass) {
     static get properties() {
       return {
         /**
-         * Count of child items.
+         * List of child items of this component.
          * @protected
          */
-        _itemsCount: {
-          type: Number,
-          value: 0,
+        _items: {
+          type: Array,
+          value: () => [],
         },
       };
     }
 
     static get defaultI18n() {
       return DEFAULT_I18N;
-    }
-
-    constructor() {
-      super();
-
-      this._childrenController = new ChildrenController(this, this._itemsSlotName);
     }
 
     /**
@@ -84,14 +52,6 @@ export const SideNavChildrenMixin = (superClass) =>
     }
 
     /**
-     * List of child items of this component.
-     * @protected
-     */
-    get _items() {
-      return this._childrenController.nodes;
-    }
-
-    /**
      * Name of the slot to be used for children.
      * @protected
      */
@@ -103,18 +63,13 @@ export const SideNavChildrenMixin = (superClass) =>
     firstUpdated() {
       super.firstUpdated();
 
-      // Controller that detects changes to the side-nav items.
-      this.addController(this._childrenController);
-    }
+      this.__updateItems();
 
-    /**
-     * @protected
-     * @override
-     */
-    willUpdate(props) {
-      super.willUpdate(props);
-
-      this._itemsCount = this._items.length;
+      this.shadowRoot.addEventListener('slotchange', (event) => {
+        if (event.target.name === this._itemsSlotName) {
+          this.__updateItems();
+        }
+      });
     }
 
     /**
@@ -124,15 +79,22 @@ export const SideNavChildrenMixin = (superClass) =>
     updated(props) {
       super.updated(props);
 
-      if (props.has('_itemsCount')) {
-        this.toggleAttribute('has-children', this._itemsCount > 0);
+      if (props.has('_items')) {
+        this.toggleAttribute('has-children', this._items.length > 0);
       }
 
-      // Propagate i18n object to all the child items
-      if (props.has('_itemsCount') || props.has('__effectiveI18n')) {
+      if (props.has('_items') || props.has('__effectiveI18n')) {
         this._items.forEach((item) => {
           item.i18n = this.__effectiveI18n;
         });
+      }
+    }
+
+    /** @private */
+    __updateItems() {
+      const items = [...this.children].filter((child) => child.slot === this._itemsSlotName);
+      if (items.length !== this._items.length || items.some((item, index) => item !== this._items[index])) {
+        this._items = items;
       }
     }
   };
