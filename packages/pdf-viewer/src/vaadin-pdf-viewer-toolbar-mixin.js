@@ -105,14 +105,39 @@ export const PdfViewerToolbarMixin = (superClass) =>
     }
 
     /**
-     * Returns the template of the header and the toolbar.
+     * Returns the template of the header. It is only a title, or a button
+     * that collapses and expands the toolbar with `toolbarCollapsible`.
+     * @protected
+     */
+    _renderHeader() {
+      const title = this.headerTitle || this._getDocumentName() || this.__effectiveI18n.document;
+      const titleTemplate = html`<span id="title" part="title" dir="auto" title="${title}">${title}</span>`;
+      if (!this.toolbarCollapsible) {
+        return html`<div part="header" ?hidden="${this.headerHidden}">${titleTemplate}</div>`;
+      }
+
+      return html`
+        <button
+          part="header"
+          aria-controls="toolbar"
+          aria-expanded="${this.toolbarCollapsed ? 'false' : 'true'}"
+          ?hidden="${this.headerHidden}"
+          @click="${this.#onHeaderClick}"
+        >
+          ${titleTemplate}
+          <span part="header-toggle"></span>
+        </button>
+      `;
+    }
+
+    /**
+     * Returns the template of the toolbar.
      * @protected
      */
     _renderToolbar() {
       // The toolbar collapses only while the header is shown.
       const collapsed = this.toolbarCollapsed && !this.headerHidden;
       return html`
-        ${this.#renderHeader(collapsed)}
         <div id="toolbar" part="toolbar" ?hidden="${collapsed}">
           <div part="toolbar-group">
             <slot name="toolbar-sidebar" ${slotContent(this._renderSidebarButton())}></slot>
@@ -287,32 +312,6 @@ export const PdfViewerToolbarMixin = (superClass) =>
             .text="${this.__effectiveI18n.download}"
           ></vaadin-tooltip>
         </vaadin-button>
-      `;
-    }
-
-    /**
-     * Returns the template of the header. It is only a title, or a button
-     * that collapses and expands the toolbar with `toolbarCollapsible`.
-     * @private
-     */
-    #renderHeader(collapsed) {
-      const title = this.headerTitle || this._getDocumentName() || this.__effectiveI18n.document;
-      const titleTemplate = html`<span id="title" part="title" dir="auto" title="${title}">${title}</span>`;
-      if (!this.toolbarCollapsible) {
-        return html`<div part="header" ?hidden="${this.headerHidden}">${titleTemplate}</div>`;
-      }
-
-      return html`
-        <button
-          part="header"
-          aria-controls="toolbar"
-          aria-expanded="${collapsed ? 'false' : 'true'}"
-          ?hidden="${this.headerHidden}"
-          @click="${this.#onHeaderClick}"
-        >
-          ${titleTemplate}
-          <span part="header-toggle"></span>
-        </button>
       `;
     }
 
