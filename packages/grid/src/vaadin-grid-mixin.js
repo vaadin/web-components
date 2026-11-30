@@ -448,8 +448,6 @@ export const GridMixin = (superClass) =>
 
       const model = this.__getRowModel(row);
 
-      this._toggleDetailsCell(row, model.detailsOpened);
-
       this.__a11yUpdateRowSelected(row, model.selected);
 
       this._filterDragAndDrop(row, model);
