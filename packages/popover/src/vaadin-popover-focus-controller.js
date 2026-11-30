@@ -99,7 +99,7 @@ export class PopoverFocusController {
 
     // Browser handles Shift+Tab inside popover content.
     const activeElement = getDeepActiveElement();
-    if (host.contains(activeElement)) {
+    if (host._overlayElement._deepContains(activeElement)) {
       return;
     }
 
@@ -181,14 +181,14 @@ export class PopoverFocusController {
 
   /**
    * DOM-ordered focusables in the current scope (active focus trap, or document
-   * body), with popover light-DOM descendants excluded but the popover itself
+   * body), with popover content excluded but the popover itself
    * retained. Used to detect DOM adjacency to the popover.
    * @private
    */
   __getScopeFocusables() {
     const host = this.host;
     const scope = getActiveTrappingNode(host) || document.body;
-    return getTabbableElements(scope).filter((el) => el === host || !host.contains(el));
+    return getTabbableElements(scope).filter((el) => el === host || !host._overlayElement._deepContains(el));
   }
 
   /**
