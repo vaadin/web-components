@@ -127,8 +127,7 @@ how to generate them.
     the name that downloads also use.
   - By default, the header is a `div` with the title. With `toolbarCollapsible`, it is a button that changes
     `toolbarCollapsed`.
-  - `toolbarCollapsed` hides the toolbar element, but only while the header is shown. The controls stay in
-    the DOM.
+  - `toolbarCollapsed` hides the toolbar element. The controls stay in the DOM.
   - The controls call the methods of the inner mixins, for example `_scrollToPage()`, `_stepZoom()` and
     `download()`.
   - Each icon button is a `vaadin-button` with the `tertiary icon` theme. Themes style it like any other

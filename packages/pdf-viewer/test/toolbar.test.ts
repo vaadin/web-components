@@ -505,11 +505,11 @@ describe('toolbar', () => {
       expect(getHeader().getAttribute('aria-expanded')).to.equal('true');
     });
 
-    it('should not collapse the toolbar without the header, which expands it', async () => {
+    it('should collapse the toolbar without the header', async () => {
       viewer.headerHidden = true;
       viewer.toolbarCollapsed = true;
       await nextFrame();
-      expect(toolbar.checkVisibility()).to.be.true;
+      expect(toolbar.checkVisibility()).to.be.false;
     });
 
     it('should collapse the toolbar when set as attribute', async () => {
