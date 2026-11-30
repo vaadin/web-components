@@ -53,14 +53,12 @@ export const PdfViewerToolbarMixin = (superClass) =>
         },
 
         /**
-         * Whether the toolbar is hidden. By default, only the application shows
-         * and hides the toolbar, and the viewer does not offer the controls to
-         * the user while it is hidden: they are not rendered, and the content of
-         * the `toolbar-actions` slot is hidden. To let the user show and hide the
-         * toolbar, set `toolbarCollapsible`.
+         * Whether the toolbar is hidden. The `download()` method, the `zoom`
+         * and `sidebarOpened` properties and the keyboard shortcuts work also
+         * while it is hidden.
          *
-         * The `download()` method, the `zoom` and `sidebarOpened` properties
-         * and the keyboard shortcuts work also while the toolbar is hidden.
+         * To let the user hide and show the toolbar by clicking the header,
+         * set `toolbarCollapsible`.
          *
          * @attr {boolean} toolbar-hidden
          */
