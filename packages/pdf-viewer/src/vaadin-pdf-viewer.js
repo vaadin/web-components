@@ -246,7 +246,9 @@ class PdfViewer extends PdfViewerMixin(
   /** @protected */
   render() {
     return html`
-      <div class="top-area" @focusin="${this.#onTopAreaFocusIn}">${this._renderHeader()}${this._renderToolbar()}</div>
+      <div class="top-area" @focusin="${this.#onTopAreaFocusIn}">
+        ${this._renderHeader()} ${this._renderToolbar()}
+      </div>
       <div part="loader" role="progressbar" aria-label="${this.__effectiveI18n.loading}"></div>
       <div class="main-area">
         ${this._renderSidebar()}
