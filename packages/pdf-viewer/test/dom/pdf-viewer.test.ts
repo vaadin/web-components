@@ -58,7 +58,6 @@ describe('vaadin-pdf-viewer', () => {
     });
 
     it('toolbar collapsed', async () => {
-      viewer.toolbarCollapsible = true;
       viewer.toolbarCollapsed = true;
       viewer.src = fixtureUrl('multi-page.pdf');
       await nextRenderIdle(viewer);

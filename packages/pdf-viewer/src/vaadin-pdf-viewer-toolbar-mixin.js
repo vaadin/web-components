@@ -54,10 +54,11 @@ export const PdfViewerToolbarMixin = (superClass) =>
         },
 
         /**
-         * Whether the toolbar is collapsed. The user expands a collapsed toolbar
-         * and collapses it again by clicking the header, so the toolbar collapses
-         * only while it is collapsible, see `toolbarCollapsible`, and the header
-         * is shown, see `headerHidden`.
+         * Whether the toolbar is collapsed. The toolbar collapses only while the
+         * header is shown, see `headerHidden`.
+         *
+         * To let the user collapse and expand the toolbar by clicking the header,
+         * set `toolbarCollapsible`.
          *
          * @attr {boolean} toolbar-collapsed
          */
@@ -108,8 +109,8 @@ export const PdfViewerToolbarMixin = (superClass) =>
      * @protected
      */
     _renderToolbar() {
-      // The toolbar collapses only while the user can expand it from the header.
-      const collapsed = this.toolbarCollapsed && this.toolbarCollapsible && !this.headerHidden;
+      // The toolbar collapses only while the header is shown.
+      const collapsed = this.toolbarCollapsed && !this.headerHidden;
       return html`
         ${this.#renderHeader(collapsed)}
         <div id="toolbar" part="toolbar" ?hidden="${collapsed}">

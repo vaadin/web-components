@@ -41,10 +41,11 @@ export declare class PdfViewerToolbarMixinClass {
   headerTitle: string | null | undefined;
 
   /**
-   * Whether the toolbar is collapsed. The user expands a collapsed toolbar
-   * and collapses it again by clicking the header, so the toolbar collapses
-   * only while it is collapsible, see `toolbarCollapsible`, and the header
-   * is shown, see `headerHidden`.
+   * Whether the toolbar is collapsed. The toolbar collapses only while the
+   * header is shown, see `headerHidden`.
+   *
+   * To let the user collapse and expand the toolbar by clicking the header,
+   * set `toolbarCollapsible`.
    *
    * @attr {boolean} toolbar-collapsed
    */

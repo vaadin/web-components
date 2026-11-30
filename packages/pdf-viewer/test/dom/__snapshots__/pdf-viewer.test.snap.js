@@ -962,11 +962,7 @@ snapshots["vaadin-pdf-viewer shadow header hidden"] =
 
 snapshots["vaadin-pdf-viewer shadow toolbar collapsed"] = 
 `<div class="top-area">
-  <button
-    aria-controls="toolbar"
-    aria-expanded="false"
-    part="header"
-  >
+  <div part="header">
     <span
       dir="auto"
       id="title"
@@ -975,9 +971,7 @@ snapshots["vaadin-pdf-viewer shadow toolbar collapsed"] =
     >
       multi-page.pdf
     </span>
-    <span part="header-toggle">
-    </span>
-  </button>
+  </div>
   <div
     hidden=""
     id="toolbar"

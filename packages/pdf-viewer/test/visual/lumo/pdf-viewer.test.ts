@@ -63,10 +63,16 @@ describe('pdf-viewer', () => {
   });
 
   it('toolbar collapsed', async () => {
-    viewer.toolbarCollapsible = true;
     viewer.toolbarCollapsed = true;
     await load();
     await visualDiff(div, 'toolbar-collapsed');
+  });
+
+  it('toolbar collapsible collapsed', async () => {
+    viewer.toolbarCollapsible = true;
+    viewer.toolbarCollapsed = true;
+    await load();
+    await visualDiff(div, 'toolbar-collapsible-collapsed');
   });
 
   it('sidebar', async () => {
