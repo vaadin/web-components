@@ -434,39 +434,18 @@ describe('toolbar', () => {
     });
   });
 
-  describe('collapsible toolbar', () => {
-    beforeEach(async () => {
-      await loadAndRender(viewer, fixtureUrl('multi-page.pdf'));
-    });
-
-    it('should not make the toolbar collapsible by default', () => {
-      expect(viewer.toolbarCollapsible).to.be.false;
-    });
-
-    it('should not collapse the toolbar on header click by default', async () => {
-      getHeader().click();
-      await nextFrame();
-      expect(viewer.toolbarCollapsed).to.be.false;
-      expect(toolbar.checkVisibility()).to.be.true;
-    });
-
-    it('should hide the header button with headerHidden', async () => {
-      viewer.toolbarCollapsible = true;
-      viewer.headerHidden = true;
-      await nextFrame();
-      expect(getHeader().checkVisibility()).to.be.false;
-    });
-  });
-
   describe('collapsed toolbar', () => {
     beforeEach(async () => {
-      viewer.toolbarCollapsible = true;
       await loadAndRender(viewer, fixtureUrl('multi-page.pdf'));
     });
 
     it('should not collapse the toolbar by default', () => {
       expect(viewer.toolbarCollapsed).to.be.false;
       expect(toolbar.checkVisibility()).to.be.true;
+    });
+
+    it('should not make the toolbar collapsible by default', () => {
+      expect(viewer.toolbarCollapsible).to.be.false;
     });
 
     it('should collapse the toolbar without the header', async () => {
@@ -481,18 +460,9 @@ describe('toolbar', () => {
       await nextFrame();
       expect(viewer.toolbarCollapsed).to.be.true;
       expect(toolbar.checkVisibility()).to.be.false;
-      expect(getHeader().getAttribute('aria-expanded')).to.equal('false');
     });
 
-    it('should collapse and expand the toolbar on header click', async () => {
-      const spy = sinon.spy();
-      viewer.addEventListener('toolbar-collapsed-changed', spy);
-      getHeader().click();
-      await nextFrame();
-      expect(viewer.toolbarCollapsed).to.be.true;
-      expect(spy).to.be.calledOnce;
-      expect(toolbar.checkVisibility()).to.be.false;
-
+    it('should not collapse the toolbar on header click', async () => {
       getHeader().click();
       await nextFrame();
       expect(viewer.toolbarCollapsed).to.be.false;
@@ -508,6 +478,30 @@ describe('toolbar', () => {
       const page = viewer.shadowRoot!.querySelector<HTMLElement>('[part~="page"]')!;
       expect(page.offsetHeight).to.be.closeTo(getContentBoxSize(content).height, 1);
     });
+  });
+
+  describe('collapsible toolbar', () => {
+    beforeEach(async () => {
+      viewer.toolbarCollapsible = true;
+      await loadAndRender(viewer, fixtureUrl('multi-page.pdf'));
+    });
+
+    it('should collapse and expand the toolbar on header click', async () => {
+      const spy = sinon.spy();
+      viewer.addEventListener('toolbar-collapsed-changed', spy);
+      getHeader().click();
+      await nextFrame();
+      expect(viewer.toolbarCollapsed).to.be.true;
+      expect(spy).to.be.calledOnce;
+      expect(toolbar.checkVisibility()).to.be.false;
+      expect(getHeader().getAttribute('aria-expanded')).to.equal('false');
+
+      getHeader().click();
+      await nextFrame();
+      expect(viewer.toolbarCollapsed).to.be.false;
+      expect(toolbar.checkVisibility()).to.be.true;
+      expect(getHeader().getAttribute('aria-expanded')).to.equal('true');
+    });
 
     it('should keep focus on the header when it is activated with the keyboard', async () => {
       getHeader().focus();
@@ -515,6 +509,12 @@ describe('toolbar', () => {
       await nextFrame();
       expect(viewer.toolbarCollapsed).to.be.true;
       expect(viewer.shadowRoot!.activeElement).to.equal(getHeader());
+    });
+
+    it('should hide the header with headerHidden', async () => {
+      viewer.headerHidden = true;
+      await nextFrame();
+      expect(getHeader().checkVisibility()).to.be.false;
     });
   });
 
