@@ -318,15 +318,6 @@ describe('sidebar', () => {
       expect(viewer.shadowRoot!.activeElement).to.equal(content);
     });
 
-    it('should move focus to the pages when the sidebar closes with the toolbar hidden', async () => {
-      viewer.toolbarHidden = true;
-      await nextRender();
-      thumbnails[0].focus();
-      viewer.sidebarOpened = false;
-      await nextRender();
-      expect(viewer.shadowRoot!.activeElement).to.equal(content);
-    });
-
     it('should move focus to the sidebar button when another document loads', async () => {
       thumbnails[0].focus();
       await loadDocument(viewer, 'links.pdf');

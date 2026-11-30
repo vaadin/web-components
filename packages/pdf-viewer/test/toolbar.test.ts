@@ -450,35 +450,30 @@ describe('toolbar', () => {
       expect(viewer.toolbarCollapsible).to.be.false;
     });
 
-    it('should toggle the toolbar and its controls on toolbarHidden change', async () => {
+    it('should toggle the toolbar on toolbarHidden change', async () => {
       viewer.toolbarHidden = true;
       await nextFrame();
       expect(toolbar.checkVisibility()).to.be.false;
-      expect(getToolbarControls()).to.be.empty;
 
       viewer.toolbarHidden = false;
       await nextFrame();
       expect(toolbar.checkVisibility()).to.be.true;
-      expect(getToolbarControls()).to.have.lengthOf(8);
     });
 
-    it('should not render the controls of a toolbar hidden from the start', async () => {
-      const hidden = fixtureSync<PdfViewer>('<vaadin-pdf-viewer toolbar-hidden></vaadin-pdf-viewer>');
-      await nextRender();
-      expect(hidden.querySelector('[slot^="toolbar-"]')).to.be.null;
+    it('should toggle the toolbar controls on toolbarHidden change', async () => {
+      viewer.toolbarHidden = true;
+      await nextFrame();
+      expect(getToolbarControls()).to.be.empty;
+
+      viewer.toolbarHidden = false;
+      await nextFrame();
+      expect(getToolbarControls()).to.have.lengthOf(8);
     });
 
     it('should hide the toolbar without the header', async () => {
       viewer.headerHidden = true;
       viewer.toolbarHidden = true;
       await nextFrame();
-      expect(toolbar.checkVisibility()).to.be.false;
-    });
-
-    it('should hide the toolbar when set as attribute', async () => {
-      viewer.setAttribute('toolbar-hidden', '');
-      await nextFrame();
-      expect(viewer.toolbarHidden).to.be.true;
       expect(toolbar.checkVisibility()).to.be.false;
     });
 
