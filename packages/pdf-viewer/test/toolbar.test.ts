@@ -498,6 +498,18 @@ describe('toolbar', () => {
       expect(toolbar.checkVisibility()).to.be.true;
     });
 
+    it('should update aria-expanded on the header on toolbarCollapsed change', async () => {
+      expect(getHeader().getAttribute('aria-expanded')).to.equal('true');
+
+      viewer.toolbarCollapsed = true;
+      await nextFrame();
+      expect(getHeader().getAttribute('aria-expanded')).to.equal('false');
+
+      viewer.toolbarCollapsed = false;
+      await nextFrame();
+      expect(getHeader().getAttribute('aria-expanded')).to.equal('true');
+    });
+
     it('should fire toolbar-collapsed-changed on header click', async () => {
       const spy = sinon.spy();
       viewer.addEventListener('toolbar-collapsed-changed', spy);
