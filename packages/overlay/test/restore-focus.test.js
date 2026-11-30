@@ -219,3 +219,55 @@ describe('custom content root', () => {
     expect(getDeepActiveElement()).to.equal(focusInput);
   });
 });
+
+customElements.define(
+  'slotted-overlay-wrapper',
+  class extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: 'open' }).innerHTML = `
+        <mock-overlay>
+          <slot name="inside"></slot>
+        </mock-overlay>
+        <slot name="outside"></slot>
+      `;
+    }
+  },
+);
+
+describe('slotted content', () => {
+  let overlay, focusInput, inside, outside;
+
+  beforeEach(async () => {
+    let wrapper;
+    [focusInput, wrapper] = fixtureSync(`
+      <div>
+        <input />
+        <slotted-overlay-wrapper>
+          <input slot="inside" />
+          <input slot="outside" />
+        </slotted-overlay-wrapper>
+      </div>
+    `).children;
+    await nextRender();
+    overlay = wrapper.shadowRoot.querySelector('mock-overlay');
+    overlay.restoreFocusOnClose = true;
+    [inside, outside] = wrapper.children;
+
+    focusInput.focus();
+    overlay.opened = true;
+    await oneEvent(overlay, 'vaadin-overlay-open');
+  });
+
+  it('should restore focus from the element slotted into the overlay on close', () => {
+    inside.focus();
+    overlay.opened = false;
+    expect(getDeepActiveElement()).to.equal(focusInput);
+  });
+
+  it('should not restore focus on close if focus was moved to the element slotted outside', () => {
+    outside.focus();
+    overlay.opened = false;
+    expect(getDeepActiveElement()).to.equal(outside);
+  });
+});

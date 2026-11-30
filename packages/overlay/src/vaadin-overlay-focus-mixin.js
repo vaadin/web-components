@@ -196,7 +196,8 @@ export const OverlayFocusMixin = (superClass) =>
 
     /**
      * Returns true if the overlay contains the given node,
-     * including those within shadow DOM trees.
+     * including those within shadow DOM trees or slotted
+     * into the overlay from another tree.
      *
      * @param {Node} node
      * @return {boolean}
@@ -208,9 +209,9 @@ export const OverlayFocusMixin = (superClass) =>
       }
       let n = node;
       const doc = node.ownerDocument;
-      // Walk from node to content root or `document`
+      // Walk the composed tree from node to content root or `document`
       while (n && n !== doc && n !== this._contentRoot) {
-        n = n.parentNode || n.host;
+        n = n.assignedSlot || n.parentNode || n.host;
       }
       return n === this._contentRoot;
     }
