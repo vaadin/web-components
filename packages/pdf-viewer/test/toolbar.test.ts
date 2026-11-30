@@ -24,6 +24,7 @@ describe('toolbar', () => {
   let viewer: PdfViewer;
   let topArea: HTMLElement;
   let header: HTMLElement;
+  let toolbar: HTMLElement;
   let content: HTMLElement;
   let previousButton: Button;
   let nextButton: Button;
@@ -31,10 +32,6 @@ describe('toolbar', () => {
   let zoomOutButton: Button;
   let zoomInButton: Button;
   let zoomSelect: Select;
-
-  function getToolbar() {
-    return viewer.shadowRoot!.querySelector<HTMLElement>('[part~="toolbar"]');
-  }
 
   function getToolbarControls() {
     return [...viewer.querySelectorAll<HTMLElement>(':scope > [slot^="toolbar-"]')];
@@ -73,6 +70,7 @@ describe('toolbar', () => {
     await nextRender();
     topArea = viewer.shadowRoot!.querySelector<HTMLElement>('.top-area')!;
     header = viewer.shadowRoot!.querySelector<HTMLElement>('[part~="header"]')!;
+    toolbar = viewer.shadowRoot!.querySelector<HTMLElement>('[part~="toolbar"]')!;
     content = viewer.shadowRoot!.querySelector<HTMLElement>('[part="content"]')!;
     previousButton = viewer.querySelector<Button>('[slot="toolbar-previous-page"]')!;
     nextButton = viewer.querySelector<Button>('[slot="toolbar-next-page"]')!;
@@ -445,18 +443,18 @@ describe('toolbar', () => {
 
     it('should not hide the toolbar by default', () => {
       expect(viewer.toolbarHidden).to.be.false;
-      expect(getToolbar()!.checkVisibility()).to.be.true;
+      expect(toolbar.checkVisibility()).to.be.true;
     });
 
     it('should toggle the toolbar and its controls on toolbarHidden change', async () => {
       viewer.toolbarHidden = true;
       await nextFrame();
-      expect(getToolbar()).to.be.null;
+      expect(toolbar.checkVisibility()).to.be.false;
       expect(getToolbarControls()).to.be.empty;
 
       viewer.toolbarHidden = false;
       await nextFrame();
-      expect(getToolbar()!.checkVisibility()).to.be.true;
+      expect(toolbar.checkVisibility()).to.be.true;
       expect(getToolbarControls()).to.have.lengthOf(8);
       expect(getToolbarControls().every((control) => control.checkVisibility())).to.be.true;
     });
@@ -465,7 +463,7 @@ describe('toolbar', () => {
       viewer.setAttribute('toolbar-hidden', '');
       await nextFrame();
       expect(viewer.toolbarHidden).to.be.true;
-      expect(getToolbar()).to.be.null;
+      expect(toolbar.checkVisibility()).to.be.false;
     });
 
     it('should fire toolbar-hidden-changed on toolbarHidden change', async () => {
@@ -505,7 +503,7 @@ describe('toolbar', () => {
       viewer.toolbarHidden = true;
       await nextFrame();
       expect(header.checkVisibility()).to.be.false;
-      expect(getToolbar()).to.be.null;
+      expect(toolbar.checkVisibility()).to.be.false;
     });
 
     it('should not make the toolbar collapsible by default', () => {
@@ -516,7 +514,7 @@ describe('toolbar', () => {
       header.click();
       await nextFrame();
       expect(viewer.toolbarHidden).to.be.false;
-      expect(getToolbar()!.checkVisibility()).to.be.true;
+      expect(toolbar.checkVisibility()).to.be.true;
     });
 
     it('should not make the header a tab stop', async () => {
@@ -540,7 +538,7 @@ describe('toolbar', () => {
         document.body.appendChild(detached);
         await nextRender();
         expect(detached.querySelector('[slot^="toolbar-"]')).to.be.null;
-        expect(detached.shadowRoot!.querySelector('[part~="toolbar"]')).to.be.null;
+        expect(detached.shadowRoot!.querySelector<HTMLElement>('[part~="toolbar"]')!.checkVisibility()).to.be.false;
         expect(detached.shadowRoot!.querySelector<HTMLElement>('[part~="header"]')!.checkVisibility()).to.be.true;
       });
     });
@@ -557,12 +555,12 @@ describe('toolbar', () => {
       header.click();
       await nextFrame();
       expect(viewer.toolbarHidden).to.be.true;
-      expect(getToolbar()!.checkVisibility()).to.be.false;
+      expect(toolbar.checkVisibility()).to.be.false;
 
       header.click();
       await nextFrame();
       expect(viewer.toolbarHidden).to.be.false;
-      expect(getToolbar()!.checkVisibility()).to.be.true;
+      expect(toolbar.checkVisibility()).to.be.true;
     });
 
     it('should update aria-expanded on the header on toolbarHidden change', async () => {
@@ -608,7 +606,7 @@ describe('toolbar', () => {
     it('should keep the controls of the hidden toolbar in the DOM', async () => {
       viewer.toolbarHidden = true;
       await nextFrame();
-      expect(getToolbar()!.checkVisibility()).to.be.false;
+      expect(toolbar.checkVisibility()).to.be.false;
       expect(getToolbarControls()).to.have.lengthOf(8);
     });
 
@@ -617,7 +615,7 @@ describe('toolbar', () => {
       await nextFrame();
       viewer.toolbarCollapsible = false;
       await nextFrame();
-      expect(getToolbar()).to.be.null;
+      expect(toolbar.checkVisibility()).to.be.false;
       expect(getToolbarControls()).to.be.empty;
     });
   });

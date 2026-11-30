@@ -978,6 +978,36 @@ snapshots["vaadin-pdf-viewer shadow toolbar hidden"] =
       multi-page.pdf
     </span>
   </div>
+  <div
+    hidden=""
+    id="toolbar"
+    part="toolbar"
+  >
+    <div part="toolbar-group">
+      <slot name="toolbar-sidebar">
+      </slot>
+      <slot name="toolbar-previous-page">
+      </slot>
+      <slot name="toolbar-next-page">
+      </slot>
+      <slot name="toolbar-page">
+      </slot>
+    </div>
+    <div part="toolbar-group">
+      <slot name="toolbar-zoom-out">
+      </slot>
+      <slot name="toolbar-zoom">
+      </slot>
+      <slot name="toolbar-zoom-in">
+      </slot>
+    </div>
+    <div part="toolbar-group">
+      <slot name="toolbar-actions">
+      </slot>
+      <slot name="toolbar-download">
+      </slot>
+    </div>
+  </div>
 </div>
 <div
   aria-label="Loading"

@@ -9,7 +9,7 @@
  * license.
  */
 import type { Constructor } from '@open-wc/dedupe-mixin';
-import type { nothing, TemplateResult } from 'lit';
+import type { TemplateResult } from 'lit';
 
 /**
  * A mixin that adds the header and the toolbar with the sidebar button, the
@@ -76,7 +76,7 @@ export declare class PdfViewerToolbarMixinClass {
   /**
    * Returns the template of the toolbar.
    */
-  protected _renderToolbar(): TemplateResult | typeof nothing;
+  protected _renderToolbar(): TemplateResult;
 
   /**
    * Returns the template of the previous page button in the `toolbar-previous-page` slot.
