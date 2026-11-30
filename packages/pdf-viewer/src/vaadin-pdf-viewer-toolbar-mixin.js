@@ -105,8 +105,7 @@ export const PdfViewerToolbarMixin = (superClass) =>
     }
 
     /**
-     * Returns the template of the header. It is only a title, or a button
-     * that hides and shows the toolbar with `toolbarCollapsible`.
+     * Returns the template of the header.
      * @protected
      */
     _renderHeader() {
