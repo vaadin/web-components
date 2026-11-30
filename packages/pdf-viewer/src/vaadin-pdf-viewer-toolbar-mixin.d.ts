@@ -69,7 +69,13 @@ export declare class PdfViewerToolbarMixinClass {
   downloadButtonHidden: boolean;
 
   /**
-   * Returns the template of the header and the toolbar.
+   * Returns the template of the header. It is only a title, or a button
+   * that hides and shows the toolbar with `toolbarCollapsible`.
+   */
+  protected _renderHeader(): TemplateResult;
+
+  /**
+   * Returns the template of the toolbar.
    */
   protected _renderToolbar(): TemplateResult;
 
