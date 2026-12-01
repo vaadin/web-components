@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nav Layout: Separate</title>
+    <script type="module" src="./common.js"></script>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      vaadin-app-layout {
+        --vaadin-app-layout-drawer-width: auto;
+      }
+
+      vaadin-nav-layout[slot='drawer']:not([effective-compact]) {
+        min-width: 16rem;
+      }
+
+      vaadin-nav-layout[effective-compact] .nav-region-text {
+        display: none;
+      }
+
+      /* The end region sets the rail width: shrink its buttons to icon size */
+      vaadin-nav-layout[effective-compact] .nav-end vaadin-button {
+        --vaadin-button-gap: 0;
+        --vaadin-avatar-size: var(--vaadin-icon-size, 1lh);
+      }
+
+      vaadin-nav-layout[orientation='horizontal'] .nav-end {
+        flex-direction: row;
+        align-items: center;
+      }
+    </style>
+    <script type="module">
+      import '@vaadin/app-layout';
+      import '@vaadin/app-layout/vaadin-drawer-toggle.js';
+      import '@vaadin/nav-layout';
+      import {
+        createAutoMode,
+        createFavoritesNav,
+        renderControls,
+        renderItems,
+        renderRegions,
+      } from './nav-layout-shared.js';
+
+      const appLayout = document.querySelector('vaadin-app-layout');
+      const navLayout = document.querySelector('vaadin-nav-layout');
+      const toggle = document.createElement('vaadin-drawer-toggle');
+      toggle.slot = 'navbar';
+
+      const start = document.createElement('div');
+      start.slot = 'start';
+      const sideNav = document.createElement('vaadin-side-nav');
+      const end = document.createElement('div');
+      end.slot = 'end';
+      navLayout.append(start, sideNav, end);
+      renderItems(sideNav);
+      renderRegions(start, end);
+
+      let favorites = null;
+
+      // The drawer toggle is only needed to open the overlay drawer.
+      const updateToggle = () => {
+        const needed = navLayout.slot === 'drawer' && appLayout.overlay;
+        if (needed && !toggle.isConnected) {
+          appLayout.prepend(toggle);
+        } else if (!needed && toggle.isConnected) {
+          toggle.remove();
+        }
+      };
+      appLayout.addEventListener('overlay-changed', updateToggle);
+
+      const adapter = {
+        setPlacement(placement) {
+          navLayout.slot = placement;
+          updateToggle();
+        },
+        setCompact(compact) {
+          navLayout.compact = compact;
+        },
+        getCompact() {
+          return navLayout.compact;
+        },
+        setNavs(count) {
+          if (count === 2 && !favorites) {
+            favorites = createFavoritesNav();
+            sideNav.after(favorites);
+          } else if (count === 1 && favorites) {
+            favorites.remove();
+            favorites = null;
+          }
+        },
+        parts() {
+          return {
+            appLayout,
+            nav: navLayout,
+            sideNavs: [sideNav, favorites].filter(Boolean),
+            start,
+            middle: navLayout.shadowRoot && navLayout.shadowRoot.querySelector('[part="content"]'),
+            end,
+          };
+        },
+      };
+      adapter.setAuto = createAutoMode(adapter);
+      renderControls(adapter);
+    </script>
+  </head>
+  <body>
+    <vaadin-app-layout>
+      <vaadin-nav-layout slot="drawer"></vaadin-nav-layout>
+    </vaadin-app-layout>
+  </body>
+</html>
