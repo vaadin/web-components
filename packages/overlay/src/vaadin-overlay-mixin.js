@@ -570,6 +570,12 @@ export const OverlayMixin = (superClass) =>
 
         if (this.opened && !evt.defaultPrevented) {
           this.close(event);
+
+          // Mark the event as handled so that ancestors, such as an
+          // overlay drawer, do not close on the same Escape press.
+          if (!this.opened) {
+            event.preventDefault();
+          }
         }
       }
     }

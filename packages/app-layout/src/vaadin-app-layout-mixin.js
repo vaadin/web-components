@@ -454,6 +454,10 @@ export const AppLayoutMixin = (superclass) =>
      * @private
      */
     __onDrawerKeyDown(event) {
+      if (event.defaultPrevented) {
+        return;
+      }
+
       if (event.key === 'Escape' && this.overlay) {
         this.drawerOpened = false;
       }
