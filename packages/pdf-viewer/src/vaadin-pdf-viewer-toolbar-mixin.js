@@ -130,41 +130,47 @@ export const PdfViewerToolbarMixin = (superClass) =>
      * @protected
      */
     _renderToolbar() {
-      const isToolbarRendered = !this.toolbarHidden || this.toolbarCollapsible;
+      const isToolbarContentRendered = !this.toolbarHidden || this.toolbarCollapsible;
 
       return html`
         <div id="toolbar" part="toolbar" ?hidden="${this.toolbarHidden}">
           <div part="toolbar-group">
             <slot
               name="toolbar-sidebar"
-              ${slotContent(isToolbarRendered ? this._renderSidebarButton() : nothing)}
+              ${slotContent(isToolbarContentRendered ? this._renderSidebarButton() : nothing)}
             ></slot>
             <slot
               name="toolbar-previous-page"
-              ${slotContent(isToolbarRendered ? this._renderPreviousPageButton() : nothing)}
+              ${slotContent(isToolbarContentRendered ? this._renderPreviousPageButton() : nothing)}
             ></slot>
             <slot
               name="toolbar-next-page"
-              ${slotContent(isToolbarRendered ? this._renderNextPageButton() : nothing)}
+              ${slotContent(isToolbarContentRendered ? this._renderNextPageButton() : nothing)}
             ></slot>
-            <slot name="toolbar-page" ${slotContent(isToolbarRendered ? this._renderPageField() : nothing)}></slot>
+            <slot
+              name="toolbar-page"
+              ${slotContent(isToolbarContentRendered ? this._renderPageField() : nothing)}
+            ></slot>
           </div>
           <div part="toolbar-group">
             <slot
               name="toolbar-zoom-out"
-              ${slotContent(isToolbarRendered ? this._renderZoomOutButton() : nothing)}
+              ${slotContent(isToolbarContentRendered ? this._renderZoomOutButton() : nothing)}
             ></slot>
-            <slot name="toolbar-zoom" ${slotContent(isToolbarRendered ? this._renderZoomSelect() : nothing)}></slot>
+            <slot
+              name="toolbar-zoom"
+              ${slotContent(isToolbarContentRendered ? this._renderZoomSelect() : nothing)}
+            ></slot>
             <slot
               name="toolbar-zoom-in"
-              ${slotContent(isToolbarRendered ? this._renderZoomInButton() : nothing)}
+              ${slotContent(isToolbarContentRendered ? this._renderZoomInButton() : nothing)}
             ></slot>
           </div>
           <div part="toolbar-group">
             <slot name="toolbar-actions"></slot>
             <slot
               name="toolbar-download"
-              ${slotContent(isToolbarRendered ? this._renderDownloadButton() : nothing)}
+              ${slotContent(isToolbarContentRendered ? this._renderDownloadButton() : nothing)}
             ></slot>
           </div>
         </div>
