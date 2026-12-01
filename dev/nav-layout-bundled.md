@@ -208,6 +208,68 @@ Cons:
 - `sideNavSlotStyles` do not reach the items. NavLayout copies 4 indentation rules (see Findings).
 - Every SideNav feature asks "forward it or not", in the web component and in Flow.
 
+## Groups
+
+Team feedback: `label`, `collapsible`, `expanded` and `i18n` describe a group, not the nav.
+Today, multiple SideNavs act as groups.
+
+### (a) Forwarded members with groups split out
+
+Only nav-level members stay on NavLayout:
+
+| Layer         | Nav-level, forwarded                                                   | Moves to the group                                     |
+| ------------- | ---------------------------------------------------------------------- | ------------------------------------------------------ |
+| Web component | `onNavigate`, `location`, maybe `noAutoExpand` (blocked, see Findings) | `label`, `collapsible`, `collapsed`, `i18n`            |
+| Flow          | 6 `HasSideNavItems` methods, maybe `setAutoExpand`                     | `setLabel`, `setCollapsible`, `setExpanded`, `setI18n` |
+
+- **Web component**: 3 own plus 2 or 3 forwarded properties, down from 3 own plus 4 forwarded.
+- **Flow**: 11 or 12 members, down from 15. These are 3 region, 2 compact and 6 `HasSideNavItems` members, plus maybe `setAutoExpand`.
+- `HasSideNavItems` could become a generic `HasNavItems` that `NavLayout` and the group share.
+
+### (b) How B would support groups
+
+**Option 1**: a `vaadin-nav-group` element (Rolf's `NavLayoutItemGroup`), slotted into nav-layout next to the items.
+
+```html
+<vaadin-nav-layout slot="drawer">
+  <vaadin-side-nav-item path="/">Dashboard</vaadin-side-nav-item>
+  <vaadin-nav-group label="Favorites" collapsible>
+    <vaadin-side-nav-item path="/starred">Starred</vaadin-side-nav-item>
+  </vaadin-nav-group>
+</vaadin-nav-layout>
+```
+
+A plain `vaadin-side-nav` slotted into the bundled page already behaves as a group (checked on the dev page):
+
+- The internal side-nav takes it into `_items`, because `__updateItems` does not filter by tag.
+- The `_items` loop pushes `orientation` and `compact` to it, and it pushes them to its own items.
+- In compact mode its label turns into the divider line from F2.
+- A click on one of its items reaches the internal side-nav `onNavigate`.
+
+A `vaadin-nav-group` subclass of SideNav would still need:
+
+- `role="group"` with `aria-labelledby`, not the nested `role="navigation"` landmark that the stand-in gets
+- a horizontal layout: the label inline, then the items in the same row
+- a `noAutoExpand` lookup that finds the group, or an item lookup that follows `assignedSlot`
+- its own indentation slot styles, the same 4 rules that nav-layout copies
+
+**Option 2**: a parent-item variant (Jouni), such as `<vaadin-side-nav-item theme="group">` without `path`.
+
+- Discovery needs nothing new. The group is a root item of the internal side-nav.
+- The item must opt out of popover mode. Otherwise compact and horizontal turn the group into a popover trigger.
+- The item must push `orientation` and `compact` to its children. The side-nav pushes them to root items only.
+- The `expanded` toggle can serve as `collapsible`. The label needs a divider look in compact mode.
+- The ARIA changes from a toggle button with `aria-expanded` to a labelled group.
+
+Option 1 costs a new element but reuses the SideNav label and collapse logic.
+Option 2 adds no element but adds a second mode to the item, which already has 6 popover-mode gates.
+
+### (c) The `?navs=2` design gap
+
+Option 1 removes the gap. "Favorites" becomes a group inside the same nav-layout, in the same scroller and landmark.
+The probe check `2 side-navs rendered` still fails unless the adapter reports the group in `sideNavs`.
+One `navigation` landmark with 2 groups is arguably better than 2 landmarks.
+
 ## S6 manual checklist
 
 Scripted with Playwright keyboard input. The drawer runs at 1280x800, the navbar at 900x800 and the overlay drawer at 600x800.
