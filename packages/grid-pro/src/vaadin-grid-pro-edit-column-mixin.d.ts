@@ -32,7 +32,6 @@ export declare class GridProEditColumnMixinClass<TItem> {
    *   - `model.level` Level of the tree represented with a horizontal offset of the toggle button.
    *   - `model.selected` Selected state.
    *   - `model.detailsOpened` Details opened state.
-   *   - `model.detailsOpened` Details opened state.
    */
   editModeRenderer: GridBodyRenderer<TItem> | null | undefined;
 
