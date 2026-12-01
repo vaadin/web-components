@@ -259,7 +259,7 @@ export const PdfViewerSidebarMixin = (superClass) =>
 
     /**
      * Moves focus from the sidebar to the sidebar button, or to the pages
-     * when the button is hidden, e.g. with the collapsed toolbar.
+     * when the button is hidden or not rendered, e.g. with the hidden toolbar.
      * @private
      */
     #moveFocusOutOfSidebar() {
