@@ -308,8 +308,9 @@ describe('sidebar', () => {
       expect(document.activeElement).to.equal(button);
     });
 
-    it('should move focus to the pages when the sidebar closes with the toolbar collapsed', async () => {
-      viewer.toolbarCollapsed = true;
+    it('should move focus to the pages when the sidebar closes with the collapsible toolbar hidden', async () => {
+      viewer.toolbarCollapsible = true;
+      viewer.toolbarHidden = true;
       await nextRender();
       thumbnails[0].focus();
       viewer.sidebarOpened = false;
@@ -450,8 +451,8 @@ describe('sidebar', () => {
           expect(spy.firstCall.args[0].defaultPrevented).to.be.true;
         });
 
-        it('should move focus to the pages when the sidebar closes on Escape with the toolbar collapsed', async () => {
-          viewer.toolbarCollapsed = true;
+        it('should move focus to the pages when the sidebar closes on Escape with the toolbar hidden', async () => {
+          viewer.toolbarHidden = true;
           await nextRender();
           thumbnails[0].focus();
           await sendKeys({ press: 'Escape' });

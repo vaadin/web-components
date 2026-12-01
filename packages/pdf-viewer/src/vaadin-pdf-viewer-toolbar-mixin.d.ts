@@ -23,8 +23,7 @@ export declare class PdfViewerToolbarMixinClass {
   /**
    * Whether the header above the toolbar is hidden. The header shows
    * `headerTitle`, or else the name of the document. With
-   * `toolbarCollapsible`, it also collapses and expands the toolbar when
-   * clicked.
+   * `toolbarCollapsible`, it also hides and shows the toolbar when clicked.
    *
    * @attr {boolean} header-hidden
    */
@@ -41,19 +40,21 @@ export declare class PdfViewerToolbarMixinClass {
   headerTitle: string | null | undefined;
 
   /**
-   * Whether the toolbar is collapsed.
+   * Whether the toolbar is hidden. By default, the controls of a hidden
+   * toolbar are not rendered in the DOM.
    *
-   * To let the user collapse and expand the toolbar by clicking the header,
-   * set `toolbarCollapsible`.
+   * To let the user hide and show the toolbar by clicking the header,
+   * set `toolbarCollapsible`. A collapsible toolbar always renders its
+   * controls, also while it is hidden.
    *
-   * @attr {boolean} toolbar-collapsed
+   * @attr {boolean} toolbar-hidden
    */
-  toolbarCollapsed: boolean;
+  toolbarHidden: boolean;
 
   /**
-   * Whether the user can collapse and expand the toolbar by clicking the
-   * header, which changes `toolbarCollapsed`. By default, the header only
-   * shows the title.
+   * Whether the user can hide and show the toolbar by clicking the header,
+   * which changes `toolbarHidden`. By default, the header only shows the
+   * title.
    *
    * @attr {boolean} toolbar-collapsible
    */

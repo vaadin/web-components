@@ -69,9 +69,9 @@ export type PdfViewerSidebarOpenedChangedEvent = CustomEvent<{ value: boolean }>
 export type PdfViewerThumbnailClickEvent = CustomEvent<{ page: number }>;
 
 /**
- * Fired when the `toolbarCollapsed` property changes.
+ * Fired when the `toolbarHidden` property changes.
  */
-export type PdfViewerToolbarCollapsedChangedEvent = CustomEvent<{ value: boolean }>;
+export type PdfViewerToolbarHiddenChangedEvent = CustomEvent<{ value: boolean }>;
 
 /**
  * Fired when the `zoom` property changes.
@@ -91,7 +91,7 @@ export interface PdfViewerCustomEventMap {
 
   'thumbnail-click': PdfViewerThumbnailClickEvent;
 
-  'toolbar-collapsed-changed': PdfViewerToolbarCollapsedChangedEvent;
+  'toolbar-hidden-changed': PdfViewerToolbarHiddenChangedEvent;
 
   'zoom-changed': PdfViewerZoomChangedEvent;
 }
@@ -145,7 +145,7 @@ export interface PdfViewerEventMap extends HTMLElementEventMap, PdfViewerCustomE
  * ----------------|------------
  * `header`        | The header above the toolbar.
  * `title`         | The title in the header.
- * `header-toggle` | The icon in the header that shows whether the toolbar is collapsed.
+ * `header-toggle` | The icon in the header that shows whether the toolbar is hidden.
  * `toolbar`       | The toolbar above the pages.
  * `toolbar-group` | A group of related controls in the toolbar: sidebar and navigation, zoom, and actions.
  * `sidebar`       | The sidebar with the page thumbnails.
@@ -194,7 +194,7 @@ export interface PdfViewerEventMap extends HTMLElementEventMap, PdfViewerCustomE
  * @fires {CustomEvent} page-count-changed - Fired when the `pageCount` property changes.
  * @fires {CustomEvent} sidebar-opened-changed - Fired when the `sidebarOpened` property changes.
  * @fires {CustomEvent} thumbnail-click - Fired when the user chooses a thumbnail with a click, Enter or Space.
- * @fires {CustomEvent} toolbar-collapsed-changed - Fired when the `toolbarCollapsed` property changes.
+ * @fires {CustomEvent} toolbar-hidden-changed - Fired when the `toolbarHidden` property changes.
  * @fires {CustomEvent} zoom-changed - Fired when the `zoom` property changes.
  */
 declare class PdfViewer extends PdfViewerMixin(

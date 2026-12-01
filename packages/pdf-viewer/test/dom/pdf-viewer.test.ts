@@ -57,8 +57,8 @@ describe('vaadin-pdf-viewer', () => {
       await expect(viewer).shadowDom.to.equalSnapshot({ ignoreAttributes: ['style', 'width', 'height'] });
     });
 
-    it('toolbar collapsed', async () => {
-      viewer.toolbarCollapsed = true;
+    it('toolbar hidden', async () => {
+      viewer.toolbarHidden = true;
       viewer.src = fixtureUrl('multi-page.pdf');
       await nextRenderIdle(viewer);
       await expect(viewer).shadowDom.to.equalSnapshot({ ignoreAttributes: ['style', 'width', 'height'] });

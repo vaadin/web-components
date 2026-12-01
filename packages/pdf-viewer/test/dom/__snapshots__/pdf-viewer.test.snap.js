@@ -960,7 +960,7 @@ snapshots["vaadin-pdf-viewer shadow header hidden"] =
 `;
 /* end snapshot vaadin-pdf-viewer shadow header hidden */
 
-snapshots["vaadin-pdf-viewer shadow toolbar collapsed"] = 
+snapshots["vaadin-pdf-viewer shadow toolbar hidden"] = 
 `<div class="top-area">
   <div part="header">
     <span
@@ -1168,7 +1168,7 @@ snapshots["vaadin-pdf-viewer shadow toolbar collapsed"] =
   </div>
 </div>
 `;
-/* end snapshot vaadin-pdf-viewer shadow toolbar collapsed */
+/* end snapshot vaadin-pdf-viewer shadow toolbar hidden */
 
 snapshots["vaadin-pdf-viewer shadow toolbar collapsible"] = 
 `<div class="top-area">

@@ -56,23 +56,23 @@ describe('pdf-viewer', () => {
     await visualDiff(div, 'actions');
   });
 
+  it('toolbar hidden', async () => {
+    viewer.toolbarHidden = true;
+    await load();
+    await visualDiff(div, 'toolbar-hidden');
+  });
+
   it('toolbar collapsible', async () => {
     viewer.toolbarCollapsible = true;
     await load();
     await visualDiff(div, 'toolbar-collapsible');
   });
 
-  it('toolbar collapsed', async () => {
-    viewer.toolbarCollapsed = true;
-    await load();
-    await visualDiff(div, 'toolbar-collapsed');
-  });
-
-  it('toolbar collapsible collapsed', async () => {
+  it('toolbar collapsible hidden', async () => {
     viewer.toolbarCollapsible = true;
-    viewer.toolbarCollapsed = true;
+    viewer.toolbarHidden = true;
     await load();
-    await visualDiff(div, 'toolbar-collapsible-collapsed');
+    await visualDiff(div, 'toolbar-collapsible-hidden');
   });
 
   it('sidebar', async () => {

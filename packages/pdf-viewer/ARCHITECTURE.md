@@ -125,9 +125,13 @@ how to generate them.
   application children added later keep their place.
   - The header is in the shadow DOM. It shows `headerTitle`, else `_getDocumentName()` of the document mixin,
     the name that downloads also use.
-  - By default, the header is a `div` with the title. With `toolbarCollapsible`, it is a button that changes
-    `toolbarCollapsed`.
-  - `toolbarCollapsed` hides the toolbar element. The controls stay in the DOM.
+  - `toolbarHidden` hides the toolbar element. By default only the application changes it, and the header
+    is a `div` with the title.
+    - The user then has no way to show a hidden toolbar, so its controls are not rendered, and the styles
+      of an application can not show them again. The toolbar element stays in the shadow DOM with its
+      slots, as `slotContent()` must always render.
+  - With `toolbarCollapsible`, the header is a button that changes `toolbarHidden`, and the controls of the
+    hidden toolbar stay in the DOM.
   - The controls call the methods of the inner mixins, for example `_scrollToPage()`, `_stepZoom()` and
     `download()`.
   - Each icon button is a `vaadin-button` with the `tertiary icon` theme. Themes style it like any other
