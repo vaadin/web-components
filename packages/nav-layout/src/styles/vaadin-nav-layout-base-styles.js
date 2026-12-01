@@ -29,6 +29,14 @@ export const navLayoutStyles = css`
     }
   }
 
+  /* Multiple side-navs share one row in the navbar */
+  :host([orientation='horizontal']) slot:not([name]) {
+    display: flex;
+    align-items: center;
+    gap: var(--vaadin-gap-m);
+    width: max-content;
+  }
+
   :host([hidden]) {
     display: none !important;
   }
