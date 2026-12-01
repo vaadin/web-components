@@ -68,6 +68,7 @@ export const DragAndDropMixin = (superClass) =>
          *   - `model.expanded` Sublevel toggle state.
          *   - `model.level` Level of the tree represented with a horizontal offset of the toggle button.
          *   - `model.selected` Selected state.
+         *   - `model.detailsOpened` Details opened state.
          *
          * @type {GridDragAndDropFilter | null | undefined}
          */
@@ -88,6 +89,7 @@ export const DragAndDropMixin = (superClass) =>
          *   - `model.expanded` Sublevel toggle state.
          *   - `model.level` Level of the tree represented with a horizontal offset of the toggle button.
          *   - `model.selected` Selected state.
+         *   - `model.detailsOpened` Details opened state.
          *
          * @type {GridDragAndDropFilter | null | undefined}
          */

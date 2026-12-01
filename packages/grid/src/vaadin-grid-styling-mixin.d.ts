@@ -30,6 +30,7 @@ export declare class StylingMixinClass<TItem> {
    *   - `model.expanded` Sublevel toggle state.
    *   - `model.level` Level of the tree represented with a horizontal offset of the toggle button.
    *   - `model.selected` Selected state.
+   *   - `model.detailsOpened` Details opened state.
    */
   cellPartNameGenerator: GridCellPartNameGenerator<TItem> | null | undefined;
 
