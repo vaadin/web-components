@@ -108,8 +108,6 @@ export const appLayoutStyles = css`
   }
 
   [part='drawer'] {
-    overflow: auto;
-    overscroll-behavior: contain;
     position: fixed;
     top: var(--vaadin-app-layout-navbar-offset-top, 0);
     bottom: var(--vaadin-app-layout-navbar-offset-bottom, var(--vaadin-viewport-offset-bottom, 0));
@@ -128,6 +126,27 @@ export const appLayoutStyles = css`
     display: flex;
     flex-direction: column;
     background: var(--vaadin-app-layout-drawer-background, transparent);
+  }
+
+  [part='drawer-scroll'] {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  [part='drawer'] ::slotted([slot='nav-start']),
+  [part='drawer'] ::slotted([slot='nav-end']) {
+    flex: none;
+  }
+
+  ::slotted(vaadin-side-nav[slot='navbar']),
+  ::slotted(vaadin-side-nav[slot='navbar-bottom']) {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
   }
 
   :host([has-navbar]:not([overlay])) [part='drawer'],

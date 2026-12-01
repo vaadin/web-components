@@ -78,6 +78,18 @@ export const AppLayoutMixin = (superclass) =>
           value: 'vaadin-router-location-changed',
           observer: '_closeDrawerOnChanged',
         },
+
+        /**
+         * The slot of the first slotted `vaadin-side-nav`:
+         * `drawer`, `navbar` or `navbar-bottom`.
+         * @protected
+         */
+        _navPlacement: {
+          type: String,
+          attribute: 'nav-placement',
+          reflectToAttribute: true,
+          observer: '__navPlacementChanged',
+        },
       };
     }
 
@@ -130,7 +142,7 @@ export const AppLayoutMixin = (superclass) =>
 
       // Hide all the elements except the drawer toggle and drawer content
       this.__ariaModalController = new AriaModalController(this, () => [
-        ...this.querySelectorAll('vaadin-drawer-toggle, [slot="drawer"]'),
+        ...this.querySelectorAll('vaadin-drawer-toggle, [slot="drawer"], [slot="nav-start"], [slot="nav-end"]'),
       ]);
       this.__focusTrapController = new FocusTrapController(this);
     }
@@ -189,6 +201,8 @@ export const AppLayoutMixin = (superclass) =>
 
     /** @private */
     __onNavbarSlotChange() {
+      this.__updateNavPlacement();
+
       const { touchOptimized } = this.__readCSSState();
       this.__setTouchOptimized(touchOptimized);
       this.toggleAttribute('has-navbar', !!this.querySelector('[slot="navbar"]'));
@@ -200,11 +214,36 @@ export const AppLayoutMixin = (superclass) =>
 
     /** @private */
     __onDrawerSlotChange() {
+      this.__updateNavPlacement();
       this.__updateDrawerSize();
       this.toggleAttribute('has-drawer', !!this.querySelector('[slot="drawer"]'));
 
       const { drawerOffsetSize } = this.__readCSSState();
       this.__setDrawerOffsetSize(drawerOffsetSize);
+    }
+
+    /** @private */
+    __getSlottedSideNavs() {
+      return [...this.querySelectorAll(':scope > vaadin-side-nav')].filter((nav) =>
+        ['drawer', 'navbar', 'navbar-bottom'].includes(nav.slot),
+      );
+    }
+
+    /** @private */
+    __updateNavPlacement() {
+      const [nav] = this.__getSlottedSideNavs();
+      this._navPlacement = nav ? nav.slot : undefined;
+    }
+
+    /** @private */
+    __navPlacementChanged(placement, oldPlacement) {
+      if (placement === oldPlacement || !this.$) {
+        return;
+      }
+
+      // The nav regions moved between the drawer and the navbar
+      this.__onNavbarSlotChange();
+      this.__onDrawerSlotChange();
     }
 
     /** @private */
@@ -529,7 +568,7 @@ export const AppLayoutMixin = (superclass) =>
         });
       }
 
-      const hasNavbar = this.$.navbarTop.querySelector('[name=navbar]').assignedNodes().length > 0;
+      const hasNavbar = [...this.$.navbarTop.querySelectorAll('slot')].some((slot) => slot.assignedNodes().length > 0);
       this.$.navbarTop.toggleAttribute('hidden', !hasNavbar);
 
       const hasNavbarBottom = this.$.navbarBottom.querySelector('[name=navbar-bottom]').assignedNodes().length > 0;
