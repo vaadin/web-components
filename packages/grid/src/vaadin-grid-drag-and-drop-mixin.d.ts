@@ -47,6 +47,7 @@ export declare class DragAndDropMixinClass<TItem> {
    *   - `model.expanded` Sublevel toggle state.
    *   - `model.level` Level of the tree represented with a horizontal offset of the toggle button.
    *   - `model.selected` Selected state.
+   *   - `model.detailsOpened` Details opened state.
    */
   dragFilter: GridDragAndDropFilter<TItem> | null | undefined;
 
@@ -62,6 +63,7 @@ export declare class DragAndDropMixinClass<TItem> {
    *   - `model.expanded` Sublevel toggle state.
    *   - `model.level` Level of the tree represented with a horizontal offset of the toggle button.
    *   - `model.selected` Selected state.
+   *   - `model.detailsOpened` Details opened state.
    */
   dropFilter: GridDragAndDropFilter<TItem> | null | undefined;
 
