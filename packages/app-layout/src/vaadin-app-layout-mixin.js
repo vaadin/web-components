@@ -80,6 +80,32 @@ export const AppLayoutMixin = (superclass) =>
         },
 
         /**
+         * When true, a side-nav in the drawer only shows its icons.
+         * The overlay drawer always shows the full side-nav.
+         * @attr {boolean} nav-compact
+         */
+        navCompact: {
+          type: Boolean,
+          value: false,
+          reflectToAttribute: true,
+          observer: '__updateNavs',
+          sync: true,
+        },
+
+        /**
+         * Whether the slotted side-nav is compact: `navCompact`, unless
+         * the side-nav is in the overlay drawer.
+         * @attr {boolean} effective-compact
+         */
+        effectiveCompact: {
+          type: Boolean,
+          value: false,
+          readOnly: true,
+          reflectToAttribute: true,
+          sync: true,
+        },
+
+        /**
          * The slot of the first slotted `vaadin-side-nav`:
          * `drawer`, `navbar` or `navbar-bottom`.
          * @protected
@@ -233,6 +259,16 @@ export const AppLayoutMixin = (superclass) =>
     __updateNavPlacement() {
       const [nav] = this.__getSlottedSideNavs();
       this._navPlacement = nav ? nav.slot : undefined;
+      this.__updateNavs();
+    }
+
+    /** @private */
+    __updateNavs() {
+      this._setEffectiveCompact(this.navCompact && !(this.overlay && this._navPlacement === 'drawer'));
+      this.__getSlottedSideNavs().forEach((nav) => {
+        nav.orientation = nav.slot === 'drawer' ? 'vertical' : 'horizontal';
+        nav.compact = this.effectiveCompact;
+      });
     }
 
     /** @private */
@@ -330,6 +366,8 @@ export const AppLayoutMixin = (superclass) =>
       if (oldOverlay) {
         this.__restoreFocus();
       }
+
+      this.__updateNavs();
     }
 
     /**
