@@ -33,6 +33,10 @@ const sideNav = css`
     max-width: 100%;
   }
 
+  [part='label']:focus-visible {
+    outline: var(--vaadin-focus-ring-width) solid var(--vaadin-focus-ring-color);
+  }
+
   ::slotted([slot='label']) {
     min-width: 0;
     overflow: hidden;

@@ -85,10 +85,6 @@ export const sharedStyles = css`
     --_icon-indent-2: var(--_icon-indent);
   }
 
-  :focus-visible {
-    outline: var(--vaadin-focus-ring-width) solid var(--vaadin-focus-ring-color);
-  }
-
   @media (forced-colors: active) {
     [part='toggle-button']::before {
       background: CanvasText;
