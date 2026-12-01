@@ -29,6 +29,7 @@ export const GridProEditColumnMixin = (superClass) =>
          *   - `model.level` Level of the tree represented with a horizontal offset of the toggle button.
          *   - `model.selected` Selected state.
          *   - `model.detailsOpened` Details opened state.
+         *   - `model.detailsOpened` Details opened state.
          * @type {!GridBodyRenderer | null | undefined}
          */
         editModeRenderer: {
@@ -93,6 +94,7 @@ export const GridProEditColumnMixin = (superClass) =>
          * - `model.expanded` Sublevel toggle state.
          * - `model.level` Level of the tree represented with a horizontal offset of the toggle button.
          * - `model.selected` Selected state.
+         * - `model.detailsOpened` Details opened state.
          *
          * @type {(model: GridItemModel) => boolean}
          */
