@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nav Layout Bundled</title>
+    <script type="module" src="./common.js"></script>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      vaadin-app-layout {
+        --vaadin-app-layout-drawer-width: auto;
+      }
+
+      vaadin-nav-layout[slot='drawer']:not([effective-compact]) {
+        min-width: 16rem;
+      }
+
+      vaadin-nav-layout[orientation='horizontal'] .nav-end {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      vaadin-nav-layout[effective-compact] .nav-region-text {
+        display: none;
+      }
+
+      vaadin-nav-layout[effective-compact] .nav-end {
+        padding-inline: 0;
+      }
+
+      vaadin-nav-layout[effective-compact] .nav-end vaadin-button {
+        gap: 0;
+      }
+    </style>
+    <script type="module">
+      import '@vaadin/app-layout';
+      import '@vaadin/nav-layout';
+      import { createAutoMode, renderControls, renderItems, renderRegions } from './nav-layout-shared.js';
+
+      const appLayout = document.querySelector('vaadin-app-layout');
+      const navLayout = document.querySelector('vaadin-nav-layout');
+      const start = document.createElement('div');
+      start.slot = 'start';
+      const end = document.createElement('div');
+      end.slot = 'end';
+      navLayout.append(start);
+      renderItems(navLayout);
+      navLayout.append(end);
+      renderRegions(start, end);
+
+      // One nav-layout bundles one side-nav: ?navs=2 adds more items to it instead of a second nav.
+      const extraItems = ['Starred', 'Reading list', 'Alerts', 'Approvals', 'Recent'].map((label) => {
+        const item = document.createElement('vaadin-side-nav-item');
+        item.path = `/${label.toLowerCase().replace(' ', '-')}`;
+        item.textContent = label;
+        return item;
+      });
+
+      // Only the overlay drawer needs a toggle: adding it hides nothing else in the navbar.
+      const drawerToggle = document.createElement('vaadin-drawer-toggle');
+      drawerToggle.slot = 'navbar';
+      const syncDrawerToggle = () => {
+        if (appLayout.overlay && navLayout.slot === 'drawer') {
+          appLayout.prepend(drawerToggle);
+        } else {
+          drawerToggle.remove();
+        }
+      };
+      appLayout.addEventListener('overlay-changed', syncDrawerToggle);
+
+      const adapter = {
+        setPlacement(placement) {
+          navLayout.slot = placement;
+          syncDrawerToggle();
+        },
+        setCompact(compact) {
+          navLayout.compact = compact;
+        },
+        getCompact() {
+          return navLayout.compact;
+        },
+        setNavs(count) {
+          if (count === 2) {
+            end.before(...extraItems);
+          } else {
+            extraItems.forEach((item) => item.remove());
+          }
+        },
+        parts() {
+          const { shadowRoot } = navLayout;
+          return {
+            appLayout,
+            nav: navLayout,
+            sideNavs: [shadowRoot.querySelector('[part="nav"]')],
+            start,
+            middle: shadowRoot.querySelector('[part="content"]'),
+            end,
+          };
+        },
+      };
+      adapter.setAuto = createAutoMode(adapter);
+      await navLayout.updateComplete;
+      renderControls(adapter);
+    </script>
+  </head>
+  <body>
+    <vaadin-app-layout>
+      <vaadin-nav-layout slot="drawer"></vaadin-nav-layout>
+    </vaadin-app-layout>
+  </body>
+</html>
