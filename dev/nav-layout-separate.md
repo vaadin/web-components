@@ -172,7 +172,7 @@ A toggle in the `navbar` slot would show the top navbar in every other placement
   - `sideNav.orientation = 'horizontal'` in the drawer also stays until the next push.
 - **Why must I slot SideNav?**: the user must create and slot a SideNav. NavLayout alone renders no items.
   - The reason: NavLayout is a layout. It owns the regions, the middle scroller, placement and compact state. SideNav owns items, selection and navigation.
-  - Keeping them apart avoids forwarding about 35 Java members (scenario B).
+  - Keeping them apart avoids forwarding SideNav members. With groups split out, scenario B forwards 6 or 7 Flow members (see the comparison).
   - The cost is 1 more element in the DOM and 1 more object in Java.
 - **Coupling to AppLayout**: nav-layout looks up `closest('vaadin-app-layout')` on connect and reads its `overlay`. Outside AppLayout, the overlay rule does not apply.
 - Region CSS must name `vaadin-nav-layout`. A brand or user menu in the regions cannot adapt without a page selector.
