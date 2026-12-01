@@ -3,7 +3,7 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { html, nothing, render } from 'lit';
+import { html, noChange, nothing, render } from 'lit';
 import { cache } from 'lit/directives/cache.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
@@ -222,7 +222,7 @@ export const BodyRenderingMixin = (superClass) =>
                     tabindex="-1"
                     frozen
                     ?hidden="${!isDetailsOpened}"
-                    ._renderer="${isDetailsOpened ? this.rowDetailsRenderer : undefined}"
+                    ._renderer="${isDetailsOpened ? this.rowDetailsRenderer : noChange}"
                     @keydown="${this.__onCellKeyDown}"
                     @mousedown="${this.__onCellMouseDown}"
                     @mouseenter="${this.__onCellMouseEnter}"

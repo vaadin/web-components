@@ -123,6 +123,16 @@ describe('row details', () => {
       expect(getCellContent(cells[1]).textContent.trim()).to.be.empty;
     });
 
+    it('should run the details renderer when details are closed', () => {
+      grid.rowDetailsRenderer = (root, _, { index, detailsOpened }) => {
+        root.textContent = detailsOpened ? `${index}-details` : '';
+      };
+      openRowDetails(1);
+      closeRowDetails(1);
+      const cells = getRowCells(bodyRows[1]);
+      expect(getCellContent(cells[1]).textContent).to.be.empty;
+    });
+
     const assertDetailsBounds = () => {
       const cells = getRowCells(bodyRows[1]);
       const bounds = cells[1].getBoundingClientRect();
