@@ -77,7 +77,8 @@ export declare class OverlayFocusMixinClass {
 
   /**
    * Returns true if the overlay contains the given node,
-   * including those within shadow DOM trees.
+   * including those within shadow DOM trees or slotted
+   * into the overlay from another tree.
    */
   protected _deepContains(node: Node): boolean;
 }
