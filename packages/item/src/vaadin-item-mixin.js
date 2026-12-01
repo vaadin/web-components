@@ -102,7 +102,13 @@ export const ItemMixin = (superClass) =>
 
     /** @private */
     _selectedChanged(selected) {
-      this.setAttribute('aria-selected', selected);
+      // menuitem, menuitemcheckbox and menuitemradio do not support aria-selected.
+      const role = this.getAttribute('role');
+      if (role && role.startsWith('menuitem')) {
+        this.removeAttribute('aria-selected');
+      } else {
+        this.setAttribute('aria-selected', selected);
+      }
     }
 
     /**

@@ -49,6 +49,20 @@ describe('ItemMixin', () => {
         await nextUpdate(item);
         expect(item.getAttribute('aria-selected')).to.equal('true');
       });
+
+      it('should not set aria-selected when role is menuitem', async () => {
+        const menuItem = fixtureSync(`<${tag} role="menuitem"></${tag}>`);
+        await nextRender();
+        expect(menuItem.hasAttribute('aria-selected')).to.be.false;
+
+        menuItem.selected = true;
+        await nextUpdate(menuItem);
+        expect(menuItem.hasAttribute('aria-selected')).to.be.false;
+
+        menuItem.selected = false;
+        await nextUpdate(menuItem);
+        expect(menuItem.hasAttribute('aria-selected')).to.be.false;
+      });
     });
 
     describe('disabled', () => {

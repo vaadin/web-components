@@ -563,6 +563,18 @@ describe('avatar-group', () => {
 
       expect(overflow.getAttribute('aria-expanded')).to.equal('false');
     });
+
+    it('should not set aria-selected on menu items', async () => {
+      overflow.click();
+      await oneEvent(overlay, 'vaadin-overlay-open');
+
+      const items = [...group.querySelectorAll('vaadin-avatar-group-menu-item')];
+      expect(items).to.not.be.empty;
+      items.forEach((item) => {
+        expect(item.getAttribute('role')).to.equal('menuitem');
+        expect(item.hasAttribute('aria-selected')).to.be.false;
+      });
+    });
   });
 
   describe('announcements', () => {

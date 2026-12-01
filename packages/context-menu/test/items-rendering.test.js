@@ -87,6 +87,15 @@ describe('items rendering', () => {
       expect(getMenuItems(rootMenu)[0].getAttribute('role')).to.equal('menuitem');
     });
 
+    it('should not set aria-selected on menu items', async () => {
+      await openRoot();
+      const items = getMenuItems(rootMenu);
+      expect(items.length).to.be.above(0);
+      items.forEach((item) => {
+        expect(item.hasAttribute('aria-selected')).to.be.false;
+      });
+    });
+
     it('should set aria-haspopup on an item with children', async () => {
       await openRoot();
       expect(getMenuItems(rootMenu)[0].getAttribute('aria-haspopup')).to.equal('true');

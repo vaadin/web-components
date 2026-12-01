@@ -44,6 +44,9 @@ class AvatarGroupMenuItem extends ItemMixin(ThemableMixin(DirMixin(PolylitMixin(
     super.ready();
 
     this.setAttribute('role', 'menuitem');
+    // The item mixin observer runs before ready() and may already have set
+    // aria-selected, which menuitem does not support.
+    this.removeAttribute('aria-selected');
   }
 }
 

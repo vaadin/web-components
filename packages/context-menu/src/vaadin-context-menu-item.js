@@ -75,6 +75,9 @@ class ContextMenuItem extends ItemMixin(ThemableMixin(DirMixin(PolylitMixin(Lumo
     super.ready();
 
     this.setAttribute('role', 'menuitem');
+    // The item mixin observer runs before ready() and may already have set
+    // aria-selected, which menuitem does not support.
+    this.removeAttribute('aria-selected');
   }
 
   /** @override */
