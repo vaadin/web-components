@@ -92,7 +92,9 @@ export const SideNavChildrenMixin = (superClass) =>
 
     /** @private */
     __updateItems() {
-      const items = [...this.children].filter((child) => child.slot === this._itemsSlotName);
+      const items = [...this.children]
+        .filter((child) => child.slot === this._itemsSlotName)
+        .flatMap((child) => (child.localName === 'slot' ? child.assignedElements({ flatten: true }) : [child]));
       if (items.length !== this._items.length || items.some((item, index) => item !== this._items[index])) {
         this._items = items;
       }
