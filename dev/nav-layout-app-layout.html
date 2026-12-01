@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nav Layout: App Layout</title>
+    <script type="module" src="./common.js"></script>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      vaadin-app-layout[effective-compact] .nav-region-text {
+        display: none;
+      }
+
+      vaadin-app-layout[nav-placement='drawer']:not([effective-compact]) > vaadin-side-nav[slot='drawer'] {
+        min-width: 16rem;
+      }
+
+      vaadin-app-layout[nav-placement^='navbar'] > .nav-end {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      /* No drawer content in the navbar placements */
+      vaadin-app-layout:not([nav-placement='drawer']) > vaadin-drawer-toggle {
+        display: none;
+      }
+    </style>
+    <script type="module">
+      import '@vaadin/app-layout';
+      import '@vaadin/app-layout/vaadin-drawer-toggle.js';
+      import {
+        createAutoMode,
+        createFavoritesNav,
+        renderControls,
+        renderItems,
+        renderRegions,
+      } from './nav-layout-shared.js';
+
+      const appLayout = document.querySelector('vaadin-app-layout');
+      const sideNav = appLayout.querySelector('vaadin-side-nav');
+      const start = appLayout.querySelector('[slot=nav-start]');
+      const end = appLayout.querySelector('[slot=nav-end]');
+      renderItems(sideNav);
+      renderRegions(start, end);
+
+      let favorites = null;
+      const sideNavs = () => [sideNav, favorites].filter(Boolean);
+
+      const adapter = {
+        setPlacement(placement) {
+          // The same side-nav instances move: app-layout derives the rest from the slot
+          sideNavs().forEach((nav) => {
+            nav.slot = placement;
+          });
+        },
+        setCompact(compact) {
+          appLayout.navCompact = compact;
+        },
+        getCompact() {
+          return appLayout.navCompact;
+        },
+        setNavs(count) {
+          if (count === 2 && !favorites) {
+            favorites = createFavoritesNav();
+            favorites.slot = sideNav.slot;
+            sideNav.after(favorites);
+          } else if (count === 1 && favorites) {
+            favorites.remove();
+            favorites = null;
+          }
+        },
+        parts() {
+          const middle =
+            sideNav.slot === 'drawer' ? appLayout.shadowRoot.querySelector('[part="drawer-scroll"]') : sideNav;
+          return { appLayout, nav: sideNav, sideNavs: sideNavs(), start, middle, end };
+        },
+      };
+      adapter.setAuto = createAutoMode(adapter);
+      renderControls(adapter);
+    </script>
+  </head>
+  <body>
+    <vaadin-app-layout>
+      <vaadin-drawer-toggle slot="navbar"></vaadin-drawer-toggle>
+      <div slot="nav-start"></div>
+      <vaadin-side-nav slot="drawer"></vaadin-side-nav>
+      <div slot="nav-end"></div>
+    </vaadin-app-layout>
+  </body>
+</html>
