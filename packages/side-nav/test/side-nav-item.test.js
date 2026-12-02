@@ -119,6 +119,56 @@ describe('side-nav-item', () => {
     });
   });
 
+  describe('has-current-child', () => {
+    let child, grandchild;
+
+    beforeEach(async () => {
+      item = fixtureSync(`
+        <vaadin-side-nav-item path="/parent">
+          <vaadin-side-nav-item slot="children" path="/child">
+            <vaadin-side-nav-item slot="children" path=""></vaadin-side-nav-item>
+          </vaadin-side-nav-item>
+        </vaadin-side-nav-item>
+      `);
+      child = item.firstElementChild;
+      grandchild = child.firstElementChild;
+      await nextRender();
+    });
+
+    it('should set has-current-child attribute on all ancestors of the current item', () => {
+      expect(item.hasAttribute('has-current-child')).to.be.true;
+      expect(child.hasAttribute('has-current-child')).to.be.true;
+      expect(grandchild.hasAttribute('has-current-child')).to.be.false;
+    });
+
+    it('should remove has-current-child attribute when the child item is no longer current', async () => {
+      grandchild.path = '/grandchild';
+      await nextRender();
+      expect(item.hasAttribute('has-current-child')).to.be.false;
+      expect(child.hasAttribute('has-current-child')).to.be.false;
+    });
+
+    it('should remove has-current-child attribute when the current item is removed', async () => {
+      grandchild.remove();
+      await nextRender();
+      expect(item.hasAttribute('has-current-child')).to.be.false;
+      expect(child.hasAttribute('has-current-child')).to.be.false;
+    });
+
+    it('should set has-current-child attribute when the current item is added', async () => {
+      const newItem = document.createElement('vaadin-side-nav-item');
+      newItem.setAttribute('slot', 'children');
+      grandchild.path = '/grandchild';
+      await nextRender();
+
+      newItem.path = '';
+      item.appendChild(newItem);
+      await nextRender();
+      expect(item.hasAttribute('has-current-child')).to.be.true;
+      expect(child.hasAttribute('has-current-child')).to.be.false;
+    });
+  });
+
   describe('current', () => {
     describe('no path set initially', () => {
       beforeEach(async () => {

@@ -66,15 +66,16 @@ import { SideNavItemTooltipController } from './vaadin-side-nav-item-tooltip-con
  *
  * The following state attributes are available for styling:
  *
- * Attribute      | Description
- * ---------------|-------------
- * `compact`      | Set when the element is compact.
- * `disabled`     | Set when the element is disabled.
- * `expanded`     | Set when the element is expanded.
- * `has-children` | Set when the element has child items.
- * `has-prefix`   | Set when the element has content in the prefix slot.
- * `has-suffix`   | Set when the element has content in the suffix slot.
- * `has-tooltip`  | Set when the element has a slotted tooltip.
+ * Attribute           | Description
+ * --------------------|-------------
+ * `compact`           | Set when the element is compact.
+ * `disabled`          | Set when the element is disabled.
+ * `expanded`          | Set when the element is expanded.
+ * `has-children`      | Set when the element has child items.
+ * `has-current-child` | Set when a child item at any depth is current.
+ * `has-prefix`        | Set when the element has content in the prefix slot.
+ * `has-suffix`        | Set when the element has content in the suffix slot.
+ * `has-tooltip`       | Set when the element has a slotted tooltip.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -258,6 +259,10 @@ class SideNavItem extends SideNavChildrenMixin(
       this.__updateCurrent();
     }
 
+    if (props.has('_items')) {
+      this.__updateHasCurrentChild();
+    }
+
     if (props.has('compact') || props.has('__labelText')) {
       this.__updateLabelTooltip();
     }
@@ -389,7 +394,11 @@ class SideNavItem extends SideNavChildrenMixin(
 
   /** @private */
   __updateCurrent() {
+    const wasCurrent = this.current;
     this._setCurrent(this.__isCurrent());
+    if (this.current !== wasCurrent) {
+      this.__getParentItem()?.__updateHasCurrentChild();
+    }
     if (this.current) {
       this.__expandParentItems();
       this.expanded = this._items.length > 0;
@@ -407,6 +416,15 @@ class SideNavItem extends SideNavChildrenMixin(
     if (parentItem) {
       parentItem.__expandParentItems();
       parentItem.expanded = true;
+    }
+  }
+
+  /** @private */
+  __updateHasCurrentChild() {
+    const hasCurrentChild = this._items.some((item) => item.current || item.hasAttribute('has-current-child'));
+    if (hasCurrentChild !== this.hasAttribute('has-current-child')) {
+      this.toggleAttribute('has-current-child', hasCurrentChild);
+      this.__getParentItem()?.__updateHasCurrentChild();
     }
   }
 
