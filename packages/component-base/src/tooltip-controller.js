@@ -61,10 +61,16 @@ export class TooltipController extends SlotController {
    * @override
    */
   teardownNode(tooltipNode) {
+    tooltipNode.removeEventListener('content-changed', this.#onContentChange);
+
+    // Keep the state of a new tooltip that replaced this one
+    if (this.node) {
+      return;
+    }
+
     if (!this.manual) {
       this.host.removeAttribute('has-tooltip');
     }
-    tooltipNode.removeEventListener('content-changed', this.#onContentChange);
     this.#notifyChange(null);
   }
 
