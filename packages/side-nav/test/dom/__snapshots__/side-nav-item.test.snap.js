@@ -298,6 +298,7 @@ snapshots["vaadin-side-nav-item shadow compact"] =
 </div>
 <vaadin-popover
   aria-labelledby="link"
+  exportparts="overlay, content: overlay-content"
   id="vaadin-popover-24"
   modeless=""
   position="end-top"
@@ -358,6 +359,7 @@ snapshots["vaadin-side-nav-item shadow compact path"] =
 </div>
 <vaadin-popover
   aria-labelledby="link"
+  exportparts="overlay, content: overlay-content"
   id="vaadin-popover-29"
   modeless=""
   position="end-top"

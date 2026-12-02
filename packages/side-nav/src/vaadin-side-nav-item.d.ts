@@ -58,14 +58,16 @@ export type SideNavItemEventMap = HTMLElementEventMap & SideNavItemCustomEventMa
  *
  * The following shadow DOM parts are available for styling:
  *
- * Part name       | Description
- * ----------------|----------------
- * `content`       | The element that wraps link and toggle button
- * `children`      | The element that wraps child items
- * `link`          | The clickable anchor used for navigation
- * `toggle-button` | The toggle button
- * `popover-link`  | The link to the item's path, shown above the child items in the popover
- * `popover-label` | The item's label, shown above the child items in the popover when there is no path
+ * Part name         | Description
+ * ------------------|----------------
+ * `content`         | The element that wraps link and toggle button
+ * `children`        | The element that wraps child items
+ * `link`            | The clickable anchor used for navigation
+ * `toggle-button`   | The toggle button
+ * `overlay`         | The outer panel of the popover with child items
+ * `overlay-content` | The inner wrapper of the popover with child items
+ * `popover-link`    | The link to the item's path, shown above the child items in the popover
+ * `popover-label`   | The item's label, shown above the child items in the popover when there is no path
  *
  * The following state attributes are available for styling:
  *
