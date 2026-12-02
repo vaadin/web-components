@@ -269,6 +269,22 @@ describe('TooltipController', () => {
       expect(spy.firstCall.args[0].detail.node).to.equal(other);
     });
 
+    it('should not fire tooltip-changed event on content-changed of the replaced tooltip', async () => {
+      host.appendChild(tooltip);
+      await nextFrame();
+
+      const other = document.createElement('vaadin-tooltip');
+      other.setAttribute('slot', 'tooltip');
+      host.appendChild(other);
+      await nextFrame();
+
+      const spy = sinon.spy();
+      controller.addEventListener('tooltip-changed', spy);
+      fire(tooltip, 'content-changed');
+      await nextFrame();
+      expect(spy).to.be.not.called;
+    });
+
     it('should not set has-tooltip attribute on the host when tooltip is added if manual', async () => {
       controller.setManual(true);
       host.appendChild(tooltip);
