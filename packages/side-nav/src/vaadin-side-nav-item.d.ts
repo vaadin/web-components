@@ -122,7 +122,8 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
    * are visually hidden but stay in the accessibility tree. The child
    * items are rendered in a popover next to the item. A click anywhere on
    * the item opens the popover, and the link to `path` moves into it.
-   * The hidden label shows as a tooltip on hover and keyboard focus.
+   * Items without child items show the hidden label as a tooltip
+   * on hover and keyboard focus. Items with child items show no tooltip.
    */
   compact: boolean;
 

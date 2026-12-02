@@ -146,7 +146,8 @@ class SideNavItem extends SideNavChildrenMixin(
        * are visually hidden but stay in the accessibility tree. The child
        * items are rendered in a popover next to the item. A click anywhere on
        * the item opens the popover, and the link to `path` moves into it.
-       * The hidden label shows as a tooltip on hover and keyboard focus.
+       * Items without child items show the hidden label as a tooltip
+       * on hover and keyboard focus. Items with child items show no tooltip.
        */
       compact: {
         type: Boolean,
@@ -278,6 +279,10 @@ class SideNavItem extends SideNavChildrenMixin(
       this.__updateLabelTooltip();
     }
 
+    if (props.has('compact') || props.has('_items')) {
+      this.__updateTooltipText();
+    }
+
     if (props.has('disabled') || props.has('_items')) {
       this._items.forEach((item) => {
         item.disabled = this.disabled;
@@ -365,8 +370,10 @@ class SideNavItem extends SideNavChildrenMixin(
     super.ready();
 
     this._tooltipController = new SideNavItemTooltipController(this, this.$.content);
+    // The popover shows the label, so a tooltip would overlap it
+    this._tooltipController.setShouldShow(() => !this.__isPopoverParent);
     this._tooltipController.addEventListener('tooltip-changed', () => {
-      this.__tooltipText = this._tooltipController.description;
+      this.__updateTooltipText();
     });
     this.addController(this._tooltipController);
   }
@@ -417,6 +424,11 @@ class SideNavItem extends SideNavChildrenMixin(
   __updateLabelTooltip() {
     const isLabelHidden = this.compact && this.hasAttribute('has-prefix');
     this._tooltipController.setLabel(isLabelHidden ? this.__labelText : null);
+  }
+
+  /** @private */
+  __updateTooltipText() {
+    this.__tooltipText = this.__isPopoverParent ? '' : this._tooltipController.description;
   }
 
   /** @private */

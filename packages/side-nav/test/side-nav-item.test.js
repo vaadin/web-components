@@ -683,6 +683,13 @@ describe('side-nav-item', () => {
       expect(item.querySelector('vaadin-tooltip')).to.be.null;
     });
 
+    it('should not show the tooltip when the item has child items', async () => {
+      item.insertAdjacentHTML('beforeend', '<vaadin-side-nav-item slot="children">Child</vaadin-side-nav-item>');
+      await nextRender();
+      fire(content, 'mouseenter');
+      expect(item.querySelector('vaadin-tooltip').opened).to.be.false;
+    });
+
     describe('custom tooltip', () => {
       let custom;
 
@@ -713,6 +720,14 @@ describe('side-nav-item', () => {
         custom.remove();
         await nextRender();
         expect(item.querySelector('vaadin-tooltip').text).to.equal('Label');
+      });
+
+      it('should not show the custom tooltip when the item has child items', async () => {
+        item.insertAdjacentHTML('beforeend', '<vaadin-side-nav-item slot="children">Child</vaadin-side-nav-item>');
+        await nextRender();
+        fire(content, 'mouseenter');
+        expect(custom.opened).to.be.false;
+        expect(item.shadowRoot.querySelector('.sr-only').textContent).to.equal('');
       });
     });
   });
