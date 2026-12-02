@@ -14,6 +14,7 @@
   }
 
   [part='content'] {
+    --_lumo-icon-size: var(--vaadin-icon-size, var(--lumo-icon-size-m));
     cursor: var(--lumo-clickable-cursor);
     transition:
       background-color 140ms,
@@ -22,6 +23,11 @@
 
   [part='content']:has([href]) {
     cursor: pointer;
+  }
+
+  /* Indent child items by the Lumo icon size */
+  [part='content']::before {
+    --vaadin-icon-size: var(--_lumo-icon-size);
   }
 
   [part='link'] {
