@@ -1,6 +1,6 @@
 {
   "name": "@vaadin/icons",
-  "version": "25.4.0-rc1",
+  "version": "25.5.0-alpha0",
   "publishConfig": {
     "access": "public"
   },
@@ -31,11 +31,11 @@
     "web-component"
   ],
   "dependencies": {
-    "@vaadin/icon": "25.4.0-rc1"
+    "@vaadin/icon": "25.5.0-alpha0"
   },
   "devDependencies": {
-    "@vaadin/aura": "25.4.0-rc1",
+    "@vaadin/aura": "25.5.0-alpha0",
     "@vaadin/testing-helpers": "^2.0.0",
-    "@vaadin/vaadin-lumo-styles": "25.4.0-rc1"
+    "@vaadin/vaadin-lumo-styles": "25.5.0-alpha0"
   }
 }

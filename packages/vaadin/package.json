@@ -1,6 +1,6 @@
 {
   "name": "@vaadin/vaadin",
-  "version": "25.4.0-rc1",
+  "version": "25.5.0-alpha0",
   "publishConfig": {
     "access": "public"
   },
@@ -31,17 +31,17 @@
     "web-components"
   ],
   "dependencies": {
-    "@vaadin/board": "25.4.0-rc1",
-    "@vaadin/charts": "25.4.0-rc1",
-    "@vaadin/crud": "25.4.0-rc1",
-    "@vaadin/dashboard": "25.4.0-rc1",
-    "@vaadin/grid-pro": "25.4.0-rc1",
-    "@vaadin/map": "25.4.0-rc1",
-    "@vaadin/pdf-viewer": "25.4.0-rc1",
-    "@vaadin/rich-text-editor": "25.4.0-rc1",
-    "@vaadin/vaadin-core": "25.4.0-rc1"
+    "@vaadin/board": "25.5.0-alpha0",
+    "@vaadin/charts": "25.5.0-alpha0",
+    "@vaadin/crud": "25.5.0-alpha0",
+    "@vaadin/dashboard": "25.5.0-alpha0",
+    "@vaadin/grid-pro": "25.5.0-alpha0",
+    "@vaadin/map": "25.5.0-alpha0",
+    "@vaadin/pdf-viewer": "25.5.0-alpha0",
+    "@vaadin/rich-text-editor": "25.5.0-alpha0",
+    "@vaadin/vaadin-core": "25.5.0-alpha0"
   },
   "devDependencies": {
-    "@vaadin/chai-plugins": "25.4.0-rc1"
+    "@vaadin/chai-plugins": "25.5.0-alpha0"
   }
 }
