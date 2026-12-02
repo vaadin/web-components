@@ -5,7 +5,7 @@ import { inheritancePlugin } from './plugins/inheritance.ts';
 import { markdownTablesPlugin } from './plugins/markdown-tables.ts';
 import { publicApiPlugin } from './plugins/public-api.ts';
 import { readonlyPlugin } from './plugins/readonly.ts';
-import { typescriptTypesPlugin } from './plugins/typescript-types.js';
+import { typescriptTypesPlugin } from './plugins/typescript-types.ts';
 
 export default {
   globs: ['packages/**/src/(vaadin-*.js|*-mixin.js)'],
