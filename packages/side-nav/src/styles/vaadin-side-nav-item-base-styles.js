@@ -126,6 +126,30 @@ const sideNavItem = css`
     opacity: 0;
   }
 
+  /* Show the toggle button as a small chevron in the item corner */
+  :host([compact]) [part='toggle-button'] {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    rotate: none !important;
+  }
+
+  :host([compact]) [part='toggle-button']::before {
+    width: calc(var(--vaadin-icon-size, 1lh) / 2);
+    height: calc(var(--vaadin-icon-size, 1lh) / 2);
+    mask-size: 100%;
+  }
+
+  /* Child items in the popover start a new hierarchy */
+  :host([compact]) [part='children'] {
+    --_level: 0;
+    --_icon-indent: 0;
+    --_icon-indent-2: 0;
+  }
+
   @media (forced-colors: active) {
     [part='content'] {
       border: 1px solid Canvas !important;

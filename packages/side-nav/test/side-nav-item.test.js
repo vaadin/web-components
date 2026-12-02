@@ -406,6 +406,36 @@ describe('side-nav-item', () => {
     });
   });
 
+  describe('compact', () => {
+    let popover, toggle;
+
+    beforeEach(async () => {
+      item = fixtureSync(`
+        <vaadin-side-nav-item compact>
+          <vaadin-side-nav-item slot="children">Child 1</vaadin-side-nav-item>
+          <vaadin-side-nav-item slot="children">Child 2</vaadin-side-nav-item>
+        </vaadin-side-nav-item>
+      `);
+      await nextRender();
+      popover = item.shadowRoot.querySelector('vaadin-popover');
+      toggle = item.shadowRoot.querySelector('button');
+    });
+
+    it('should open popover on toggle button click', async () => {
+      toggle.click();
+      await nextRender();
+      expect(popover.opened).to.be.true;
+      expect(item.expanded).to.be.false;
+    });
+
+    it('should open popover on content click when item has no path', async () => {
+      item.shadowRoot.querySelector('[part="content"]').click();
+      await nextRender();
+      expect(popover.opened).to.be.true;
+      expect(item.expanded).to.be.false;
+    });
+  });
+
   describe('matchNested', () => {
     let currentPath = '/';
     let pathnameStub;

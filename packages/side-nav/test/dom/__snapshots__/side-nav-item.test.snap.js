@@ -267,6 +267,63 @@ snapshots["vaadin-side-nav-item shadow expanded"] =
 `;
 /* end snapshot vaadin-side-nav-item shadow expanded */
 
+snapshots["vaadin-side-nav-item shadow compact"] = 
+`<div
+  id="content"
+  part="content"
+>
+  <a
+    aria-current="false"
+    id="link"
+    part="link"
+    tabindex="-1"
+  >
+    <slot name="prefix">
+    </slot>
+    <slot>
+    </slot>
+    <div class="sr-only">
+    </div>
+    <slot name="suffix">
+    </slot>
+  </a>
+  <button
+    aria-controls="vaadin-popover-24"
+    aria-expanded="false"
+    aria-haspopup="dialog"
+    aria-labelledby="link i18n"
+    part="toggle-button"
+  >
+  </button>
+</div>
+<vaadin-popover
+  aria-labelledby="link"
+  id="vaadin-popover-24"
+  modeless=""
+  position="end-top"
+  role="dialog"
+  tabindex="0"
+>
+  <ul
+    id="children"
+    part="children"
+    role="list"
+  >
+    <slot name="children">
+    </slot>
+  </ul>
+</vaadin-popover>
+<div
+  hidden=""
+  id="i18n"
+>
+  Toggle child items
+</div>
+<slot name="tooltip">
+</slot>
+`;
+/* end snapshot vaadin-side-nav-item shadow compact */
+
 snapshots["vaadin-side-nav-item shadow current"] = 
 `<div
   id="content"

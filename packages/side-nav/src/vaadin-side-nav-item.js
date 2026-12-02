@@ -3,8 +3,9 @@
  * Copyright (c) 2023 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import '@vaadin/popover/src/vaadin-popover.js';
 import '@vaadin/tooltip/src/vaadin-tooltip.js';
-import { html, LitElement } from 'lit';
+import { html, LitElement, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
@@ -138,7 +139,8 @@ class SideNavItem extends SideNavChildrenMixin(
 
       /**
        * When true, the item only shows its prefix. The label and the suffix
-       * are visually hidden but stay in the accessibility tree.
+       * are visually hidden but stay in the accessibility tree. The child
+       * items are rendered in a popover, which the toggle button opens.
        * The hidden label shows as a tooltip on hover and keyboard focus.
        */
       compact: {
@@ -263,6 +265,10 @@ class SideNavItem extends SideNavChildrenMixin(
       this.__updateHasCurrentChild();
     }
 
+    if (props.has('compact') && this.compact) {
+      this.shadowRoot.querySelector('vaadin-popover').target = this._button;
+    }
+
     if (props.has('compact') || props.has('__labelText')) {
       this.__updateLabelTooltip();
     }
@@ -315,20 +321,32 @@ class SideNavItem extends SideNavChildrenMixin(
           part="toggle-button"
           ?disabled="${this.disabled}"
           @click="${this._onButtonClick}"
-          aria-controls="children"
-          aria-expanded="${this.expanded}"
+          aria-controls="${this.compact ? nothing : 'children'}"
+          aria-expanded="${this.compact ? nothing : this.expanded}"
           aria-labelledby="link i18n"
         ></button>
       </div>
-      <ul
-        id="children"
-        part="children"
-        role="list"
-        ?hidden="${!this.expanded}"
-        aria-hidden="${this.expanded ? 'false' : 'true'}"
-      >
-        <slot name="children"></slot>
-      </ul>
+      ${
+        this.compact
+          ? html`
+              <vaadin-popover position="end-top" aria-labelledby="link">
+                <ul id="children" part="children" role="list">
+                  <slot name="children"></slot>
+                </ul>
+              </vaadin-popover>
+            `
+          : html`
+              <ul
+                id="children"
+                part="children"
+                role="list"
+                ?hidden="${!this.expanded}"
+                aria-hidden="${this.expanded ? 'false' : 'true'}"
+              >
+                <slot name="children"></slot>
+              </ul>
+            `
+      }
       <div hidden id="i18n">${this.__effectiveI18n.toggle}</div>
       <slot name="tooltip"></slot>
     `;
@@ -357,7 +375,10 @@ class SideNavItem extends SideNavChildrenMixin(
     // Prevent the event from being handled
     // by the content click listener below
     event.stopPropagation();
-    this.__toggleExpanded();
+    // The popover toggles itself on the button click
+    if (!this.compact) {
+      this.__toggleExpanded();
+    }
   }
 
   /** @private */
@@ -381,9 +402,13 @@ class SideNavItem extends SideNavChildrenMixin(
     if (this.path != null && !e.composedPath().find((el) => el === this.$.link)) {
       this.$.link.click();
     }
-    // Toggle item expanded state unless path is defined
+    // Toggle the popover or the expanded state unless path is defined
     else if (this.path == null && this.hasAttribute('has-children') && !this.disabled) {
-      this.__toggleExpanded();
+      if (this.compact) {
+        this._button.click();
+      } else {
+        this.__toggleExpanded();
+      }
     }
   }
 

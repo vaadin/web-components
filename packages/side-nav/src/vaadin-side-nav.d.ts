@@ -106,9 +106,9 @@ declare class SideNav extends SideNavChildrenMixin(FocusMixin(ElementMixin(Thema
   collapsed: boolean;
 
   /**
-   * When true, the root items only show their prefix. Nested items
-   * are not affected. The label is visually hidden, and only the toggle
-   * button stays visible.
+   * When true, the root items only show their prefix. Their child items
+   * are rendered in a popover. Nested items are not affected.
+   * The label is visually hidden, and only the toggle button stays visible.
    */
   compact: boolean;
 
