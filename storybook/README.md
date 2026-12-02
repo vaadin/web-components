@@ -1,6 +1,6 @@
 # Storybook
 
-This workspace holds a Storybook 11 beta prototype for a selection of Vaadin web components. It uses the `@storybook/web-components-vite` framework.
+This workspace holds a Storybook 11 prototype for a selection of Vaadin web components. It uses the `@storybook/web-components-vite` framework.
 
 ## Commands
 
@@ -92,4 +92,4 @@ The test tool runs the story tests with the Vitest addon.
 Storybook reads the API of each component on the server, from the root `custom-elements.json`.
 
 The server also builds the code snippets of the stories.
-In Storybook 11.0, these snippets do not update when you change Controls.
+The snippet in the Code panel follows the changes in Controls.
