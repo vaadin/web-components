@@ -19,6 +19,8 @@ import { sideNavItemStyles } from './styles/vaadin-side-nav-item-base-styles.js'
 import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
 import { SideNavItemTooltipController } from './vaadin-side-nav-item-tooltip-controller.js';
 
+const popoverTrigger = ['hover', 'click'];
+
 /**
  * A navigation item to be used within `<vaadin-side-nav>`. Represents a navigation target.
  * Not intended to be used separately.
@@ -144,7 +146,7 @@ class SideNavItem extends SideNavChildrenMixin(
       /**
        * When true, the item only shows its prefix. The label and the suffix
        * are visually hidden but stay in the accessibility tree. The child
-       * items are rendered in a popover next to the item. A click anywhere on
+       * items are rendered in a popover next to the item. Hovering or clicking
        * the item opens the popover, and the link to `path` moves into it.
        * Items without child items show the hidden label as a tooltip
        * on hover and keyboard focus. Items with child items show no tooltip.
@@ -341,7 +343,12 @@ class SideNavItem extends SideNavChildrenMixin(
       ${
         this.compact
           ? html`
-              <vaadin-popover position="end-top" aria-labelledby="link" exportparts="overlay, content: overlay-content">
+              <vaadin-popover
+                position="end-top"
+                aria-labelledby="link"
+                exportparts="overlay, content: overlay-content"
+                .trigger="${popoverTrigger}"
+              >
                 ${this.__renderPopoverHeader()}
                 <ul id="children" part="children" role="list" @click="${this.__onPopoverContentClick}">
                   <slot name="children"></slot>
@@ -390,9 +397,16 @@ class SideNavItem extends SideNavChildrenMixin(
     // Prevent the event from being handled
     // by the content click listener below
     event.stopPropagation();
-    // The popover toggles itself on the button click
     if (!this.compact) {
       this.__toggleExpanded();
+      return;
+    }
+    // The popover toggles itself on the button click. Keep the popover
+    // opened on hover from closing on a pointer click. This listener
+    // runs first, as the popover adds its listener after render.
+    const popover = this.shadowRoot.querySelector('vaadin-popover');
+    if (popover.opened && event.detail > 0) {
+      event.stopImmediatePropagation();
     }
   }
 

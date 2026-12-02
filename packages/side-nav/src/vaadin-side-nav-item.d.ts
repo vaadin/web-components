@@ -120,7 +120,7 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
   /**
    * When true, the item only shows its prefix. The label and the suffix
    * are visually hidden but stay in the accessibility tree. The child
-   * items are rendered in a popover next to the item. A click anywhere on
+   * items are rendered in a popover next to the item. Hovering or clicking
    * the item opens the popover, and the link to `path` moves into it.
    * Items without child items show the hidden label as a tooltip
    * on hover and keyboard focus. Items with child items show no tooltip.
