@@ -19,24 +19,6 @@ export const navLayoutStyles = css`
     white-space: nowrap;
   }
 
-  :host([slot^='navbar']) {
-    flex-direction: row;
-    align-items: center;
-    margin: calc(var(--vaadin-padding-s) * -1);
-
-    [part='content'] {
-      scrollbar-width: none;
-    }
-  }
-
-  /* Multiple side-navs share one row in the navbar */
-  :host([orientation='horizontal']) slot:not([name]) {
-    display: flex;
-    align-items: center;
-    gap: var(--vaadin-gap-m);
-    width: max-content;
-  }
-
   :host([hidden]) {
     display: none !important;
   }

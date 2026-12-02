@@ -27,11 +27,6 @@
         --vaadin-button-gap: 0;
         --vaadin-avatar-size: var(--vaadin-icon-size, 1lh);
       }
-
-      vaadin-nav-layout[orientation='horizontal'] .nav-end {
-        flex-direction: row;
-        align-items: center;
-      }
     </style>
     <script type="module">
       import '@vaadin/app-layout';
@@ -63,7 +58,7 @@
 
       // The drawer toggle is only needed to open the overlay drawer.
       const updateToggle = () => {
-        const needed = navLayout.slot === 'drawer' && appLayout.overlay;
+        const needed = appLayout.overlay;
         if (needed && !toggle.isConnected) {
           appLayout.prepend(toggle);
         } else if (!needed && toggle.isConnected) {
@@ -71,12 +66,9 @@
         }
       };
       appLayout.addEventListener('overlay-changed', updateToggle);
+      updateToggle();
 
       const adapter = {
-        setPlacement(placement) {
-          navLayout.slot = placement;
-          updateToggle();
-        },
         setCompact(compact) {
           navLayout.compact = compact;
         },

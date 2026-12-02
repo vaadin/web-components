@@ -40,7 +40,6 @@ import { navLayoutStyles } from './styles/vaadin-nav-layout-base-styles.js';
  * --------------------|------------
  * `compact`           | Set when the layout is compact
  * `effective-compact` | Set when the layout is compact and not in the overlay drawer
- * `orientation`       | `horizontal` in a navbar slot, `vertical` otherwise
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
@@ -65,18 +64,6 @@ class NavLayout extends ElementMixin(ThemableMixin(PolylitMixin(LumoInjectionMix
         type: Boolean,
         value: false,
         reflectToAttribute: true,
-        sync: true,
-      },
-
-      /**
-       * The orientation of the layout, derived from its `slot`:
-       * `horizontal` when the slot starts with `navbar`, `vertical` otherwise.
-       */
-      orientation: {
-        type: String,
-        value: 'vertical',
-        reflectToAttribute: true,
-        readOnly: true,
         sync: true,
       },
 
@@ -137,7 +124,7 @@ class NavLayout extends ElementMixin(ThemableMixin(PolylitMixin(LumoInjectionMix
     if (props.has('compact')) {
       this.__updateState();
     }
-    if (props.has('orientation') || props.has('effectiveCompact')) {
+    if (props.has('effectiveCompact')) {
       this.__updateSideNavs();
     }
   }
@@ -150,7 +137,6 @@ class NavLayout extends ElementMixin(ThemableMixin(PolylitMixin(LumoInjectionMix
   /** @private */
   __updateState() {
     const slot = this.getAttribute('slot') || '';
-    this._setOrientation(slot.startsWith('navbar') ? 'horizontal' : 'vertical');
     const overlay = !!(this.__appLayout && this.__appLayout.overlay);
     this._setEffectiveCompact(this.compact && !(overlay && slot === 'drawer'));
   }
@@ -165,7 +151,6 @@ class NavLayout extends ElementMixin(ThemableMixin(PolylitMixin(LumoInjectionMix
       .assignedElements()
       .filter((el) => el.localName === 'vaadin-side-nav')
       .forEach((sideNav) => {
-        sideNav.orientation = this.orientation;
         sideNav.compact = this.effectiveCompact;
       });
   }
@@ -176,7 +161,7 @@ class NavLayout extends ElementMixin(ThemableMixin(PolylitMixin(LumoInjectionMix
       <div part="start">
         <slot name="start"></slot>
       </div>
-      <vaadin-scroller part="content" scroll-direction="${this.orientation}">
+      <vaadin-scroller part="content" scroll-direction="vertical">
         <slot @slotchange="${this.__updateSideNavs}"></slot>
       </vaadin-scroller>
       <div part="end">
