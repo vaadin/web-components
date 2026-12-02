@@ -64,6 +64,8 @@ export type SideNavItemEventMap = HTMLElementEventMap & SideNavItemCustomEventMa
  * `children`      | The element that wraps child items
  * `link`          | The clickable anchor used for navigation
  * `toggle-button` | The toggle button
+ * `popover-link`  | The link to the item's path, shown above the child items in the popover
+ * `popover-label` | The item's label, shown above the child items in the popover when there is no path
  *
  * The following state attributes are available for styling:
  *
@@ -116,7 +118,8 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
   /**
    * When true, the item only shows its prefix. The label and the suffix
    * are visually hidden but stay in the accessibility tree. The child
-   * items are rendered in a popover, which the toggle button opens.
+   * items are rendered in a popover next to the item. A click anywhere on
+   * the item opens the popover, and the link to `path` moves into it.
    * The hidden label shows as a tooltip on hover and keyboard focus.
    */
   compact: boolean;

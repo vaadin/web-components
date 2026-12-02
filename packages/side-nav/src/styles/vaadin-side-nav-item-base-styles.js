@@ -126,14 +126,17 @@ const sideNavItem = css`
     opacity: 0;
   }
 
-  /* Show the toggle button as a small chevron in the item corner */
+  /* The toggle button covers the whole item, with a small chevron in the corner */
   :host([compact]) [part='toggle-button'] {
     position: absolute;
-    inset-block-end: 0;
-    inset-inline-end: 0;
+    inset: 0;
+    display: flex;
+    align-items: end;
+    justify-content: end;
     width: auto;
     height: auto;
     margin: 0;
+    padding: 0;
     rotate: none !important;
   }
 
@@ -141,6 +144,48 @@ const sideNavItem = css`
     width: calc(var(--vaadin-icon-size, 1lh) / 2);
     height: calc(var(--vaadin-icon-size, 1lh) / 2);
     mask-size: 100%;
+  }
+
+  /* Popover header, styled like a child item */
+  :is([part='popover-link'], [part='popover-label']) {
+    display: block;
+    margin-bottom: var(--vaadin-side-nav-items-gap, var(--vaadin-gap-s));
+    padding: var(
+      --vaadin-side-nav-item-padding,
+      var(--vaadin-padding-block-container) var(--vaadin-padding-inline-container)
+    );
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--vaadin-side-nav-item-font-size, 1em);
+    font-weight: var(--vaadin-side-nav-item-font-weight, 500);
+    line-height: var(--vaadin-side-nav-item-line-height, inherit);
+    color: var(--vaadin-side-nav-item-text-color, var(--vaadin-text-color-secondary));
+    background: var(--vaadin-side-nav-item-background, transparent);
+    background-origin: border-box;
+    border: var(--vaadin-side-nav-item-border-width, 0) solid var(--vaadin-side-nav-item-border-color, transparent);
+    border-radius: var(--vaadin-side-nav-item-border-radius, var(--vaadin-radius-m));
+  }
+
+  [part='popover-link'] {
+    text-decoration: none;
+    cursor: var(--vaadin-clickable-cursor);
+    outline: 0;
+  }
+
+  [part='popover-link']:focus-visible {
+    outline: var(--vaadin-focus-ring-width) solid var(--vaadin-focus-ring-color);
+  }
+
+  [part='popover-link'][aria-current='page'] {
+    --vaadin-side-nav-item-background: var(--vaadin-background-container);
+    --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
+  }
+
+  @media (any-hover: hover) {
+    [part='popover-link']:not([aria-current='page']):hover {
+      --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
+    }
   }
 
   /* Child items in the popover start a new hierarchy */

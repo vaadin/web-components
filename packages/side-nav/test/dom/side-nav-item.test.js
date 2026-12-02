@@ -78,6 +78,13 @@ describe('vaadin-side-nav-item', () => {
       await expect(sideNavItem).shadowDom.to.equalSnapshot();
     });
 
+    it('compact path', async () => {
+      sideNavItem.compact = true;
+      sideNavItem.path = 'path';
+      await nextRender();
+      await expect(sideNavItem).shadowDom.to.equalSnapshot();
+    });
+
     it('current', async () => {
       sideNavItem.path = '';
       await nextRender();

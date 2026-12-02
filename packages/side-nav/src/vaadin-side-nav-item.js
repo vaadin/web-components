@@ -64,6 +64,8 @@ import { SideNavItemTooltipController } from './vaadin-side-nav-item-tooltip-con
  * `children`      | The element that wraps child items
  * `link`          | The clickable anchor used for navigation
  * `toggle-button` | The toggle button
+ * `popover-link`  | The link to the item's path, shown above the child items in the popover
+ * `popover-label` | The item's label, shown above the child items in the popover when there is no path
  *
  * The following state attributes are available for styling:
  *
@@ -140,7 +142,8 @@ class SideNavItem extends SideNavChildrenMixin(
       /**
        * When true, the item only shows its prefix. The label and the suffix
        * are visually hidden but stay in the accessibility tree. The child
-       * items are rendered in a popover, which the toggle button opens.
+       * items are rendered in a popover next to the item. A click anywhere on
+       * the item opens the popover, and the link to `path` moves into it.
        * The hidden label shows as a tooltip on hover and keyboard focus.
        */
       compact: {
@@ -300,13 +303,15 @@ class SideNavItem extends SideNavChildrenMixin(
 
   /** @protected */
   render() {
+    // The whole item opens the popover, and the link moves into the popover
+    const noLink = this.disabled || this.__isPopoverParent;
     return html`
       <div id="content" part="content" @click="${this._onContentClick}">
         <a
           id="link"
           ?disabled="${this.disabled}"
-          tabindex="${this.disabled || this.path == null ? '-1' : '0'}"
-          href="${ifDefined(this.disabled ? null : this.path)}"
+          tabindex="${noLink || this.path == null ? '-1' : '0'}"
+          href="${ifDefined(noLink ? null : this.path)}"
           target="${ifDefined(this.target)}"
           ?router-ignore="${this.routerIgnore}"
           part="link"
@@ -330,6 +335,7 @@ class SideNavItem extends SideNavChildrenMixin(
         this.compact
           ? html`
               <vaadin-popover position="end-top" aria-labelledby="link">
+                ${this.__renderPopoverHeader()}
                 <ul id="children" part="children" role="list" @click="${this.__onPopoverContentClick}">
                   <slot name="children"></slot>
                 </ul>
@@ -382,6 +388,30 @@ class SideNavItem extends SideNavChildrenMixin(
   }
 
   /** @private */
+  get __isPopoverParent() {
+    return this.compact && this._items.length > 0;
+  }
+
+  /** @private */
+  __renderPopoverHeader() {
+    if (this.path == null) {
+      return html`<div part="popover-label">${this.__labelText}</div>`;
+    }
+    return html`
+      <a
+        part="popover-link"
+        href="${this.path}"
+        target="${ifDefined(this.target)}"
+        ?router-ignore="${this.routerIgnore}"
+        aria-current="${this.current ? 'page' : 'false'}"
+        @click="${this.__onPopoverContentClick}"
+      >
+        ${this.__labelText}
+      </a>
+    `;
+  }
+
+  /** @private */
   __updateLabelTooltip() {
     const isLabelHidden = this.compact && this.hasAttribute('has-prefix');
     this._tooltipController.setLabel(isLabelHidden ? this.__labelText : null);
@@ -406,17 +436,17 @@ class SideNavItem extends SideNavChildrenMixin(
 
   /** @private */
   _onContentClick(e) {
+    // Toggle the popover, which also holds the link
+    if (this.__isPopoverParent && !this.disabled) {
+      this._button.click();
+    }
     // Navigate if path is defined and not clicking on the link directly
-    if (this.path != null && !e.composedPath().find((el) => el === this.$.link)) {
+    else if (this.path != null && !e.composedPath().find((el) => el === this.$.link)) {
       this.$.link.click();
     }
-    // Toggle the popover or the expanded state unless path is defined
+    // Toggle item expanded state unless path is defined
     else if (this.path == null && this.hasAttribute('has-children') && !this.disabled) {
-      if (this.compact) {
-        this._button.click();
-      } else {
-        this.__toggleExpanded();
-      }
+      this.__toggleExpanded();
     }
   }
 

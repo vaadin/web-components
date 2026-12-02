@@ -435,6 +435,26 @@ describe('side-nav-item', () => {
       expect(item.expanded).to.be.false;
     });
 
+    it('should open popover on content click when item has path', async () => {
+      item.path = '/parent';
+      await item.updateComplete;
+      item.shadowRoot.querySelector('[part="content"]').click();
+      await nextRender();
+      expect(popover.opened).to.be.true;
+    });
+
+    it('should close popover on popover link click', async () => {
+      item.path = '/parent';
+      await item.updateComplete;
+      toggle.click();
+      await nextRender();
+      const link = item.shadowRoot.querySelector('[part="popover-link"]');
+      // prevent navigating away from the test page
+      link.addEventListener('click', (e) => e.preventDefault());
+      link.click();
+      expect(popover.opened).to.be.false;
+    });
+
     it('should close popover on child item link click', async () => {
       toggle.click();
       await nextRender();
