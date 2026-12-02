@@ -75,6 +75,7 @@ export type NavigateEvent = {
  * Attribute    | Description
  * -------------|-------------
  * `collapsed`  | Set when the element is collapsed.
+ * `compact`    | Set when the element is compact.
  * `focus-ring` | Set when the label is focused using the keyboard.
  * `focused`    | Set when the label is focused.
  *
@@ -103,6 +104,12 @@ declare class SideNav extends SideNavChildrenMixin(FocusMixin(ElementMixin(Thema
    * Whether the side nav is collapsed. When collapsed, the items are hidden.
    */
   collapsed: boolean;
+
+  /**
+   * When true, the root items only show their prefix. Nested items
+   * are not affected.
+   */
+  compact: boolean;
 
   /**
    * Callback function for router integration.

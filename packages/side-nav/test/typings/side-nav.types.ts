@@ -15,6 +15,7 @@ const sideNav: SideNav = document.createElement('vaadin-side-nav');
 // Properties
 assertType<boolean>(sideNav.collapsed);
 assertType<boolean>(sideNav.collapsible);
+assertType<boolean>(sideNav.compact);
 assertType<SideNavI18n | undefined>(sideNav.i18n);
 
 // Mixins

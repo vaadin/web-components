@@ -60,6 +60,7 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  * Attribute    | Description
  * -------------|-------------
  * `collapsed`  | Set when the element is collapsed.
+ * `compact`    | Set when the element is compact.
  * `focus-ring` | Set when the label is focused using the keyboard.
  * `focused`    | Set when the label is focused.
  *
@@ -111,6 +112,16 @@ class SideNav extends SideNavChildrenMixin(
         type: Boolean,
         value: false,
         notify: true,
+        reflectToAttribute: true,
+      },
+
+      /**
+       * When true, the root items only show their prefix. Nested items
+       * are not affected.
+       */
+      compact: {
+        type: Boolean,
+        value: false,
         reflectToAttribute: true,
       },
 
@@ -213,6 +224,18 @@ class SideNav extends SideNavChildrenMixin(
     // the role attribute is set to "navigation".
     if (!this.hasAttribute('role')) {
       this.setAttribute('role', 'navigation');
+    }
+  }
+
+  /** @protected */
+  updated(props) {
+    super.updated(props);
+
+    // Keep the items' own compact unless the side nav is or was compact
+    if ((props.has('compact') || props.has('_itemsCount')) && (this.compact || props.get('compact'))) {
+      this._items.forEach((item) => {
+        item.compact = this.compact;
+      });
     }
   }
 

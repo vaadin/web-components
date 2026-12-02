@@ -71,6 +71,60 @@ describe('side-nav', () => {
     });
   });
 
+  describe('compact', () => {
+    let items;
+
+    beforeEach(async () => {
+      sideNav = fixtureSync(`
+        <vaadin-side-nav>
+          <vaadin-side-nav-item>Item 1</vaadin-side-nav-item>
+          <vaadin-side-nav-item>
+            Item 2
+            <vaadin-side-nav-item slot="children">Child</vaadin-side-nav-item>
+          </vaadin-side-nav-item>
+        </vaadin-side-nav>
+      `);
+      await nextRender();
+      items = [...sideNav.querySelectorAll(':scope > vaadin-side-nav-item')];
+    });
+
+    it('should set compact on root items', async () => {
+      sideNav.compact = true;
+      await sideNav.updateComplete;
+      expect(items.every((item) => item.compact)).to.be.true;
+    });
+
+    it('should not set compact on nested items', async () => {
+      sideNav.compact = true;
+      await sideNav.updateComplete;
+      expect(sideNav.querySelector('[slot="children"]').compact).to.be.false;
+    });
+
+    it('should remove compact from root items', async () => {
+      sideNav.compact = true;
+      await sideNav.updateComplete;
+      sideNav.compact = false;
+      await sideNav.updateComplete;
+      expect(items.some((item) => item.compact)).to.be.false;
+    });
+
+    it('should set compact on added root items', async () => {
+      sideNav.compact = true;
+      await sideNav.updateComplete;
+      const item = document.createElement('vaadin-side-nav-item');
+      sideNav.appendChild(item);
+      await nextRender();
+      expect(item.compact).to.be.true;
+    });
+
+    it('should keep compact set on item when side nav is not compact', async () => {
+      items[0].compact = true;
+      sideNav.appendChild(document.createElement('vaadin-side-nav-item'));
+      await nextRender();
+      expect(items[0].compact).to.be.true;
+    });
+  });
+
   describe('expanding items', () => {
     let items;
 

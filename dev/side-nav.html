@@ -60,9 +60,7 @@
       });
 
       document.querySelector('#compact').addEventListener('change', (e) => {
-        document.querySelectorAll('vaadin-side-nav > vaadin-side-nav-item').forEach((item) => {
-          item.compact = e.target.checked;
-        });
+        document.querySelector('vaadin-side-nav').compact = e.target.checked;
       });
 
       // Fake navigation: prevent actual navigation, update 'current' item manually
