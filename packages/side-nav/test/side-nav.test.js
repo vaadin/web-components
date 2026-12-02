@@ -117,6 +117,15 @@ describe('side-nav', () => {
       expect(item.compact).to.be.true;
     });
 
+    it('should set compact on replaced root items', async () => {
+      sideNav.compact = true;
+      await sideNav.updateComplete;
+      const item = document.createElement('vaadin-side-nav-item');
+      items[0].replaceWith(item);
+      await nextRender();
+      expect(item.compact).to.be.true;
+    });
+
     it('should keep compact set on item when side nav is not compact', async () => {
       items[0].compact = true;
       sideNav.appendChild(document.createElement('vaadin-side-nav-item'));

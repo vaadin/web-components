@@ -233,7 +233,7 @@ class SideNav extends SideNavChildrenMixin(
     super.updated(props);
 
     // Keep the items' own compact unless the side nav is or was compact
-    if ((props.has('compact') || props.has('_itemsCount')) && (this.compact || props.get('compact'))) {
+    if ((props.has('compact') || props.has('_items')) && (this.compact || props.get('compact'))) {
       this._items.forEach((item) => {
         item.compact = this.compact;
       });
