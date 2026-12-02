@@ -3,7 +3,7 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { html } from 'lit';
+import { html, noChange } from 'lit';
 import { AsyncDirective, directive } from 'lit/async-directive.js';
 import { ref } from 'lit/directives/ref.js';
 
@@ -12,6 +12,7 @@ import { ref } from 'lit/directives/ref.js';
  */
 class CellContentDirective extends AsyncDirective {
   #cell;
+  #deps;
 
   #setFocusButton = (button) => {
     if (button) {
@@ -21,6 +22,13 @@ class CellContentDirective extends AsyncDirective {
   };
 
   update(part, [grid, slotName, { textAlign, focusButton } = {}]) {
+    const deps = [grid, slotName, textAlign, focusButton];
+    if (this.#deps?.every((dep, i) => dep === deps[i]) && this.#cell._content.parentNode === grid) {
+      return noChange;
+    }
+
+    this.#deps = deps;
+
     this.#cell = part.parentNode;
     this.#cell._content ??= document.createElement('vaadin-grid-cell-content');
     this.#cell._content.slot = slotName;
@@ -36,6 +44,7 @@ class CellContentDirective extends AsyncDirective {
 
   disconnected() {
     this.#cell._content?.remove();
+    this.#deps = undefined;
   }
 }
 

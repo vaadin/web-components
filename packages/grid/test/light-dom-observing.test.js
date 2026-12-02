@@ -143,6 +143,15 @@ describe('light dom observing', () => {
         expect(getHeaderCellContent(grid, 0, 0).textContent).to.equal('second header');
       });
 
+      it('should render cell content when columns are re-added after clearing children', async () => {
+        const [first, second] = grid.querySelectorAll('vaadin-grid-column');
+        grid.replaceChildren(second, first);
+        await nextRender();
+        flushGrid(grid);
+
+        expect(getHeaderCellContent(grid, 0, 0).textContent).to.equal('second header');
+      });
+
       it('should invoke column observer once when adding columns', () => {
         const column = createColumn();
         const spy = sinon.spy(grid._observer, '__callback');
