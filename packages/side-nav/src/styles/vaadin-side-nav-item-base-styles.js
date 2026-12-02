@@ -126,7 +126,7 @@ const sideNavItem = css`
     opacity: 0;
   }
 
-  /* The toggle button covers the whole item, with a small chevron in the corner */
+  /* The toggle button covers the whole item, with a small triangle in the corner */
   :host([compact]) [part='toggle-button'] {
     position: absolute;
     inset: 0;
@@ -137,13 +137,18 @@ const sideNavItem = css`
     height: auto;
     margin: 0;
     padding: 0;
+    color: inherit;
     rotate: none !important;
   }
 
+  /* Filled triangle pointing toward the popover */
   :host([compact]) [part='toggle-button']::before {
-    width: calc(var(--vaadin-icon-size, 1lh) / 2);
-    height: calc(var(--vaadin-icon-size, 1lh) / 2);
-    mask-size: 100%;
+    width: 0.3125em;
+    height: 0.5em;
+    margin: 0.25em 0.0625em;
+    mask: none;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    rotate: none;
   }
 
   /* Popover header, styled like a child item */
