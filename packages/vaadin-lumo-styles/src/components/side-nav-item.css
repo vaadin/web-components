@@ -5,6 +5,7 @@
  */
 @media lumo_components_side-nav-item {
   :host {
+    gap: var(--vaadin-side-nav-items-gap, 0);
     --_focus-ring-color: var(--vaadin-focus-ring-color, var(--lumo-primary-color-50pct));
     --_focus-ring-width: var(--vaadin-focus-ring-width, 2px);
   }
@@ -14,6 +15,11 @@
   }
 
   [part='content'] {
+    padding: var(--vaadin-side-nav-item-padding, var(--lumo-space-s));
+    --_gap: var(--vaadin-side-nav-item-gap, var(--lumo-space-xs));
+    color: var(--vaadin-side-nav-item-text-color, var(--lumo-body-text-color));
+    border-radius: var(--vaadin-side-nav-item-border-radius, var(--lumo-border-radius-m));
+    --_lumo-child-indent: var(--vaadin-side-nav-child-indent, var(--lumo-space-l));
     --_lumo-icon-size: var(--vaadin-icon-size, var(--lumo-icon-size-m));
     cursor: var(--lumo-clickable-cursor);
     transition:
@@ -25,8 +31,9 @@
     cursor: pointer;
   }
 
-  /* Indent child items by the Lumo icon size */
+  /* Use Lumo sizes in the base indent calculation */
   [part='content']::before {
+    --vaadin-side-nav-child-indent: var(--_lumo-child-indent);
     --vaadin-icon-size: var(--_lumo-icon-size);
   }
 
@@ -47,7 +54,12 @@
     margin-block: calc(var(--lumo-space-s) * -1);
     margin-inline: var(--lumo-space-xs) calc(var(--lumo-space-xs) * -1);
     color: var(--lumo-contrast-60pct);
+    border-radius: var(--vaadin-side-nav-item-border-radius, var(--lumo-border-radius-m));
     cursor: var(--lumo-clickable-cursor);
+  }
+
+  [part='children'] {
+    gap: var(--vaadin-side-nav-items-gap, 0);
   }
 
   :host([current]) [part='content'] {

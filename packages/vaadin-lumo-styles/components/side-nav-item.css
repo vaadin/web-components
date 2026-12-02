@@ -5,26 +5,6 @@
  */
 @import '../src/components/side-nav-item.css';
 
-:where(:root),
-:where(:host) {
-  --vaadin-side-nav-items-gap: 0px;
-  --vaadin-side-nav-child-indent: var(
-    --lumo-space-l
-  );
-  --vaadin-side-nav-item-gap: var(
-    --lumo-space-xs
-  );
-  --vaadin-side-nav-item-padding: var(
-    --lumo-space-s
-  );
-  --vaadin-side-nav-item-border-radius: var(
-    --lumo-border-radius-m
-  );
-  --vaadin-side-nav-item-text-color: var(
-    --lumo-body-text-color
-  );
-}
-
 :root,
 :host {
   --_lumo-vaadin-side-nav-item-inject: 1;

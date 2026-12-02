@@ -10,6 +10,7 @@
     font-weight: 500;
     line-height: var(--lumo-line-height-xs);
     color: var(--lumo-body-text-color);
+    gap: var(--vaadin-side-nav-items-gap, 0);
     -webkit-tap-highlight-color: transparent;
     --_focus-ring-color: var(--vaadin-focus-ring-color, var(--lumo-primary-color-50pct));
     --_focus-ring-width: var(--vaadin-focus-ring-width, 2px);
@@ -17,10 +18,16 @@
 
   [part='label'] {
     align-self: stretch;
+    gap: var(--vaadin-side-nav-item-gap, var(--lumo-space-xs));
+    padding: var(--vaadin-side-nav-item-padding, var(--lumo-space-s));
     font-size: var(--vaadin-side-nav-label-font-size, var(--lumo-font-size-s));
     color: var(--vaadin-side-nav-label-color, var(--lumo-secondary-text-color));
-    border-radius: var(--lumo-border-radius-m);
+    border-radius: var(--vaadin-side-nav-item-border-radius, var(--lumo-border-radius-m));
     outline: none;
+  }
+
+  [part='children'] {
+    gap: var(--vaadin-side-nav-items-gap, 0);
   }
 
   :host([focus-ring]) [part='label'] {
