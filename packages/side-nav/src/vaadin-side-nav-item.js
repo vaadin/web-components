@@ -70,6 +70,8 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  * `disabled`     | Set when the element is disabled.
  * `expanded`     | Set when the element is expanded.
  * `has-children` | Set when the element has child items.
+ * `has-prefix`   | Set when the element has content in the prefix slot.
+ * `has-suffix`   | Set when the element has content in the suffix slot.
  * `has-tooltip`  | Set when the element has a slotted tooltip.
  *
  * The following custom CSS properties are available for styling:
@@ -278,10 +280,10 @@ class SideNavItem extends SideNavChildrenMixin(
           part="link"
           aria-current="${this.current ? 'page' : 'false'}"
         >
-          <slot name="prefix"></slot>
+          <slot name="prefix" @slotchange="${this.__onSlotChange}"></slot>
           <slot></slot>
           <div class="sr-only">${this.__tooltipText}</div>
-          <slot name="suffix"></slot>
+          <slot name="suffix" @slotchange="${this.__onSlotChange}"></slot>
         </a>
         <button
           part="toggle-button"
@@ -323,6 +325,12 @@ class SideNavItem extends SideNavChildrenMixin(
       }
     });
     this.addController(this._tooltipController);
+  }
+
+  /** @private */
+  __onSlotChange(event) {
+    const slot = event.target;
+    this.toggleAttribute(`has-${slot.name}`, slot.assignedElements().length > 0);
   }
 
   /** @private */

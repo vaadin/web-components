@@ -66,6 +66,58 @@ describe('side-nav-item', () => {
     });
   });
 
+  describe('has-prefix', () => {
+    beforeEach(async () => {
+      item = fixtureSync('<vaadin-side-nav-item>Label</vaadin-side-nav-item>');
+      await nextRender();
+    });
+
+    it('should set has-prefix attribute when adding prefix content', async () => {
+      const icon = document.createElement('vaadin-icon');
+      icon.setAttribute('slot', 'prefix');
+      item.appendChild(icon);
+      await nextRender();
+      expect(item.hasAttribute('has-prefix')).to.be.true;
+    });
+
+    it('should remove has-prefix attribute when removing prefix content', async () => {
+      const icon = document.createElement('vaadin-icon');
+      icon.setAttribute('slot', 'prefix');
+      item.appendChild(icon);
+      await nextRender();
+
+      item.removeChild(icon);
+      await nextRender();
+      expect(item.hasAttribute('has-prefix')).to.be.false;
+    });
+  });
+
+  describe('has-suffix', () => {
+    beforeEach(async () => {
+      item = fixtureSync('<vaadin-side-nav-item>Label</vaadin-side-nav-item>');
+      await nextRender();
+    });
+
+    it('should set has-suffix attribute when adding suffix content', async () => {
+      const span = document.createElement('span');
+      span.setAttribute('slot', 'suffix');
+      item.appendChild(span);
+      await nextRender();
+      expect(item.hasAttribute('has-suffix')).to.be.true;
+    });
+
+    it('should remove has-suffix attribute when removing suffix content', async () => {
+      const span = document.createElement('span');
+      span.setAttribute('slot', 'suffix');
+      item.appendChild(span);
+      await nextRender();
+
+      item.removeChild(span);
+      await nextRender();
+      expect(item.hasAttribute('has-suffix')).to.be.false;
+    });
+  });
+
   describe('current', () => {
     describe('no path set initially', () => {
       beforeEach(async () => {
