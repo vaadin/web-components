@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nav Rail</title>
+    <script type="module" src="./common.js"></script>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      vaadin-app-layout {
+        --vaadin-app-layout-drawer-width: auto;
+      }
+
+      .page {
+        padding: 1rem 1.5rem;
+      }
+
+      .page h1 {
+        margin: 0 0 1rem;
+        font-size: 1.25rem;
+      }
+
+      .page .crumb {
+        color: var(--vaadin-text-color-secondary);
+        font-weight: 400;
+      }
+
+      .page output {
+        font-family: monospace;
+        font-size: 0.875rem;
+      }
+    </style>
+    <script type="module">
+      import '@vaadin/app-layout';
+      import '@vaadin/app-layout/vaadin-drawer-toggle.js';
+      import '@vaadin/button';
+      import '@vaadin/icon';
+      import '@vaadin/icons';
+      import '@vaadin/nav-rail';
+      import '@vaadin/side-nav';
+
+      // Paths live next to the page, so that side-nav highlights the current item
+      const home = window.location.pathname;
+      const base = home.replace(/[^/]*$/u, '');
+
+      const SECTIONS = [
+        { id: 'home', label: 'Home', icon: 'vaadin:home' },
+        {
+          id: 'people',
+          label: 'People',
+          icon: 'vaadin:users',
+          pages: ['Directory', 'Org Chart', 'Time Off', 'Onboarding', 'Benefits', 'Compensation'],
+          action: { label: 'Add Person', icon: 'vaadin:plus' },
+        },
+        {
+          id: 'payroll',
+          label: 'Payroll',
+          icon: 'vaadin:money',
+          pages: ['Cycles', 'Anytime Pay', 'Tax Documents', 'Payroll Reports', 'General Ledger'],
+        },
+        {
+          id: 'finance',
+          label: 'Finance',
+          icon: 'vaadin:wallet',
+          pages: ['Overview', 'Pay', 'Balances', 'Payment History', 'Billing', 'Expenses', 'Expense Card'],
+        },
+        {
+          id: 'engage',
+          label: 'Engage',
+          icon: 'vaadin:trophy',
+          pages: ['Hub', 'Reviews', 'Goals', 'Learning', 'Career', 'Surveys'],
+        },
+        { id: 'reports', label: 'Reports', icon: 'vaadin:chart' },
+      ];
+
+      const BOTTOM_SECTIONS = [
+        {
+          id: 'settings',
+          label: 'Settings',
+          icon: 'vaadin:cog',
+          pages: ['General', 'Security', 'Integrations', 'Billing Plan'],
+        },
+        { id: 'help', label: 'Help', icon: 'vaadin:question-circle' },
+      ];
+
+      const ALL_SECTIONS = [...SECTIONS, ...BOTTOM_SECTIONS];
+      const slug = (label) => label.toLowerCase().replace(/\s+/gu, '-');
+      const sectionPath = (section) => (section.id === 'home' ? home : `${base}${section.id}`);
+      const pagePath = (section, page) => `${sectionPath(section)}/${slug(page)}`;
+      const firstPath = (section) => (section.pages ? pagePath(section, section.pages[0]) : sectionPath(section));
+
+      const appLayout = document.querySelector('vaadin-app-layout');
+      const rail = document.querySelector('vaadin-nav-rail');
+      const page = document.querySelector('.page');
+
+      const currentSection = () => {
+        const path = window.location.pathname;
+        return (
+          ALL_SECTIONS.find((s) => path === sectionPath(s) || path.startsWith(`${sectionPath(s)}/`)) || ALL_SECTIONS[0]
+        );
+      };
+
+      function update() {
+        const section = currentSection();
+        const pageLabel = (section.pages || []).find((p) => pagePath(section, p) === window.location.pathname);
+        // The page shows a breadcrumb only when the panel is not docked
+        const crumb = section.pages && !rail.docked ? `<span class="crumb">${section.label} › </span>` : '';
+        page.querySelector('h1').innerHTML = `${crumb}${pageLabel || section.label}`;
+        page.querySelector('output').textContent =
+          `pinned=${rail.pinned} docked=${rail.docked} path=${window.location.pathname}`;
+      }
+
+      function navigate(path) {
+        window.history.pushState(null, '', path);
+        rail.location = path;
+        update();
+      }
+      window.navigate = navigate;
+
+      rail.onNavigate = ({ path }) => navigate(path);
+
+      function createItem(section) {
+        const item = document.createElement('vaadin-nav-rail-item');
+        // A rail item opens the first page of its section
+        item.path = firstPath(section);
+        item.innerHTML = `<vaadin-icon icon="${section.icon}" slot="prefix"></vaadin-icon>${section.label}`;
+
+        if (section.pages) {
+          const nav = document.createElement('vaadin-side-nav');
+          nav.slot = 'panel';
+          section.pages.forEach((label) => {
+            const navItem = document.createElement('vaadin-side-nav-item');
+            navItem.path = pagePath(section, label);
+            navItem.textContent = label;
+            nav.append(navItem);
+          });
+          item.append(nav);
+        }
+
+        if (section.action) {
+          const button = document.createElement('vaadin-button');
+          button.slot = 'panel';
+          button.setAttribute('theme', 'tertiary');
+          button.innerHTML = `<vaadin-icon icon="${section.action.icon}" slot="prefix"></vaadin-icon>${section.action.label}`;
+          item.append(button);
+        }
+
+        return item;
+      }
+
+      SECTIONS.forEach((section) => rail.append(createItem(section)));
+      BOTTOM_SECTIONS.forEach((section) => {
+        const item = createItem(section);
+        item.slot = 'end';
+        rail.append(item);
+      });
+
+      rail.addEventListener('docked-changed', update);
+      rail.addEventListener('pinned-changed', update);
+      window.addEventListener('popstate', () => {
+        rail.location = window.location.pathname;
+        update();
+      });
+      update();
+
+      // The overlay drawer needs a toggle
+      const toggle = document.querySelector('vaadin-drawer-toggle');
+      const syncToggle = () => {
+        toggle.hidden = !appLayout.overlay;
+      };
+      appLayout.addEventListener('overlay-changed', syncToggle);
+      syncToggle();
+    </script>
+  </head>
+  <body>
+    <vaadin-app-layout>
+      <vaadin-drawer-toggle slot="navbar"></vaadin-drawer-toggle>
+      <vaadin-nav-rail slot="drawer">
+        <vaadin-icon slot="start" icon="vaadin:vaadin-h"></vaadin-icon>
+      </vaadin-nav-rail>
+      <div class="page">
+        <h1></h1>
+        <p>
+          Hover a rail icon to open its section panel. Pin the panel to dock it in the drawer. The panel holds custom
+          content: a header, a side-nav and section actions.
+        </p>
+        <output></output>
+      </div>
+    </vaadin-app-layout>
+  </body>
+</html>
