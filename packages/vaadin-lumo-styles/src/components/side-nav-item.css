@@ -14,9 +14,14 @@
   }
 
   [part='content'] {
+    cursor: var(--lumo-clickable-cursor);
     transition:
       background-color 140ms,
       color 140ms;
+  }
+
+  [part='content']:has([href]) {
+    cursor: pointer;
   }
 
   [part='link'] {
@@ -36,6 +41,7 @@
     margin-block: calc(var(--lumo-space-s) * -1);
     margin-inline: var(--lumo-space-xs) calc(var(--lumo-space-xs) * -1);
     color: var(--lumo-contrast-60pct);
+    cursor: var(--lumo-clickable-cursor);
   }
 
   :host([current]) [part='content'] {
