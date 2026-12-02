@@ -175,6 +175,10 @@ class SideNav extends SideNavChildrenMixin(
     return sideNavStyles;
   }
 
+  static get lumoInjector() {
+    return { ...super.lumoInjector, includeBaseStyles: true };
+  }
+
   /** @protected */
   get slotStyles() {
     return [sideNavSlotStyles];

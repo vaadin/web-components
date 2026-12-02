@@ -198,6 +198,10 @@ class SideNavItem extends SideNavChildrenMixin(
     return sideNavItemStyles;
   }
 
+  static get lumoInjector() {
+    return { ...super.lumoInjector, includeBaseStyles: true };
+  }
+
   constructor() {
     super();
 
