@@ -330,7 +330,7 @@ class SideNavItem extends SideNavChildrenMixin(
         this.compact
           ? html`
               <vaadin-popover position="end-top" aria-labelledby="link">
-                <ul id="children" part="children" role="list">
+                <ul id="children" part="children" role="list" @click="${this.__onPopoverContentClick}">
                   <slot name="children"></slot>
                 </ul>
               </vaadin-popover>
@@ -394,6 +394,14 @@ class SideNavItem extends SideNavChildrenMixin(
       .map((node) => node.textContent)
       .join('')
       .trim();
+  }
+
+  /** @private */
+  __onPopoverContentClick(event) {
+    const link = event.composedPath().find((el) => el instanceof HTMLAnchorElement);
+    if (link && link.hasAttribute('href')) {
+      this.shadowRoot.querySelector('vaadin-popover').opened = false;
+    }
   }
 
   /** @private */

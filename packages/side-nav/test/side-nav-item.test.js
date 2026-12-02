@@ -434,6 +434,25 @@ describe('side-nav-item', () => {
       expect(popover.opened).to.be.true;
       expect(item.expanded).to.be.false;
     });
+
+    it('should close popover on child item link click', async () => {
+      toggle.click();
+      await nextRender();
+      const child = item.querySelector('vaadin-side-nav-item');
+      child.path = '/child';
+      await child.updateComplete;
+      // prevent navigating away from the test page
+      child.$.link.addEventListener('click', (e) => e.preventDefault());
+      child.$.link.click();
+      expect(popover.opened).to.be.false;
+    });
+
+    it('should not close popover on child item without path click', async () => {
+      toggle.click();
+      await nextRender();
+      item.querySelector('vaadin-side-nav-item').$.link.click();
+      expect(popover.opened).to.be.true;
+    });
   });
 
   describe('matchNested', () => {
