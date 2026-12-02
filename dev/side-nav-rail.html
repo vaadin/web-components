@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Side Nav Rail</title>
+    <script type="module" src="./common.js"></script>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      vaadin-app-layout {
+        --vaadin-app-layout-drawer-width: auto;
+      }
+
+      /* Bottom items: the children list is a full height flex column */
+      /* No inline padding on the host: it would override the docked panel space */
+      vaadin-side-nav[compact] {
+        box-sizing: border-box;
+        height: 100%;
+        padding-block: var(--vaadin-padding-s);
+      }
+
+      vaadin-side-nav[compact]::part(children) {
+        flex: 1;
+        padding-inline: var(--vaadin-padding-xs);
+      }
+
+      vaadin-side-nav[compact] > .bottom {
+        margin-top: auto;
+      }
+
+      vaadin-side-nav:not([compact]) {
+        width: 16rem;
+        padding: var(--vaadin-padding-s);
+      }
+
+      .page {
+        padding: 1rem 1.5rem;
+      }
+
+      .page h1 {
+        margin: 0 0 1rem;
+        font-size: 1.25rem;
+      }
+
+      .page .crumb {
+        color: var(--vaadin-text-color-secondary);
+        font-weight: 400;
+      }
+
+      .page output {
+        display: block;
+        margin-top: 1rem;
+        font-family: monospace;
+        font-size: 0.875rem;
+      }
+
+      .controls {
+        display: flex;
+        gap: 1rem;
+      }
+    </style>
+    <script type="module">
+      import '@vaadin/app-layout';
+      import '@vaadin/app-layout/vaadin-drawer-toggle.js';
+      import '@vaadin/button';
+      import '@vaadin/checkbox';
+      import '@vaadin/icon';
+      import '@vaadin/icons';
+      import '@vaadin/side-nav';
+
+      // Paths live next to the page, so that side-nav highlights the current item
+      const home = window.location.pathname;
+      const base = home.replace(/[^/]*$/u, '');
+
+      const SECTIONS = [
+        { id: 'home', label: 'Home', icon: 'vaadin:home' },
+        {
+          id: 'people',
+          label: 'People',
+          icon: 'vaadin:users',
+          pages: ['Directory', 'Org Chart', 'Time Off', 'Onboarding', 'Benefits', 'Compensation'],
+          action: { label: 'Add Person', icon: 'vaadin:plus' },
+        },
+        {
+          id: 'payroll',
+          label: 'Payroll',
+          icon: 'vaadin:money',
+          pages: ['Cycles', 'Anytime Pay', 'Tax Documents', 'Payroll Reports', 'General Ledger'],
+        },
+        {
+          id: 'finance',
+          label: 'Finance',
+          icon: 'vaadin:wallet',
+          pages: ['Overview', 'Pay', 'Balances', 'Payment History', 'Billing', 'Expenses', 'Expense Card'],
+        },
+        {
+          id: 'engage',
+          label: 'Engage',
+          icon: 'vaadin:trophy',
+          pages: ['Hub', 'Reviews', 'Goals', 'Learning', 'Career', 'Surveys'],
+        },
+        { id: 'reports', label: 'Reports', icon: 'vaadin:chart' },
+        {
+          id: 'settings',
+          label: 'Settings',
+          icon: 'vaadin:cog',
+          pages: ['General', 'Security', 'Integrations', 'Billing Plan'],
+          bottom: true,
+        },
+        { id: 'help', label: 'Help', icon: 'vaadin:question-circle' },
+      ];
+
+      const slug = (label) => label.toLowerCase().replace(/\s+/gu, '-');
+      const sectionPath = (section) => (section.id === 'home' ? home : `${base}${section.id}`);
+      const pagePath = (section, page) => `${sectionPath(section)}/${slug(page)}`;
+      const firstPath = (section) => (section.pages ? pagePath(section, section.pages[0]) : sectionPath(section));
+
+      const appLayout = document.querySelector('vaadin-app-layout');
+      const nav = document.querySelector('vaadin-side-nav');
+      const page = document.querySelector('.page');
+      const compactCheckbox = document.querySelector('#compact');
+      const autoCheckbox = document.querySelector('#auto');
+
+      const currentSection = () => {
+        const path = window.location.pathname;
+        return SECTIONS.find((s) => path === sectionPath(s) || path.startsWith(`${sectionPath(s)}/`)) || SECTIONS[0];
+      };
+
+      function update() {
+        const section = currentSection();
+        const pageLabel = (section.pages || []).find((p) => pagePath(section, p) === window.location.pathname);
+        // The page shows a breadcrumb only when the panel is not docked
+        const crumb = section.pages && !nav.docked ? `<span class="crumb">${section.label} › </span>` : '';
+        page.querySelector('h1').innerHTML = `${crumb}${pageLabel || section.label}`;
+        page.querySelector('output').textContent =
+          `compact=${nav.compact} pinned=${nav.pinned} docked=${nav.docked} path=${window.location.pathname}`;
+      }
+
+      function navigate(path) {
+        window.history.pushState(null, '', path);
+        nav.location = path;
+        update();
+      }
+      window.navigate = navigate;
+
+      nav.onNavigate = ({ path }) => navigate(path);
+
+      // One tree for both modes: root items with icons, child items, and panel content
+      SECTIONS.forEach((section) => {
+        const item = document.createElement('vaadin-side-nav-item');
+        // A root item links to the first page of its section
+        item.path = firstPath(section);
+        item.innerHTML = `<vaadin-icon icon="${section.icon}" slot="prefix"></vaadin-icon>${section.label}`;
+        if (section.bottom) {
+          item.classList.add('bottom');
+        }
+
+        (section.pages || []).forEach((label) => {
+          const child = document.createElement('vaadin-side-nav-item');
+          child.slot = 'children';
+          child.path = pagePath(section, label);
+          child.textContent = label;
+          item.append(child);
+        });
+
+        if (section.action) {
+          const button = document.createElement('vaadin-button');
+          button.slot = 'panel';
+          button.setAttribute('theme', 'tertiary');
+          button.innerHTML = `<vaadin-icon icon="${section.action.icon}" slot="prefix"></vaadin-icon>${section.action.label}`;
+          item.append(button);
+        }
+
+        nav.append(item);
+      });
+
+      // Compact: rail or expanded side-nav. Auto: compact at 1280px and below.
+      const autoQuery = window.matchMedia('(max-width: 1280px)');
+      function syncCompact() {
+        if (autoCheckbox.checked) {
+          compactCheckbox.checked = autoQuery.matches;
+        }
+        compactCheckbox.disabled = autoCheckbox.checked;
+        nav.compact = compactCheckbox.checked;
+        update();
+      }
+      compactCheckbox.addEventListener('change', syncCompact);
+      autoCheckbox.addEventListener('change', syncCompact);
+      autoQuery.addEventListener('change', syncCompact);
+      syncCompact();
+
+      nav.addEventListener('docked-changed', update);
+      nav.addEventListener('pinned-changed', update);
+      window.addEventListener('popstate', () => {
+        nav.location = window.location.pathname;
+        update();
+      });
+      update();
+
+      // The overlay drawer needs a toggle
+      const toggle = document.querySelector('vaadin-drawer-toggle');
+      const syncToggle = () => {
+        toggle.hidden = !appLayout.overlay;
+      };
+      appLayout.addEventListener('overlay-changed', syncToggle);
+      syncToggle();
+    </script>
+  </head>
+  <body>
+    <vaadin-app-layout>
+      <vaadin-drawer-toggle slot="navbar"></vaadin-drawer-toggle>
+      <vaadin-side-nav slot="drawer" aria-label="Main"></vaadin-side-nav>
+      <div class="page">
+        <h1></h1>
+        <div class="controls">
+          <vaadin-checkbox id="compact" label="Compact" checked></vaadin-checkbox>
+          <vaadin-checkbox id="auto" label="Auto (compact at 1280px and below)"></vaadin-checkbox>
+        </div>
+        <p>
+          One side-nav tree, shown as a rail when compact. Hover a rail icon or press Enter on it to open its panel. Pin
+          the panel to dock it in the drawer. Turn off Compact to see the same tree as an expanded side-nav.
+        </p>
+        <output></output>
+      </div>
+    </vaadin-app-layout>
+  </body>
+</html>
