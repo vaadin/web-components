@@ -250,6 +250,7 @@ describe('TooltipController', () => {
       const other = document.createElement('vaadin-tooltip');
       other.setAttribute('slot', 'tooltip');
       host.appendChild(other);
+      await nextFrame();
       expect(host.hasAttribute('has-tooltip')).to.be.true;
     });
 
@@ -263,6 +264,7 @@ describe('TooltipController', () => {
       const other = document.createElement('vaadin-tooltip');
       other.setAttribute('slot', 'tooltip');
       host.appendChild(other);
+      await nextFrame();
       expect(spy).to.be.calledOnce;
       expect(spy.firstCall.args[0].detail.node).to.equal(other);
     });
