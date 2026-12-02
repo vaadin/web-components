@@ -69,6 +69,7 @@ export type SideNavItemEventMap = HTMLElementEventMap & SideNavItemCustomEventMa
  *
  * Attribute      | Description
  * ---------------|-------------
+ * `compact`      | Set when the element is compact.
  * `disabled`     | Set when the element is disabled.
  * `expanded`     | Set when the element is expanded.
  * `has-children` | Set when the element has child items.
@@ -110,6 +111,12 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
    * Whether to show the child items or not
    */
   expanded: boolean;
+
+  /**
+   * When true, the item only shows its prefix. The label and the suffix
+   * are visually hidden but stay in the accessibility tree.
+   */
+  compact: boolean;
 
   /**
    * Whether to also match nested paths / routes. `false` by default.

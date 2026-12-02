@@ -8,6 +8,7 @@
     <script type="module" src="./common.js"></script>
     <script type="module">
       import '@vaadin/badge';
+      import '@vaadin/checkbox';
       import '@vaadin/icon';
       import '@vaadin/icons';
       import '@vaadin/side-nav';
@@ -58,6 +59,12 @@
         });
       });
 
+      document.querySelector('#compact').addEventListener('change', (e) => {
+        document.querySelectorAll('vaadin-side-nav > vaadin-side-nav-item').forEach((item) => {
+          item.compact = e.target.checked;
+        });
+      });
+
       // Fake navigation: prevent actual navigation, update 'current' item manually
       document.querySelector('vaadin-side-nav').addEventListener('click', (e) => {
         const link = e.composedPath().find((el) => el.localName === 'a');
@@ -93,6 +100,8 @@
       <vaadin-radio-button label="Top Level" value="top"></vaadin-radio-button>
       <vaadin-radio-button label="Random" value="random"></vaadin-radio-button>
     </vaadin-radio-group>
+
+    <vaadin-checkbox id="compact" label="Compact"></vaadin-checkbox>
 
     <vaadin-side-nav collapsible>
       <span slot="label">Main menu</span>

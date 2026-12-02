@@ -52,6 +52,7 @@ assertType<string | null | undefined>(sideNavItem.path);
 assertType<boolean>(sideNavItem.current);
 assertType<boolean>(sideNavItem.disabled);
 assertType<boolean>(sideNavItem.expanded);
+assertType<boolean>(sideNavItem.compact);
 assertType<SideNavI18n | undefined>(sideNavItem.i18n);
 
 // Item mixins

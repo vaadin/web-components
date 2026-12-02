@@ -109,6 +109,23 @@ const sideNavItem = css`
     --_level-2: var(--_level);
   }
 
+  /* Compact mode: show only the prefix */
+  :host([compact][has-prefix]) [part='link'] {
+    flex: none;
+    gap: 0;
+  }
+
+  /* Keep the label and the suffix in the accessibility tree */
+  :host([compact][has-prefix]) :is(slot:not([name]), slot[name='suffix']) {
+    display: flex;
+    flex: none;
+    max-width: 0;
+    margin-inline: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+  }
+
   @media (forced-colors: active) {
     [part='content'] {
       border: 1px solid Canvas !important;

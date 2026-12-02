@@ -67,6 +67,7 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  *
  * Attribute      | Description
  * ---------------|-------------
+ * `compact`      | Set when the element is compact.
  * `disabled`     | Set when the element is disabled.
  * `expanded`     | Set when the element is expanded.
  * `has-children` | Set when the element has child items.
@@ -130,6 +131,16 @@ class SideNavItem extends SideNavChildrenMixin(
         type: Boolean,
         value: false,
         notify: true,
+        reflectToAttribute: true,
+      },
+
+      /**
+       * When true, the item only shows its prefix. The label and the suffix
+       * are visually hidden but stay in the accessibility tree.
+       */
+      compact: {
+        type: Boolean,
+        value: false,
         reflectToAttribute: true,
       },
 
