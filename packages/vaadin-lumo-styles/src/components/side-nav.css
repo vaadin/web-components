@@ -17,16 +17,10 @@
 
   [part='label'] {
     align-self: stretch;
-    padding: 0;
-    gap: 0;
-    font-size: var(--lumo-font-size-s);
+    font-size: var(--vaadin-side-nav-label-font-size, var(--lumo-font-size-s));
+    color: var(--vaadin-side-nav-label-color, var(--lumo-secondary-text-color));
     border-radius: var(--lumo-border-radius-m);
     outline: none;
-  }
-
-  ::slotted([slot='label']) {
-    color: var(--lumo-secondary-text-color);
-    margin: var(--lumo-space-s);
   }
 
   :host([focus-ring]) [part='label'] {
@@ -39,7 +33,8 @@
     justify-content: center;
     width: var(--lumo-size-s);
     height: var(--lumo-size-s);
-    margin-inline: auto var(--lumo-space-xs);
+    margin-block: calc(var(--lumo-space-s) * -1);
+    margin-inline: auto calc(var(--lumo-space-xs) * -1);
     /* Match the item chevron size */
     font-size: var(--lumo-font-size-m);
     color: var(--lumo-contrast-60pct);
