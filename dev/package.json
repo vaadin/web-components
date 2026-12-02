@@ -41,6 +41,7 @@
     "@vaadin/message-input": "25.5.0-alpha0",
     "@vaadin/message-list": "25.5.0-alpha0",
     "@vaadin/multi-select-combo-box": "25.5.0-alpha0",
+    "@vaadin/nav-rail": "25.5.0-alpha0",
     "@vaadin/notification": "25.5.0-alpha0",
     "@vaadin/number-field": "25.5.0-alpha0",
     "@vaadin/overlay": "25.5.0-alpha0",
