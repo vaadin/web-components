@@ -100,13 +100,20 @@ export const ItemMixin = (superClass) =>
       return !this.disabled && !(event.type === 'keydown' && event.defaultPrevented);
     }
 
+    /**
+     * Whether `selected` is reflected to the `aria-selected` attribute.
+     * Items with a `menuitem` role override this to return `false`,
+     * as that role does not support `aria-selected`.
+     *
+     * @protected
+     */
+    get _reflectSelectedToAria() {
+      return true;
+    }
+
     /** @private */
     _selectedChanged(selected) {
-      // menuitem, menuitemcheckbox and menuitemradio do not support aria-selected.
-      const role = this.getAttribute('role');
-      if (role && role.startsWith('menuitem')) {
-        this.removeAttribute('aria-selected');
-      } else {
+      if (this._reflectSelectedToAria) {
         this.setAttribute('aria-selected', selected);
       }
     }

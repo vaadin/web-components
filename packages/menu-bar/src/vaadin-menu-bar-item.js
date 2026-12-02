@@ -39,6 +39,15 @@ class MenuBarItem extends ItemMixin(ThemableMixin(DirMixin(PolylitMixin(LumoInje
     `;
   }
 
+  /**
+   * Menu items use the `menuitem` role, which does not support `aria-selected`.
+   * @protected
+   * @override
+   */
+  get _reflectSelectedToAria() {
+    return false;
+  }
+
   /** @protected */
   connectedCallback() {
     super.connectedCallback();

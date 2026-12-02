@@ -29,6 +29,15 @@ class AvatarGroupMenuItem extends ItemMixin(ThemableMixin(DirMixin(PolylitMixin(
     return avatarGroupMenuItemStyles;
   }
 
+  /**
+   * Menu items use the `menuitem` role, which does not support `aria-selected`.
+   * @protected
+   * @override
+   */
+  get _reflectSelectedToAria() {
+    return false;
+  }
+
   /** @protected */
   render() {
     return html`
@@ -44,9 +53,6 @@ class AvatarGroupMenuItem extends ItemMixin(ThemableMixin(DirMixin(PolylitMixin(
     super.ready();
 
     this.setAttribute('role', 'menuitem');
-    // The item mixin observer runs before ready() and may already have set
-    // aria-selected, which menuitem does not support.
-    this.removeAttribute('aria-selected');
   }
 }
 
