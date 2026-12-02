@@ -44,6 +44,10 @@
     --vaadin-side-nav-item-text-color: var(--vaadin-selection-color-text, var(--lumo-primary-text-color));
   }
 
+  :host([disabled]) [part='content'] {
+    --vaadin-side-nav-item-text-color: var(--lumo-disabled-text-color);
+  }
+
   @media (any-hover: hover) {
     [part='link']:hover {
       color: var(--lumo-header-text-color);
