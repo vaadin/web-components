@@ -30,9 +30,6 @@ import { navLayoutSlotStyles, navLayoutStyles } from './styles/vaadin-nav-layout
  * </vaadin-app-layout>
  * ```
  *
- * In an app-layout `navbar` or `navbar-bottom` slot, the orientation is
- * `horizontal`. Otherwise it is `vertical`.
- *
  * ### Styling
  *
  * The following shadow DOM parts are available for styling:
@@ -50,7 +47,6 @@ import { navLayoutSlotStyles, navLayoutStyles } from './styles/vaadin-nav-layout
  * --------------------|------------
  * `compact`           | Set when the user sets the layout compact
  * `effective-compact` | Set when the layout renders compact (never in an overlay drawer)
- * `orientation`       | Set to `vertical` or `horizontal`, based on the slot
  *
  * @customElement vaadin-nav-layout
  * @extends HTMLElement
@@ -74,18 +70,6 @@ class NavLayout extends SlotStylesMixin(ElementMixin(ThemableMixin(PolylitMixin(
         type: Boolean,
         value: false,
         reflectToAttribute: true,
-        sync: true,
-      },
-
-      /**
-       * The orientation of the layout, based on its `slot`.
-       * @type {string}
-       */
-      orientation: {
-        type: String,
-        value: 'vertical',
-        reflectToAttribute: true,
-        readOnly: true,
         sync: true,
       },
 
@@ -177,7 +161,6 @@ class NavLayout extends SlotStylesMixin(ElementMixin(ThemableMixin(PolylitMixin(
     super.attributeChangedCallback(name, oldValue, newValue);
     if (name === 'slot') {
       this.__updateEffectiveCompact();
-      this._setOrientation(newValue && newValue.startsWith('navbar') ? 'horizontal' : 'vertical');
     }
   }
 
@@ -195,10 +178,9 @@ class NavLayout extends SlotStylesMixin(ElementMixin(ThemableMixin(PolylitMixin(
       <div part="start">
         <slot name="start" @slotchange="${this.__onRegionSlotChange}"></slot>
       </div>
-      <vaadin-scroller part="content" scroll-direction="${this.orientation}">
+      <vaadin-scroller part="content" scroll-direction="vertical">
         <vaadin-side-nav
           part="nav"
-          .orientation="${this.orientation}"
           .compact="${this.effectiveCompact}"
           .onNavigate="${this.onNavigate}"
           .location="${this.location}"

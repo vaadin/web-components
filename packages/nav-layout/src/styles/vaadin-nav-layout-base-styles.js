@@ -19,16 +19,6 @@ export const navLayoutStyles = css`
     white-space: nowrap;
   }
 
-  :host([orientation='horizontal']) {
-    flex-direction: row;
-    align-items: center;
-    margin: calc(var(--vaadin-padding-s) * -1);
-  }
-
-  :host([orientation='horizontal']) [part='content'] {
-    scrollbar-width: none;
-  }
-
   :host([hidden]) {
     display: none !important;
   }

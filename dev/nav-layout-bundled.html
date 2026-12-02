@@ -18,11 +18,6 @@
         min-width: 16rem;
       }
 
-      vaadin-nav-layout[orientation='horizontal'] .nav-end {
-        flex-direction: row;
-        align-items: center;
-      }
-
       vaadin-nav-layout[effective-compact] .nav-region-text {
         display: none;
       }
@@ -63,19 +58,16 @@
       const drawerToggle = document.createElement('vaadin-drawer-toggle');
       drawerToggle.slot = 'navbar';
       const syncDrawerToggle = () => {
-        if (appLayout.overlay && navLayout.slot === 'drawer') {
+        if (appLayout.overlay) {
           appLayout.prepend(drawerToggle);
         } else {
           drawerToggle.remove();
         }
       };
       appLayout.addEventListener('overlay-changed', syncDrawerToggle);
+      syncDrawerToggle();
 
       const adapter = {
-        setPlacement(placement) {
-          navLayout.slot = placement;
-          syncDrawerToggle();
-        },
         setCompact(compact) {
           navLayout.compact = compact;
         },
