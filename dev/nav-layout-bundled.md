@@ -5,13 +5,15 @@ The user writes `vaadin-side-nav-item` elements straight into the layout and nev
 
 - Dev page: `dev/nav-layout-bundled.html`
 - Package: `packages/nav-layout`, ported from `origin/proto/rail-nav` `packages/navigation-layout`
+- Side-nav `compact` comes from `feat/side-nav-compact`, the base of the foundation branch.
+- Horizontal placements (`navbar`, `navbar-bottom`) and `orientation` are out of scope for this round.
 
 Shadow DOM of the layout:
 
 ```html
 <div part="start"><slot name="start"></slot></div>
-<vaadin-scroller part="content" scroll-direction="vertical | horizontal">
-  <vaadin-side-nav part="nav" .orientation .compact .onNavigate .location .i18n>
+<vaadin-scroller part="content" scroll-direction="vertical">
+  <vaadin-side-nav part="nav" .compact .onNavigate .location .i18n>
     <span slot="label">{label}</span>
     <slot></slot>
   </vaadin-side-nav>
@@ -37,20 +39,10 @@ Drawer:
 </vaadin-app-layout>
 ```
 
-Navbar: the same element with `slot="navbar"` or `slot="navbar-bottom"`.
-The layout reads its own `slot` and switches to `orientation="horizontal"`.
-
-Auto: the app owns the breakpoints and moves the same instance.
-
-```js
-const query = matchMedia('(width < 1000px)');
-query.addEventListener('change', () => {
-  navLayout.slot = query.matches ? 'navbar' : 'drawer';
-});
-```
+Auto: the app sets `compact` from a breakpoint. The layout is compact at 1280px and below, and expanded above.
 
 The overlay drawer needs a `vaadin-drawer-toggle`.
-The page adds one to the navbar only while `appLayout.overlay` is true and the layout is in the drawer.
+The page adds one to the navbar only while `appLayout.overlay` is true.
 
 ## 2. Flow Java sketch
 
@@ -67,8 +59,6 @@ nav.setI18n(new SideNavI18n().setToggle("Toggle child items"));
 nav.setCompact(true);
 
 appLayout.addToDrawer(nav);
-// breakpoint: same instance moves
-appLayout.addToNavbar(nav);
 ```
 
 `NavLayout implements HasSideNavItems` forwards these members to the internal side-nav:
@@ -84,13 +74,13 @@ appLayout.addToNavbar(nav);
 
 Web component (`vaadin-nav-layout`):
 
-| Kind                 | Members                                                          | Count |
-| -------------------- | ---------------------------------------------------------------- | ----- |
-| Own properties       | `compact`, read-only `orientation`, read-only `effectiveCompact` | 3     |
-| Forwarded properties | `onNavigate`, `location`, `i18n`, `label`                        | 4     |
-| Attributes           | `compact`, `orientation`, `effective-compact`                    | 3     |
-| Slots                | `start`, default (items), `end`                                  | 3     |
-| Parts                | `start`, `content`, `nav`, `end`                                 | 4     |
+| Kind                 | Members                                   | Count |
+| -------------------- | ----------------------------------------- | ----- |
+| Own properties       | `compact`, read-only `effectiveCompact`   | 2     |
+| Forwarded properties | `onNavigate`, `location`, `i18n`, `label` | 4     |
+| Attributes           | `compact`, `effective-compact`            | 2     |
+| Slots                | `start`, default (items), `end`           | 3     |
+| Parts                | `start`, `content`, `nav`, `end`          | 4     |
 
 The layout also toggles `has-start` and `has-end`. They are styling helpers, not API.
 
@@ -149,7 +139,7 @@ The item tag leaks, though. A TopNav must accept `vaadin-side-nav-item` children
 
 ## 4. Region CSS hook
 
-Hook: `vaadin-nav-layout[effective-compact]` and `vaadin-nav-layout[orientation='horizontal']`.
+Hook: `vaadin-nav-layout[effective-compact]`.
 
 Full selectors the page needed:
 
@@ -160,11 +150,6 @@ vaadin-app-layout {
 
 vaadin-nav-layout[slot='drawer']:not([effective-compact]) {
   min-width: 16rem;
-}
-
-vaadin-nav-layout[orientation='horizontal'] .nav-end {
-  flex-direction: row;
-  align-items: center;
 }
 
 vaadin-nav-layout[effective-compact] .nav-region-text {
@@ -180,24 +165,23 @@ vaadin-nav-layout[effective-compact] .nav-end vaadin-button {
 }
 ```
 
-The last 2 rules keep the compact drawer at 66px. Without them it is 86px (see Findings).
+The last 2 rules keep the compact drawer narrow. Without them it was 86px in the first round (see Findings).
 
 ## 5. Pros and cons (context section 5)
 
-| Question               | Answer in B                                                                                              |
-| ---------------------- | -------------------------------------------------------------------------------------------------------- |
-| DOM the user writes    | `app-layout > nav-layout[slot] > side-nav-item`. One element less than A.                                |
-| Where compact lives    | `nav-layout[compact]`. The internal side-nav gets `effectiveCompact`. Nobody else writes side-nav state. |
-| How orientation is set | nav-layout reads its own `slot`, reflects `orientation` and pushes it to the internal side-nav.          |
-| SideNav API exposure   | 4 forwarded web component members and 10 forwarded Flow members. The rest is hidden (see section 3).     |
-| Multiple navs          | Not supported. One nav-layout bundles one nav. This is a design gap.                                     |
-| Flow parity cost       | 15 `NavLayout` members, 10 of them forwarded. Every new SideNav member needs a forwarding decision.      |
-| Risk                   | API divergence from SideNav and the item tag leak.                                                       |
+| Question             | Answer in B                                                                                              |
+| -------------------- | -------------------------------------------------------------------------------------------------------- |
+| DOM the user writes  | `app-layout > nav-layout[slot] > side-nav-item`. One element less than A.                                |
+| Where compact lives  | `nav-layout[compact]`. The internal side-nav gets `effectiveCompact`. Nobody else writes side-nav state. |
+| SideNav API exposure | 4 forwarded web component members and 10 forwarded Flow members. The rest is hidden (see section 3).     |
+| Multiple navs        | Not supported. One nav-layout bundles one nav. This is a design gap.                                     |
+| Flow parity cost     | 15 `NavLayout` members, 10 of them forwarded. Every new SideNav member needs a forwarding decision.      |
+| Risk                 | API divergence from SideNav and the item tag leak.                                                       |
 
 Pros:
 
 - The smallest DOM. The user never decides where a side-nav goes.
-- One writer of side-nav state. The user cannot set a conflicting `orientation` or `compact` on the side-nav.
+- One writer of side-nav state. The user cannot set a conflicting `compact` on the side-nav.
 - `role="navigation"` covers only the items. The start and end regions stay outside the landmark.
 - The internal nav could become a TopNav later without a change to the container API.
 
@@ -207,6 +191,8 @@ Cons:
 - Hidden SideNav features: `collapsible` sections, `noAutoExpand`, a rich label and the parts.
 - `sideNavSlotStyles` do not reach the items. NavLayout copies 4 indentation rules (see Findings).
 - Every SideNav feature asks "forward it or not", in the web component and in Flow.
+- The section panel of scenario D cannot use the internal side-nav.
+  B owns one side-nav that is always compact together with the layout, and the panel needs custom content.
 
 ## Groups
 
@@ -222,7 +208,7 @@ Only nav-level members stay on NavLayout:
 | Web component | `onNavigate`, `location`, maybe `noAutoExpand` (blocked, see Findings) | `label`, `collapsible`, `collapsed`, `i18n`            |
 | Flow          | 6 `HasSideNavItems` methods, maybe `setAutoExpand`                     | `setLabel`, `setCollapsible`, `setExpanded`, `setI18n` |
 
-- **Web component**: 3 own plus 2 or 3 forwarded properties, down from 3 own plus 4 forwarded.
+- **Web component**: 2 own plus 2 or 3 forwarded properties, down from 2 own plus 4 forwarded.
 - **Flow**: 11 or 12 members, down from 15. These are 3 region, 2 compact and 6 `HasSideNavItems` members, plus maybe `setAutoExpand`.
 - `HasSideNavItems` could become a generic `HasNavItems` that `NavLayout` and the group share.
 
@@ -242,22 +228,21 @@ Only nav-level members stay on NavLayout:
 A plain `vaadin-side-nav` slotted into the bundled page already behaves as a group (checked on the dev page):
 
 - The internal side-nav takes it into `_items`, because `__updateItems` does not filter by tag.
-- The `_items` loop pushes `orientation` and `compact` to it, and it pushes them to its own items.
-- In compact mode its label turns into the divider line from F2.
+- The `_items` loop pushes `compact` to it, and it pushes it to its own items.
+- In compact mode its label turned into a divider line in the first round. This was not re-checked, because the foundation side-nav now hides the label part when it is not collapsible.
 - A click on one of its items reaches the internal side-nav `onNavigate`.
 
 A `vaadin-nav-group` subclass of SideNav would still need:
 
 - `role="group"` with `aria-labelledby`, not the nested `role="navigation"` landmark that the stand-in gets
-- a horizontal layout: the label inline, then the items in the same row
 - a `noAutoExpand` lookup that finds the group, or an item lookup that follows `assignedSlot`
 - its own indentation slot styles, the same 4 rules that nav-layout copies
 
 **Option 2**: a parent-item variant (Jouni), such as `<vaadin-side-nav-item theme="group">` without `path`.
 
 - Discovery needs nothing new. The group is a root item of the internal side-nav.
-- The item must opt out of popover mode. Otherwise compact and horizontal turn the group into a popover trigger.
-- The item must push `orientation` and `compact` to its children. The side-nav pushes them to root items only.
+- The item must opt out of popover mode. Otherwise compact turns the group into a popover trigger.
+- The item must push `compact` to its children. The side-nav pushes them to root items only.
 - The `expanded` toggle can serve as `collapsible`. The label needs a divider look in compact mode.
 - The ARIA changes from a toggle button with `aria-expanded` to a labelled group.
 
@@ -272,21 +257,25 @@ One `navigation` landmark with 2 groups is arguably better than 2 landmarks.
 
 ## S6 manual checklist
 
-Scripted with Playwright keyboard input. The drawer runs at 1280x800, the navbar at 900x800 and the overlay drawer at 600x800.
+Scripted with Playwright keyboard input. The drawer runs at 1280x800 and the overlay drawer at 600x800.
+S6 was not re-run on the new branch. The table shows the first round results.
 
-| Row                                                                                        | Drawer                      | Navbar         | Overlay drawer            |
-| ------------------------------------------------------------------------------------------ | --------------------------- | -------------- | ------------------------- |
-| Tab reaches root links. Reports: toggle only. Admin: link, then toggle.                    | pass (expanded and compact) | pass           | pass                      |
-| <kbd>Enter</kbd> on a toggle opens the popover (overlay: expands inline)                   | pass (compact)              | pass           | pass                      |
-| <kbd>Esc</kbd> closes the popover, focus returns to the toggle                             | pass (compact)              | pass           | not applicable            |
-| <kbd>Esc</kbd> closes the overlay drawer                                                   | not applicable              | not applicable | pass                      |
-| Own `compact` item: popover, <kbd>Esc</kbd> keeps the drawer, 2nd <kbd>Esc</kbd> closes it | not applicable              | not applicable | pass                      |
-| A click on a child link closes the popover                                                 | pass (compact)              | pass           | pass (own `compact` item) |
-| Tab stays inside the drawer and its regions                                                | not applicable              | not applicable | pass                      |
+| Row                                                                                        | Drawer                      | Overlay drawer            |
+| ------------------------------------------------------------------------------------------ | --------------------------- | ------------------------- |
+| Tab reaches root links. Reports: toggle only. Admin: link, then toggle.                    | pass (expanded and compact) | pass                      |
+| <kbd>Enter</kbd> on a toggle opens the popover (overlay: expands inline)                   | pass (compact)              | pass                      |
+| <kbd>Esc</kbd> closes the popover, focus returns to the toggle                             | pass (compact)              | not applicable            |
+| <kbd>Esc</kbd> closes the overlay drawer                                                   | not applicable              | pass                      |
+| Own `compact` item: popover, <kbd>Esc</kbd> keeps the drawer, 2nd <kbd>Esc</kbd> closes it | not applicable              | pass                      |
+| A click on a child link closes the popover                                                 | pass (compact)              | pass (own `compact` item) |
+| Tab stays inside the drawer and its regions                                                | not applicable              | pass                      |
 
 ## Probe
 
-`node .omc/research/nav-layout-probe.cjs http://localhost:8772/dev/nav-layout-bundled.html`: 63 passed, 1 failed, 3 runs in a row.
+`node .omc/research/nav-layout-probe.cjs http://localhost:8772/dev/nav-layout-bundled.html`.
+The probe was not re-run on the new branch. S2b and S4 were not re-run either. The results below are from the first round, which included navbar checks.
+
+First round result: 63 passed, 1 failed, 3 runs in a row.
 
 - **S2b `2 side-navs rendered`**: fails by design. `?navs=2` cannot add a second nav to a bundled layout.
   - The page adds 5 more items to the same nav instead, as the Consensus receipt fallback says.
@@ -310,12 +299,13 @@ Scripted with Playwright keyboard input. The drawer runs at 1280x800, the navbar
 - **`noAutoExpand` cannot be forwarded**: the item looks up `closest('vaadin-side-nav')`, which returns `null` across the shadow boundary.
   - Auto-expand is always on. The lookup must follow `assignedSlot` first.
 - **Region padding widens the compact drawer**: the ported 8px region padding, the fixture `.nav-end` padding and the button gap give 86px.
-  - The probe limit is 72px. The page zeroes the `.nav-end` padding and the button gap in compact mode, which gives 66px.
+  - The probe limit is 72px. The page zeroes the `.nav-end` padding and the button gap in compact mode, which gave 66px in the first round.
+  - On the new branch, the compact drawer measures 74px (the expanded drawer 264px).
   - Region content must shrink itself. The layout does not know what its content is.
-- **Sync state for the controls**: the fixture reads the internal side-nav right after `setCompact` and `setPlacement`.
-  - With async Lit updates, the controls showed `side-nav compact=false`. `compact` and `orientation` are now `sync: true`.
+- **Sync state for the controls**: the fixture reads the internal side-nav right after `setCompact`.
+  - With async Lit updates, the controls showed `side-nav compact=false`. `compact` is now `sync: true`.
 - **The scroller is a Tab stop**: `vaadin-scroller part="content"` takes focus before the first item when it overflows.
-- **Overlay drawer toggle**: the fixture has no `vaadin-drawer-toggle`. The page adds one only in the overlay drawer state.
+- **Overlay drawer toggle**: the fixture has no `vaadin-drawer-toggle`. The page adds one only while the app-layout is in overlay mode.
 - **Deviation from the port**: the rail-nav `:host(:has(> [slot=start]))` and `@scope` rules became `has-start` and `has-end` attributes.
   - A `slotchange` listener sets them. Whether Chromium matches `:host(:has())` was not checked.
 - **Foundation bugs**: none found.
