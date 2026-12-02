@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nav Layout: Rail and Section Panel</title>
+    <script type="module" src="./common.js"></script>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      vaadin-app-layout {
+        --vaadin-app-layout-drawer-width: auto;
+      }
+
+      /* The drawer holds the rail and, when pinned, the docked section panel */
+      .shell {
+        display: flex;
+        height: 100%;
+      }
+
+      .rail {
+        display: flex;
+        flex-direction: column;
+        gap: var(--vaadin-gap-s);
+        padding: var(--vaadin-padding-s);
+        box-sizing: border-box;
+        height: 100%;
+      }
+
+      .rail-brand {
+        display: flex;
+        justify-content: center;
+        padding: var(--vaadin-padding-s);
+      }
+
+      .rail-bottom {
+        margin-top: auto;
+      }
+
+      .dock {
+        width: 15rem;
+        box-sizing: border-box;
+        border-inline-start: 1px solid var(--vaadin-border-color-secondary);
+      }
+
+      .dock[hidden] {
+        display: none;
+      }
+
+      /* The unpinned section panel: full height, next to the rail */
+      vaadin-popover.flyout::part(overlay) {
+        height: calc(100vh - 2 * var(--vaadin-padding-s, 8px));
+        width: 15rem;
+      }
+
+      vaadin-popover.flyout::part(content) {
+        padding: 0;
+        height: 100%;
+      }
+
+      .panel {
+        display: flex;
+        flex-direction: column;
+        gap: var(--vaadin-gap-s);
+        height: 100%;
+        padding: var(--vaadin-padding-s);
+        box-sizing: border-box;
+      }
+
+      .panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-inline-start: var(--vaadin-padding-s);
+        font-weight: 600;
+      }
+
+      .panel-actions {
+        padding-inline: var(--vaadin-padding-s);
+      }
+
+      .page {
+        padding: 1rem 1.5rem;
+      }
+
+      .page h1 {
+        margin: 0 0 1rem;
+        font-size: 1.25rem;
+      }
+
+      .page .crumb {
+        color: var(--vaadin-text-color-secondary);
+        font-weight: 400;
+      }
+
+      .page output {
+        font-family: monospace;
+        font-size: 0.875rem;
+      }
+    </style>
+    <script type="module">
+      import '@vaadin/app-layout';
+      import '@vaadin/app-layout/vaadin-drawer-toggle.js';
+      import '@vaadin/button';
+      import '@vaadin/icon';
+      import '@vaadin/icons';
+      import '@vaadin/popover';
+      import '@vaadin/side-nav';
+      import '@vaadin/tooltip';
+
+      // Paths live next to the page, so that side-nav highlights the current item
+      const home = window.location.pathname;
+      const base = home.replace(/[^/]*$/u, '');
+
+      const SECTIONS = [
+        { id: 'home', label: 'Home', icon: 'vaadin:home' },
+        {
+          id: 'people',
+          label: 'People',
+          icon: 'vaadin:users',
+          pages: ['Directory', 'Org Chart', 'Time Off', 'Onboarding', 'Benefits', 'Compensation'],
+          action: { label: 'Add Person', icon: 'vaadin:plus' },
+        },
+        {
+          id: 'payroll',
+          label: 'Payroll',
+          icon: 'vaadin:money',
+          pages: ['Cycles', 'Anytime Pay', 'Tax Documents', 'Payroll Reports', 'General Ledger'],
+        },
+        {
+          id: 'finance',
+          label: 'Finance',
+          icon: 'vaadin:wallet',
+          pages: ['Overview', 'Pay', 'Balances', 'Payment History', 'Billing', 'Expenses', 'Expense Card'],
+        },
+        {
+          id: 'engage',
+          label: 'Engage',
+          icon: 'vaadin:trophy',
+          pages: ['Hub', 'Reviews', 'Goals', 'Learning', 'Career', 'Surveys'],
+        },
+        { id: 'reports', label: 'Reports', icon: 'vaadin:chart' },
+      ];
+
+      const BOTTOM_SECTIONS = [
+        {
+          id: 'settings',
+          label: 'Settings',
+          icon: 'vaadin:cog',
+          pages: ['General', 'Security', 'Integrations', 'Billing Plan'],
+        },
+        { id: 'help', label: 'Help', icon: 'vaadin:question-circle' },
+      ];
+
+      const ALL_SECTIONS = [...SECTIONS, ...BOTTOM_SECTIONS];
+      const slug = (label) => label.toLowerCase().replace(/\s+/gu, '-');
+      const sectionPath = (section) => (section.id === 'home' ? home : `${base}${section.id}`);
+      const pagePath = (section, page) => `${sectionPath(section)}/${slug(page)}`;
+      const firstPath = (section) => (section.pages ? pagePath(section, section.pages[0]) : sectionPath(section));
+
+      // App state
+      const state = { path: home, pinned: false, shown: null };
+
+      const currentSection = () =>
+        ALL_SECTIONS.find((s) => state.path === sectionPath(s) || state.path.startsWith(`${sectionPath(s)}/`)) ||
+        ALL_SECTIONS[0];
+      const currentPage = () => {
+        const section = currentSection();
+        return (section.pages || []).find((page) => pagePath(section, page) === state.path);
+      };
+      const isDocked = () => state.pinned && !!currentSection().pages;
+
+      const appLayout = document.querySelector('vaadin-app-layout');
+      const rail = document.querySelector('.rail');
+      const shell = document.querySelector('.shell');
+      const dock = document.querySelector('.dock');
+      const flyout = document.querySelector('vaadin-popover.flyout');
+      const page = document.querySelector('.page');
+
+      function navigate(path) {
+        state.path = path;
+        window.history.pushState(null, '', path);
+        document.querySelectorAll('vaadin-side-nav').forEach((nav) => {
+          nav.location = path;
+        });
+        flyout.opened = false;
+        update();
+      }
+
+      const onNavigate = ({ path }) => {
+        // A rail item opens the first page of its section
+        const section = ALL_SECTIONS.find((s) => sectionPath(s) === path);
+        navigate(section ? firstPath(section) : path);
+      };
+
+      // Rail: compact side-navs with one item per section
+      function createRailNav(sections) {
+        const nav = document.createElement('vaadin-side-nav');
+        nav.compact = true;
+        nav.onNavigate = onNavigate;
+        sections.forEach((section) => {
+          const item = document.createElement('vaadin-side-nav-item');
+          item.path = sectionPath(section);
+          item.matchNested = section.id !== 'home';
+          item.innerHTML = `<vaadin-icon icon="${section.icon}" slot="prefix"></vaadin-icon>${section.label}`;
+          if (section.pages) {
+            // Workaround: an empty slotted tooltip hides the label tooltip,
+            // because the section panel already shows the label
+            const tooltip = document.createElement('vaadin-tooltip');
+            tooltip.slot = 'tooltip';
+            item.append(tooltip);
+          }
+          item.addEventListener('mouseenter', () => onSectionHover(section));
+          nav.append(item);
+        });
+        return nav;
+      }
+
+      const bottomNav = createRailNav(BOTTOM_SECTIONS);
+      bottomNav.classList.add('rail-bottom');
+      rail.append(createRailNav(SECTIONS), bottomNav);
+
+      // Section panel: custom content, not only the child items of a rail item
+      const panel = document.createElement('div');
+      panel.className = 'panel';
+
+      function renderPanel(section) {
+        state.shown = section;
+        panel.innerHTML = '';
+
+        const header = document.createElement('div');
+        header.className = 'panel-header';
+        header.textContent = section.label;
+        const pin = document.createElement('vaadin-button');
+        pin.setAttribute('theme', 'tertiary icon');
+        pin.setAttribute('aria-label', state.pinned ? 'Unpin panel' : 'Pin panel');
+        pin.setAttribute('aria-pressed', String(state.pinned));
+        pin.innerHTML = `<vaadin-icon icon="${state.pinned ? 'vaadin:angle-double-left' : 'vaadin:pin'}"></vaadin-icon>`;
+        pin.addEventListener('click', togglePinned);
+        header.append(pin);
+
+        const nav = document.createElement('vaadin-side-nav');
+        nav.onNavigate = onNavigate;
+        section.pages.forEach((label) => {
+          const item = document.createElement('vaadin-side-nav-item');
+          item.path = pagePath(section, label);
+          item.textContent = label;
+          nav.append(item);
+        });
+
+        panel.append(header, nav);
+
+        if (section.action) {
+          const actions = document.createElement('div');
+          actions.className = 'panel-actions';
+          actions.innerHTML = `
+            <vaadin-button theme="tertiary">
+              <vaadin-icon icon="${section.action.icon}" slot="prefix"></vaadin-icon>
+              ${section.action.label}
+            </vaadin-button>
+          `;
+          panel.append(actions);
+        }
+      }
+
+      // Hover: one panel whose content follows the hovered rail item
+      let closeTimeout;
+      let openTimeout;
+      const cancelClose = () => clearTimeout(closeTimeout);
+      const scheduleClose = () => {
+        clearTimeout(openTimeout);
+        cancelClose();
+        closeTimeout = setTimeout(() => {
+          flyout.opened = false;
+        }, 300);
+      };
+
+      function onSectionHover(section) {
+        cancelClose();
+        clearTimeout(openTimeout);
+
+        if (isDocked()) {
+          // Pinned: preview the hovered section in the docked panel
+          if (section.pages) {
+            renderPanel(section);
+          }
+          return;
+        }
+
+        if (!section.pages) {
+          flyout.opened = false;
+          return;
+        }
+
+        if (flyout.opened) {
+          // Warmed up: swap the content without a delay
+          renderPanel(section);
+        } else {
+          openTimeout = setTimeout(() => {
+            renderPanel(section);
+            flyout.opened = true;
+          }, 150);
+        }
+      }
+
+      rail.addEventListener('mouseleave', scheduleClose);
+      panel.addEventListener('mouseenter', cancelClose);
+      panel.addEventListener('mouseleave', () => {
+        if (!isDocked()) {
+          scheduleClose();
+        }
+      });
+
+      // Pinned: leaving the rail and the dock restores the current section
+      shell.addEventListener('mouseleave', () => {
+        if (isDocked() && state.shown !== currentSection()) {
+          renderPanel(currentSection());
+        }
+      });
+
+      function togglePinned() {
+        state.pinned = !state.pinned;
+        const section = state.shown;
+        flyout.opened = false;
+        update();
+        if (!isDocked() && section) {
+          // Unpinned while hovering: keep the panel open as a flyout
+          renderPanel(section);
+          flyout.opened = true;
+        }
+      }
+
+      function update() {
+        const section = currentSection();
+        const docked = isDocked();
+        dock.hidden = !docked;
+        if (docked) {
+          renderPanel(section);
+          dock.append(panel);
+        } else {
+          flyout.append(panel);
+        }
+
+        // The page shows a breadcrumb only when the panel is not docked
+        const pageLabel = currentPage();
+        const crumb = section.pages && !docked ? `<span class="crumb">${section.label} › </span>` : '';
+        page.querySelector('h1').innerHTML = `${crumb}${pageLabel || section.label}`;
+        page.querySelector('output').textContent = `pinned=${state.pinned} docked=${docked} path=${state.path}`;
+      }
+
+      // The app opens the panel: the popover has no trigger of its own
+      flyout.trigger = [];
+      flyout.target = rail;
+      update();
+
+      // The overlay drawer needs a toggle
+      const toggle = document.querySelector('vaadin-drawer-toggle');
+      const syncToggle = () => {
+        toggle.hidden = !appLayout.overlay;
+      };
+      appLayout.addEventListener('overlay-changed', syncToggle);
+      syncToggle();
+    </script>
+  </head>
+  <body>
+    <vaadin-app-layout>
+      <vaadin-drawer-toggle slot="navbar"></vaadin-drawer-toggle>
+      <div class="shell" slot="drawer">
+        <div class="rail">
+          <div class="rail-brand"><vaadin-icon icon="vaadin:vaadin-h"></vaadin-icon></div>
+        </div>
+        <div class="dock" hidden></div>
+      </div>
+      <div class="page">
+        <h1></h1>
+        <p>
+          Hover a rail icon to open its section panel. Pin the panel to dock it in the drawer. The panel holds custom
+          content: a header, a side-nav and section actions.
+        </p>
+        <output></output>
+      </div>
+      <vaadin-popover class="flyout" position="end-top" modeless></vaadin-popover>
+    </vaadin-app-layout>
+  </body>
+</html>
