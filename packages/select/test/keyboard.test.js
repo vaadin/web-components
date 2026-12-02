@@ -72,6 +72,28 @@ describe('keyboard', () => {
       expect(select.value).to.equal('option-1');
     });
 
+    ['Enter', 'Space'].forEach((key) => {
+      it(`should not propagate ${key} keydown when selecting an item`, async () => {
+        await sendKeys({ press: 'Tab' });
+
+        await sendKeys({ press: 'Enter' });
+        await nextRender();
+
+        const spy = sinon.spy();
+        document.addEventListener('keydown', spy);
+
+        await sendKeys({ press: 'ArrowDown' });
+        await sendKeys({ press: key });
+        await nextUpdate(select);
+
+        document.removeEventListener('keydown', spy);
+
+        expect(select.value).to.equal('option-2');
+        expect(spy.calledOnce).to.be.true;
+        expect(spy.firstCall.args[0].key).to.equal('ArrowDown');
+      });
+    });
+
     it('should append clone of the selected item without state attributes to the button', async () => {
       await sendKeys({ press: 'Tab' });
 

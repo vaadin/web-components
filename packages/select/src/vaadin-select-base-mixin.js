@@ -290,6 +290,7 @@ export const SelectBaseMixin = (superClass) =>
         // Use capture phase to make it possible for `<vaadin-grid-pro-edit-select>`
         // to override and handle the keydown event before the value change happens.
         menuElement.addEventListener('keydown', (e) => this._onKeyDownInside(e), true);
+        menuElement.addEventListener('keydown', (e) => this.__onItemKeyDown(e));
         menuElement.addEventListener(
           'click',
           (e) => {
@@ -421,6 +422,18 @@ export const SelectBaseMixin = (superClass) =>
           this.focusElement.setAttribute('tabindex', '0');
           this._overlayElement.restoreFocusOnClose = true;
         });
+      }
+    }
+
+    /**
+     * Stop propagation of Enter and Space that select an item, so that
+     * they do not trigger keyboard shortcuts outside of the select.
+     * @param {!KeyboardEvent} e
+     * @private
+     */
+    __onItemKeyDown(e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.composedPath().some((el) => el._hasVaadinItemMixin)) {
+        e.stopPropagation();
       }
     }
 
