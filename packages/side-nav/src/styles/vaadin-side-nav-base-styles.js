@@ -43,6 +43,26 @@ const sideNav = css`
     text-overflow: ellipsis;
     margin: 0;
   }
+
+  /* Compact mode: show only the toggle button */
+  :host([compact]) [part='label'] {
+    align-self: stretch;
+    justify-content: center;
+  }
+
+  /* Keep the label in the accessibility tree */
+  :host([compact]) slot[name='label'] {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  :host([compact]:not([collapsible])) [part='label'] {
+    display: none;
+  }
 `;
 
 export const sideNavStyles = [sharedStyles, sideNav];

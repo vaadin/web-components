@@ -85,4 +85,11 @@ describe('side-nav', () => {
     await nextRender();
     await visualDiff(div, 'compact-items');
   });
+
+  it('compact', async () => {
+    element.compact = true;
+    element.style.width = 'fit-content';
+    await nextRender();
+    await visualDiff(div, 'compact');
+  });
 });

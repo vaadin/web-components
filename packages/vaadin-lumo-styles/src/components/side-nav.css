@@ -48,6 +48,11 @@
     cursor: var(--lumo-clickable-cursor);
   }
 
+  /* Center the toggle above the item icons */
+  :host([compact]) [part='toggle-button'] {
+    margin-inline: calc(var(--lumo-space-s) * -1);
+  }
+
   @media (any-hover: hover) {
     [part='label']:hover [part='toggle-button'] {
       color: var(--lumo-body-text-color);
