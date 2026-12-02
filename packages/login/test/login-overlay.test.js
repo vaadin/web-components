@@ -217,6 +217,17 @@ describe('title and description', () => {
     expect(titleElement.textContent).to.be.equal(defaultTitle);
     expect(descriptionElement.textContent).to.be.equal(defaultDescription);
   });
+
+  it('should not make the card wider than the form when the description is long', async () => {
+    login.description = 'A long description that does not fit on one line in the width of the login form';
+    login.opened = true;
+    await nextRender();
+
+    const card = overlay.shadowRoot.querySelector('[part="card"]');
+    const form = login.$.form;
+    expect(card.getBoundingClientRect().width).to.equal(form.getBoundingClientRect().width);
+    expect(descriptionElement.getBoundingClientRect().right).to.be.at.most(card.getBoundingClientRect().right);
+  });
 });
 
 describe('heading level', () => {
