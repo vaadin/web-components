@@ -4,6 +4,8 @@ export const snapshots = {};
 snapshots["vaadin-side-nav-item item default"] = 
 `<vaadin-side-nav-item
   has-children=""
+  has-prefix=""
+  has-suffix=""
   role="listitem"
 >
   <vaadin-icon
@@ -35,6 +37,8 @@ snapshots["vaadin-side-nav-item item expanded"] =
 `<vaadin-side-nav-item
   expanded=""
   has-children=""
+  has-prefix=""
+  has-suffix=""
   role="listitem"
 >
   <vaadin-icon
@@ -67,6 +71,8 @@ snapshots["vaadin-side-nav-item item disabled"] =
   aria-disabled="true"
   disabled=""
   has-children=""
+  has-prefix=""
+  has-suffix=""
   role="listitem"
 >
   <vaadin-icon
@@ -103,6 +109,8 @@ snapshots["vaadin-side-nav-item item current"] =
   current=""
   expanded=""
   has-children=""
+  has-prefix=""
+  has-suffix=""
   role="listitem"
 >
   <vaadin-icon
@@ -133,6 +141,8 @@ snapshots["vaadin-side-nav-item item current"] =
 snapshots["vaadin-side-nav-item item path"] = 
 `<vaadin-side-nav-item
   has-children=""
+  has-prefix=""
+  has-suffix=""
   role="listitem"
 >
   <vaadin-icon
