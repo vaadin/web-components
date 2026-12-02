@@ -6,6 +6,7 @@
 import './vaadin-side-nav-item.js';
 import { html, LitElement } from 'lit';
 import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
+import { getDeepActiveElement, isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
@@ -15,6 +16,10 @@ import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { sideNavSlotStyles, sideNavStyles } from './styles/vaadin-side-nav-base-styles.js';
 import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
+
+// Rail mode hover timings
+const OPEN_DELAY = 150;
+const CLOSE_DELAY = 300;
 
 /**
  * `<vaadin-side-nav>` is a Web Component for navigation menus.
@@ -61,6 +66,8 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  * -------------|-------------
  * `collapsed`  | Set when the element is collapsed.
  * `compact`    | Set when the element is compact.
+ * `pinned`     | Set when the panel is pinned (compact only).
+ * `docked`     | Set when the panel of the current item is docked.
  * `focus-ring` | Set when the label is focused using the keyboard.
  * `focused`    | Set when the label is focused.
  *
@@ -78,6 +85,8 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @fires {CustomEvent} collapsed-changed - Fired when the `collapsed` property changes.
+ * @fires {CustomEvent} pinned-changed - Fired when the `pinned` property changes.
+ * @fires {CustomEvent} docked-changed - Fired when the `docked` property changes.
  *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-side-nav
@@ -180,6 +189,39 @@ class SideNav extends SideNavChildrenMixin(
         reflectToAttribute: true,
         value: false,
       },
+
+      /**
+       * Rail mode. When true and `compact`, the panel of the current root item
+       * docks in the side nav and pushes the content.
+       */
+      pinned: {
+        type: Boolean,
+        value: false,
+        notify: true,
+        reflectToAttribute: true,
+      },
+
+      /**
+       * Rail mode. True when the side nav is compact and pinned, and the current
+       * root item has a panel. The panel is then docked in the side nav.
+       */
+      docked: {
+        type: Boolean,
+        value: false,
+        readOnly: true,
+        notify: true,
+        reflectToAttribute: true,
+      },
+
+      /** @private */
+      _openedItem: {
+        attribute: false,
+      },
+
+      /** @private */
+      _currentItem: {
+        attribute: false,
+      },
     };
   }
 
@@ -201,6 +243,38 @@ class SideNav extends SideNavChildrenMixin(
 
     this._labelId = `side-nav-label-${generateUniqueId()}`;
     this.addEventListener('click', this.__onClick);
+
+    // Rail mode
+    this.__boundOnDocumentPointerDown = this.__onDocumentPointerDown.bind(this);
+    this.__railObserver = new MutationObserver(() => this.__updateCurrentItem());
+    this.addEventListener('pointerover', this.__onRailPointerOver);
+    this.addEventListener('pointerleave', this.__onRailPointerLeave);
+    this.addEventListener('focusout', this.__onRailFocusOut);
+    this.addEventListener('keydown', this.__onRailKeyDown);
+    this.addEventListener('click', this.__onRailClick);
+    this.addEventListener('side-nav-item-toggle', this.__onItemToggle);
+    this.addEventListener('side-nav-item-pin', this.__onItemPin);
+  }
+
+  /** @protected */
+  connectedCallback() {
+    super.connectedCallback();
+
+    this.__railObserver.observe(this, {
+      attributes: true,
+      attributeFilter: ['current', 'has-current-child', 'has-children', 'has-panel'],
+      subtree: true,
+    });
+    this.__updateCurrentItem();
+  }
+
+  /** @protected */
+  disconnectedCallback() {
+    super.disconnectedCallback();
+
+    this.__railObserver.disconnect();
+    document.removeEventListener('pointerdown', this.__boundOnDocumentPointerDown, true);
+    this.__clearTimers();
   }
 
   /**
@@ -229,6 +303,28 @@ class SideNav extends SideNavChildrenMixin(
   }
 
   /** @protected */
+  willUpdate(props) {
+    super.willUpdate(props);
+
+    if (props.has('_items')) {
+      this.__updateCurrentItem();
+    }
+
+    // Navigating to another item ends the preview, leaving compact closes the panel
+    if ((props.has('_currentItem') && props.get('_currentItem')) || !this.compact) {
+      this._openedItem = null;
+    }
+
+    const docked = !!(this.compact && this.pinned && this._currentItem && this._currentItem._hasPanel);
+    if (docked && this._openedItem === this._currentItem) {
+      this._openedItem = null;
+    }
+    if (docked !== this.docked) {
+      this._setDocked(docked);
+    }
+  }
+
+  /** @protected */
   updated(props) {
     super.updated(props);
 
@@ -237,6 +333,17 @@ class SideNav extends SideNavChildrenMixin(
       this._items.forEach((item) => {
         item.compact = this.compact;
       });
+    }
+
+    if (
+      props.has('compact') ||
+      props.has('_items') ||
+      props.has('pinned') ||
+      props.has('docked') ||
+      props.has('_openedItem') ||
+      props.has('_currentItem')
+    ) {
+      this.__applyRailState();
     }
   }
 
@@ -364,6 +471,265 @@ class SideNav extends SideNavChildrenMixin(
       // Cancel the default action if the callback didn't return false
       e.preventDefault();
     }
+  }
+
+  /** @private */
+  get __shownItem() {
+    return this._openedItem || (this.docked ? this._currentItem : null);
+  }
+
+  /** @private */
+  get __isOverlayOpen() {
+    return !!this._openedItem && !this.docked;
+  }
+
+  /** @private */
+  __updateCurrentItem() {
+    this._currentItem = this._items.find((item) => item.current || item.hasAttribute('has-current-child')) || null;
+    // The panel of the current item can appear or go away
+    this.requestUpdate('_currentItem');
+  }
+
+  /** @private */
+  __applyRailState() {
+    const shown = this.__shownItem;
+    const overlay = !!shown && !this.docked;
+
+    if (overlay) {
+      // Position the overlay at the end edge of the side nav (LTR only)
+      const rect = this.getBoundingClientRect();
+      this.style.setProperty('--_vaadin-side-nav-overlay-start', `${rect.right}px`);
+      this.style.setProperty('--_vaadin-side-nav-overlay-top', `${rect.top}px`);
+      this.style.setProperty('--_vaadin-side-nav-overlay-height', `${rect.height}px`);
+      document.addEventListener('pointerdown', this.__boundOnDocumentPointerDown, true);
+    } else {
+      document.removeEventListener('pointerdown', this.__boundOnDocumentPointerDown, true);
+    }
+
+    this._items.forEach((item) => {
+      const isShown = item === shown;
+      const isDocked = isShown && this.docked;
+      let isSwitching = false;
+      if (item._panelShown && item._isFocusInPanel()) {
+        if (!isShown) {
+          // Keep the focus in the side nav when its panel hides
+          item._button.focus({ focusVisible: isKeyboardActive() });
+        } else {
+          isSwitching = item._panelDocked !== isDocked;
+        }
+      }
+      const active = getDeepActiveElement();
+      item._rail = this.compact;
+      item._pinned = this.pinned;
+      item._panelShown = isShown;
+      item._panelDocked = isDocked;
+      if (isSwitching) {
+        this.__restoreFocusAfterSwitch(item, active);
+      }
+    });
+  }
+
+  /**
+   * Switching between overlay and docked re-renders the panel wrapper.
+   * Restores the focus to the new pin button, or to the slotted element.
+   * @private
+   */
+  async __restoreFocusAfterSwitch(item, active) {
+    this.__isSwitchingMode = true;
+    const wasPin = active.matches('[part~="pin"]');
+
+    await item.updateComplete;
+    const popover = item.shadowRoot.querySelector('vaadin-popover');
+    if (popover) {
+      await popover.updateComplete;
+      await popover.$.overlay.updateComplete;
+    }
+
+    const target = wasPin ? item._pinButton : active.isConnected ? active : item._button;
+    if (getDeepActiveElement() !== target) {
+      target.focus({ focusVisible: isKeyboardActive() });
+    }
+    if (getDeepActiveElement() !== target) {
+      // The overlay renders its content in the next frame
+      await new Promise((resolve) => {
+        requestAnimationFrame(resolve);
+      });
+      target.focus({ focusVisible: isKeyboardActive() });
+    }
+    this.__isSwitchingMode = false;
+  }
+
+  /**
+   * Returns true when the keyboard focus is inside the shown panel.
+   * Hover never swaps or restores the panel then.
+   * @private
+   */
+  __isKeyboardFocusInShownPanel() {
+    const shown = this.__shownItem;
+    return !!shown && isKeyboardActive() && shown._isFocusInPanel();
+  }
+
+  /** @private */
+  __clearTimers() {
+    clearTimeout(this.__openTimeout);
+    clearTimeout(this.__closeTimeout);
+  }
+
+  /** @private */
+  __onRailPointerOver(event) {
+    if (!this.compact || event.pointerType !== 'mouse') {
+      return;
+    }
+    this.__isPointerInside = true;
+    clearTimeout(this.__closeTimeout);
+
+    const path = event.composedPath();
+    const item = this._items.find((el) => path.includes(el));
+    const target = item && !path.includes(item._panelElement) ? item : null;
+    if (target === this.__hoveredItem) {
+      return;
+    }
+    this.__hoveredItem = target;
+    clearTimeout(this.__openTimeout);
+    if (target) {
+      this.__onItemHover(target);
+    }
+  }
+
+  /** @private */
+  __onItemHover(item) {
+    if (this.__isKeyboardFocusInShownPanel()) {
+      return;
+    }
+
+    if (!item._hasPanel) {
+      // Hover never changes the drawer width: the docked panel stays
+      if (this.__isOverlayOpen) {
+        this._openedItem = null;
+      }
+      return;
+    }
+
+    if (this.docked) {
+      this._openedItem = item === this._currentItem ? null : item;
+    } else if (this._openedItem) {
+      this._openedItem = item;
+    } else {
+      this.__openTimeout = setTimeout(() => {
+        this._openedItem = item;
+      }, OPEN_DELAY);
+    }
+  }
+
+  /** @private */
+  __onRailPointerLeave(event) {
+    if (!this.compact || event.pointerType !== 'mouse') {
+      return;
+    }
+    this.__isPointerInside = false;
+    this.__hoveredItem = null;
+    clearTimeout(this.__openTimeout);
+
+    if (!this._openedItem) {
+      return;
+    }
+
+    if (this.docked) {
+      // Keep a preview opened with the keyboard
+      if (!(isKeyboardActive() && this._openedItem._isFocusInPanel())) {
+        this._openedItem = null;
+      }
+      return;
+    }
+
+    clearTimeout(this.__closeTimeout);
+    this.__closeTimeout = setTimeout(() => {
+      if (!this.__isKeyboardFocusInShownPanel()) {
+        this._openedItem = null;
+      }
+    }, CLOSE_DELAY);
+  }
+
+  /** @private */
+  __onRailFocusOut(event) {
+    if (this.__isSwitchingMode || !this._openedItem) {
+      return;
+    }
+
+    const next = event.relatedTarget;
+    if (this.docked) {
+      // Restore the current item when the focus leaves the side nav
+      if (!this.__isPointerInside && (!next || !this.contains(next))) {
+        this._openedItem = null;
+      }
+      return;
+    }
+
+    // Tab out of the opened item closes the overlay
+    if (next && !this._openedItem.contains(next)) {
+      this._openedItem = null;
+    }
+  }
+
+  /** @private */
+  __onRailKeyDown(event) {
+    if (event.key !== 'Escape' || !this._openedItem) {
+      return;
+    }
+
+    // Keep app-layout from closing the overlay drawer
+    event.preventDefault();
+    event.stopPropagation();
+
+    const item = this._openedItem;
+    this.__clearTimers();
+    if (item.contains(this.getRootNode().activeElement)) {
+      item._button.focus({ focusVisible: true });
+    }
+    this._openedItem = null;
+  }
+
+  /** @private */
+  __onDocumentPointerDown(event) {
+    if (this.__isOverlayOpen && !event.composedPath().includes(this)) {
+      this.__clearTimers();
+      this._openedItem = null;
+    }
+  }
+
+  /** @private */
+  __onRailClick(event) {
+    // A link click closes the overlay
+    const anchor = event.composedPath().find((el) => el instanceof HTMLAnchorElement && el.hasAttribute('href'));
+    if (anchor && this.__isOverlayOpen) {
+      this.__clearTimers();
+      this._openedItem = null;
+    }
+  }
+
+  /** @private */
+  __onItemToggle(event) {
+    const item = event.target;
+    this.__clearTimers();
+
+    // A mouse click keeps the panel opened on hover
+    if (event.detail.isMouse && this.__shownItem === item) {
+      return;
+    }
+
+    if (this.docked) {
+      this._openedItem = item === this._currentItem || this._openedItem === item ? null : item;
+    } else {
+      this._openedItem = this._openedItem === item ? null : item;
+    }
+  }
+
+  /** @private */
+  __onItemPin(event) {
+    this.__clearTimers();
+    // Keep the same panel shown, in the other mode
+    this._openedItem = event.target;
+    this.pinned = !this.pinned;
   }
 }
 
