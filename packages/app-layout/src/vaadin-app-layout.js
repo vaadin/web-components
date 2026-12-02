@@ -66,7 +66,6 @@ import { AppLayoutMixin } from './vaadin-app-layout-mixin.js';
  * ---------------|-------------
  * `has-drawer`   | Set when the element has light DOM content in the drawer slot.
  * `has-navbar`   | Set when the element has light DOM content in the navbar slot.
- * `nav-placement` | Set to the slot of the first slotted `vaadin-side-nav`.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -95,8 +94,8 @@ import { AppLayoutMixin } from './vaadin-app-layout-mixin.js';
  * no name            | Default container for the page content
  * `navbar `          | Container for the top navbar area
  * `drawer`           | Container for an application menu
- * `nav-start`        | Content before the nav: drawer top, or navbar start
- * `nav-end`          | Content after the nav: drawer bottom, or navbar end
+ * `nav-start`        | Content before the nav, at the drawer top
+ * `nav-end`          | Content after the nav, at the drawer bottom
  * `touch-optimized`  | Container for the bottom navbar area (only visible for mobile devices)
  *
  * #### Touch optimized
@@ -146,20 +145,17 @@ class AppLayout extends AppLayoutMixin(ElementMixin(ThemableMixin(PolylitMixin(L
 
   /** @protected */
   render() {
-    const navInNavbar = this._navPlacement === 'navbar' || this._navPlacement === 'navbar-bottom';
     return html`
       <div part="navbar navbar-top" id="navbarTop">
-        ${navInNavbar ? html`<slot name="nav-start" @slotchange="${this.__onNavbarSlotChange}"></slot>` : ''}
         <slot name="navbar" @slotchange="${this.__onNavbarSlotChange}"></slot>
-        ${navInNavbar ? html`<slot name="nav-end" @slotchange="${this.__onNavbarSlotChange}"></slot>` : ''}
       </div>
       <div part="backdrop" @click="${this._onBackdropClick}" @touchend="${this._onBackdropTouchend}"></div>
       <div part="drawer" id="drawer">
-        ${navInNavbar ? '' : html`<slot name="nav-start" @slotchange="${this.__onDrawerSlotChange}"></slot>`}
+        <slot name="nav-start" @slotchange="${this.__onDrawerSlotChange}"></slot>
         <div part="drawer-scroll">
           <slot name="drawer" id="drawerSlot" @slotchange="${this.__onDrawerSlotChange}"></slot>
         </div>
-        ${navInNavbar ? '' : html`<slot name="nav-end" @slotchange="${this.__onDrawerSlotChange}"></slot>`}
+        <slot name="nav-end" @slotchange="${this.__onDrawerSlotChange}"></slot>
       </div>
       <div part="content">
         <slot></slot>

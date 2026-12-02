@@ -14,18 +14,8 @@
         display: none;
       }
 
-      vaadin-app-layout[nav-placement='drawer']:not([effective-compact]) > vaadin-side-nav[slot='drawer'] {
+      vaadin-app-layout:not([effective-compact]) > vaadin-side-nav[slot='drawer'] {
         min-width: 16rem;
-      }
-
-      vaadin-app-layout[nav-placement^='navbar'] > .nav-end {
-        flex-direction: row;
-        align-items: center;
-      }
-
-      /* No drawer content in the navbar placements */
-      vaadin-app-layout:not([nav-placement='drawer']) > vaadin-drawer-toggle {
-        display: none;
       }
     </style>
     <script type="module">
@@ -50,12 +40,6 @@
       const sideNavs = () => [sideNav, favorites].filter(Boolean);
 
       const adapter = {
-        setPlacement(placement) {
-          // The same side-nav instances move: app-layout derives the rest from the slot
-          sideNavs().forEach((nav) => {
-            nav.slot = placement;
-          });
-        },
         setCompact(compact) {
           appLayout.navCompact = compact;
         },
@@ -65,7 +49,7 @@
         setNavs(count) {
           if (count === 2 && !favorites) {
             favorites = createFavoritesNav();
-            favorites.slot = sideNav.slot;
+            favorites.slot = 'drawer';
             sideNav.after(favorites);
           } else if (count === 1 && favorites) {
             favorites.remove();
@@ -73,8 +57,7 @@
           }
         },
         parts() {
-          const middle =
-            sideNav.slot === 'drawer' ? appLayout.shadowRoot.querySelector('[part="drawer-scroll"]') : sideNav;
+          const middle = appLayout.shadowRoot.querySelector('[part="drawer-scroll"]');
           return { appLayout, nav: sideNav, sideNavs: sideNavs(), start, middle, end };
         },
       };

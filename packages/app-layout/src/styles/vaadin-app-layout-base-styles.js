@@ -142,13 +142,6 @@ export const appLayoutStyles = css`
     flex: none;
   }
 
-  ::slotted(vaadin-side-nav[slot='navbar']),
-  ::slotted(vaadin-side-nav[slot='navbar-bottom']) {
-    flex: 1;
-    min-width: 0;
-    overflow-x: auto;
-  }
-
   :host([has-navbar]:not([overlay])) [part='drawer'],
   :host([has-navbar]) [part='content'] {
     --safe-area-inset-top: 0px;
