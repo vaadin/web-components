@@ -3,19 +3,20 @@
  * Copyright (c) 2023 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import '@vaadin/tooltip/src/vaadin-tooltip.js';
 import { html, LitElement } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
-import { TooltipController } from '@vaadin/component-base/src/tooltip-controller.js';
 import { matchPaths } from '@vaadin/component-base/src/url-utils.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { location } from './location.js';
 import { sideNavItemStyles } from './styles/vaadin-side-nav-item-base-styles.js';
 import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
+import { SideNavItemTooltipController } from './vaadin-side-nav-item-tooltip-controller.js';
 
 /**
  * A navigation item to be used within `<vaadin-side-nav>`. Represents a navigation target.
@@ -137,6 +138,7 @@ class SideNavItem extends SideNavChildrenMixin(
       /**
        * When true, the item only shows its prefix. The label and the suffix
        * are visually hidden but stay in the accessibility tree.
+       * The hidden label shows as a tooltip on hover and keyboard focus.
        */
       compact: {
         type: Boolean,
@@ -204,6 +206,11 @@ class SideNavItem extends SideNavChildrenMixin(
       __tooltipText: {
         type: String,
       },
+
+      /** @private */
+      __labelText: {
+        type: String,
+      },
     };
   }
 
@@ -251,6 +258,10 @@ class SideNavItem extends SideNavChildrenMixin(
       this.__updateCurrent();
     }
 
+    if (props.has('compact') || props.has('__labelText')) {
+      this.__updateLabelTooltip();
+    }
+
     // Ensure all the child items are disabled
     if (props.has('disabled') || props.has('_itemsCount')) {
       this._items.forEach((item) => {
@@ -292,7 +303,7 @@ class SideNavItem extends SideNavChildrenMixin(
           aria-current="${this.current ? 'page' : 'false'}"
         >
           <slot name="prefix" @slotchange="${this.__onSlotChange}"></slot>
-          <slot></slot>
+          <slot @slotchange="${this.__onLabelSlotChange}"></slot>
           <div class="sr-only">${this.__tooltipText}</div>
           <slot name="suffix" @slotchange="${this.__onSlotChange}"></slot>
         </a>
@@ -323,17 +334,9 @@ class SideNavItem extends SideNavChildrenMixin(
   ready() {
     super.ready();
 
-    this._tooltipController = new TooltipController(this);
-    this._tooltipController.setTarget(this.$.content);
-    this._tooltipController.setAriaTarget(null);
-    this._tooltipController.addEventListener('tooltip-changed', (event) => {
-      const { node } = event.detail;
-      if (node) {
-        this.__tooltipText = node.textContent.trim();
-        node.setAttribute('aria-hidden', 'true');
-      } else {
-        this.__tooltipText = '';
-      }
+    this._tooltipController = new SideNavItemTooltipController(this, this.$.content);
+    this._tooltipController.addEventListener('tooltip-changed', () => {
+      this.__tooltipText = this._tooltipController.description;
     });
     this.addController(this._tooltipController);
   }
@@ -342,6 +345,7 @@ class SideNavItem extends SideNavChildrenMixin(
   __onSlotChange(event) {
     const slot = event.target;
     this.toggleAttribute(`has-${slot.name}`, slot.assignedElements().length > 0);
+    this.__updateLabelTooltip();
   }
 
   /** @private */
@@ -350,6 +354,21 @@ class SideNavItem extends SideNavChildrenMixin(
     // by the content click listener below
     event.stopPropagation();
     this.__toggleExpanded();
+  }
+
+  /** @private */
+  __updateLabelTooltip() {
+    const isLabelHidden = this.compact && this.hasAttribute('has-prefix');
+    this._tooltipController.setLabel(isLabelHidden ? this.__labelText : null);
+  }
+
+  /** @private */
+  __onLabelSlotChange(event) {
+    this.__labelText = event.target
+      .assignedNodes({ flatten: true })
+      .map((node) => node.textContent)
+      .join('')
+      .trim();
   }
 
   /** @private */

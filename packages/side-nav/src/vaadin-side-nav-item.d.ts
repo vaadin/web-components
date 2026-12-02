@@ -115,6 +115,7 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
   /**
    * When true, the item only shows its prefix. The label and the suffix
    * are visually hidden but stay in the accessibility tree.
+   * The hidden label shows as a tooltip on hover and keyboard focus.
    */
   compact: boolean;
 
