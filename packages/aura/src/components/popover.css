@@ -1,4 +1,4 @@
-vaadin-popover::part(overlay) {
+:is(vaadin-popover, vaadin-side-nav-item)::part(overlay) {
   background: var(--vaadin-popover-background, var(--vaadin-overlay-background, var(--aura-surface-color)));
   box-shadow:
     var(--aura-overlay-outline-shadow),
