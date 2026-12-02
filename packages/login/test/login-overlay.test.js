@@ -218,7 +218,8 @@ describe('title and description', () => {
     expect(descriptionElement.textContent).to.be.equal(defaultDescription);
   });
 
-  it('should not make the card wider than the form when the description is long', async () => {
+  it('should not make the card wider than the form when the title and description are long', async () => {
+    login.title = 'A long application title that does not fit on one line';
     login.description = 'A long description that does not fit on one line in the width of the login form';
     login.opened = true;
     await nextRender();
@@ -226,7 +227,9 @@ describe('title and description', () => {
     const card = overlay.shadowRoot.querySelector('[part="card"]');
     const form = login.$.form;
     expect(card.getBoundingClientRect().width).to.equal(form.getBoundingClientRect().width);
-    expect(descriptionElement.getBoundingClientRect().right).to.be.at.most(card.getBoundingClientRect().right);
+    [titleElement, descriptionElement].forEach((element) => {
+      expect(element.scrollWidth).to.be.at.most(element.clientWidth);
+    });
   });
 });
 
