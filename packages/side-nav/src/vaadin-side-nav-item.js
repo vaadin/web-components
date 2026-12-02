@@ -436,8 +436,7 @@ class SideNavItem extends SideNavChildrenMixin(
 
   /** @private */
   __updateLabelTooltip() {
-    const isLabelHidden = this.compact && this.hasAttribute('has-prefix');
-    this._tooltipController.setLabel(isLabelHidden ? this.__labelText : null);
+    this._tooltipController.setLabel(this.compact ? this.__labelText : null);
   }
 
   /** @private */

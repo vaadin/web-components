@@ -701,10 +701,10 @@ describe('side-nav-item', () => {
       expect(item.querySelector('vaadin-tooltip')).to.be.null;
     });
 
-    it('should remove the tooltip when the item has no prefix', async () => {
+    it('should keep the tooltip when the item has no prefix', async () => {
       item.querySelector('[slot="prefix"]').remove();
       await nextRender();
-      expect(item.querySelector('vaadin-tooltip')).to.be.null;
+      expect(item.querySelector('vaadin-tooltip').text).to.equal('Label');
     });
 
     it('should not show the tooltip when the item has child items', async () => {

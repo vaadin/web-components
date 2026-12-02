@@ -6,7 +6,15 @@
 import '@vaadin/component-base/src/styles/style-props.js';
 import { css } from 'lit';
 import { screenReaderOnly } from '@vaadin/a11y-base/src/styles/sr-only-styles.js';
+import { registerCSSProperty } from '@vaadin/component-base/src/css-utils.js';
 import { sharedStyles } from './vaadin-side-nav-shared-base-styles.js';
+
+registerCSSProperty({
+  name: '--_vaadin-side-nav-item-letter-size',
+  syntax: '<length>',
+  inherits: true,
+  initialValue: '0px',
+});
 
 const sideNavItem = css`
   [part='content'] {
@@ -116,7 +124,8 @@ const sideNavItem = css`
   }
 
   /* Keep the label and the suffix in the accessibility tree */
-  :host([compact][has-prefix]) :is(slot:not([name]), slot[name='suffix']) {
+  :host([compact][has-prefix]) slot:not([name]),
+  :host([compact]) slot[name='suffix'] {
     display: flex;
     flex: none;
     max-width: 0;
@@ -124,6 +133,31 @@ const sideNavItem = css`
     overflow: hidden;
     white-space: nowrap;
     opacity: 0;
+  }
+
+  /* Without a prefix, show the first letter of the label in an icon-size box */
+  :host([compact]:not([has-prefix])) [part='content']::before {
+    display: none;
+  }
+
+  :host([compact]:not([has-prefix])) [part='link'] {
+    flex: none;
+    justify-content: center;
+    width: var(--vaadin-icon-size, 1lh);
+    gap: 0;
+    /* Resolve to a length here, before the label sets its font size to 0 */
+    --_vaadin-side-nav-item-letter-size: 1em;
+  }
+
+  :host([compact]:not([has-prefix])) slot:not([name]) {
+    margin-inline: 0;
+    font-size: 0;
+    text-align: center;
+    text-overflow: clip;
+  }
+
+  :host([compact]:not([has-prefix])) slot:not([name])::first-letter {
+    font-size: var(--_vaadin-side-nav-item-letter-size);
   }
 
   /* The toggle button covers the whole item, with a small triangle in the corner */
