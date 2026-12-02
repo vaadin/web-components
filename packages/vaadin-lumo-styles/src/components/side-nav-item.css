@@ -92,7 +92,8 @@
 
   [part='content']:not(:has([href])):has([part='toggle-button']:focus-visible),
   [part='content']:has(:not([part='toggle-button']):focus-visible),
-  [part='content']:has([href]) [part='toggle-button']:focus-visible {
+  [part='content']:has([href]) [part='toggle-button']:focus-visible,
+  [part='popover-link']:focus-visible {
     box-shadow: 0 0 0 var(--_focus-ring-width) var(--_focus-ring-color);
   }
 
