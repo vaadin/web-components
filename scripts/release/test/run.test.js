@@ -248,7 +248,7 @@ test('moves the latest dist-tag back after the release of an older branch', asyn
   assert.deepEqual(distTag, { detail: 'latest moved back to 25.3', url: 'https://bender/build/4' });
   assert.deepEqual(world.builds.at(-1), {
     buildType: BUILDS.distTag,
-    properties: { CheckoutBranch: '25.3' },
+    branch: '25.3',
     comment: 'Started by a test',
     timeoutMinutes: TIMEOUTS.distTag,
   });

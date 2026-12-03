@@ -185,7 +185,7 @@ async function fixDistTag(results, { teamcity, latestBranch, comment }) {
   try {
     const build = await teamcity.runBuild({
       buildType: BUILDS.distTag,
-      properties: { CheckoutBranch: latestBranch },
+      branch: latestBranch,
       comment,
       timeoutMinutes: TIMEOUTS.distTag,
     });
