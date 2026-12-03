@@ -692,6 +692,15 @@ class SideNav extends SideNavChildrenMixin(
 
   /** @private */
   __onRailKeyDown(event) {
+    const docked = this.__dockedItem;
+    if (event.key === 'Escape' && !this._openedItem && docked && docked._isFocusInPanel()) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.__isDockEnteredFromRail = false;
+      docked._button.focus({ focusVisible: true });
+      return;
+    }
+
     if (event.key !== 'Escape' || !this._openedItem) {
       return;
     }
@@ -726,14 +735,21 @@ class SideNav extends SideNavChildrenMixin(
       return;
     }
 
+    const active = getDeepActiveElement();
+    if (!isComposedDescendant(active, panel)) {
+      this.__isDockEnteredFromRail = false;
+    }
+
     const all = getTabbableElements(document.body);
     const dock = all.filter((el) => isComposedDescendant(el, panel));
     const rest = all.filter((el) => !dock.includes(el));
+    // After Enter on the docked item, leaving the dock returns to the rail like leaving an overlay
     const column = this.closest('[slot="drawer"]') || this.parentElement;
-    const columnEnd = rest.findLastIndex((el) => isComposedDescendant(el, column)) + 1;
-    const order = [...rest.slice(0, columnEnd), ...dock, ...rest.slice(columnEnd)];
+    const dockStart = this.__isDockEnteredFromRail
+      ? rest.indexOf(this.__dockedItem._button) + 1
+      : rest.findLastIndex((el) => isComposedDescendant(el, column)) + 1;
+    const order = [...rest.slice(0, dockStart), ...dock, ...rest.slice(dockStart)];
 
-    const active = getDeepActiveElement();
     const step = event.shiftKey ? -1 : 1;
     const index = order.indexOf(active);
     const next = index >= 0 ? order[index + step] : null;
@@ -771,8 +787,17 @@ class SideNav extends SideNavChildrenMixin(
       return;
     }
 
+    if (this.docked && item === this.__dockedItem) {
+      // Enter on the docked item moves the focus into the dock
+      this._openedItem = null;
+      if (!event.detail.isMouse) {
+        this.__focusDockedPage(item);
+      }
+      return;
+    }
+
     if (this.docked) {
-      this._openedItem = item === this._currentItem || this._openedItem === item ? null : item;
+      this._openedItem = this._openedItem === item ? null : item;
     } else {
       this._openedItem = this._openedItem === item ? null : item;
     }
@@ -787,6 +812,25 @@ class SideNav extends SideNavChildrenMixin(
    * Moves the focus to the first page in the overlay of the item.
    * @private
    */
+  /**
+   * Focuses the current page in the dock, or its first page.
+   * @private
+   */
+  __focusDockedPage(item) {
+    const current = item.querySelector('vaadin-side-nav-item[current]');
+    const first = item.querySelector(':scope > [slot="children"], :scope > [slot="panel"] vaadin-side-nav-item');
+    for (const page of [current, first]) {
+      const target = page && page.shadowRoot.querySelector('a[href]');
+      if (target) {
+        target.focus({ focusVisible: true });
+        if (getDeepActiveElement() === target) {
+          this.__isDockEnteredFromRail = true;
+          return;
+        }
+      }
+    }
+  }
+
   async __focusFirstPage(item) {
     await item.updateComplete;
     const popover = item.shadowRoot.querySelector('vaadin-popover');
