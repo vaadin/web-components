@@ -403,7 +403,7 @@ export const SelectBaseMixin = (superClass) =>
         }
       }
 
-      // Prevent handled keys from triggering application shortcuts.
+      // Stop handled keys reaching app shortcuts (readonly: only the value button handles them).
       if (e.defaultPrevented && !this.readonly) {
         e.stopPropagation();
       }
