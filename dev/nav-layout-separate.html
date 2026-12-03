@@ -22,15 +22,14 @@
         display: none;
       }
 
-      /* The end region sets the rail width: shrink its buttons to icon size */
-      vaadin-nav-layout[effective-compact] .nav-end vaadin-button {
+      /* The regions set the rail width: shrink their buttons to icon size */
+      vaadin-nav-layout[effective-compact] :is(.nav-start, .nav-end) vaadin-button {
         --vaadin-button-gap: 0;
         --vaadin-avatar-size: var(--vaadin-icon-size, 1lh);
       }
     </style>
     <script type="module">
       import '@vaadin/app-layout';
-      import '@vaadin/app-layout/vaadin-drawer-toggle.js';
       import '@vaadin/nav-layout';
       import {
         createAutoMode,
@@ -42,8 +41,6 @@
 
       const appLayout = document.querySelector('vaadin-app-layout');
       const navLayout = document.querySelector('vaadin-nav-layout');
-      const toggle = document.createElement('vaadin-drawer-toggle');
-      toggle.slot = 'navbar';
 
       const start = document.createElement('div');
       start.slot = 'start';
@@ -55,18 +52,6 @@
       renderRegions(start, end);
 
       let favorites = null;
-
-      // The drawer toggle is only needed to open the overlay drawer.
-      const updateToggle = () => {
-        const needed = appLayout.overlay;
-        if (needed && !toggle.isConnected) {
-          appLayout.prepend(toggle);
-        } else if (!needed && toggle.isConnected) {
-          toggle.remove();
-        }
-      };
-      appLayout.addEventListener('overlay-changed', updateToggle);
-      updateToggle();
 
       const adapter = {
         setCompact(compact) {
