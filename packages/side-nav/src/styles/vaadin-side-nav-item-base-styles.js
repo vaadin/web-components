@@ -240,6 +240,12 @@ const sideNavItem = css`
     width: var(--vaadin-side-nav-panel-width, 16rem);
     height: var(--_vaadin-side-nav-overlay-height, 100vh);
     margin: 0;
+    /* Same look as the docked panel, opaque to hide the dock */
+    border: 0;
+    border-inline-start: 1px solid var(--vaadin-border-color-secondary);
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--vaadin-side-nav-panel-background, var(--vaadin-background-color));
   }
 
   /* Swap panels without a close animation */
@@ -252,6 +258,7 @@ const sideNavItem = css`
     flex-direction: column;
     gap: var(--vaadin-side-nav-items-gap, var(--vaadin-gap-s));
     height: 100%;
+    padding: var(--vaadin-padding-s);
     white-space: normal;
   }
 
