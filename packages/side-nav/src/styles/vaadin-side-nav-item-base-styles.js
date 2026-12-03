@@ -242,16 +242,6 @@ const sideNavItem = css`
     margin: 0;
   }
 
-  /* Over the dock: like the dock, with a tint and a shadow that mark it as temporary */
-  vaadin-popover[rail][over-dock]::part(overlay) {
-    border: 0;
-    border-inline-start: 1px solid var(--vaadin-border-color-secondary);
-    border-radius: 0;
-    box-shadow: var(--vaadin-popover-shadow, var(--vaadin-overlay-shadow, 0 8px 24px -4px rgba(0, 0, 0, 0.3)));
-    background: linear-gradient(var(--vaadin-side-nav-overlay-background, var(--vaadin-background-container)) 0 0)
-      var(--vaadin-background-color);
-  }
-
   /* Rail item whose overlay is open */
   :host([overlay-open]) [part='content'] {
     box-shadow: inset 0 0 0 1px var(--vaadin-border-color);
@@ -286,6 +276,7 @@ const sideNavItem = css`
     overflow: auto;
     overscroll-behavior: contain;
     border-inline-start: 1px solid var(--vaadin-border-color-secondary);
+    background: var(--vaadin-side-nav-panel-background, var(--vaadin-background-container));
     white-space: normal;
   }
 

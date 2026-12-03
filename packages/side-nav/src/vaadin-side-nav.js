@@ -554,7 +554,6 @@ class SideNav extends SideNavChildrenMixin(
       item._rail = this.compact;
       item._pinned = this.pinned;
       item._canPin = item === this._currentItem;
-      item._overDock = !!docked;
       item._panelShown = isShown;
       item._panelDocked = isDocked;
       if (isSwitching) {
