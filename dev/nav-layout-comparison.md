@@ -112,14 +112,86 @@ Findings from building it:
 7. Keyboard access to the panel is not solved. Focus on a rail item does not open the panel. Tab does not reach the unpinned panel.
 8. Moving between per-item popovers (A, B, C) can briefly show 2 popovers. The shared panel avoids this because it swaps content. The gist lists a popover warm-up follow-up for per-item popovers.
 
+### Slack follow-up
+
+Keyboard access and custom content:
+
+- **Rolf**: the panel items should be children of the rail item. A keyboard user focuses the parent and presses Enter to open the panel. The next Tab stop is then the first child item.
+- **Rolf**: a popover should follow its trigger in the DOM. A shared panel at the end of the page breaks this order.
+- **Jouni**: keyboard users could click the rail item, which always links to the first page, and find the sub-menu in the view. In the unpinned design, the view shows only a breadcrumb, so this fallback does not work.
+- **Jouni**: the per-item popover works for "child items in a popover". Custom content that can also dock next to the rail needs something more.
+- **Jouni**: the internal popover could render in place, with a grid that places it next to the rail items. Custom content as children of an item is possible today, but the `children` slot is a list.
+- **Rolf**: a separate rail component loses 2 things. One is a transition between the side-nav and the rail. The other is one tree for both modes, unless a facade like NavLayout fills both.
+
+The dock (Sergey and Jouni):
+
+| Question (Sergey)                                       | Answer (Jouni)                                                                        |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Is the dock the default way to show nested content?     | No. It is one variant. None of the variants come out of the box, all need some setup. |
+| Can docks chain, each one opening from the previous?    | No. There is one dock and no hierarchy.                                               |
+| Can rail icons expand while a dock is present?          | No, it is one or the other. Switching the side-nav to labels is possible.             |
+| Does a pinned dock stay for an item without a sub-menu? | No. The dock hides.                                                                   |
+
+Sergey asked if hiding the pinned dock on hover makes the page shift. This point is still open.
+
+### Rail prototypes E and F
+
+Two prototypes build the design with keyboard access, both from `feat/side-nav-compact`:
+
+- **E**: a separate `vaadin-nav-rail` component on `proto/nav-rail`, with the `dev/nav-rail.html` page.
+- **F**: a rail mode of `vaadin-side-nav` on `proto/side-nav-rail`, with the `dev/side-nav-rail.html` page.
+
+Shared design, reviewed by an architect agent and a critic agent:
+
+- **Panel per item**: each rail item renders its panel in its own shadow DOM, right after the item in DOM order. Tab order is then correct in both modes.
+- **Overlay**: unpinned, the panel is in the top layer, full height next to the rail. It escapes the `overflow` and `transform` of the app-layout drawer.
+- **Docked**: pinned, the panel renders in place. The rail reserves the panel width as inline padding, and the panel is positioned in that space. The app-layout drawer ResizeObserver updates the content offset.
+- **Hover**: the first open waits 150ms. When a panel is open, the next one replaces it with no delay. The panel closes 300ms after the pointer leaves the rail.
+- **Focus**: a panel never swaps while keyboard focus is inside it. Esc closes the overlay and returns focus to the rail item. Esc does not reach the app-layout overlay drawer.
+- **State**: the rail owns `pinned`. A read-only `docked` state tells the page when to show the breadcrumb.
+
+|                           | E: `vaadin-nav-rail`                           | F: side-nav `compact` and `pinned`                       |
+| ------------------------- | ---------------------------------------------- | -------------------------------------------------------- |
+| New API                   | 2 new components. Each panel holds a side-nav. | 2 properties, 1 slot and 2 events on existing components |
+| Code                      | about 840 lines in a new package               | about 700 lines added to side-nav                        |
+| One tree for both modes   | no, it needs a facade                          | yes, a Compact switch shows the same tree expanded       |
+| Click on a rail item      | navigates, a separate toggle opens the panel   | opens the panel, the link moves into the panel header    |
+| Overlay to docked         | the same element, focus stays                  | the popover is replaced, focus on the pin is restored    |
+| Bottom items              | `slot="end"`                                   | app CSS on one side-nav                                  |
+| Probe (Chromium, Firefox) | 10 of 10 pass                                  | 11 of 11 pass                                            |
+| Probe (WebKit)            | 8 of 10 pass                                   | 9 of 11 pass                                             |
+
+The WebKit failures come from the Safari default: Tab does not focus links. The side-nav unit tests pass on F (120 tests).
+
+F found these `vaadin-popover` gaps:
+
+- The popover host is a Tab stop.
+- The popover has `role="dialog"` and sets `aria-haspopup` on its target. A navigation panel is not a dialog.
+- The popover cannot render in place, so F replaces it with a plain panel element when docked.
+- App CSS that sets inline padding on the side-nav overrides the docked padding.
+
+### Proposed dock rule
+
+Hover never changes the page width. Only navigation does:
+
+- **Hover over an item without a sub-menu**: the pinned dock stays and keeps the current section. The page does not shift, and no empty column appears.
+- **Navigation to an item without a sub-menu**: the dock hides, as in Jouni's design. The page changes at that moment anyway.
+- **Hover over a section while the dock is hidden**: the panel opens as an overlay, with no page shift.
+
+A hidden dock on hover would change the content width each time the pointer crosses Home, Reports or Help. App-layout also animates the content offset, so each change would slide the content. D, E and F all follow the proposed rule.
+
 ## Open questions for the status check
 
-- **Tooltip opt-out**: which API turns off the automatic label tooltip of a compact item?
+- **Click on a rail item**: does it navigate to the first page (E, Jouni), or open the panel (F, Rolf)?
+- **Component shape**: a separate rail component (E), or a rail mode of side-nav (F)?
+- **Dock on hover**: does the team accept the proposed dock rule?
+- **Panel content in expanded mode**: F shows it after the child items. Jouni would hide it.
+- **Pin position**: the pin comes before the pages in Tab order. Does Rolf accept that?
+- **Popover gaps**: does `vaadin-popover` get an in-place mode and a navigation role, or does the rail use its own panel?
+- **Tooltip opt-out**: which API turns off the automatic label tooltip of a compact item? E and F do not need it.
 - **Compact scope**: does compact belong to each side-nav, or to the whole layout?
-- **Compact and pinned**: how does the API express a rail without labels and a docked panel as separate states?
-- **Rail region**: does app-layout need a rail region outside the drawer, such as a vertical navbar?
-- **Custom content**: does the per-item popover accept custom content, or do we add a shared panel building block?
-- **Keyboard access**: how does a keyboard user open the panel from the rail and move focus into it?
+- **Rail region**: does app-layout need a rail region outside the drawer? E and F place the rail and the dock in the drawer.
+- **Transition**: neither prototype animates the change between the expanded side-nav and the rail.
 
 ## Independent review
 
