@@ -110,17 +110,25 @@ describe('keyboard', () => {
       });
     });
 
-    it('should propagate keydown not handled by the select', async () => {
-      await sendKeys({ press: 'Tab' });
+    [
+      { key: 'x', readonly: false },
+      { key: 'Enter', readonly: true },
+      { key: 'Space', readonly: true },
+    ].forEach(({ key, readonly }) => {
+      it(`should propagate ${key} keydown not handled by the ${readonly ? 'readonly ' : ''}select`, async () => {
+        select.readonly = readonly;
+        await nextUpdate(select);
+        await sendKeys({ press: 'Tab' });
 
-      const spy = sinon.spy();
-      document.addEventListener('keydown', spy);
+        const spy = sinon.spy();
+        document.addEventListener('keydown', spy);
 
-      await sendKeys({ press: 'x' });
+        await sendKeys({ press: key });
 
-      document.removeEventListener('keydown', spy);
+        document.removeEventListener('keydown', spy);
 
-      expect(spy).to.be.calledOnce;
+        expect(spy).to.be.calledOnce;
+      });
     });
 
     it('should append clone of the selected item without state attributes to the button', async () => {
