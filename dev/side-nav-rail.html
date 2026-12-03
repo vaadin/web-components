@@ -173,7 +173,6 @@
       const nav = document.querySelector('.main-nav');
       const view = document.querySelector('.view');
       const compactCheckbox = document.querySelector('#compact');
-      const autoCheckbox = document.querySelector('#auto');
       const drawerButtons = document.querySelectorAll('.drawer vaadin-button');
 
       function update() {
@@ -209,13 +208,8 @@
         nav.append(item);
       });
 
-      // Compact: rail or expanded side-nav. Auto: compact at 1280px and below.
-      const autoQuery = window.matchMedia('(max-width: 1280px)');
+      // Compact: rail or expanded side-nav
       function syncCompact() {
-        if (autoCheckbox.checked) {
-          compactCheckbox.checked = autoQuery.matches;
-        }
-        compactCheckbox.disabled = autoCheckbox.checked;
         nav.compact = compactCheckbox.checked;
         drawerButtons.forEach((button) => {
           button.setAttribute('theme', nav.compact ? 'tertiary icon' : 'tertiary');
@@ -223,8 +217,6 @@
         update();
       }
       compactCheckbox.addEventListener('change', syncCompact);
-      autoCheckbox.addEventListener('change', syncCompact);
-      autoQuery.addEventListener('change', syncCompact);
       syncCompact();
 
       nav.addEventListener('docked-changed', update);
@@ -278,7 +270,6 @@
       <div class="page">
         <div class="controls">
           <vaadin-checkbox id="compact" label="Compact" checked></vaadin-checkbox>
-          <vaadin-checkbox id="auto" label="Auto (compact at 1280px and below)"></vaadin-checkbox>
         </div>
         <div class="view"></div>
       </div>
