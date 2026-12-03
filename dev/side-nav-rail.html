@@ -14,129 +14,172 @@
         --vaadin-app-layout-drawer-width: auto;
       }
 
-      /* Bottom items: the children list is a full height flex column */
-      /* No inline padding on the host: it would override the docked panel space */
-      vaadin-side-nav[compact] {
+      /* Drawer: start region, the side-nav, end region */
+      .drawer {
+        position: relative;
         box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: var(--vaadin-gap-s);
         height: 100%;
         padding-block: var(--vaadin-padding-s);
       }
 
-      vaadin-side-nav[compact]::part(children) {
+      .drawer-start,
+      .drawer-end {
+        display: flex;
+        flex-direction: column;
+        gap: var(--vaadin-gap-xs);
+        padding-inline: var(--vaadin-padding-s);
+      }
+
+      .drawer-start vaadin-button,
+      .drawer-end vaadin-button {
+        justify-content: start;
+        --vaadin-button-text-color: var(--vaadin-text-color);
+      }
+
+      .drawer-start vaadin-button::part(label),
+      .drawer-end vaadin-button::part(label) {
+        flex: auto;
+        text-align: start;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: var(--vaadin-gap-s);
+        min-height: 2.25rem;
+        font-weight: 700;
+      }
+
+      .logo vaadin-icon {
+        box-sizing: border-box;
+        width: 2rem;
+        height: 2rem;
+        padding: 0.375rem;
+        border-radius: var(--vaadin-radius-m);
+        background: var(--vaadin-text-color);
+        color: var(--vaadin-background-color);
+      }
+
+      .icon-with-dot {
+        position: relative;
+        display: inline-flex;
+      }
+
+      .icon-with-dot vaadin-badge {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-end: 0;
+      }
+
+      .drawer-end hr {
+        width: 100%;
+        margin: var(--vaadin-gap-xs) 0;
+        border: 0;
+        border-top: 1px solid var(--vaadin-border-color-secondary);
+      }
+
+      .main-nav {
         flex: 1;
+        min-height: 0;
+      }
+
+      .main-nav[compact]::part(children) {
         padding-inline: var(--vaadin-padding-xs);
       }
 
-      vaadin-side-nav[compact] > .bottom {
-        margin-top: auto;
+      .main-nav:not([compact]) {
+        width: 16rem;
+        padding-inline: var(--vaadin-padding-s);
+        overflow: auto;
       }
 
-      vaadin-side-nav:not([compact]) {
-        width: 16rem;
-        padding: var(--vaadin-padding-s);
+      /* Panel title, styled like the StarPass section header */
+      vaadin-side-nav.main-nav > vaadin-side-nav-item::part(popover-link) {
+        font-size: 1.125rem;
+        font-weight: 600;
+        --vaadin-side-nav-item-background: transparent;
+        --vaadin-side-nav-item-border-color: transparent;
+        --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
+      }
+
+      /* Full height overlay next to the rail */
+      .main-nav > vaadin-side-nav-item::part(overlay) {
+        inset-block-start: 0;
+        height: 100vh;
+      }
+
+      /* Full height dock: the drawer is the panel's containing block and reserves its space */
+      .drawer:has(> .main-nav[docked]) {
+        padding-inline-end: var(--vaadin-side-nav-panel-width, 16rem);
+      }
+
+      .main-nav[docked] {
+        position: static;
+        padding-inline-end: 0;
+      }
+
+      /* Compact: icons only, the labels stay in the accessibility tree */
+      .drawer:has(> .main-nav[compact]) :is(.drawer-start, .drawer-end) {
+        align-items: center;
+        padding-inline: var(--vaadin-padding-xs);
+      }
+
+      .drawer:has(> .main-nav[compact]) .drawer-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .drawer:has(> .main-nav[compact]) .search vaadin-badge {
+        display: none;
       }
 
       .page {
         padding: 1rem 1.5rem;
       }
 
-      .page h1 {
-        margin: 0 0 1rem;
-        font-size: 1.25rem;
-      }
-
-      .page .crumb {
-        color: var(--vaadin-text-color-secondary);
-        font-weight: 400;
-      }
-
-      .page output {
-        display: block;
-        margin-top: 1rem;
-        font-family: monospace;
-        font-size: 0.875rem;
-      }
-
       .controls {
         display: flex;
         gap: 1rem;
+        margin-bottom: 1rem;
       }
     </style>
     <script type="module">
       import '@vaadin/app-layout';
       import '@vaadin/app-layout/vaadin-drawer-toggle.js';
-      import '@vaadin/button';
+      import '@vaadin/avatar';
       import '@vaadin/checkbox';
-      import '@vaadin/icon';
-      import '@vaadin/icons';
-      import '@vaadin/side-nav';
+      import {
+        createSectionHeader,
+        createSectionItem,
+        createSectionNavs,
+        DEFAULT_PATH,
+        renderPlaceholder,
+        sectionOf,
+        SECTIONS,
+      } from './starpass-nav.js';
 
-      // Paths live next to the page, so that side-nav highlights the current item
-      const home = window.location.pathname;
-      const base = home.replace(/[^/]*$/u, '');
-
-      const SECTIONS = [
-        { id: 'home', label: 'Home', icon: 'vaadin:home' },
-        {
-          id: 'people',
-          label: 'People',
-          icon: 'vaadin:users',
-          pages: ['Directory', 'Org Chart', 'Time Off', 'Onboarding', 'Benefits', 'Compensation'],
-          action: { label: 'Add Person', icon: 'vaadin:plus' },
-        },
-        {
-          id: 'payroll',
-          label: 'Payroll',
-          icon: 'vaadin:money',
-          pages: ['Cycles', 'Anytime Pay', 'Tax Documents', 'Payroll Reports', 'General Ledger'],
-        },
-        {
-          id: 'finance',
-          label: 'Finance',
-          icon: 'vaadin:wallet',
-          pages: ['Overview', 'Pay', 'Balances', 'Payment History', 'Billing', 'Expenses', 'Expense Card'],
-        },
-        {
-          id: 'engage',
-          label: 'Engage',
-          icon: 'vaadin:trophy',
-          pages: ['Hub', 'Reviews', 'Goals', 'Learning', 'Career', 'Surveys'],
-        },
-        { id: 'reports', label: 'Reports', icon: 'vaadin:chart' },
-        {
-          id: 'settings',
-          label: 'Settings',
-          icon: 'vaadin:cog',
-          pages: ['General', 'Security', 'Integrations', 'Billing Plan'],
-          bottom: true,
-        },
-        { id: 'help', label: 'Help', icon: 'vaadin:question-circle' },
-      ];
-
-      const slug = (label) => label.toLowerCase().replace(/\s+/gu, '-');
-      const sectionPath = (section) => (section.id === 'home' ? home : `${base}${section.id}`);
-      const pagePath = (section, page) => `${sectionPath(section)}/${slug(page)}`;
-      const firstPath = (section) => (section.pages ? pagePath(section, section.pages[0]) : sectionPath(section));
+      // The page itself forwards to the first page of the first section
+      if (!sectionOf(window.location.pathname)) {
+        window.history.replaceState(null, '', DEFAULT_PATH);
+      }
 
       const appLayout = document.querySelector('vaadin-app-layout');
-      const nav = document.querySelector('vaadin-side-nav');
-      const page = document.querySelector('.page');
+      const nav = document.querySelector('.main-nav');
+      const view = document.querySelector('.view');
       const compactCheckbox = document.querySelector('#compact');
       const autoCheckbox = document.querySelector('#auto');
-
-      const currentSection = () => {
-        const path = window.location.pathname;
-        return SECTIONS.find((s) => path === sectionPath(s) || path.startsWith(`${sectionPath(s)}/`)) || SECTIONS[0];
-      };
+      const drawerButtons = document.querySelectorAll('.drawer vaadin-button');
 
       function update() {
-        const section = currentSection();
-        const pageLabel = (section.pages || []).find((p) => pagePath(section, p) === window.location.pathname);
-        // The page shows a breadcrumb only when the panel is not docked
-        const crumb = section.pages && !nav.docked ? `<span class="crumb">${section.label} › </span>` : '';
-        page.querySelector('h1').innerHTML = `${crumb}${pageLabel || section.label}`;
-        page.querySelector('output').textContent =
-          `compact=${nav.compact} pinned=${nav.pinned} docked=${nav.docked} path=${window.location.pathname}`;
+        // The view shows a breadcrumb only when the panel is not docked
+        renderPlaceholder(view, window.location.pathname, { breadcrumb: !nav.docked });
       }
 
       function navigate(path) {
@@ -146,33 +189,27 @@
       }
       window.navigate = navigate;
 
+      // The side-navs in the panel slot have no callback: their link clicks reach this one
       nav.onNavigate = ({ path }) => navigate(path);
 
-      // One tree for both modes: root items with icons, child items, and panel content
+      // One tree: a root item per section, the first group as child items, other groups in the panel
       SECTIONS.forEach((section) => {
-        const item = document.createElement('vaadin-side-nav-item');
-        // A root item links to the first page of its section
-        item.path = firstPath(section);
-        item.innerHTML = `<vaadin-icon icon="${section.icon}" slot="prefix"></vaadin-icon>${section.label}`;
-        if (section.bottom) {
-          item.classList.add('bottom');
-        }
+        const item = createSectionItem(section);
+        const [firstNav, ...panelNavs] = createSectionNavs(section);
 
-        (section.pages || []).forEach((label) => {
-          const child = document.createElement('vaadin-side-nav-item');
+        firstNav.querySelectorAll(':scope > vaadin-side-nav-item').forEach((child) => {
           child.slot = 'children';
-          child.path = pagePath(section, label);
-          child.textContent = label;
           item.append(child);
         });
 
-        if (section.action) {
-          const button = document.createElement('vaadin-button');
-          button.slot = 'panel';
-          button.setAttribute('theme', 'tertiary');
-          button.innerHTML = `<vaadin-icon icon="${section.action.icon}" slot="prefix"></vaadin-icon>${section.action.label}`;
-          item.append(button);
-        }
+        panelNavs.forEach((panelNav) => {
+          panelNav.slot = 'panel';
+          item.append(panelNav);
+        });
+
+        const action = createSectionHeader(section).querySelector('vaadin-button');
+        action.slot = 'panel-action';
+        item.append(action);
 
         nav.append(item);
       });
@@ -185,6 +222,9 @@
         }
         compactCheckbox.disabled = autoCheckbox.checked;
         nav.compact = compactCheckbox.checked;
+        drawerButtons.forEach((button) => {
+          button.setAttribute('theme', nav.compact ? 'tertiary icon' : 'tertiary');
+        });
         update();
       }
       compactCheckbox.addEventListener('change', syncCompact);
@@ -193,12 +233,10 @@
       syncCompact();
 
       nav.addEventListener('docked-changed', update);
-      nav.addEventListener('pinned-changed', update);
       window.addEventListener('popstate', () => {
         nav.location = window.location.pathname;
         update();
       });
-      update();
 
       // The overlay drawer needs a toggle
       const toggle = document.querySelector('vaadin-drawer-toggle');
@@ -210,20 +248,44 @@
     </script>
   </head>
   <body>
-    <vaadin-app-layout>
+    <vaadin-app-layout primary-section="drawer">
       <vaadin-drawer-toggle slot="navbar"></vaadin-drawer-toggle>
-      <vaadin-side-nav slot="drawer" aria-label="Main"></vaadin-side-nav>
+      <div class="drawer" slot="drawer">
+        <div class="drawer-start">
+          <div class="logo">
+            <vaadin-icon icon="vaadin:star"></vaadin-icon>
+            <span class="drawer-label">StarPass</span>
+          </div>
+          <vaadin-button class="search">
+            <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
+            <span class="drawer-label">Search</span>
+            <vaadin-badge theme="small" slot="suffix">⌘K</vaadin-badge>
+            <vaadin-tooltip slot="tooltip" text="Search (⌘K)" position="end"></vaadin-tooltip>
+          </vaadin-button>
+        </div>
+        <vaadin-side-nav class="main-nav" aria-label="Main"></vaadin-side-nav>
+        <div class="drawer-end">
+          <vaadin-button class="notifications">
+            <span class="icon-with-dot" slot="prefix">
+              <vaadin-icon icon="vaadin:bell"></vaadin-icon>
+              <vaadin-badge theme="small dot">2 unread</vaadin-badge>
+            </span>
+            <span class="drawer-label">Notifications</span>
+            <vaadin-tooltip slot="tooltip" text="Notifications" position="end"></vaadin-tooltip>
+          </vaadin-button>
+          <hr />
+          <vaadin-button class="user">
+            <vaadin-avatar slot="prefix" name="Aria Bailey" theme="xsmall"></vaadin-avatar>
+            <span class="drawer-label">Aria Bailey</span>
+          </vaadin-button>
+        </div>
+      </div>
       <div class="page">
-        <h1></h1>
         <div class="controls">
           <vaadin-checkbox id="compact" label="Compact" checked></vaadin-checkbox>
           <vaadin-checkbox id="auto" label="Auto (compact at 1280px and below)"></vaadin-checkbox>
         </div>
-        <p>
-          One side-nav tree, shown as a rail when compact. Hover a rail icon or press Enter on it to open its panel. Pin
-          the panel to dock it in the drawer. Turn off Compact to see the same tree as an expanded side-nav.
-        </p>
-        <output></output>
+        <div class="view"></div>
       </div>
     </vaadin-app-layout>
   </body>
