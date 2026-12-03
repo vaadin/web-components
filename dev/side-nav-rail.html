@@ -156,7 +156,6 @@
       import '@vaadin/avatar';
       import '@vaadin/checkbox';
       import {
-        createSectionHeader,
         createSectionItem,
         createSectionNavs,
         DEFAULT_PATH,
@@ -206,10 +205,6 @@
           panelNav.slot = 'panel';
           item.append(panelNav);
         });
-
-        const action = createSectionHeader(section).querySelector('vaadin-button');
-        action.slot = 'panel-action';
-        item.append(action);
 
         nav.append(item);
       });
