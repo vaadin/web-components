@@ -29,7 +29,6 @@ const loginOverlayWrapper = css`
   }
 
   [part='brand'] {
-    /* Let the form, not a long title or description, determine the card width */
     contain: inline-size;
     background: var(--vaadin-login-overlay-brand-background, var(--vaadin-background-container));
     display: flex;

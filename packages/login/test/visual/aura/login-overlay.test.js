@@ -43,4 +43,10 @@ describe('login-overlay', () => {
     element.opened = true;
     await visualDiff(div, 'footer');
   });
+
+  it('long description', async () => {
+    element.description = 'A long description that does not fit on one line in the width of the login form';
+    element.opened = true;
+    await visualDiff(div, 'long-description');
+  });
 });
