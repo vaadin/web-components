@@ -548,6 +548,7 @@ class SideNavItem extends SideNavChildrenMixin(
     return html`
       <div part="popover-header">
         ${label}
+        <slot name="panel-action"></slot>
         <button
           part="pin"
           aria-pressed="${this._pinned ? 'true' : 'false'}"
@@ -583,7 +584,9 @@ class SideNavItem extends SideNavChildrenMixin(
     }
     // Slotted content, checked in the item's own scope
     const rootActive = this.getRootNode().activeElement;
-    return [...this.children].some((el) => (el.slot === 'children' || el.slot === 'panel') && el.contains(rootActive));
+    return [...this.children].some(
+      (el) => ['children', 'panel', 'panel-action'].includes(el.slot) && el.contains(rootActive),
+    );
   }
 
   /** @private */
@@ -605,7 +608,8 @@ class SideNavItem extends SideNavChildrenMixin(
       // Shift+Tab from the first element of the popover
       this._button.focus();
     } else {
-      popover.querySelector('[part="popover-link"], [part~="pin"]').focus();
+      const link = popover.querySelector('[part="popover-link"]');
+      (link || this.querySelector(':scope > [slot="panel-action"]') || this._pinButton).focus();
     }
   }
 

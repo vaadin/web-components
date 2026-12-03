@@ -111,12 +111,13 @@ const sideNavItem = css`
 
   /* Compact mode: show only the prefix */
   :host([compact][has-prefix]) [part='link'] {
+    position: relative;
     flex: none;
     gap: 0;
   }
 
-  /* Keep the label and the suffix in the accessibility tree */
-  :host([compact][has-prefix]) :is(slot:not([name]), slot[name='suffix']) {
+  /* Keep the label in the accessibility tree */
+  :host([compact][has-prefix]) slot:not([name]) {
     display: flex;
     flex: none;
     max-width: 0;
@@ -124,6 +125,30 @@ const sideNavItem = css`
     overflow: hidden;
     white-space: nowrap;
     opacity: 0;
+  }
+
+  /* The suffix, for example an unread badge, shows as a dot on the prefix */
+  :host([compact][has-prefix]) slot[name='suffix'] {
+    display: block;
+    position: absolute;
+    inset-block-start: -0.125rem;
+    inset-inline-end: -0.125rem;
+  }
+
+  /* The top padding clips the text, which stays in the accessibility tree */
+  :host([compact][has-prefix]) slot[name='suffix']::slotted(*) {
+    display: block;
+    box-sizing: border-box;
+    width: 0.5rem;
+    min-width: 0;
+    height: 0.5rem;
+    margin: 0;
+    padding: 0.5rem 0 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 50%;
+    background: currentColor;
+    --vaadin-badge-background: currentColor;
   }
 
   /* The toggle button covers the whole item, with a small triangle in the corner */
@@ -193,8 +218,9 @@ const sideNavItem = css`
     }
   }
 
-  /* Child items in the popover start a new hierarchy */
-  :host([compact]) [part='children'] {
+  /* Child items in the popover and panel content start a new hierarchy */
+  :host([compact]) [part='children'],
+  slot[name='panel'] {
     --_level: 0;
     --_icon-indent: 0;
     --_icon-indent-2: 0;
