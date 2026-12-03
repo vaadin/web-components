@@ -6,7 +6,7 @@
 import './vaadin-side-nav-item.js';
 import { html, LitElement } from 'lit';
 import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
-import { getDeepActiveElement, isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
+import { getDeepActiveElement, getTabbableElements, isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
@@ -20,6 +20,23 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
 // Rail mode hover timings
 const OPEN_DELAY = 150;
 const CLOSE_DELAY = 300;
+
+/**
+ * Returns true when the node is the ancestor or inside it in the flat tree.
+ * @param {Node} node
+ * @param {Node} ancestor
+ * @return {boolean}
+ */
+function isComposedDescendant(node, ancestor) {
+  let current = node;
+  while (current) {
+    if (current === ancestor) {
+      return true;
+    }
+    current = current.assignedSlot || current.parentNode || current.host;
+  }
+  return false;
+}
 
 /**
  * `<vaadin-side-nav>` is a Web Component for navigation menus.
@@ -246,6 +263,7 @@ class SideNav extends SideNavChildrenMixin(
 
     // Rail mode
     this.__boundOnDocumentPointerDown = this.__onDocumentPointerDown.bind(this);
+    this.__boundOnDocumentTabKeyDown = this.__onDocumentTabKeyDown.bind(this);
     this.__railObserver = new MutationObserver(() => this.__updateCurrentItem());
     this.addEventListener('pointerover', this.__onRailPointerOver);
     this.addEventListener('pointerleave', this.__onRailPointerLeave);
@@ -254,7 +272,6 @@ class SideNav extends SideNavChildrenMixin(
     this.addEventListener('click', this.__onRailClick);
     this.addEventListener('side-nav-item-toggle', this.__onItemToggle);
     this.addEventListener('side-nav-item-pin', this.__onItemPin);
-    this.addEventListener('side-nav-item-close', this.__closeOverlay);
   }
 
   /** @protected */
@@ -275,6 +292,7 @@ class SideNav extends SideNavChildrenMixin(
 
     this.__railObserver.disconnect();
     document.removeEventListener('pointerdown', this.__boundOnDocumentPointerDown, true);
+    document.removeEventListener('keydown', this.__boundOnDocumentTabKeyDown, true);
     this.__clearTimers();
   }
 
@@ -334,6 +352,14 @@ class SideNav extends SideNavChildrenMixin(
       this._items.forEach((item) => {
         item.compact = this.compact;
       });
+    }
+
+    if (props.has('docked')) {
+      if (this.docked) {
+        document.addEventListener('keydown', this.__boundOnDocumentTabKeyDown, true);
+      } else {
+        document.removeEventListener('keydown', this.__boundOnDocumentTabKeyDown, true);
+      }
     }
 
     if (
@@ -687,6 +713,34 @@ class SideNav extends SideNavChildrenMixin(
       item._button.focus({ focusVisible: isKeyboardActive() });
     }
     this._openedItem = null;
+  }
+
+  /**
+   * Docked: Tab reaches the docked panel after the last Tab stop of the column
+   * that holds the side nav, as if the panel were a second column.
+   * @private
+   */
+  __onDocumentTabKeyDown(event) {
+    const panel = this.__dockedItem && this.__dockedItem._panelElement;
+    if (event.key !== 'Tab' || event.ctrlKey || event.altKey || event.metaKey || !panel) {
+      return;
+    }
+
+    const all = getTabbableElements(document.body);
+    const dock = all.filter((el) => isComposedDescendant(el, panel));
+    const rest = all.filter((el) => !dock.includes(el));
+    const column = this.closest('[slot="drawer"]') || this.parentElement;
+    const columnEnd = rest.findLastIndex((el) => isComposedDescendant(el, column)) + 1;
+    const order = [...rest.slice(0, columnEnd), ...dock, ...rest.slice(columnEnd)];
+
+    const active = getDeepActiveElement();
+    const step = event.shiftKey ? -1 : 1;
+    const index = order.indexOf(active);
+    const next = index >= 0 ? order[index + step] : null;
+    if (next && next !== all[all.indexOf(active) + step]) {
+      event.preventDefault();
+      next.focus({ focusVisible: true });
+    }
   }
 
   /** @private */

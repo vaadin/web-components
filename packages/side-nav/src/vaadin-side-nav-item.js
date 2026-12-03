@@ -581,7 +581,7 @@ class SideNavItem extends SideNavChildrenMixin(
                   @click="${this.__onPinClick}"
                 ></button>
               `
-            : html`<button part="close" aria-label="Close panel" @click="${this.__onCloseClick}"></button>`
+            : nothing
         }
       </div>
     `;
@@ -645,12 +645,6 @@ class SideNavItem extends SideNavChildrenMixin(
   __onPinClick() {
     /** @internal to not document it in CEM */
     this.dispatchEvent(new CustomEvent('side-nav-item-pin', { bubbles: true }));
-  }
-
-  /** @private */
-  __onCloseClick() {
-    /** @internal to not document it in CEM */
-    this.dispatchEvent(new CustomEvent('side-nav-item-close', { bubbles: true }));
   }
 
   /** @private */
