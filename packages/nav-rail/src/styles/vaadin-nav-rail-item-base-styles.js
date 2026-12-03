@@ -39,6 +39,8 @@ const navRailItem = css`
 
   [part~='link'] {
     grid-area: 1 / 1;
+    /* Containing block of the suffix dot */
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -56,6 +58,20 @@ const navRailItem = css`
 
   [part~='link']:focus-visible {
     outline: var(--vaadin-focus-ring-width) solid var(--vaadin-focus-ring-color);
+  }
+
+  /* The label is hidden: a badge becomes a dot, its text stays in the link name */
+  slot[name='suffix']::slotted(*) {
+    position: absolute;
+    top: 0.375rem;
+    inset-inline-end: 0.375rem;
+    min-width: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    --vaadin-badge-font-size: 0;
+    --vaadin-badge-padding: 0;
+    --vaadin-badge-border-width: 0px;
+    --vaadin-badge-background: currentColor;
   }
 
   :host([current]) [part~='link'] {
@@ -131,10 +147,13 @@ const navRailItem = css`
   [part~='panel-header'] {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: var(--vaadin-gap-s);
     padding-inline-start: var(--vaadin-padding-s);
     font-weight: 600;
+  }
+
+  [part~='panel-label'] {
+    flex: 1;
   }
 
   [part~='pin'] {

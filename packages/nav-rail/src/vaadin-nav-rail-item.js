@@ -28,10 +28,12 @@ import { navRailItemStyles } from './styles/vaadin-nav-rail-item-base-styles.js'
  *
  * ### Customization
  *
- * Slot name | Description
- * ----------|-------------
- * `prefix`  | The icon of the item.
- * `panel`   | The content of the section panel.
+ * Slot name      | Description
+ * ---------------|-------------
+ * `prefix`       | The icon of the item.
+ * `suffix`       | A badge, shown as a small dot on the icon. The content stays in the link name.
+ * `panel`        | The content of the section panel.
+ * `panel-action` | An action in the panel header, before the pin button.
  *
  * ### Styling
  *
@@ -156,6 +158,7 @@ class NavRailItem extends ElementMixin(ThemableMixin(PolylitMixin(LitElement))) 
       >
         <slot name="prefix"></slot>
         <span class="sr-only"><slot @slotchange="${this.__onLabelSlotChange}"></slot></span>
+        <slot name="suffix"></slot>
       </a>
       ${
         this._hasPanel
@@ -180,6 +183,7 @@ class NavRailItem extends ElementMixin(ThemableMixin(PolylitMixin(LitElement))) 
       >
         <div part="panel-header">
           <span id="panel-label" part="panel-label">${this.__labelText}</span>
+          <slot name="panel-action"></slot>
           <button
             part="pin"
             aria-pressed="${this._pinned ? 'true' : 'false'}"
@@ -246,7 +250,9 @@ class NavRailItem extends ElementMixin(ThemableMixin(PolylitMixin(LitElement))) 
     if (active && this._panel.contains(active)) {
       return true;
     }
-    return [...this.querySelectorAll(':scope > [slot="panel"]')].some((el) => el.contains(document.activeElement));
+    return [...this.querySelectorAll(':scope > :is([slot="panel"], [slot="panel-action"])')].some((el) =>
+      el.contains(document.activeElement),
+    );
   }
 
   /** @private */
