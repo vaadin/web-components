@@ -382,11 +382,9 @@ export const SelectBaseMixin = (superClass) =>
     _onKeyDown(e) {
       super._onKeyDown(e);
 
-      if (e.altKey || e.shiftKey || e.ctrlKey || e.metaKey) {
-        return;
-      }
+      const hasModifier = e.altKey || e.shiftKey || e.ctrlKey || e.metaKey;
 
-      if (e.target === this.focusElement && !this.readonly && !this.disabled && !this.opened) {
+      if (!hasModifier && e.target === this.focusElement && !this.readonly && !this.disabled && !this.opened) {
         if (/^(Enter|SpaceBar|\s|ArrowDown|Down|ArrowUp|Up)$/u.test(e.key)) {
           e.preventDefault();
           this.opened = true;
@@ -402,6 +400,12 @@ export const SelectBaseMixin = (superClass) =>
             this._menuElement.selected = newIdx;
           }
         }
+      }
+
+      // Prevent handled keys from reaching app shortcuts.
+      // Readonly value button also prevents Enter and Space.
+      if (e.defaultPrevented && !this.readonly) {
+        e.stopPropagation();
       }
     }
 
