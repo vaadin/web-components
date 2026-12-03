@@ -501,11 +501,9 @@ class SideNav extends SideNavChildrenMixin(
     const docked = this.__dockedItem;
 
     if (opened) {
-      // Position the overlay at the end edge of the side nav, or of the docked panel (LTR only)
+      // Position the overlay at the end edge of the rail, over the docked panel (LTR only)
       const rect = this.getBoundingClientRect();
-      const dockedPanel = docked && docked._panelElement;
-      const start = dockedPanel ? dockedPanel.getBoundingClientRect().right : rect.right;
-      this.style.setProperty('--_vaadin-side-nav-overlay-start', `${start}px`);
+      this.style.setProperty('--_vaadin-side-nav-overlay-start', `${rect.right}px`);
       this.style.setProperty('--_vaadin-side-nav-overlay-top', `${rect.top}px`);
       this.style.setProperty('--_vaadin-side-nav-overlay-height', `${rect.height}px`);
       document.addEventListener('pointerdown', this.__boundOnDocumentPointerDown, true);
@@ -714,6 +712,38 @@ class SideNav extends SideNavChildrenMixin(
       this._openedItem = item === this._currentItem || this._openedItem === item ? null : item;
     } else {
       this._openedItem = this._openedItem === item ? null : item;
+    }
+
+    // Opening with the keyboard moves the focus into the overlay
+    if (!event.detail.isMouse && this._openedItem === item) {
+      this.__focusFirstPage(item);
+    }
+  }
+
+  /**
+   * Moves the focus to the first page in the overlay of the item.
+   * @private
+   */
+  async __focusFirstPage(item) {
+    await item.updateComplete;
+    const popover = item.shadowRoot.querySelector('vaadin-popover');
+    if (popover) {
+      await popover.updateComplete;
+      await popover.$.overlay.updateComplete;
+    }
+    // The overlay renders its content in the next frame
+    await new Promise((resolve) => {
+      requestAnimationFrame(resolve);
+    });
+    if (this._openedItem !== item) {
+      return;
+    }
+    const page = item.querySelector(
+      ':scope > [slot="children"], :scope > [slot="panel"] vaadin-side-nav-item, :scope > [slot="panel"] a[href]',
+    );
+    const target = (page && page.shadowRoot && page.shadowRoot.querySelector('a[href]')) || page;
+    if (target) {
+      target.focus({ focusVisible: true });
     }
   }
 
