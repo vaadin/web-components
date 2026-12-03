@@ -57,6 +57,23 @@ describe('keyboard', () => {
       menu.dispatchEvent(event);
       expect(spy.calledOnce).to.be.true;
     });
+
+    ['ArrowDown', 'ArrowUp', 'Enter', 'Space'].forEach((key) => {
+      it(`should not propagate ${key} keydown when opening overlay`, async () => {
+        await sendKeys({ press: 'Tab' });
+
+        const spy = sinon.spy();
+        document.addEventListener('keydown', spy);
+
+        await sendKeys({ press: key });
+        await nextRender();
+
+        document.removeEventListener('keydown', spy);
+
+        expect(overlay.opened).to.be.true;
+        expect(spy).to.be.not.called;
+      });
+    });
   });
 
   describe('selection', () => {
@@ -70,6 +87,40 @@ describe('keyboard', () => {
       await nextUpdate(select);
 
       expect(select.value).to.equal('option-1');
+    });
+
+    ['Enter', 'Space'].forEach((key) => {
+      it(`should not propagate ${key} keydown when selecting an item`, async () => {
+        await sendKeys({ press: 'Tab' });
+
+        await sendKeys({ press: 'Enter' });
+        await nextRender();
+
+        const spy = sinon.spy();
+        document.addEventListener('keydown', spy);
+
+        await sendKeys({ press: 'ArrowDown' });
+        await sendKeys({ press: key });
+        await nextUpdate(select);
+
+        document.removeEventListener('keydown', spy);
+
+        expect(select.value).to.equal('option-2');
+        expect(spy).to.be.not.called;
+      });
+    });
+
+    it('should propagate keydown not handled by the select', async () => {
+      await sendKeys({ press: 'Tab' });
+
+      const spy = sinon.spy();
+      document.addEventListener('keydown', spy);
+
+      await sendKeys({ press: 'x' });
+
+      document.removeEventListener('keydown', spy);
+
+      expect(spy).to.be.calledOnce;
     });
 
     it('should append clone of the selected item without state attributes to the button', async () => {
