@@ -18,99 +18,67 @@
         padding: 1rem 1.5rem;
       }
 
-      .page h1 {
-        margin: 0 0 1rem;
-        font-size: 1.25rem;
+      .rail-start,
+      .rail-end {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--vaadin-gap-s);
       }
 
-      .page .crumb {
-        color: var(--vaadin-text-color-secondary);
-        font-weight: 400;
+      .rail-start .logo {
+        --vaadin-icon-size: 1.75rem;
       }
 
-      .page output {
-        font-family: monospace;
-        font-size: 0.875rem;
+      .rail-end hr {
+        align-self: stretch;
+        margin: 0;
+        border: 0;
+        border-top: 1px solid var(--vaadin-border-color-secondary);
+      }
+
+      .rail-end .notifications {
+        position: relative;
+      }
+
+      .rail-end .notifications vaadin-badge {
+        position: absolute;
+        top: 0.375rem;
+        inset-inline-end: 0.375rem;
+      }
+
+      .rail-end vaadin-avatar {
+        --vaadin-avatar-size: 1.75rem;
       }
     </style>
     <script type="module">
       import '@vaadin/app-layout';
       import '@vaadin/app-layout/vaadin-drawer-toggle.js';
-      import '@vaadin/button';
-      import '@vaadin/icon';
-      import '@vaadin/icons';
+      import '@vaadin/avatar';
       import '@vaadin/nav-rail';
-      import '@vaadin/side-nav';
+      import {
+        createBadge,
+        createSectionHeader,
+        createSectionItem,
+        createSectionNavs,
+        DEFAULT_PATH,
+        renderPlaceholder,
+        sectionOf,
+        SECTIONS,
+      } from './starpass-nav.js';
 
-      // Paths live next to the page, so that side-nav highlights the current item
-      const home = window.location.pathname;
-      const base = home.replace(/[^/]*$/u, '');
-
-      const SECTIONS = [
-        { id: 'home', label: 'Home', icon: 'vaadin:home' },
-        {
-          id: 'people',
-          label: 'People',
-          icon: 'vaadin:users',
-          pages: ['Directory', 'Org Chart', 'Time Off', 'Onboarding', 'Benefits', 'Compensation'],
-          action: { label: 'Add Person', icon: 'vaadin:plus' },
-        },
-        {
-          id: 'payroll',
-          label: 'Payroll',
-          icon: 'vaadin:money',
-          pages: ['Cycles', 'Anytime Pay', 'Tax Documents', 'Payroll Reports', 'General Ledger'],
-        },
-        {
-          id: 'finance',
-          label: 'Finance',
-          icon: 'vaadin:wallet',
-          pages: ['Overview', 'Pay', 'Balances', 'Payment History', 'Billing', 'Expenses', 'Expense Card'],
-        },
-        {
-          id: 'engage',
-          label: 'Engage',
-          icon: 'vaadin:trophy',
-          pages: ['Hub', 'Reviews', 'Goals', 'Learning', 'Career', 'Surveys'],
-        },
-        { id: 'reports', label: 'Reports', icon: 'vaadin:chart' },
-      ];
-
-      const BOTTOM_SECTIONS = [
-        {
-          id: 'settings',
-          label: 'Settings',
-          icon: 'vaadin:cog',
-          pages: ['General', 'Security', 'Integrations', 'Billing Plan'],
-        },
-        { id: 'help', label: 'Help', icon: 'vaadin:question-circle' },
-      ];
-
-      const ALL_SECTIONS = [...SECTIONS, ...BOTTOM_SECTIONS];
-      const slug = (label) => label.toLowerCase().replace(/\s+/gu, '-');
-      const sectionPath = (section) => (section.id === 'home' ? home : `${base}${section.id}`);
-      const pagePath = (section, page) => `${sectionPath(section)}/${slug(page)}`;
-      const firstPath = (section) => (section.pages ? pagePath(section, section.pages[0]) : sectionPath(section));
+      // The page itself forwards to the first page of the first section
+      if (!sectionOf(window.location.pathname)) {
+        window.history.replaceState(null, '', DEFAULT_PATH);
+      }
 
       const appLayout = document.querySelector('vaadin-app-layout');
       const rail = document.querySelector('vaadin-nav-rail');
       const page = document.querySelector('.page');
 
-      const currentSection = () => {
-        const path = window.location.pathname;
-        return (
-          ALL_SECTIONS.find((s) => path === sectionPath(s) || path.startsWith(`${sectionPath(s)}/`)) || ALL_SECTIONS[0]
-        );
-      };
-
       function update() {
-        const section = currentSection();
-        const pageLabel = (section.pages || []).find((p) => pagePath(section, p) === window.location.pathname);
-        // The page shows a breadcrumb only when the panel is not docked
-        const crumb = section.pages && !rail.docked ? `<span class="crumb">${section.label} › </span>` : '';
-        page.querySelector('h1').innerHTML = `${crumb}${pageLabel || section.label}`;
-        page.querySelector('output').textContent =
-          `pinned=${rail.pinned} docked=${rail.docked} path=${window.location.pathname}`;
+        // The docked panel header shows the section name, so the page shows a breadcrumb only when not docked
+        renderPlaceholder(page, window.location.pathname, { breadcrumb: !rail.docked });
       }
 
       function navigate(path) {
@@ -122,44 +90,29 @@
 
       rail.onNavigate = ({ path }) => navigate(path);
 
-      function createItem(section) {
-        const item = document.createElement('vaadin-nav-rail-item');
-        // A rail item opens the first page of its section
-        item.path = firstPath(section);
-        item.innerHTML = `<vaadin-icon icon="${section.icon}" slot="prefix"></vaadin-icon>${section.label}`;
+      SECTIONS.forEach((section) => {
+        const item = createSectionItem(section, 'vaadin-nav-rail-item');
+        // The rail finds the current section from the side-navs in the panel
+        delete item.pathAliases;
+        delete item.matchNested;
 
-        if (section.pages) {
-          const nav = document.createElement('vaadin-side-nav');
+        createSectionNavs(section).forEach((nav) => {
           nav.slot = 'panel';
-          section.pages.forEach((label) => {
-            const navItem = document.createElement('vaadin-side-nav-item');
-            navItem.path = pagePath(section, label);
-            navItem.textContent = label;
-            nav.append(navItem);
-          });
           item.append(nav);
-        }
+        });
 
-        if (section.action) {
-          const button = document.createElement('vaadin-button');
-          button.slot = 'panel';
-          button.setAttribute('theme', 'tertiary');
-          button.innerHTML = `<vaadin-icon icon="${section.action.icon}" slot="prefix"></vaadin-icon>${section.action.label}`;
-          item.append(button);
-        }
+        // The panel header shows the section name, so only the action of the section header is used
+        const action = createSectionHeader(section).querySelector('vaadin-button');
+        action.slot = 'panel-action';
+        item.append(action);
 
-        return item;
-      }
-
-      SECTIONS.forEach((section) => rail.append(createItem(section)));
-      BOTTOM_SECTIONS.forEach((section) => {
-        const item = createItem(section);
-        item.slot = 'end';
         rail.append(item);
       });
 
+      document.querySelector('.notifications').append(createBadge(3, { dot: true }));
+
+      rail.location = window.location.pathname;
       rail.addEventListener('docked-changed', update);
-      rail.addEventListener('pinned-changed', update);
       window.addEventListener('popstate', () => {
         rail.location = window.location.pathname;
         update();
@@ -179,16 +132,27 @@
     <vaadin-app-layout>
       <vaadin-drawer-toggle slot="navbar"></vaadin-drawer-toggle>
       <vaadin-nav-rail slot="drawer">
-        <vaadin-icon slot="start" icon="vaadin:vaadin-h"></vaadin-icon>
+        <div slot="start" class="rail-start">
+          <vaadin-icon class="logo" icon="vaadin:star"></vaadin-icon>
+          <vaadin-button theme="tertiary icon" aria-label="Search">
+            <vaadin-icon icon="vaadin:search"></vaadin-icon>
+            <vaadin-tooltip slot="tooltip" text="Search (⌘K)" position="end"></vaadin-tooltip>
+          </vaadin-button>
+        </div>
+        <!-- The end slot is inside the list of the rail, so content that is not an item needs a listitem wrapper -->
+        <div slot="end" role="listitem" class="rail-end">
+          <vaadin-button class="notifications" theme="tertiary icon" aria-label="Notifications, 3 unread">
+            <vaadin-icon icon="vaadin:bell"></vaadin-icon>
+            <vaadin-tooltip slot="tooltip" text="Notifications" position="end"></vaadin-tooltip>
+          </vaadin-button>
+          <hr />
+          <vaadin-button theme="tertiary icon" aria-label="User menu, Aria Bailey">
+            <vaadin-avatar name="Aria Bailey"></vaadin-avatar>
+            <vaadin-tooltip slot="tooltip" text="Aria Bailey" position="end"></vaadin-tooltip>
+          </vaadin-button>
+        </div>
       </vaadin-nav-rail>
-      <div class="page">
-        <h1></h1>
-        <p>
-          Hover a rail icon to open its section panel. Pin the panel to dock it in the drawer. The panel holds custom
-          content: a header, a side-nav and section actions.
-        </p>
-        <output></output>
-      </div>
+      <div class="page"></div>
     </vaadin-app-layout>
   </body>
 </html>
