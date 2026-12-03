@@ -263,6 +263,16 @@ class SideNavItem extends SideNavChildrenMixin(
         value: false,
       },
 
+      /**
+       * Rail mode: whether the panel shows the pin button. Only the panel
+       * of the current item can be pinned.
+       * @private
+       */
+      _canPin: {
+        type: Boolean,
+        value: false,
+      },
+
       /** @private */
       __labelText: {
         type: String,
@@ -549,12 +559,18 @@ class SideNavItem extends SideNavChildrenMixin(
       <div part="popover-header">
         ${label}
         <slot name="panel-action"></slot>
-        <button
-          part="pin"
-          aria-pressed="${this._pinned ? 'true' : 'false'}"
-          aria-label="${this._pinned ? 'Unpin panel' : 'Pin panel'}"
-          @click="${this.__onPinClick}"
-        ></button>
+        ${
+          this._canPin
+            ? html`
+                <button
+                  part="pin"
+                  aria-pressed="${this._pinned ? 'true' : 'false'}"
+                  aria-label="${this._pinned ? 'Unpin panel' : 'Pin panel'}"
+                  @click="${this.__onPinClick}"
+                ></button>
+              `
+            : nothing
+        }
       </div>
     `;
   }

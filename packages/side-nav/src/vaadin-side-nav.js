@@ -474,13 +474,18 @@ class SideNav extends SideNavChildrenMixin(
   }
 
   /** @private */
+  get __dockedItem() {
+    return this.docked ? this._currentItem : null;
+  }
+
+  /** @private */
   get __shownItem() {
-    return this._openedItem || (this.docked ? this._currentItem : null);
+    return this._openedItem || this.__dockedItem;
   }
 
   /** @private */
   get __isOverlayOpen() {
-    return !!this._openedItem && !this.docked;
+    return !!this._openedItem;
   }
 
   /** @private */
@@ -492,13 +497,15 @@ class SideNav extends SideNavChildrenMixin(
 
   /** @private */
   __applyRailState() {
-    const shown = this.__shownItem;
-    const overlay = !!shown && !this.docked;
+    const opened = this._openedItem;
+    const docked = this.__dockedItem;
 
-    if (overlay) {
-      // Position the overlay at the end edge of the side nav (LTR only)
+    if (opened) {
+      // Position the overlay at the end edge of the side nav, or of the docked panel (LTR only)
       const rect = this.getBoundingClientRect();
-      this.style.setProperty('--_vaadin-side-nav-overlay-start', `${rect.right}px`);
+      const dockedPanel = docked && docked._panelElement;
+      const start = dockedPanel ? dockedPanel.getBoundingClientRect().right : rect.right;
+      this.style.setProperty('--_vaadin-side-nav-overlay-start', `${start}px`);
       this.style.setProperty('--_vaadin-side-nav-overlay-top', `${rect.top}px`);
       this.style.setProperty('--_vaadin-side-nav-overlay-height', `${rect.height}px`);
       document.addEventListener('pointerdown', this.__boundOnDocumentPointerDown, true);
@@ -507,8 +514,8 @@ class SideNav extends SideNavChildrenMixin(
     }
 
     this._items.forEach((item) => {
-      const isShown = item === shown;
-      const isDocked = isShown && this.docked;
+      const isDocked = item === docked;
+      const isShown = item === opened || isDocked;
       let isSwitching = false;
       if (item._panelShown && item._isFocusInPanel()) {
         if (!isShown) {
@@ -521,6 +528,7 @@ class SideNav extends SideNavChildrenMixin(
       const active = getDeepActiveElement();
       item._rail = this.compact;
       item._pinned = this.pinned;
+      item._canPin = item === this._currentItem;
       item._panelShown = isShown;
       item._panelDocked = isDocked;
       if (isSwitching) {
@@ -560,13 +568,13 @@ class SideNav extends SideNavChildrenMixin(
   }
 
   /**
-   * Returns true when the keyboard focus is inside the shown panel.
-   * Hover never swaps or restores the panel then.
+   * Returns true when the keyboard focus is inside the overlay.
+   * Hover never swaps or closes the overlay then.
    * @private
    */
-  __isKeyboardFocusInShownPanel() {
-    const shown = this.__shownItem;
-    return !!shown && isKeyboardActive() && shown._isFocusInPanel();
+  __isKeyboardFocusInOverlay() {
+    const opened = this._openedItem;
+    return !!opened && isKeyboardActive() && opened._isFocusInPanel();
   }
 
   /** @private */
@@ -598,7 +606,7 @@ class SideNav extends SideNavChildrenMixin(
 
   /** @private */
   __onItemHover(item) {
-    if (this.__isKeyboardFocusInShownPanel()) {
+    if (this.__isKeyboardFocusInOverlay()) {
       return;
     }
 
@@ -610,8 +618,9 @@ class SideNav extends SideNavChildrenMixin(
       return;
     }
 
-    if (this.docked) {
-      this._openedItem = item === this._currentItem ? null : item;
+    if (item === this.__dockedItem) {
+      // The docked item opens no overlay
+      this._openedItem = null;
     } else if (this._openedItem) {
       this._openedItem = item;
     } else {
@@ -634,17 +643,9 @@ class SideNav extends SideNavChildrenMixin(
       return;
     }
 
-    if (this.docked) {
-      // Keep a preview opened with the keyboard
-      if (!(isKeyboardActive() && this._openedItem._isFocusInPanel())) {
-        this._openedItem = null;
-      }
-      return;
-    }
-
     clearTimeout(this.__closeTimeout);
     this.__closeTimeout = setTimeout(() => {
-      if (!this.__isKeyboardFocusInShownPanel()) {
+      if (!this.__isKeyboardFocusInOverlay()) {
         this._openedItem = null;
       }
     }, CLOSE_DELAY);
@@ -657,14 +658,6 @@ class SideNav extends SideNavChildrenMixin(
     }
 
     const next = event.relatedTarget;
-    if (this.docked) {
-      // Restore the current item when the focus leaves the side nav
-      if (!this.__isPointerInside && (!next || !this.contains(next))) {
-        this._openedItem = null;
-      }
-      return;
-    }
-
     // Tab out of the opened item closes the overlay
     if (next && !this._openedItem.contains(next)) {
       this._openedItem = null;
