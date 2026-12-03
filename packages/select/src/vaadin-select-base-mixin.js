@@ -403,7 +403,7 @@ export const SelectBaseMixin = (superClass) =>
         }
       }
 
-      // Prevent handled keys from reaching app shortcuts. 
+      // Prevent handled keys from reaching app shortcuts.
       // Readonly value button also prevents Enter and Space.
       if (e.defaultPrevented && !this.readonly) {
         e.stopPropagation();
