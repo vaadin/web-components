@@ -130,7 +130,7 @@ The dock (Sergey and Jouni):
 | Is the dock the default way to show nested content?     | No. It is one variant. None of the variants come out of the box, all need some setup. |
 | Can docks chain, each one opening from the previous?    | No. There is one dock and no hierarchy.                                               |
 | Can rail icons expand while a dock is present?          | No, it is one or the other. Switching the side-nav to labels is possible.             |
-| Does a pinned dock stay for an item without a sub-menu? | Only while that item is hovered. The dock hides after navigation to it.               |
+| Does a pinned dock stay for an item without a sub-menu? | On hover, yes. Navigation to that item hides the dock.                                |
 
 Sergey asked if hiding the pinned dock on hover makes the page shift. Jouni confirmed that hover does not hide the dock. The dock shows when the current item has a sub-menu. Hover over an item without a sub-menu changes nothing in the dock.
 
