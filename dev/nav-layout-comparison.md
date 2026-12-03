@@ -130,9 +130,9 @@ The dock (Sergey and Jouni):
 | Is the dock the default way to show nested content?     | No. It is one variant. None of the variants come out of the box, all need some setup. |
 | Can docks chain, each one opening from the previous?    | No. There is one dock and no hierarchy.                                               |
 | Can rail icons expand while a dock is present?          | No, it is one or the other. Switching the side-nav to labels is possible.             |
-| Does a pinned dock stay for an item without a sub-menu? | No. The dock hides.                                                                   |
+| Does a pinned dock stay for an item without a sub-menu? | Only while that item is hovered. The dock hides after navigation to it.               |
 
-Sergey asked if hiding the pinned dock on hover makes the page shift. This point is still open.
+Sergey asked if hiding the pinned dock on hover makes the page shift. Jouni confirmed that hover does not hide the dock. The dock shows when the current item has a sub-menu. Hover over an item without a sub-menu changes nothing in the dock.
 
 ### Rail prototypes E and F
 
@@ -170,21 +170,20 @@ F found these `vaadin-popover` gaps:
 - The popover cannot render in place, so F replaces it with a plain panel element when docked.
 - App CSS that sets inline padding on the side-nav overrides the docked padding.
 
-### Proposed dock rule
+### Dock rule
 
-Hover never changes the page width. Only navigation does:
+Jouni confirmed this rule. Hover never changes the page width. Only navigation does:
 
 - **Hover over an item without a sub-menu**: the pinned dock stays and keeps the current section. The page does not shift, and no empty column appears.
 - **Navigation to an item without a sub-menu**: the dock hides, as in Jouni's design. The page changes at that moment anyway.
 - **Hover over a section while the dock is hidden**: the panel opens as an overlay, with no page shift.
 
-A hidden dock on hover would change the content width each time the pointer crosses Home, Reports or Help. App-layout also animates the content offset, so each change would slide the content. D, E and F all follow the proposed rule.
+A hidden dock on hover would change the content width each time the pointer crosses Home, Reports or Help. App-layout also animates the content offset, so each change would slide the content. D, E and F all follow the rule. The StarPass pages cannot show it, because every StarPass section has a sub-menu.
 
 ## Open questions for the status check
 
 - **Click on a rail item**: does it navigate to the first page (E, Jouni), or open the panel (F, Rolf)?
 - **Component shape**: a separate rail component (E), or a rail mode of side-nav (F)?
-- **Dock on hover**: does the team accept the proposed dock rule?
 - **Panel content in expanded mode**: F shows it after the child items. Jouni would hide it.
 - **Pin position**: the pin comes before the pages in Tab order. Does Rolf accept that?
 - **Popover gaps**: does `vaadin-popover` get an in-place mode and a navigation role, or does the rail use its own panel?
