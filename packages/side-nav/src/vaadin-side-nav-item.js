@@ -273,6 +273,15 @@ class SideNavItem extends SideNavChildrenMixin(
         value: false,
       },
 
+      /**
+       * Rail mode: whether the overlay opens over the docked panel.
+       * @private
+       */
+      _overDock: {
+        type: Boolean,
+        value: false,
+      },
+
       /** @private */
       __labelText: {
         type: String,
@@ -349,6 +358,8 @@ class SideNavItem extends SideNavChildrenMixin(
     if (props.has('_items')) {
       this.__updateHasCurrentChild();
     }
+
+    this.toggleAttribute('overlay-open', !!this._rail && this._panelShown && !this._panelDocked);
 
     // Rail mode re-renders the popover when the panel stops being docked
     const popover = this.compact && this.shadowRoot.querySelector('vaadin-popover');
@@ -439,6 +450,7 @@ class SideNavItem extends SideNavChildrenMixin(
                   aria-labelledby="link"
                   exportparts="overlay, content: overlay-content"
                   ?rail="${this._rail}"
+                  ?over-dock="${this._overDock}"
                   .trigger="${this._rail ? railTrigger : popoverTrigger}"
                   .noCloseOnEsc="${this._rail}"
                   .noCloseOnOutsideClick="${this._rail}"
@@ -569,7 +581,7 @@ class SideNavItem extends SideNavChildrenMixin(
                   @click="${this.__onPinClick}"
                 ></button>
               `
-            : nothing
+            : html`<button part="close" aria-label="Close panel" @click="${this.__onCloseClick}"></button>`
         }
       </div>
     `;
@@ -633,6 +645,12 @@ class SideNavItem extends SideNavChildrenMixin(
   __onPinClick() {
     /** @internal to not document it in CEM */
     this.dispatchEvent(new CustomEvent('side-nav-item-pin', { bubbles: true }));
+  }
+
+  /** @private */
+  __onCloseClick() {
+    /** @internal to not document it in CEM */
+    this.dispatchEvent(new CustomEvent('side-nav-item-close', { bubbles: true }));
   }
 
   /** @private */

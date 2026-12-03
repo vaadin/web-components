@@ -229,6 +229,7 @@ const sideNavItem = css`
   /* Rail mode */
   :host {
     --_icon-pin: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>');
+    --_icon-close: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>');
     --_icon-unpin: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>');
   }
 
@@ -240,12 +241,22 @@ const sideNavItem = css`
     width: var(--vaadin-side-nav-panel-width, 16rem);
     height: var(--_vaadin-side-nav-overlay-height, 100vh);
     margin: 0;
-    /* Same look as the docked panel, opaque to hide the dock */
+  }
+
+  /* Over the dock: flat like the dock, with a tint that marks it as temporary */
+  vaadin-popover[rail][over-dock]::part(overlay) {
     border: 0;
     border-inline-start: 1px solid var(--vaadin-border-color-secondary);
     border-radius: 0;
     box-shadow: none;
-    background: var(--vaadin-side-nav-panel-background, var(--vaadin-background-color));
+    background: linear-gradient(var(--vaadin-side-nav-overlay-background, var(--vaadin-background-container)) 0 0)
+      var(--vaadin-background-color);
+  }
+
+  /* Rail item whose overlay is open */
+  :host([overlay-open]) [part='content'] {
+    box-shadow: inset 0 0 0 1px var(--vaadin-border-color);
+    --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
   }
 
   /* Swap panels without a close animation */
@@ -299,7 +310,8 @@ const sideNavItem = css`
     margin-bottom: 0;
   }
 
-  [part~='pin'] {
+  [part~='pin'],
+  [part~='close'] {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -310,11 +322,13 @@ const sideNavItem = css`
     outline: 0;
   }
 
-  [part~='pin']:focus-visible {
+  [part~='pin']:focus-visible,
+  [part~='close']:focus-visible {
     outline: var(--vaadin-focus-ring-width) solid var(--vaadin-focus-ring-color);
   }
 
-  [part~='pin']::before {
+  [part~='pin']::before,
+  [part~='close']::before {
     content: '';
     width: var(--vaadin-icon-size, 1lh);
     height: var(--vaadin-icon-size, 1lh);
@@ -326,8 +340,13 @@ const sideNavItem = css`
     mask-image: var(--_icon-unpin);
   }
 
+  [part~='close']::before {
+    mask-image: var(--_icon-close);
+  }
+
   @media (any-hover: hover) {
-    [part~='pin']:hover {
+    [part~='pin']:hover,
+    [part~='close']:hover {
       color: var(--vaadin-text-color);
     }
   }

@@ -254,6 +254,7 @@ class SideNav extends SideNavChildrenMixin(
     this.addEventListener('click', this.__onRailClick);
     this.addEventListener('side-nav-item-toggle', this.__onItemToggle);
     this.addEventListener('side-nav-item-pin', this.__onItemPin);
+    this.addEventListener('side-nav-item-close', this.__closeOverlay);
   }
 
   /** @protected */
@@ -527,6 +528,7 @@ class SideNav extends SideNavChildrenMixin(
       item._rail = this.compact;
       item._pinned = this.pinned;
       item._canPin = item === this._currentItem;
+      item._overDock = !!docked;
       item._panelShown = isShown;
       item._panelDocked = isDocked;
       if (isSwitching) {
@@ -671,11 +673,18 @@ class SideNav extends SideNavChildrenMixin(
     // Keep app-layout from closing the overlay drawer
     event.preventDefault();
     event.stopPropagation();
+    this.__closeOverlay();
+  }
 
+  /** @private */
+  __closeOverlay() {
     const item = this._openedItem;
+    if (!item) {
+      return;
+    }
     this.__clearTimers();
     if (item.contains(this.getRootNode().activeElement)) {
-      item._button.focus({ focusVisible: true });
+      item._button.focus({ focusVisible: isKeyboardActive() });
     }
     this._openedItem = null;
   }
