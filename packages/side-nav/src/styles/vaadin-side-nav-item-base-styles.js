@@ -242,12 +242,12 @@ const sideNavItem = css`
     margin: 0;
   }
 
-  /* Over the dock: flat like the dock, with a tint that marks it as temporary */
+  /* Over the dock: like the dock, with a tint and a shadow that mark it as temporary */
   vaadin-popover[rail][over-dock]::part(overlay) {
     border: 0;
     border-inline-start: 1px solid var(--vaadin-border-color-secondary);
     border-radius: 0;
-    box-shadow: none;
+    box-shadow: var(--vaadin-popover-shadow, var(--vaadin-overlay-shadow, 0 8px 24px -4px rgba(0, 0, 0, 0.3)));
     background: linear-gradient(var(--vaadin-side-nav-overlay-background, var(--vaadin-background-container)) 0 0)
       var(--vaadin-background-color);
   }

@@ -67,10 +67,9 @@ vaadin-side-nav-item:not([current]) > vaadin-icon[slot='prefix'] {
   opacity: 0.8;
 }
 
-/* Rail overlay over the dock: flat, a surface tint over the app background */
+/* Rail overlay over the dock: a surface tint over the app background */
 vaadin-side-nav[docked] > vaadin-side-nav-item::part(overlay) {
   background: linear-gradient(var(--aura-surface-color), var(--aura-surface-color)), var(--aura-app-background);
   background-size: 100vw 100vh;
   background-attachment: fixed;
-  box-shadow: none;
 }
