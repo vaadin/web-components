@@ -38,7 +38,6 @@
     "test:lumo": "./scripts/run-docker-visual-tests.sh test --config web-test-runner-lumo.config.js",
     "test:manifest": "yarn workspace @vaadin/manifest-tools test",
     "test:react": "yarn workspace react-components-tooling test",
-    "test:release": "node --test \"scripts/release/test/*.test.js\"",
     "test:snapshots": "yarn test --config web-test-runner-snapshots.config.js",
     "test:webkit": "yarn test --config web-test-runner-webkit.config.js",
     "update:aura": "TEST_ENV=update ./scripts/run-docker-visual-tests.sh test --config web-test-runner-aura.config.js",

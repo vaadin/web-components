@@ -82,4 +82,8 @@ Do not open the docs link of a draft release before the docs build passed. The C
 for a missing page, and the link then stays broken for some time. The run asks the server behind the
 CDN first for that reason.
 
-Tests: `yarn test:release`
+## Tests
+
+```sh
+node --test "scripts/release/test/*.test.js"
+```
