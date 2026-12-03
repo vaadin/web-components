@@ -42,4 +42,11 @@ describe('login-overlay', () => {
     element.opened = true;
     await visualDiff(div, 'footer');
   });
+
+  it('long title and description', async () => {
+    element.title = 'A long application title that does not fit on one line';
+    element.description = 'A long description that does not fit on one line in the width of the login form';
+    element.opened = true;
+    await visualDiff(div, 'long-title-and-description');
+  });
 });
