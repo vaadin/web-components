@@ -118,35 +118,34 @@ export async function planBranch(branch, { git, registry, github, urlExists }) {
   const { version: lernaVersion } = await git.readJson(branch, 'lerna.json');
   const current = currentVersion(lernaVersion, [...tags.keys()]);
   const tagSha = tags.get(`v${current}`);
-  const plan = { branch, current, version: current, steps: [], reason: 'nothing to do', commits: [], packages: [] };
+  const plan = { branch, current, version: current, steps: [], commits: [], packages: [] };
 
-  let reason;
+  let releaseReason;
   if (!tagSha) {
-    reason = `${current} has no release tag`;
+    releaseReason = `${current} has no release tag`;
   } else {
     plan.commits = await git.listCommits(tagSha, branch);
     const shipped = plan.commits.filter((commit) => commit.files.some(isShippedFile)).length;
     const missing = await registry.getMissing(await git.listPublicPackages(tagSha), current);
     if (missing.length > 0) {
-      reason = `${current} is not complete on NPM (${missing.length} packages missing)`;
+      releaseReason = `${current} is not complete on NPM (${missing.length} packages missing)`;
     } else if (shipped > 0) {
-      reason = `${shipped} of ${plan.commits.length} unreleased commits change shipped files`;
-    } else if (plan.commits.length > 0) {
-      plan.reason = 'no unreleased commit changes shipped files';
+      releaseReason = `${shipped} of ${plan.commits.length} unreleased commits change shipped files`;
     }
   }
 
-  if (reason) {
+  if (releaseReason) {
     return {
       ...plan,
       version: nextVersion(current),
       steps: ['release', 'registry', 'docs', 'github-release', 'flow'],
-      reason,
+      reason: releaseReason,
       packages: await git.listPublicPackages(branch),
     };
   }
 
   // Nothing new to release. Complete what a previous run did not finish.
+  plan.reason = plan.commits.length > 0 ? 'no unreleased commit changes shipped files' : 'nothing to do';
   if (!(await urlExists(`${DOCS_ORIGIN_URL}/${current}/`))) {
     plan.steps.push('docs');
   }
