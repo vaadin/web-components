@@ -29,6 +29,7 @@ const loginOverlayWrapper = css`
   }
 
   [part='brand'] {
+    contain: inline-size;
     background: var(--vaadin-login-overlay-brand-background, var(--vaadin-background-container));
     display: flex;
     flex-direction: column;
