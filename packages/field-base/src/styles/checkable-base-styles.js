@@ -223,7 +223,7 @@ export const checkable = (part, propName = part) => css`
     inset-inline: calc(min(0px, (100% - 24px) / 2) - var(--vaadin-${unsafeCSS(propName)}-gap, var(--vaadin-gap-s))) min(0px, (100% - 24px) / 2);
   }
 
-  :host(:not([has-label], [has-helper], [has-error-message])) ::slotted(input) {
+  :host(:not([has-label])) ::slotted(input) {
     grid-column: 1 / -1;
   }
 
