@@ -62,6 +62,7 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  * `collapsed`  | Set when the element is collapsed.
  * `focus-ring` | Set when the label is focused using the keyboard.
  * `focused`    | Set when the label is focused.
+ * `mode`       | Set to the display mode of the element.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -111,6 +112,24 @@ class SideNav extends SideNavChildrenMixin(
         type: Boolean,
         value: false,
         notify: true,
+        reflectToAttribute: true,
+      },
+
+      /**
+       * The display mode of the root items. Supported values:
+       * - `default`: the items show the prefix, the label and the suffix.
+       * - `icon-only`: the items only show the prefix. The side nav label is
+       *   visually hidden, and only the toggle button stays visible.
+       * - `icon-on-top`: the items show the label under the prefix, in a smaller
+       *   font. The side nav label is visually hidden, and only the toggle button
+       *   stays visible.
+       *
+       * Nested items are not affected. See the `mode` property of
+       * `<vaadin-side-nav-item>` for details.
+       */
+      mode: {
+        type: String,
+        value: 'default',
         reflectToAttribute: true,
       },
 
@@ -213,6 +232,21 @@ class SideNav extends SideNavChildrenMixin(
     // the role attribute is set to "navigation".
     if (!this.hasAttribute('role')) {
       this.setAttribute('role', 'navigation');
+    }
+  }
+
+  /**
+   * @protected
+   * @override
+   */
+  updated(props) {
+    super.updated(props);
+
+    // Keep the items' own mode unless the side nav has or had a mode
+    if ((props.has('mode') || props.has('_itemsCount')) && (this.mode !== 'default' || props.get('mode'))) {
+      this._items.forEach((item) => {
+        item.mode = this.mode;
+      });
     }
   }
 

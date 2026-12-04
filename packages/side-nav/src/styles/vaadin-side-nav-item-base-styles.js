@@ -109,6 +109,46 @@ const sideNavItem = css`
     --_level-2: var(--_level);
   }
 
+  :host([mode='icon-only'][has-prefix]) [part='link'] {
+    flex: none;
+    gap: 0;
+  }
+
+  :host([mode='icon-only'][has-prefix]) slot:not([name]) {
+    flex: none;
+    max-width: 0;
+    margin-inline: 0;
+    white-space: nowrap;
+    opacity: 0;
+  }
+
+  :host([mode='icon-on-top'][has-prefix]) [part='content'] {
+    box-sizing: border-box;
+    width: 4.5rem;
+    padding: var(--vaadin-padding-xs) 0.125rem;
+  }
+
+  :host([mode='icon-on-top'][has-prefix]) [part='link'] {
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  :host([mode='icon-on-top'][has-prefix]) slot:not([name]) {
+    width: 100%;
+    margin-inline: 0;
+    font-size: 0.8em;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  :host([mode='icon-only'][has-prefix]) slot[name='suffix'],
+  :host([mode='icon-on-top'][has-prefix]) slot[name='suffix'] {
+    display: block;
+    max-width: 0;
+    max-height: 0;
+    overflow: hidden;
+  }
+
   @media (forced-colors: active) {
     [part='content'] {
       border: 1px solid Canvas !important;

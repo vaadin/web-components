@@ -58,6 +58,10 @@
         });
       });
 
+      document.querySelector('#mode').addEventListener('value-changed', (e) => {
+        document.querySelector('vaadin-side-nav').mode = e.detail.value;
+      });
+
       // Fake navigation: prevent actual navigation, update 'current' item manually
       document.querySelector('vaadin-side-nav').addEventListener('click', (e) => {
         const link = e.composedPath().find((el) => el.localName === 'a');
@@ -92,6 +96,12 @@
       <vaadin-radio-button label="All" value="all"></vaadin-radio-button>
       <vaadin-radio-button label="Top Level" value="top"></vaadin-radio-button>
       <vaadin-radio-button label="Random" value="random"></vaadin-radio-button>
+    </vaadin-radio-group>
+
+    <vaadin-radio-group label="Mode" id="mode" value="default">
+      <vaadin-radio-button label="Default" value="default"></vaadin-radio-button>
+      <vaadin-radio-button label="Icon only" value="icon-only"></vaadin-radio-button>
+      <vaadin-radio-button label="Icon on top" value="icon-on-top"></vaadin-radio-button>
     </vaadin-radio-group>
 
     <vaadin-side-nav collapsible>
