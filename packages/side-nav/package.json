@@ -44,6 +44,7 @@
   },
   "devDependencies": {
     "@vaadin/aura": "25.5.0-alpha0",
+    "@vaadin/badge": "25.5.0-alpha0",
     "@vaadin/chai-plugins": "25.5.0-alpha0",
     "@vaadin/icon": "25.5.0-alpha0",
     "@vaadin/icons": "25.5.0-alpha0",
