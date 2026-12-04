@@ -151,6 +151,35 @@ const sideNavItem = css`
     --vaadin-badge-background: currentColor;
   }
 
+  /* Icon on top: the label shows under the prefix */
+  :host([compact][icon-on-top][has-prefix]) [part='content'] {
+    box-sizing: border-box;
+    width: 4.5rem;
+    padding: var(--vaadin-padding-xs) 0.125rem;
+  }
+
+  :host([compact][icon-on-top][has-prefix]) [part='link'] {
+    flex: auto;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  :host([compact][icon-on-top][has-prefix]) slot:not([name]) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    font-size: 0.8em;
+    line-height: 1.3;
+    text-align: center;
+    text-overflow: ellipsis;
+    opacity: 1;
+  }
+
+  /* The suffix dot sits next to the top corner of the centered prefix */
+  :host([compact][icon-on-top][has-prefix]) slot[name='suffix'] {
+    inset-inline: calc(50% + 0.25rem) auto;
+  }
+
   /* The toggle button covers the whole item, with a small triangle in the corner */
   :host([compact]) [part='toggle-button'] {
     position: absolute;

@@ -86,6 +86,7 @@ const railTrigger = [];
  * `has-prefix`        | Set when the element has content in the prefix slot.
  * `has-suffix`        | Set when the element has content in the suffix slot.
  * `has-tooltip`       | Set when the element has a slotted tooltip.
+ * `icon-on-top`       | Set when the side nav has the `icon-on-top` theme variant.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -274,6 +275,16 @@ class SideNavItem extends SideNavChildrenMixin(
       },
 
       /**
+       * Compact mode: whether the label shows under the prefix icon,
+       * set by the `icon-on-top` theme variant of the side nav.
+       * @private
+       */
+      _iconOnTop: {
+        type: Boolean,
+        value: false,
+      },
+
+      /**
        * Rail mode: whether the overlay opens over the docked panel.
        * @private
        */
@@ -382,7 +393,11 @@ class SideNavItem extends SideNavChildrenMixin(
       this._button.removeAttribute('aria-haspopup');
     }
 
-    if (props.has('compact') || props.has('__labelText')) {
+    if (props.has('_iconOnTop')) {
+      this.toggleAttribute('icon-on-top', this._iconOnTop);
+    }
+
+    if (props.has('compact') || props.has('__labelText') || props.has('_iconOnTop')) {
       this.__updateLabelTooltip();
     }
 
@@ -659,7 +674,7 @@ class SideNavItem extends SideNavChildrenMixin(
 
   /** @private */
   __updateLabelTooltip() {
-    const isLabelHidden = this.compact && this.hasAttribute('has-prefix');
+    const isLabelHidden = this.compact && !this._iconOnTop && this.hasAttribute('has-prefix');
     this._tooltipController.setLabel(isLabelHidden ? this.__labelText : null);
   }
 

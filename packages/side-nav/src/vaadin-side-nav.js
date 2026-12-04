@@ -88,6 +88,12 @@ function isComposedDescendant(node, ancestor) {
  * `focus-ring` | Set when the label is focused using the keyboard.
  * `focused`    | Set when the label is focused.
  *
+ * The following theme variants are available:
+ *
+ * Theme variant | Description
+ * --------------|-------------
+ * `icon-on-top` | Compact: shows the label of each item under its prefix icon.
+ *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                       |
@@ -351,6 +357,13 @@ class SideNav extends SideNavChildrenMixin(
     if ((props.has('compact') || props.has('_items')) && (this.compact || props.get('compact'))) {
       this._items.forEach((item) => {
         item.compact = this.compact;
+      });
+    }
+
+    if (props.has('_theme') || props.has('_items')) {
+      const iconOnTop = (this._theme || '').split(' ').includes('icon-on-top');
+      this._items.forEach((item) => {
+        item._iconOnTop = iconOnTop;
       });
     }
 

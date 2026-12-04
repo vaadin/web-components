@@ -173,6 +173,7 @@
       const nav = document.querySelector('.main-nav');
       const view = document.querySelector('.view');
       const compactCheckbox = document.querySelector('#compact');
+      const iconOnTopCheckbox = document.querySelector('#icon-on-top');
       const drawerButtons = document.querySelectorAll('.drawer vaadin-button');
 
       function update() {
@@ -211,6 +212,8 @@
       // Compact: rail or expanded side-nav
       function syncCompact() {
         nav.compact = compactCheckbox.checked;
+        // The icon on top layout only applies to the rail
+        iconOnTopCheckbox.disabled = !nav.compact;
         drawerButtons.forEach((button) => {
           button.setAttribute('theme', nav.compact ? 'tertiary icon' : 'tertiary');
         });
@@ -218,6 +221,17 @@
       }
       compactCheckbox.addEventListener('change', syncCompact);
       syncCompact();
+
+      // Icon on top: the rail shows the labels under the icons
+      function syncIconOnTop() {
+        if (iconOnTopCheckbox.checked) {
+          nav.setAttribute('theme', 'icon-on-top');
+        } else {
+          nav.removeAttribute('theme');
+        }
+      }
+      iconOnTopCheckbox.addEventListener('change', syncIconOnTop);
+      syncIconOnTop();
 
       nav.addEventListener('docked-changed', update);
       window.addEventListener('popstate', () => {
@@ -270,6 +284,7 @@
       <div class="page">
         <div class="controls">
           <vaadin-checkbox id="compact" label="Compact" checked></vaadin-checkbox>
+          <vaadin-checkbox id="icon-on-top" label="Icon on top"></vaadin-checkbox>
         </div>
         <div class="view"></div>
       </div>
