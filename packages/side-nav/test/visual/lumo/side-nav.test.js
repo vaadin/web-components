@@ -100,6 +100,13 @@ describe('side-nav', () => {
       await nextRender();
       await visualDiff(div, 'icon-only-items');
     });
+
+    it('icon-only', async () => {
+      element.mode = 'icon-only';
+      element.style.width = 'fit-content';
+      await nextRender();
+      await visualDiff(div, 'icon-only');
+    });
   });
 
   ['ltr', 'rtl'].forEach((dir) => {

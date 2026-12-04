@@ -43,6 +43,24 @@ const sideNav = css`
     text-overflow: ellipsis;
     margin: 0;
   }
+
+  :host([mode='icon-only']) [part='label'] {
+    align-self: stretch;
+    justify-content: center;
+  }
+
+  :host([mode='icon-only']) slot[name='label'] {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  :host([mode='icon-only']:not([collapsible])) [part='label'] {
+    display: none;
+  }
 `;
 
 export const sideNavStyles = [sharedStyles, sideNav];

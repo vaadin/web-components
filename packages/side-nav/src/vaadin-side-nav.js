@@ -118,7 +118,8 @@ class SideNav extends SideNavChildrenMixin(
       /**
        * The display mode of the root items. Supported values:
        * - `default`: the items show the prefix, the label and the suffix.
-       * - `icon-only`: the items only show the prefix.
+       * - `icon-only`: the items only show the prefix. The side nav label is
+       *   visually hidden, and only the toggle button stays visible.
        *
        * Nested items are not affected. See the `mode` property of
        * `<vaadin-side-nav-item>` for details.

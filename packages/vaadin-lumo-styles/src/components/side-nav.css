@@ -48,6 +48,10 @@
     cursor: var(--lumo-clickable-cursor);
   }
 
+  :host([mode='icon-only']) [part='toggle-button'] {
+    margin-inline: calc(var(--lumo-space-s) * -1);
+  }
+
   @media (any-hover: hover) {
     [part='label']:hover [part='toggle-button'] {
       color: var(--lumo-body-text-color);
