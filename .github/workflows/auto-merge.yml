@@ -1,11 +1,19 @@
-# Approves and enables auto merge (squash) for cherry-pick PRs that
+# Approves and enables auto merge for cherry-pick PRs that
 # - are open and not a draft,
 # - are opened by vaadin-bot,
 # - have "CP:" in the title,
-# - do not target main,
-# - do not have the ai-resolved-conflict label,
+# - do not target main or a cherry-pick-* branch (stacked PRs are picked up
+#   once GitHub moves them to the maintenance branch),
 # - have passed every check and commit status on the head commit. PRs whose
 #   checks are still running are picked up again by the next run.
+# Batch PRs (label cherry-pick-batch) are merged with rebase, so that each pick
+# keeps its own commit; other PRs are squashed.
+#
+# PRs with the ai-resolved-conflict label need a human review: they are not
+# approved, only auto merge is enabled with the same method, so that the
+# reviewer only approves and cannot pick the wrong one. The cherry-pick bot
+# already does this when it opens such a PR; this workflow covers stacked PRs
+# and PRs where that failed.
 #
 # The rules live in scripts/autoMerge.js of vaadin/platform-build-script
 # (AUTO_MERGE_POLICY=cherry-pick). Scheduled workflows always run from the
@@ -57,7 +65,7 @@ jobs:
           # they are not approved and commented on again every hour.
           prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 500 \
             --author vaadin-bot \
-            --search '"CP:" in:title -base:main -label:ai-resolved-conflict draft:false' \
+            --search '"CP:" in:title -base:main draft:false' \
             --json number,title,baseRefName,autoMergeRequest,reviewDecision \
             --jq '.[] | select(.autoMergeRequest == null and .reviewDecision != "APPROVED")
               | [.number, .baseRefName, .title] | @tsv')
@@ -83,7 +91,10 @@ jobs:
               result="Dry run, not checked"
             elif output=$(PR_NUMBER=$pr node scripts/autoMerge.js 2>&1); then
               echo "$output"
-              if grep -q "has been merged automatically" <<< "$output"; then
+              if grep -q "auto merge enabled without approval" <<< "$output"; then
+                result="👀 Needs a review, auto merge enabled"
+                merged=$((merged + 1))
+              elif grep -q "has been merged automatically" <<< "$output"; then
                 result="✅ Approved, auto merge enabled"
                 merged=$((merged + 1))
               else
@@ -101,6 +112,6 @@ jobs:
           done <<< "$prs"
 
           if [ "$DRY_RUN" != "true" ]; then
-            echo -e "\n$merged PR(s) approved with auto merge enabled." >> "$GITHUB_STEP_SUMMARY"
+            echo -e "\n$merged PR(s) with auto merge enabled." >> "$GITHUB_STEP_SUMMARY"
           fi
           exit $failed
