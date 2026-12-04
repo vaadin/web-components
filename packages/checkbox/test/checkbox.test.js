@@ -417,5 +417,44 @@ describe('checkbox', () => {
       expect(Math.round(rect.width)).to.be.at.least(24);
       expect(Math.round(rect.height)).to.be.at.least(24);
     });
+
+    describe('empty space', () => {
+      let part;
+
+      // Expect a click in the first row at the given horizontal position to hit the input
+      function expectInputClickable(x) {
+        expect(document.elementFromPoint(x, middleOfNode(part).y)).to.equal(input);
+      }
+
+      beforeEach(() => {
+        checkbox.style.width = '400px';
+        part = checkbox.shadowRoot.querySelector('[part="checkbox"]');
+      });
+
+      it('should cover the empty space next to the checkbox part with the input', () => {
+        const x = (part.getBoundingClientRect().right + checkbox.getBoundingClientRect().right) / 2;
+        expectInputClickable(x);
+      });
+
+      it('should cover the empty space next to the checkbox part with the input in reverse theme', () => {
+        checkbox.setAttribute('theme', 'reverse');
+        const x = (checkbox.getBoundingClientRect().left + part.getBoundingClientRect().left) / 2;
+        expectInputClickable(x);
+      });
+
+      [
+        ['helper text', 'helper', { helperText: 'Helper' }],
+        ['error message', 'error-message', { errorMessage: 'Error', invalid: true }],
+      ].forEach(([name, slot, props]) => {
+        it(`should cover the empty space above the ${name} with the input`, async () => {
+          Object.assign(checkbox, props);
+          await nextUpdate(checkbox);
+          const node = checkbox.querySelector(`[slot="${slot}"]`);
+          const { x, y } = middleOfNode(node);
+          expect(document.elementFromPoint(x, y)).to.equal(node);
+          expectInputClickable(x);
+        });
+      });
+    });
   });
 });
