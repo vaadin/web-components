@@ -137,6 +137,17 @@ describe('switch', () => {
           await visualDiff(div, `${dir}-no-label-helper-text-error-message`);
         });
 
+        it('reverse', async () => {
+          element.setAttribute('theme', 'reverse');
+          await visualDiff(div, `${dir}-theme-reverse`);
+        });
+
+        it('reverse width', async () => {
+          element.setAttribute('theme', 'reverse');
+          element.style.width = '10em';
+          await visualDiff(div, `${dir}-theme-reverse-width`);
+        });
+
         it('required wide', async () => {
           element.required = true;
           element.style.width = '300px';

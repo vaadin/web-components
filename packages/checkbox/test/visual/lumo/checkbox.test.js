@@ -91,6 +91,17 @@ describe('checkbox', () => {
     await visualDiff(div, 'no-label-helper-text-error-message');
   });
 
+  it('reverse', async () => {
+    element.setAttribute('theme', 'reverse');
+    await visualDiff(div, 'theme-reverse');
+  });
+
+  it('reverse width', async () => {
+    element.setAttribute('theme', 'reverse');
+    element.style.width = '10em';
+    await visualDiff(div, 'theme-reverse-width');
+  });
+
   describe('disabled', () => {
     beforeEach(() => {
       element.disabled = true;
@@ -190,6 +201,17 @@ describe('checkbox', () => {
 
     it('basic', async () => {
       await visualDiff(div, 'rtl');
+    });
+
+    it('reverse', async () => {
+      element.setAttribute('theme', 'reverse');
+      await visualDiff(div, 'rtl-theme-reverse');
+    });
+
+    it('reverse width', async () => {
+      element.setAttribute('theme', 'reverse');
+      element.style.width = '10em';
+      await visualDiff(div, 'rtl-theme-reverse-width');
     });
 
     it('empty', async () => {

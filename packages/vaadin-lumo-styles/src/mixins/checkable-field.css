@@ -42,6 +42,11 @@
     isolation: isolate;
   }
 
+  :host([theme~='reverse']) .vaadin-checkbox-container,
+  :host([theme~='reverse']) .vaadin-switch-container {
+    grid-template-columns: 1fr auto;
+  }
+
   [part='checkbox'],
   [part='radio'],
   [part='switch'],
