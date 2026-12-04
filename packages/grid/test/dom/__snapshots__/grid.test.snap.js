@@ -60,7 +60,7 @@ snapshots["vaadin-grid basic shadow default"] =
       <tr>
         <td
           class="body-cell cell"
-          part="cell body-cell"
+          part="cell body-cell  "
           role="gridcell"
           style="width:100px;flex-grow:1;"
         >
@@ -69,7 +69,7 @@ snapshots["vaadin-grid basic shadow default"] =
         </td>
         <td
           class="body-cell cell"
-          part="cell body-cell"
+          part="cell body-cell  "
           role="gridcell"
           style="width:100px;flex-grow:1;"
         >
@@ -290,7 +290,7 @@ snapshots["vaadin-grid basic shadow selected"] =
       <tr>
         <td
           class="body-cell cell"
-          part="cell body-cell"
+          part="cell body-cell  "
           role="gridcell"
           style="width:100px;flex-grow:1;"
         >
@@ -299,7 +299,7 @@ snapshots["vaadin-grid basic shadow selected"] =
         </td>
         <td
           class="body-cell cell"
-          part="cell body-cell"
+          part="cell body-cell  "
           role="gridcell"
           style="width:100px;flex-grow:1;"
         >
@@ -521,7 +521,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
       <tr>
         <td
           class="body-cell cell"
-          part="cell body-cell"
+          part="cell body-cell  "
           role="gridcell"
           style="width:100px;flex-grow:1;"
         >
@@ -530,7 +530,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
         </td>
         <td
           class="body-cell cell"
-          part="cell body-cell"
+          part="cell body-cell  "
           role="gridcell"
           style="width:100px;flex-grow:1;"
         >
@@ -751,7 +751,7 @@ snapshots["vaadin-grid basic shadow hidden column"] =
       <tr>
         <td
           class="body-cell cell"
-          part="cell body-cell"
+          part="cell body-cell  "
           role="gridcell"
           style="width:100px;flex-grow:1;"
         >
@@ -930,7 +930,7 @@ snapshots["vaadin-grid basic shadow hidden column selected"] =
       <tr>
         <td
           class="body-cell cell"
-          part="cell body-cell"
+          part="cell body-cell  "
           role="gridcell"
           style="width:100px;flex-grow:1;"
         >
@@ -1111,7 +1111,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
       <tr>
         <td
           class="body-cell cell"
-          part="cell body-cell"
+          part="cell body-cell  "
           role="gridcell"
           style="width:100px;flex-grow:1;"
         >
@@ -1120,7 +1120,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
         </td>
         <td
           class="body-cell cell"
-          part="cell body-cell"
+          part="cell body-cell  "
           role="gridcell"
           style="width:100px;flex-grow:1;"
         >
@@ -1341,7 +1341,7 @@ snapshots["vaadin-grid column groups default"] =
       <tr>
         <td
           class="body-cell cell"
-          part="cell body-cell"
+          part="cell body-cell  "
           role="gridcell"
           style="width:100px;flex-grow:1;"
         >
@@ -1350,7 +1350,7 @@ snapshots["vaadin-grid column groups default"] =
         </td>
         <td
           class="body-cell cell"
-          part="cell body-cell"
+          part="cell body-cell  "
           role="gridcell"
           style="width:100px;flex-grow:1;"
         >
@@ -1742,7 +1742,7 @@ snapshots["vaadin-grid hidden column group with group header"] =
       <tr>
         <td
           class="body-cell cell"
-          part="cell body-cell"
+          part="cell body-cell  "
           role="gridcell"
           style="width:100px;flex-grow:1;"
         >
@@ -1963,7 +1963,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
       <tr>
         <td
           class="body-cell cell"
-          part="cell body-cell"
+          part="cell body-cell  "
           role="gridcell"
           style="width:100px;flex-grow:1;"
         >
@@ -2183,7 +2183,7 @@ snapshots["vaadin-grid hidden column group with group footer"] =
       <tr>
         <td
           class="body-cell cell"
-          part="cell body-cell"
+          part="cell body-cell  "
           role="gridcell"
           style="width:100px;flex-grow:1;"
         >
@@ -2921,7 +2921,7 @@ snapshots["vaadin-grid column custom part names default"] =
   >
     <td
       class="body-cell cell"
-      part="cell body-cell"
+      part="cell body-cell  "
       role="gridcell"
       style="width:100px;flex-grow:1;"
     >
@@ -2930,7 +2930,7 @@ snapshots["vaadin-grid column custom part names default"] =
     </td>
     <td
       class="body-cell cell"
-      part="cell body-cell"
+      part="cell body-cell  "
       role="gridcell"
       style="width:100px;flex-grow:1;"
     >

@@ -150,6 +150,9 @@ export const ColumnAutoWidthMixin = (superClass) =>
       // Get columns with autoWidth
       const cols = this.__getAutoWidthColumns();
 
+      // Make sure the content of newly rendered cells is in place before measuring
+      cols.forEach((col) => col.performUpdate?.());
+
       // Get all ancestor groups of the columns
       const ancestorColumnGroups = new Set();
       for (const col of cols) {
