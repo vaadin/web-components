@@ -5,6 +5,7 @@ snapshots["vaadin-side-nav host default"] =
 `<vaadin-side-nav
   aria-labelledby="side-nav-label-0"
   has-children=""
+  mode="default"
   role="navigation"
 >
   <span
@@ -34,6 +35,7 @@ snapshots["vaadin-side-nav host collapsible"] =
   aria-labelledby="side-nav-label-0"
   collapsible=""
   has-children=""
+  mode="default"
   role="navigation"
 >
   <span
@@ -64,6 +66,7 @@ snapshots["vaadin-side-nav host collapsed"] =
   collapsed=""
   collapsible=""
   has-children=""
+  mode="default"
   role="navigation"
 >
   <span

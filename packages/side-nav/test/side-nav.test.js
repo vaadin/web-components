@@ -71,6 +71,60 @@ describe('side-nav', () => {
     });
   });
 
+  describe('mode', () => {
+    let items;
+
+    beforeEach(async () => {
+      sideNav = fixtureSync(`
+        <vaadin-side-nav>
+          <vaadin-side-nav-item>Item 1</vaadin-side-nav-item>
+          <vaadin-side-nav-item>
+            Item 2
+            <vaadin-side-nav-item slot="children">Child</vaadin-side-nav-item>
+          </vaadin-side-nav-item>
+        </vaadin-side-nav>
+      `);
+      await nextRender();
+      items = [...sideNav.querySelectorAll(':scope > vaadin-side-nav-item')];
+    });
+
+    it('should set mode on root items', async () => {
+      sideNav.mode = 'icon-only';
+      await sideNav.updateComplete;
+      expect(items.every((item) => item.mode === 'icon-only')).to.be.true;
+    });
+
+    it('should not set mode on nested items', async () => {
+      sideNav.mode = 'icon-only';
+      await sideNav.updateComplete;
+      expect(sideNav.querySelector('[slot="children"]').mode).to.equal('default');
+    });
+
+    it('should reset mode on root items', async () => {
+      sideNav.mode = 'icon-only';
+      await sideNav.updateComplete;
+      sideNav.mode = 'default';
+      await sideNav.updateComplete;
+      expect(items.every((item) => item.mode === 'default')).to.be.true;
+    });
+
+    it('should set mode on added root items', async () => {
+      sideNav.mode = 'icon-only';
+      await sideNav.updateComplete;
+      const item = document.createElement('vaadin-side-nav-item');
+      sideNav.appendChild(item);
+      await nextRender();
+      expect(item.mode).to.equal('icon-only');
+    });
+
+    it('should override mode set on root item with side nav mode', async () => {
+      items[0].mode = 'icon-only';
+      sideNav.appendChild(document.createElement('vaadin-side-nav-item'));
+      await nextRender();
+      expect(items[0].mode).to.equal('default');
+    });
+  });
+
   describe('expanding items', () => {
     let items;
 
