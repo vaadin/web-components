@@ -97,6 +97,10 @@ class Checkbox extends CheckboxMixin(ElementMixin(ThemableMixin(PolylitMixin(Lum
     return checkboxStyles;
   }
 
+  static get lumoInjector() {
+    return { ...super.lumoInjector, includeBaseStyles: true };
+  }
+
   static get properties() {
     return {
       /**

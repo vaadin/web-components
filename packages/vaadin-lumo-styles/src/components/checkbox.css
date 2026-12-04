@@ -10,11 +10,27 @@
     --_checkbox-size: var(--vaadin-checkbox-size, calc(var(--lumo-size-m) / 2));
     --_invalid-background: var(--vaadin-input-field-invalid-background, var(--lumo-error-color-10pct));
     --_disabled-checkmark-color: var(--vaadin-checkbox-disabled-checkmark-color, var(--lumo-contrast-30pct));
+    --vaadin-checkbox-gap: 0px;
+  }
+
+  :host::before {
+    display: none;
+  }
+
+  [part='label'],
+  ::slotted(label) {
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: var(--vaadin-checkbox-label-font-weight, 400);
+    color: inherit;
   }
 
   [part='label'] {
     display: flex;
-    max-width: max-content;
+  }
+
+  :host([required]) [part='label'] {
+    padding-inline-end: 0;
   }
 
   :host([has-label]) ::slotted(label) {
@@ -32,11 +48,9 @@
     padding-inline-end: var(--lumo-space-m);
   }
 
-  :host(:not([has-label])) ::slotted(input) {
-    grid-column: 1 / -1;
-  }
-
   [part='checkbox'] {
+    display: block;
+    border: 0;
     --_input-size: var(--_checkbox-size);
     border-radius: var(--vaadin-checkbox-border-radius, var(--lumo-border-radius-s));
     background: var(--vaadin-checkbox-background, var(--lumo-contrast-20pct));
@@ -56,6 +70,11 @@
 
   /* Checkmark */
   [part='checkbox']::after {
+    display: block;
+    mask: none;
+    filter: none;
+    background: none;
+    border-radius: 0;
     pointer-events: none;
     font-family: 'lumo-icons';
     content: var(--vaadin-checkbox-checkmark-char, var(--lumo-icons-checkmark));
@@ -63,8 +82,7 @@
     font-size: var(--vaadin-checkbox-checkmark-size, calc(var(--_checkbox-size) + 2px));
     line-height: 1;
     position: absolute;
-    top: -1px;
-    left: -1px;
+    inset: -1px auto auto -1px;
     contain: content;
     opacity: 0;
   }
@@ -96,6 +114,7 @@
 
   /* Indeterminate checkmark */
   :host([indeterminate]) [part='checkbox']::after {
+    mask-image: none;
     content: var(--vaadin-checkbox-checkmark-char-indeterminate, '');
     opacity: 1;
     top: 45%;
@@ -115,6 +134,10 @@
       inset 0 0 0 var(--_input-border-width, 0) var(--_input-border-color);
   }
 
+  :host([readonly][focus-ring]) [part='checkbox'] {
+    outline: none;
+  }
+
   :host([focus-ring][readonly]:not([checked]):not([indeterminate])) [part='checkbox'] {
     box-shadow:
       0 0 0 1px var(--lumo-base-color),
@@ -127,8 +150,9 @@
     --vaadin-input-field-border-color: var(--lumo-contrast-20pct);
   }
 
+  :host([disabled]) [part='label'],
   :host([disabled]) ::slotted(label) {
-    color: inherit;
+    opacity: 1;
   }
 
   :host([disabled]) [part='checkbox'] {
@@ -194,10 +218,6 @@
     white-space: nowrap;
   }
 
-  :host(:not([has-label])) [part='required-indicator'] {
-    display: none;
-  }
-
   /* Invalid */
   :host([invalid]) {
     --vaadin-input-field-border-color: var(--lumo-error-color);
@@ -220,18 +240,9 @@
 
   /* Error message */
   [part='error-message'] {
+    display: block;
     margin: 0;
     padding-inline-start: var(--lumo-space-xs);
-  }
-
-  [part='helper-text'],
-  [part='error-message'] {
-    grid-column: 2;
-  }
-
-  :host(:not([has-helper])) [part='helper-text'],
-  :host(:not([has-error-message])) [part='error-message'] {
-    display: none;
   }
 
   :host([has-error-message]) [part='error-message']::before {
@@ -262,6 +273,18 @@
     [part='checkbox'] {
       outline: 1px solid;
       outline-offset: -1px;
+    }
+
+    /* Undo base marker colors, as the checkmark is a glyph */
+    :host(:is([checked], [indeterminate])) [part='checkbox'],
+    :host(:is([checked], [indeterminate])) [part='checkbox']::after,
+    :host([readonly]) [part='checkbox']::after,
+    :host([disabled]) [part='checkbox']::after {
+      background: unset !important;
+    }
+
+    :host([indeterminate][disabled]) [part='checkbox']::after {
+      background-color: var(--_disabled-checkmark-color) !important;
     }
 
     :host([disabled]) [part='checkbox'],
