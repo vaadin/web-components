@@ -435,7 +435,7 @@ snapshots["vaadin-side-nav-item shadow icon-only"] =
   aria-labelledby="link"
   exportparts="overlay, content: overlay-content"
   for="toggle"
-  id="vaadin-popover-0"
+  id="vaadin-popover-3"
   modeless=""
   position="end-top"
   role="dialog"
@@ -478,7 +478,7 @@ snapshots["vaadin-side-nav-item shadow icon-only"] =
     </slot>
   </a>
   <button
-    aria-controls="vaadin-popover-0"
+    aria-controls="vaadin-popover-3"
     aria-expanded="false"
     aria-haspopup="dialog"
     aria-labelledby="link"
@@ -503,7 +503,7 @@ snapshots["vaadin-side-nav-item shadow icon-only path"] =
   aria-labelledby="link"
   exportparts="overlay, content: overlay-content"
   for="toggle"
-  id="vaadin-popover-0"
+  id="vaadin-popover-3"
   modeless=""
   position="end-top"
   role="dialog"
@@ -547,7 +547,7 @@ snapshots["vaadin-side-nav-item shadow icon-only path"] =
     </slot>
   </a>
   <button
-    aria-controls="vaadin-popover-0"
+    aria-controls="vaadin-popover-3"
     aria-expanded="false"
     aria-haspopup="dialog"
     aria-labelledby="link"
@@ -572,7 +572,7 @@ snapshots["vaadin-side-nav-item shadow icon-only router-ignore"] =
   aria-labelledby="link"
   exportparts="overlay, content: overlay-content"
   for="toggle"
-  id="vaadin-popover-0"
+  id="vaadin-popover-3"
   modeless=""
   position="end-top"
   role="dialog"
@@ -618,7 +618,7 @@ snapshots["vaadin-side-nav-item shadow icon-only router-ignore"] =
     </slot>
   </a>
   <button
-    aria-controls="vaadin-popover-0"
+    aria-controls="vaadin-popover-3"
     aria-expanded="false"
     aria-haspopup="dialog"
     aria-labelledby="link"
