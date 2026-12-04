@@ -1,0 +1,4 @@
+:where(:root),
+:where(:host) {
+  --vaadin-view-layout-title-font-size: var(--aura-font-size-l);
+}
