@@ -19,7 +19,7 @@ export interface SideNavItemCustomEventMap {
 
 export type SideNavItemEventMap = HTMLElementEventMap & SideNavItemCustomEventMap;
 
-export type SideNavMode = 'icon-only';
+export type SideNavMode = 'icon-only' | 'icon-on-top';
 
 /**
  * A navigation item to be used within `<vaadin-side-nav>`. Represents a navigation target.
@@ -127,8 +127,11 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
    *   as a tooltip on hover and keyboard focus. The child items are rendered
    *   in a popover, which a click anywhere on the item opens. The popover
    *   shows the link to `path` above the child items.
+   * - `icon-on-top`: the item shows the label under the prefix, in a smaller
+   *   font. The suffix is visually hidden but stays in the accessibility tree.
    *
-   * The `icon-only` mode only applies when the item has a prefix.
+   * The `icon-only` and `icon-on-top` modes only apply when the item has
+   * a prefix.
    */
   mode: SideNavMode | null | undefined;
 

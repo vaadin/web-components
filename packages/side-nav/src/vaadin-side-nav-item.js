@@ -149,8 +149,11 @@ class SideNavItem extends SideNavChildrenMixin(
        *   as a tooltip on hover and keyboard focus. The child items are rendered
        *   in a popover, which a click anywhere on the item opens. The popover
        *   shows the link to `path` above the child items.
+       * - `icon-on-top`: the item shows the label under the prefix, in a smaller
+       *   font. The suffix is visually hidden but stays in the accessibility tree.
        *
-       * The `icon-only` mode only applies when the item has a prefix.
+       * The `icon-only` and `icon-on-top` modes only apply when the item has
+       * a prefix.
        */
       mode: {
         type: String,

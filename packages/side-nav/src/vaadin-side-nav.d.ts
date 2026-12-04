@@ -112,6 +112,9 @@ declare class SideNav extends SideNavChildrenMixin(FocusMixin(ElementMixin(Thema
    *   a tooltip on hover and keyboard focus. The side nav label is visually
    *   hidden, and only the toggle button stays visible. The child items
    *   of the root items are rendered in a popover.
+   * - `icon-on-top`: the items show the label under the prefix, in a smaller
+   *   font. The side nav label is visually hidden, and only the toggle button
+   *   stays visible.
    */
   mode: SideNavMode | null | undefined;
 

@@ -122,6 +122,9 @@ class SideNav extends SideNavChildrenMixin(
        *   a tooltip on hover and keyboard focus. The side nav label is visually
        *   hidden, and only the toggle button stays visible. The child items
        *   of the root items are rendered in a popover.
+       * - `icon-on-top`: the items show the label under the prefix, in a smaller
+       *   font. The side nav label is visually hidden, and only the toggle button
+       *   stays visible.
        */
       mode: {
         type: String,
@@ -258,7 +261,7 @@ class SideNav extends SideNavChildrenMixin(
               >
                 <slot
                   name="label"
-                  class="${this.mode === 'icon-only' ? 'sr-only' : nothing}"
+                  class="${this.mode?.startsWith('icon') ? 'sr-only' : nothing}"
                   @slotchange="${this._onLabelSlotChange}"
                 ></slot>
                 <span part="toggle-button" aria-hidden="true"></span>
