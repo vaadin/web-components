@@ -105,20 +105,10 @@
         --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
       }
 
-      /* Full height overlay next to the rail, over the dock it takes the dock size */
-      .main-nav:not([docked]) > vaadin-side-nav-item::part(overlay) {
+      /* Full height overlay next to the rail */
+      .main-nav > vaadin-side-nav-item::part(overlay) {
         inset-block-start: 0;
         height: 100vh;
-      }
-
-      /* Full height dock: the drawer is the panel's containing block and reserves its space */
-      .drawer:has(> .main-nav[docked]) {
-        padding-inline-end: var(--vaadin-side-nav-panel-width, 16rem);
-      }
-
-      .main-nav[docked] {
-        position: static;
-        padding-inline-end: 0;
       }
 
       /* Compact: icons only, the labels stay in the accessibility tree */
@@ -140,7 +130,47 @@
         display: none;
       }
 
+      /* The main landmark of the view: the pinned section nav, then the page content */
       .page {
+        display: flex;
+        box-sizing: border-box;
+        min-height: 100%;
+      }
+
+      .section-nav {
+        box-sizing: border-box;
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        gap: var(--vaadin-gap-s);
+        width: 16rem;
+        padding: var(--vaadin-padding-s);
+        border-inline-end: 1px solid var(--vaadin-border-color-secondary);
+        background: var(--vaadin-background-container);
+      }
+
+      .section-nav[hidden] {
+        display: none;
+      }
+
+      .section-nav-header {
+        display: flex;
+        align-items: center;
+        gap: var(--vaadin-gap-xs);
+      }
+
+      .section-nav-title {
+        flex: auto;
+        padding: var(--vaadin-padding-block-container) var(--vaadin-padding-inline-container);
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--vaadin-text-color);
+        text-decoration: none;
+      }
+
+      .page-content {
+        flex: auto;
+        min-width: 0;
         padding: 1rem 1.5rem;
       }
 
@@ -159,6 +189,7 @@
         createSectionItem,
         createSectionNavs,
         DEFAULT_PATH,
+        firstPath,
         renderPlaceholder,
         sectionOf,
         SECTIONS,
@@ -172,12 +203,74 @@
       const appLayout = document.querySelector('vaadin-app-layout');
       const nav = document.querySelector('.main-nav');
       const view = document.querySelector('.view');
+      const sectionNav = document.querySelector('.section-nav');
       const compactCheckbox = document.querySelector('#compact');
       const iconOnTopCheckbox = document.querySelector('#icon-on-top');
       const drawerButtons = document.querySelectorAll('.drawer vaadin-button');
 
+      // Pinned: the view shows the pages of the current section in a nav at the start of the main landmark
+      let sectionNavId = null;
+      function renderSectionNav() {
+        const section = nav.docked ? sectionOf(window.location.pathname) : null;
+        sectionNav.hidden = !section;
+        if (!section) {
+          sectionNav.replaceChildren();
+          sectionNavId = null;
+          return;
+        }
+        if (section.id === sectionNavId) {
+          // Same section: keep the focus, only update the current page
+          sectionNav.querySelectorAll('vaadin-side-nav').forEach((sideNav) => {
+            sideNav.location = window.location.pathname;
+          });
+          return;
+        }
+        sectionNavId = section.id;
+        sectionNav.setAttribute('aria-label', section.label);
+
+        const header = document.createElement('div');
+        header.className = 'section-nav-header';
+        const title = document.createElement('a');
+        title.className = 'section-nav-title';
+        title.href = firstPath(section);
+        title.textContent = section.label;
+        title.addEventListener('click', (event) => {
+          event.preventDefault();
+          navigate(title.getAttribute('href'));
+        });
+        const unpin = document.createElement('vaadin-button');
+        unpin.setAttribute('theme', 'tertiary icon');
+        unpin.setAttribute('aria-label', 'Unpin panel');
+        unpin.innerHTML = `
+          <vaadin-icon icon="vaadin:angle-double-left"></vaadin-icon>
+          <vaadin-tooltip slot="tooltip" text="Unpin panel"></vaadin-tooltip>
+        `;
+        unpin.addEventListener('click', async () => {
+          nav.pinned = false;
+          // The section nav goes away: move the focus to the rail item of the section
+          const item = nav.querySelector(
+            ':scope > vaadin-side-nav-item[current], :scope > vaadin-side-nav-item[has-current-child]',
+          );
+          if (item) {
+            await nav.updateComplete;
+            await item.updateComplete;
+            item._button.focus({ focusVisible: true });
+          }
+        });
+        header.append(title, unpin);
+
+        const navs = createSectionNavs(section, {
+          onNavigate: ({ path }) => navigate(path),
+          location: window.location.pathname,
+        });
+        // The groups are not landmarks of their own inside the section nav
+        navs.forEach((sideNav) => sideNav.setAttribute('role', 'group'));
+        sectionNav.replaceChildren(header, ...navs);
+      }
+
       function update() {
-        // The view shows a breadcrumb only when the panel is not docked
+        renderSectionNav();
+        // The view shows a breadcrumb only when the section nav is hidden
         renderPlaceholder(view, window.location.pathname, { breadcrumb: !nav.docked });
       }
 
@@ -281,13 +374,16 @@
           </vaadin-button>
         </div>
       </div>
-      <div class="page">
-        <div class="controls">
-          <vaadin-checkbox id="compact" label="Compact" checked></vaadin-checkbox>
-          <vaadin-checkbox id="icon-on-top" label="Icon on top"></vaadin-checkbox>
+      <main class="page">
+        <nav class="section-nav" hidden></nav>
+        <div class="page-content">
+          <div class="controls">
+            <vaadin-checkbox id="compact" label="Compact" checked></vaadin-checkbox>
+            <vaadin-checkbox id="icon-on-top" label="Icon on top"></vaadin-checkbox>
+          </div>
+          <div class="view"></div>
         </div>
-        <div class="view"></div>
-      </div>
+      </main>
     </vaadin-app-layout>
   </body>
 </html>

@@ -63,12 +63,6 @@ const sideNav = css`
   :host([compact]:not([collapsible])) [part='label'] {
     display: none;
   }
-
-  /* Rail mode: never transition this padding, app-layout freezes the drawer offset during slotted transitions */
-  :host([docked]) {
-    position: relative;
-    padding-inline-end: var(--vaadin-side-nav-panel-width, 16rem);
-  }
 `;
 
 export const sideNavStyles = [sharedStyles, sideNav];

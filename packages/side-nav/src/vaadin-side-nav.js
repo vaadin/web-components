@@ -67,7 +67,7 @@ const CLOSE_DELAY = 300;
  * `collapsed`  | Set when the element is collapsed.
  * `compact`    | Set when the element is compact.
  * `pinned`     | Set when the panel is pinned (compact only).
- * `docked`     | Set when the panel of the current item is docked.
+ * `docked`     | Set when the app shows the panel of the current item in the view.
  * `focus-ring` | Set when the label is focused using the keyboard.
  * `focused`    | Set when the label is focused.
  *
@@ -197,8 +197,8 @@ class SideNav extends SideNavChildrenMixin(
       },
 
       /**
-       * Rail mode. When true and `compact`, the panel of the current root item
-       * docks in the side nav and pushes the content.
+       * Rail mode. When true and `compact`, the current root item opens no
+       * popover. The app shows its child items in the view instead.
        */
       pinned: {
         type: Boolean,
@@ -209,7 +209,8 @@ class SideNav extends SideNavChildrenMixin(
 
       /**
        * Rail mode. True when the side nav is compact and pinned, and the current
-       * root item has a panel. The panel is then docked in the side nav.
+       * root item has a panel. The app then shows the child items of the current
+       * root item in the view.
        */
       docked: {
         type: Boolean,
@@ -516,13 +517,11 @@ class SideNav extends SideNavChildrenMixin(
     const isSwap = !!(prevOpened && opened && prevOpened !== opened);
 
     if (opened) {
-      // Position the overlay at the end edge of the rail, over the docked panel (LTR only)
+      // Position the overlay at the end edge of the rail (LTR only)
       const rect = this.getBoundingClientRect();
-      const panel = docked && docked._panelElement;
-      const box = panel ? panel.getBoundingClientRect() : rect;
       this.style.setProperty('--_vaadin-side-nav-overlay-start', `${rect.right}px`);
-      this.style.setProperty('--_vaadin-side-nav-overlay-top', `${box.top}px`);
-      this.style.setProperty('--_vaadin-side-nav-overlay-height', `${box.height}px`);
+      this.style.setProperty('--_vaadin-side-nav-overlay-top', `${rect.top}px`);
+      this.style.setProperty('--_vaadin-side-nav-overlay-height', `${rect.height}px`);
       document.addEventListener('pointerdown', this.__boundOnDocumentPointerDown, true);
     } else {
       document.removeEventListener('pointerdown', this.__boundOnDocumentPointerDown, true);
@@ -544,7 +543,6 @@ class SideNav extends SideNavChildrenMixin(
       item._rail = this.compact;
       item._pinned = this.pinned;
       item._canPin = item === this._currentItem;
-      item._overDock = !!docked;
       item._panelSwap = isSwap && (item === opened || item === prevOpened);
       item._panelShown = isShown;
       item._panelDocked = isDocked;
@@ -570,7 +568,8 @@ class SideNav extends SideNavChildrenMixin(
       await popover.$.overlay.updateComplete;
     }
 
-    const target = wasPin ? item._pinButton : active.isConnected ? active : item._button;
+    // The pin button goes away with the popover when the app shows the pinned pages
+    const target = (wasPin && item._pinButton) || (active.isConnected ? active : item._button);
     if (getDeepActiveElement() !== target) {
       target.focus({ focusVisible: isKeyboardActive() });
     }

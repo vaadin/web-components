@@ -485,7 +485,7 @@ class SideNavItem extends SideNavChildrenMixin(
       </div>
       ${
         this.__isDocked
-          ? this.__renderDockedPanel()
+          ? nothing
           : this.compact
             ? html`
                 <vaadin-popover
@@ -627,19 +627,6 @@ class SideNavItem extends SideNavChildrenMixin(
               `
             : nothing
         }
-      </div>
-    `;
-  }
-
-  /** @private */
-  __renderDockedPanel() {
-    return html`
-      <div id="panel" part="panel" role="group" aria-labelledby="link">
-        ${this.__renderPopoverHeader()}
-        <ul id="children" part="children" role="list">
-          <slot name="children"></slot>
-        </ul>
-        ${this.__hasPanel ? html`<slot name="panel"></slot>` : nothing}
       </div>
     `;
   }
