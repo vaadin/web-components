@@ -4,7 +4,7 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import './vaadin-side-nav-item.js';
-import { html, LitElement } from 'lit';
+import { html, LitElement, nothing } from 'lit';
 import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
@@ -118,7 +118,8 @@ class SideNav extends SideNavChildrenMixin(
       /**
        * The display mode of the root items. Supported values:
        * - `default`: the items show the prefix, the label and the suffix.
-       * - `icon-only`: the items only show the prefix.
+       * - `icon-only`: the items only show the prefix. The side nav label is
+       *   visually hidden, and only the toggle button stays visible.
        */
       mode: {
         type: String,
@@ -254,7 +255,11 @@ class SideNav extends SideNavChildrenMixin(
                 aria-expanded="${!this.collapsed}"
                 aria-controls="children"
               >
-                <slot name="label" @slotchange="${this._onLabelSlotChange}"></slot>
+                <slot
+                  name="label"
+                  class="${this.mode === 'icon-only' ? 'sr-only' : nothing}"
+                  @slotchange="${this._onLabelSlotChange}"
+                ></slot>
                 <span part="toggle-button" aria-hidden="true"></span>
               </button>
             `

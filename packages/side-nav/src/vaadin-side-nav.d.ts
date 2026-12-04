@@ -108,7 +108,8 @@ declare class SideNav extends SideNavChildrenMixin(FocusMixin(ElementMixin(Thema
   /**
    * The display mode of the root items. Supported values:
    * - `default`: the items show the prefix, the label and the suffix.
-   * - `icon-only`: the items only show the prefix.
+   * - `icon-only`: the items only show the prefix. The side nav label is
+   *   visually hidden, and only the toggle button stays visible.
    */
   mode: SideNavMode;
 

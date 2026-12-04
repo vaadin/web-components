@@ -35,4 +35,13 @@ describe('side-nav', () => {
     document.querySelector('vaadin-side-nav-item').setAttribute('current', '');
     await visualDiff(div, 'filled');
   });
+
+  it('icon-only', async () => {
+    element.collapsible = true;
+    element.mode = 'icon-only';
+    element.style.width = 'fit-content';
+    element.insertAdjacentHTML('afterbegin', '<span slot="label">Messages</span>');
+    await nextRender();
+    await visualDiff(div, 'icon-only');
+  });
 });

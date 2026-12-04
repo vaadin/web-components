@@ -53,6 +53,13 @@ describe('side-nav', () => {
       element.style.maxWidth = '200px';
       await visualDiff(div, 'overflowing-item');
     });
+
+    it('icon-only', async () => {
+      element.mode = 'icon-only';
+      element.style.width = 'fit-content';
+      await nextRender();
+      await visualDiff(div, 'icon-only');
+    });
   });
 
   ['ltr', 'rtl'].forEach((dir) => {
