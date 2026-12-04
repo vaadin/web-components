@@ -1,11 +1,13 @@
 import { expect } from '@vaadin/chai-plugins';
 import { fixtureSync, nextFrame, nextRender } from '@vaadin/testing-helpers';
 import '../../src/vaadin-side-nav.js';
+import { resetUniqueId } from '@vaadin/component-base/src/unique-id-utils.js';
 
 describe('vaadin-side-nav', () => {
   let sideNav;
 
   beforeEach(async () => {
+    resetUniqueId();
     sideNav = fixtureSync(
       `
         <vaadin-side-nav>
