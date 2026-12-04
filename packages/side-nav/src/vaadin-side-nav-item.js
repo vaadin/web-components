@@ -326,7 +326,13 @@ class SideNavItem extends SideNavChildrenMixin(
 
   /** @protected */
   get _button() {
-    return this.shadowRoot.querySelector('button');
+    // The docked item is a link: its child items are in the docked panel
+    return this.__isDockedLink ? this.shadowRoot.querySelector('#link') : this.shadowRoot.querySelector('button');
+  }
+
+  /** @private */
+  get __isDockedLink() {
+    return this.__isDocked && this.path != null;
   }
 
   /**
@@ -368,6 +374,20 @@ class SideNavItem extends SideNavChildrenMixin(
    * @protected
    * @override
    */
+  willUpdate(props) {
+    super.willUpdate(props);
+
+    // The popover goes away when docked: clear its popup attributes on the toggle button
+    const popover = this.__isDocked && this.shadowRoot && this.shadowRoot.querySelector('vaadin-popover');
+    if (popover) {
+      popover.target = null;
+    }
+  }
+
+  /**
+   * @protected
+   * @override
+   */
   updated(props) {
     super.updated(props);
 
@@ -389,8 +409,6 @@ class SideNavItem extends SideNavChildrenMixin(
 
     if (popover && this._rail) {
       popover.opened = this._panelShown && !this._panelDocked;
-    } else if (this.__isDocked) {
-      this._button.removeAttribute('aria-haspopup');
     }
 
     if (props.has('_iconOnTop')) {
@@ -437,7 +455,7 @@ class SideNavItem extends SideNavChildrenMixin(
   /** @protected */
   render() {
     // The whole item opens the popover, and the link moves into the popover
-    const noLink = this.disabled || this.__isPopoverParent;
+    const noLink = this.disabled || (this.__isPopoverParent && !this.__isDockedLink);
     return html`
       <div id="content" part="content" @click="${this._onContentClick}">
         <a
@@ -457,11 +475,12 @@ class SideNavItem extends SideNavChildrenMixin(
         </a>
         <button
           part="toggle-button"
+          ?hidden="${this.__isDockedLink}"
           ?disabled="${this.disabled}"
           @click="${this._onButtonClick}"
-          aria-controls="${this.__isDocked ? 'panel' : this.compact ? nothing : 'children'}"
-          aria-expanded="${this.__isDocked ? 'true' : this.compact ? nothing : this.expanded}"
-          aria-labelledby="link i18n"
+          aria-controls="${this.compact ? nothing : 'children'}"
+          aria-expanded="${this.compact ? nothing : this.expanded}"
+          aria-labelledby="${this.__isDocked ? 'link' : 'link i18n'}"
         ></button>
       </div>
       ${

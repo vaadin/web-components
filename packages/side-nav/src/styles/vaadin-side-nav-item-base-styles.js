@@ -180,6 +180,11 @@ const sideNavItem = css`
     inset-inline: calc(50% + 0.25rem) auto;
   }
 
+  /* The docked item is a link, its child items are in the docked panel */
+  [part='toggle-button'][hidden] {
+    display: none !important;
+  }
+
   /* The toggle button covers the whole item, with a small triangle in the corner */
   :host([compact]) [part='toggle-button'] {
     position: absolute;
