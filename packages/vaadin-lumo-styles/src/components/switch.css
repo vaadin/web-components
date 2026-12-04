@@ -77,6 +77,10 @@
     }
   }
 
+  :host(:not([has-label])) [part='required-indicator'] {
+    display: none;
+  }
+
   [part='helper-text'] {
     padding-inline-start: var(--lumo-space-xs);
     margin-top: 0;

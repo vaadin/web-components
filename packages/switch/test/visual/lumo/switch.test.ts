@@ -39,6 +39,12 @@ describe('switch', () => {
       await visualDiff(div, 'empty');
     });
 
+    it('required empty', async () => {
+      element.required = true;
+      element.label = '';
+      await visualDiff(div, 'required-empty');
+    });
+
     it('invalid', async () => {
       element.required = true;
       element.validate();
