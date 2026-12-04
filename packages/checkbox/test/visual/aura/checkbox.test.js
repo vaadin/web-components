@@ -45,6 +45,14 @@ describe('checkbox', () => {
       await visualDiff(div, 'checked-invalid');
     });
 
+    it('helper text and error message without label', async () => {
+      element.label = '';
+      element.helperText = 'Helper text';
+      element.errorMessage = 'Error message';
+      element.invalid = true;
+      await visualDiff(div, 'no-label-helper-text-error-message');
+    });
+
     describe('disabled', () => {
       beforeEach(() => {
         element.disabled = true;

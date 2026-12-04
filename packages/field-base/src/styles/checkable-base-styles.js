@@ -22,7 +22,7 @@ export const checkable = (part, propName = part) => css`
     --_marker-filter: var(--vaadin-${unsafeCSS(propName)}-marker-color, saturate(0) invert(1) hue-rotate(180deg) contrast(100) brightness(100));
   }
 
-  :host(:not([has-label])) {
+  :host(:not([has-label], [has-helper], [has-error-message])) {
     column-gap: 0;
   }
 
@@ -62,7 +62,14 @@ export const checkable = (part, propName = part) => css`
   [part='helper-text'],
   [part='error-message'] {
     margin-top: var(--_gap-s);
-    grid-row: auto;
+  }
+
+  [part='helper-text'] {
+    grid-row: 2;
+  }
+
+  [part='error-message'] {
+    grid-row: 3;
   }
 
   /* Baseline vertical alignment */

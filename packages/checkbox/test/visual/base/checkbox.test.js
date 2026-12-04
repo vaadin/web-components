@@ -133,6 +133,14 @@ describe('checkbox', () => {
           await visualDiff(div, `${dir}-helper-text`);
         });
 
+        it('helper text and error message without label', async () => {
+          element.label = '';
+          element.helperText = 'Helper text';
+          element.errorMessage = 'Error message';
+          element.invalid = true;
+          await visualDiff(div, `${dir}-no-label-helper-text-error-message`);
+        });
+
         it('reverse', async () => {
           element.setAttribute('theme', 'reverse');
           await visualDiff(div, `${dir}-theme-reverse`);
