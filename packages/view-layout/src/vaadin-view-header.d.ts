@@ -5,7 +5,7 @@
  */
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 
-/** A page or section heading with title, description, and actions slots. */
+/** A page or section heading with breadcrumbs, title, description, and actions slots. */
 declare class ViewHeader extends ElementMixin(HTMLElement) {}
 
 declare global {

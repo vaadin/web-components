@@ -1,5 +1,6 @@
 import { expect } from '@vaadin/chai-plugins';
 import { fixtureSync, nextFrame } from '@vaadin/testing-helpers';
+import '@vaadin/breadcrumbs';
 import '@vaadin/tabs';
 
 window.Vaadin ||= {};
@@ -8,6 +9,31 @@ window.Vaadin.featureFlags.viewLayoutComponent = true;
 await import('../vaadin-view-layout.js');
 
 describe('view header', () => {
+  it('lays breadcrumbs above the title across the header width only when supplied', async () => {
+    const header = fixtureSync(`
+      <vaadin-view-header>
+        <vaadin-breadcrumbs slot="breadcrumbs">
+          <vaadin-breadcrumbs-item path="/">Home</vaadin-breadcrumbs-item>
+          <vaadin-breadcrumbs-item>Settings</vaadin-breadcrumbs-item>
+        </vaadin-breadcrumbs>
+        <h2 slot="title" theme="view-title">Workspace settings</h2>
+        <button slot="actions">Invite</button>
+      </vaadin-view-header>
+    `);
+    await nextFrame();
+    const breadcrumbs = header.querySelector('vaadin-breadcrumbs');
+    const title = header.querySelector('h2');
+    for (const width of [650, 200]) {
+      header.style.width = `${width}px`;
+      const trail = breadcrumbs.getBoundingClientRect();
+      expect(trail.width).to.equal(width);
+      expect(trail.left).to.equal(title.getBoundingClientRect().left);
+      expect(trail.bottom).to.be.below(title.getBoundingClientRect().top);
+    }
+    breadcrumbs.remove();
+    expect(title.getBoundingClientRect().top).to.equal(header.getBoundingClientRect().top);
+  });
+
   it('applies configurable title typography only while the title opts in', async () => {
     const header = fixtureSync(`
       <vaadin-view-header theme="section">

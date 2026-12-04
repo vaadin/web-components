@@ -32,10 +32,15 @@ import '@vaadin/view-layout';
 `vaadin-view-header` groups a heading, description, and optional actions. It is included in the package entry point
 and can also be imported separately from `@vaadin/view-layout/vaadin-view-header.js`. It uses the same feature flag.
 Add `theme="view-title"` to the slotted title to use the page typography. Add `theme="section"` to the host for the smaller section typography. An unmarked title keeps its own text styles and margins.
+To show a navigation trail above the title, import `@vaadin/breadcrumbs` and place it in the optional `breadcrumbs` slot.
 Choose the heading element for its position in the document outline. Actions wrap below the text on narrow screens.
 
 ```html
 <vaadin-view-header>
+  <vaadin-breadcrumbs slot="breadcrumbs">
+    <vaadin-breadcrumbs-item path="/workspaces">Workspaces</vaadin-breadcrumbs-item>
+    <vaadin-breadcrumbs-item>Northline Studio</vaadin-breadcrumbs-item>
+  </vaadin-breadcrumbs>
   <h1 slot="title" theme="view-title">Workspace settings</h1>
   <p slot="description">Manage access and invitations.</p>
   <vaadin-button slot="actions">Export</vaadin-button>

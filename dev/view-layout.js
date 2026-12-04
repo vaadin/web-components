@@ -3,6 +3,7 @@ window.Vaadin.featureFlags ||= {};
 window.Vaadin.featureFlags.viewLayoutComponent = true;
 await Promise.all([
   import('@vaadin/view-layout'),
+  import('@vaadin/breadcrumbs'),
   import('@vaadin/button'),
   import('@vaadin/grid'),
   import('@vaadin/tabs'),

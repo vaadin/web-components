@@ -180,10 +180,14 @@
     </section>
 
     <section class="section">
-      <h2 class="heading">Workshop guide</h2>
+      <h2 class="heading" id="workshop-guide">Workshop guide</h2>
       <vaadin-view-layout id="workshop" theme="constrain-header" aria-labelledby="workshop-title">
         <div slot="header">
           <vaadin-view-header>
+            <vaadin-breadcrumbs slot="breadcrumbs">
+              <vaadin-breadcrumbs-item path="#workshop-guide">Workshop guide</vaadin-breadcrumbs-item>
+              <vaadin-breadcrumbs-item>The art of paper repair</vaadin-breadcrumbs-item>
+            </vaadin-breadcrumbs>
             <h2 slot="title" theme="view-title" id="workshop-title">The art of paper repair</h2>
             <p slot="description">Saturday, 5 December · Print Room, North Quay Museum</p>
           </vaadin-view-header>

@@ -10,7 +10,7 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
 
 /**
- * Groups a slotted title, description, and actions. Use a native heading in the
+ * Groups optional breadcrumbs above a title, description, and actions. Use a native heading in the
  * title slot to choose its semantic level. Add theme="view-title" to opt into title
  * typography, and theme="section" to the host for the smaller visual treatment.
  * @customElement vaadin-view-header
@@ -33,7 +33,6 @@ class ViewHeader extends ElementMixin(PolylitMixin(LitElement)) {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         grid-auto-columns: fit-content(50%);
-        column-gap: var(--vaadin-gap-m);
         align-content: start;
         container-type: inline-size;
         container-name: view-header;
@@ -44,6 +43,13 @@ class ViewHeader extends ElementMixin(PolylitMixin(LitElement)) {
         display: none;
       }
 
+      ::slotted([slot='breadcrumbs']) {
+        grid-column: 1 / span 2;
+        grid-row: 1;
+        min-inline-size: 0;
+        margin-block-end: var(--vaadin-gap-s);
+      }
+
       ::slotted([slot='title']),
       ::slotted([slot='description']) {
         grid-column: 1;
@@ -52,7 +58,7 @@ class ViewHeader extends ElementMixin(PolylitMixin(LitElement)) {
       }
 
       ::slotted([slot='title']) {
-        grid-row: 1;
+        grid-row: 2;
       }
 
       :host([theme~='section']) {
@@ -73,7 +79,7 @@ class ViewHeader extends ElementMixin(PolylitMixin(LitElement)) {
       }
 
       ::slotted([slot='description']) {
-        grid-row: 2;
+        grid-row: 3;
         margin: 0.375rem 0 0 !important;
         font-size: var(--vaadin-view-header-description-font-size, 0.9375rem);
         line-height: var(--vaadin-view-header-description-line-height, 1.45);
@@ -82,7 +88,8 @@ class ViewHeader extends ElementMixin(PolylitMixin(LitElement)) {
 
       slot[name='actions']:not([hidden]) {
         grid-column: 2;
-        grid-row: 1 / span 2;
+        grid-row: 2 / span 2;
+        margin-inline-start: var(--vaadin-gap-m);
         align-self: start;
         display: grid;
         grid-auto-flow: column;
@@ -93,7 +100,8 @@ class ViewHeader extends ElementMixin(PolylitMixin(LitElement)) {
       @container view-header (max-width: 24rem) {
         slot[name='actions']:not([hidden]) {
           grid-column: 1;
-          grid-row: 3;
+          grid-row: 4;
+          margin-inline-start: 0;
           margin-block-start: var(--vaadin-gap-m);
           grid-auto-flow: row;
           grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
@@ -106,6 +114,7 @@ class ViewHeader extends ElementMixin(PolylitMixin(LitElement)) {
   /** @protected */
   render() {
     return html`
+      <slot name="breadcrumbs"></slot>
       <slot name="title"></slot>
       <slot name="description"></slot>
       <slot name="actions" part="actions" hidden @slotchange="${this.__updateActions}"></slot>
