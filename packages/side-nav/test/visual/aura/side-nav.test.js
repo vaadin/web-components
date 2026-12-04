@@ -3,6 +3,7 @@ import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/aura/aura.css';
 import '../not-animated-styles.css';
 import '../../../vaadin-side-nav.js';
+import '@vaadin/badge';
 import '@vaadin/icon';
 import '@vaadin/icons';
 
@@ -105,5 +106,31 @@ describe('side-nav', () => {
     element.style.width = 'fit-content';
     await nextRender();
     await visualDiff(div, 'icon-on-top');
+  });
+
+  it('icon-only-badge', async () => {
+    const badge = document.createElement('vaadin-badge');
+    badge.setAttribute('slot', 'suffix');
+    badge.setAttribute('theme', 'number-only');
+    badge.number = 12;
+    badge.textContent = 'new items';
+    document.querySelectorAll('vaadin-side-nav-item')[1].appendChild(badge);
+    element.mode = 'icon-only';
+    element.style.width = 'fit-content';
+    await nextRender();
+    await visualDiff(div, 'icon-only-badge');
+  });
+
+  it('icon-on-top-badge', async () => {
+    const badge = document.createElement('vaadin-badge');
+    badge.setAttribute('slot', 'suffix');
+    badge.setAttribute('theme', 'number-only');
+    badge.number = 12;
+    badge.textContent = 'new items';
+    document.querySelectorAll('vaadin-side-nav-item')[1].appendChild(badge);
+    element.mode = 'icon-on-top';
+    element.style.width = 'fit-content';
+    await nextRender();
+    await visualDiff(div, 'icon-on-top-badge');
   });
 });
