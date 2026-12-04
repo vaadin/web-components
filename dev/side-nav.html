@@ -59,9 +59,7 @@
       });
 
       document.querySelector('#mode').addEventListener('value-changed', (e) => {
-        document.querySelectorAll('vaadin-side-nav > vaadin-side-nav-item').forEach((item) => {
-          item.mode = e.detail.value;
-        });
+        document.querySelector('vaadin-side-nav').mode = e.detail.value;
       });
 
       // Fake navigation: prevent actual navigation, update 'current' item manually

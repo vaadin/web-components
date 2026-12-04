@@ -7,9 +7,9 @@ import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { SideNavChildrenMixin, type SideNavI18n } from './vaadin-side-nav-children-mixin.js';
-import type { SideNavItem } from './vaadin-side-nav-item.js';
+import type { SideNavItem, SideNavMode } from './vaadin-side-nav-item.js';
 
-export type { SideNavI18n };
+export type { SideNavI18n, SideNavMode };
 
 /**
  * Fired when the `collapsed` property changes.
@@ -77,6 +77,7 @@ export type NavigateEvent = {
  * `collapsed`  | Set when the element is collapsed.
  * `focus-ring` | Set when the label is focused using the keyboard.
  * `focused`    | Set when the label is focused.
+ * `mode`       | Set to the display mode of the element.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -103,6 +104,16 @@ declare class SideNav extends SideNavChildrenMixin(FocusMixin(ElementMixin(Thema
    * Whether the side nav is collapsed. When collapsed, the items are hidden.
    */
   collapsed: boolean;
+
+  /**
+   * The display mode of the root items. Supported values:
+   * - `default`: the items show the prefix, the label and the suffix.
+   * - `icon-only`: the items only show the prefix.
+   *
+   * Nested items are not affected. See the `mode` property of
+   * `<vaadin-side-nav-item>` for details.
+   */
+  mode: SideNavMode;
 
   /**
    * Callback function for router integration.
