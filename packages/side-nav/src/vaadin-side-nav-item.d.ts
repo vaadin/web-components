@@ -123,9 +123,10 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
    * The display mode of the item. When not set, the item shows the prefix,
    * the label and the suffix. Supported values:
    * - `icon-only`: the item only shows the prefix. The label and the suffix
-   *   are visually hidden but stay in the accessibility tree. The child items
-   *   are rendered in a popover, which a click anywhere on the item opens.
-   *   The popover shows the link to `path` above the child items.
+   *   are visually hidden but stay in the accessibility tree. The label shows
+   *   as a tooltip on hover and keyboard focus. The child items are rendered
+   *   in a popover, which a click anywhere on the item opens. The popover
+   *   shows the link to `path` above the child items.
    *
    * The `icon-only` mode only applies when the item has a prefix.
    */
