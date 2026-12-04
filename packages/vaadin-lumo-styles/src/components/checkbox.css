@@ -32,6 +32,10 @@
     padding-inline-end: var(--lumo-space-m);
   }
 
+  :host(:not([has-label])) ::slotted(input) {
+    grid-column: 1 / -1;
+  }
+
   [part='checkbox'] {
     --_input-size: var(--_checkbox-size);
     border-radius: var(--vaadin-checkbox-border-radius, var(--lumo-border-radius-s));

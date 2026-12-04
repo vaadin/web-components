@@ -103,6 +103,10 @@ export const checkable = (part, propName = part) => css`
     inset-inline-end: calc(min(0px, (100% - 24px) / 2) - var(--vaadin-${unsafeCSS(propName)}-gap, var(--vaadin-gap-s)));
   }
 
+  :host(:not([has-label], [has-helper], [has-error-message])) ::slotted(input) {
+    grid-column: 1 / -1;
+  }
+
   /* Make the space next to the label clickable */
   [part~='label'] {
     position: static;

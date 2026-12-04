@@ -417,5 +417,32 @@ describe('checkbox', () => {
       expect(Math.round(rect.width)).to.be.at.least(24);
       expect(Math.round(rect.height)).to.be.at.least(24);
     });
+
+    it('should cover the empty space next to the checkbox part with the input when there is no label', () => {
+      checkbox.style.width = '400px';
+      const part = checkbox.shadowRoot.querySelector('[part="checkbox"]');
+      const x = (part.getBoundingClientRect().right + checkbox.getBoundingClientRect().right) / 2;
+      const { y } = middleOfNode(part);
+      expect(document.elementFromPoint(x, y)).to.equal(input);
+    });
+
+    it('should not cover the helper text with the input when there is no label', async () => {
+      checkbox.style.width = '400px';
+      checkbox.helperText = 'Helper';
+      await nextUpdate(checkbox);
+      const helper = checkbox.querySelector('[slot="helper"]');
+      const { x, y } = middleOfNode(helper);
+      expect(document.elementFromPoint(x, y)).to.equal(helper);
+    });
+
+    it('should not cover the error message with the input when there is no label', async () => {
+      checkbox.style.width = '400px';
+      checkbox.errorMessage = 'Error';
+      checkbox.invalid = true;
+      await nextUpdate(checkbox);
+      const error = checkbox.querySelector('[slot="error-message"]');
+      const { x, y } = middleOfNode(error);
+      expect(document.elementFromPoint(x, y)).to.equal(error);
+    });
   });
 });

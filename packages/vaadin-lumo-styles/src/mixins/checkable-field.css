@@ -106,6 +106,10 @@
     inset: 0;
   }
 
+  :host(:not([has-label], [has-helper], [has-error-message])) ::slotted(input) {
+    grid-column: 1 / -1;
+  }
+
   /* Make the space next to the label clickable */
   [part~='label'] {
     justify-self: start;
