@@ -17,6 +17,10 @@
     );
   }
 
+  :host(:not([has-label])) ::slotted(input) {
+    grid-column: 1 / -1;
+  }
+
   [part='radio'] {
     --_input-size: var(--_radio-button-size);
     border-radius: 50%;
