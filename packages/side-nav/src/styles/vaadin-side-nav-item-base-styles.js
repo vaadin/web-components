@@ -248,9 +248,28 @@ const sideNavItem = css`
     --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
   }
 
-  /* Swap panels without a close animation */
+  /* The overlay slides in from the rail, and fades in over the docked panel */
   vaadin-popover[rail] {
+    --vaadin-overlay-animation-duration: var(--vaadin-side-nav-overlay-animation-duration, 150ms);
+    --vaadin-overlay-translate-closed: -0.5rem 0px;
+  }
+
+  vaadin-popover[rail][over-dock] {
+    --vaadin-overlay-translate-closed: 0px;
+  }
+
+  vaadin-popover[rail][swap] {
     --vaadin-overlay-animation-duration: 0s;
+  }
+
+  /* Over the docked panel: looks like the docked panel, so hover swaps its content */
+  vaadin-popover[rail][over-dock]::part(overlay) {
+    border: 0;
+    border-inline-start: 1px solid var(--vaadin-border-color-secondary);
+    border-radius: 0;
+    box-shadow: none;
+    background: linear-gradient(var(--vaadin-side-nav-panel-background, var(--vaadin-background-container)) 0 0)
+      var(--vaadin-background-color);
   }
 
   vaadin-popover[rail]::part(content) {

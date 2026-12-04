@@ -66,3 +66,15 @@ vaadin-side-nav[theme~='filled'] > vaadin-side-nav-item[current]::part(content) 
 vaadin-side-nav-item:not([current]) > vaadin-icon[slot='prefix'] {
   opacity: 0.8;
 }
+
+/* Rail overlay over the dock: the dock background, so hover swaps the dock content */
+vaadin-side-nav[docked] > vaadin-side-nav-item::part(overlay) {
+  background:
+    linear-gradient(var(--vaadin-side-nav-panel-background, var(--vaadin-background-container)) 0 0),
+    var(--aura-app-background);
+  background-size: 100vw 100vh;
+  background-attachment: fixed;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

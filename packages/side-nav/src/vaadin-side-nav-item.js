@@ -273,6 +273,24 @@ class SideNavItem extends SideNavChildrenMixin(
         value: false,
       },
 
+      /**
+       * Rail mode: whether the overlay opens over the docked panel.
+       * @private
+       */
+      _overDock: {
+        type: Boolean,
+        value: false,
+      },
+
+      /**
+       * Rail mode: whether the overlay swaps with another one, without animation.
+       * @private
+       */
+      _panelSwap: {
+        type: Boolean,
+        value: false,
+      },
+
       /** @private */
       __labelText: {
         type: String,
@@ -441,6 +459,8 @@ class SideNavItem extends SideNavChildrenMixin(
                   aria-labelledby="link"
                   exportparts="overlay, content: overlay-content"
                   ?rail="${this._rail}"
+                  ?over-dock="${this._overDock}"
+                  ?swap="${this._panelSwap}"
                   .trigger="${this._rail ? railTrigger : popoverTrigger}"
                   .noCloseOnEsc="${this._rail}"
                   .noCloseOnOutsideClick="${this._rail}"

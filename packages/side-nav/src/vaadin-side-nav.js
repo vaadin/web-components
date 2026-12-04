@@ -370,7 +370,7 @@ class SideNav extends SideNavChildrenMixin(
       props.has('_openedItem') ||
       props.has('_currentItem')
     ) {
-      this.__applyRailState();
+      this.__applyRailState(props.get('_openedItem'));
     }
   }
 
@@ -523,16 +523,20 @@ class SideNav extends SideNavChildrenMixin(
   }
 
   /** @private */
-  __applyRailState() {
+  __applyRailState(prevOpened) {
     const opened = this._openedItem;
     const docked = this.__dockedItem;
+    // Moving along the rail swaps the overlays at once, only the first open and the last close animate
+    const isSwap = !!(prevOpened && opened && prevOpened !== opened);
 
     if (opened) {
       // Position the overlay at the end edge of the rail, over the docked panel (LTR only)
       const rect = this.getBoundingClientRect();
+      const panel = docked && docked._panelElement;
+      const box = panel ? panel.getBoundingClientRect() : rect;
       this.style.setProperty('--_vaadin-side-nav-overlay-start', `${rect.right}px`);
-      this.style.setProperty('--_vaadin-side-nav-overlay-top', `${rect.top}px`);
-      this.style.setProperty('--_vaadin-side-nav-overlay-height', `${rect.height}px`);
+      this.style.setProperty('--_vaadin-side-nav-overlay-top', `${box.top}px`);
+      this.style.setProperty('--_vaadin-side-nav-overlay-height', `${box.height}px`);
       document.addEventListener('pointerdown', this.__boundOnDocumentPointerDown, true);
     } else {
       document.removeEventListener('pointerdown', this.__boundOnDocumentPointerDown, true);
@@ -554,6 +558,8 @@ class SideNav extends SideNavChildrenMixin(
       item._rail = this.compact;
       item._pinned = this.pinned;
       item._canPin = item === this._currentItem;
+      item._overDock = !!docked;
+      item._panelSwap = isSwap && (item === opened || item === prevOpened);
       item._panelShown = isShown;
       item._panelDocked = isDocked;
       if (isSwitching) {

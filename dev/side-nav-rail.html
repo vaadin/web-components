@@ -105,8 +105,8 @@
         --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
       }
 
-      /* Full height overlay next to the rail */
-      .main-nav > vaadin-side-nav-item::part(overlay) {
+      /* Full height overlay next to the rail, over the dock it takes the dock size */
+      .main-nav:not([docked]) > vaadin-side-nav-item::part(overlay) {
         inset-block-start: 0;
         height: 100vh;
       }
