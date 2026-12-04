@@ -754,7 +754,10 @@ class Popover extends PopoverPositionMixin(
       return;
     }
 
-    if ((this.__hasTrigger('focus') && this.__mouseDownInside) || this.contains(event.relatedTarget)) {
+    if (
+      (this.__hasTrigger('focus') && this.__mouseDownInside) ||
+      (event.relatedTarget && this._overlayElement._deepContains(event.relatedTarget))
+    ) {
       return;
     }
 
@@ -777,7 +780,7 @@ class Popover extends PopoverPositionMixin(
   /** @private */
   __onTargetMouseLeave(event) {
     // Do not close if the pointer moves to the overlay
-    if (this.contains(event.relatedTarget)) {
+    if (event.relatedTarget && this._overlayElement._deepContains(event.relatedTarget)) {
       return;
     }
     // Do not close if there is a nested overlay that should be closed through some method first.
@@ -816,7 +819,7 @@ class Popover extends PopoverPositionMixin(
     if (
       (this.__hasTrigger('focus') && this.__mouseDownInside) ||
       event.relatedTarget === this.target ||
-      this.contains(event.relatedTarget)
+      (event.relatedTarget && this._overlayElement._deepContains(event.relatedTarget))
     ) {
       return;
     }
