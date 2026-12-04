@@ -418,12 +418,17 @@ describe('checkbox', () => {
       expect(Math.round(rect.height)).to.be.at.least(24);
     });
 
-    it('should cover the empty space next to the checkbox part with the input when there is no label', () => {
-      checkbox.style.width = '400px';
-      const part = checkbox.shadowRoot.querySelector('[part="checkbox"]');
-      const x = (part.getBoundingClientRect().right + checkbox.getBoundingClientRect().right) / 2;
-      const { y } = middleOfNode(part);
-      expect(document.elementFromPoint(x, y)).to.equal(input);
+    [undefined, 'reverse'].forEach((theme) => {
+      it(`should cover the empty space next to the checkbox part with the input when there is no label${theme ? ` in ${theme} theme` : ''}`, () => {
+        if (theme) {
+          checkbox.setAttribute('theme', theme);
+        }
+        checkbox.style.width = '400px';
+        const partRect = checkbox.shadowRoot.querySelector('[part="checkbox"]').getBoundingClientRect();
+        const hostRect = checkbox.getBoundingClientRect();
+        const x = theme ? (hostRect.left + partRect.left) / 2 : (partRect.right + hostRect.right) / 2;
+        expect(document.elementFromPoint(x, partRect.top + partRect.height / 2)).to.equal(input);
+      });
     });
 
     it('should not cover the helper text with the input when there is no label', async () => {
