@@ -421,9 +421,9 @@ describe('checkbox', () => {
     describe('empty space', () => {
       let part;
 
-      // Element hit in the first row at the given horizontal position
-      function elementInFirstRowAt(x) {
-        return document.elementFromPoint(x, middleOfNode(part).y);
+      // Expect a click in the first row at the given horizontal position to hit the input
+      function expectInputClickable(x) {
+        expect(document.elementFromPoint(x, middleOfNode(part).y)).to.equal(input);
       }
 
       beforeEach(() => {
@@ -433,13 +433,13 @@ describe('checkbox', () => {
 
       it('should cover the empty space next to the checkbox part with the input', () => {
         const x = (part.getBoundingClientRect().right + checkbox.getBoundingClientRect().right) / 2;
-        expect(elementInFirstRowAt(x)).to.equal(input);
+        expectInputClickable(x);
       });
 
       it('should cover the empty space next to the checkbox part with the input in reverse theme', () => {
         checkbox.setAttribute('theme', 'reverse');
         const x = (checkbox.getBoundingClientRect().left + part.getBoundingClientRect().left) / 2;
-        expect(elementInFirstRowAt(x)).to.equal(input);
+        expectInputClickable(x);
       });
 
       [
@@ -452,7 +452,7 @@ describe('checkbox', () => {
           const node = checkbox.querySelector(`[slot="${slot}"]`);
           const { x, y } = middleOfNode(node);
           expect(document.elementFromPoint(x, y)).to.equal(node);
-          expect(elementInFirstRowAt(x)).to.equal(input);
+          expectInputClickable(x);
         });
       });
     });
