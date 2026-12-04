@@ -6,7 +6,7 @@
 import './vaadin-side-nav-item.js';
 import { html, LitElement } from 'lit';
 import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
-import { getDeepActiveElement, isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
+import { isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
@@ -66,8 +66,6 @@ const CLOSE_DELAY = 300;
  * -------------|-------------
  * `collapsed`  | Set when the element is collapsed.
  * `compact`    | Set when the element is compact.
- * `pinned`     | Set when the panel is pinned (compact only).
- * `docked`     | Set when the app shows the panel of the current item in the view.
  * `focus-ring` | Set when the label is focused using the keyboard.
  * `focused`    | Set when the label is focused.
  *
@@ -91,8 +89,6 @@ const CLOSE_DELAY = 300;
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @fires {CustomEvent} collapsed-changed - Fired when the `collapsed` property changes.
- * @fires {CustomEvent} pinned-changed - Fired when the `pinned` property changes.
- * @fires {CustomEvent} docked-changed - Fired when the `docked` property changes.
  *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-side-nav
@@ -196,30 +192,6 @@ class SideNav extends SideNavChildrenMixin(
         value: false,
       },
 
-      /**
-       * Rail mode. When true and `compact`, the current root item opens no
-       * popover. The app shows its child items in the view instead.
-       */
-      pinned: {
-        type: Boolean,
-        value: false,
-        notify: true,
-        reflectToAttribute: true,
-      },
-
-      /**
-       * Rail mode. True when the side nav is compact and pinned, and the current
-       * root item has a panel. The app then shows the child items of the current
-       * root item in the view.
-       */
-      docked: {
-        type: Boolean,
-        value: false,
-        readOnly: true,
-        notify: true,
-        reflectToAttribute: true,
-      },
-
       /** @private */
       _openedItem: {
         attribute: false,
@@ -260,7 +232,6 @@ class SideNav extends SideNavChildrenMixin(
     this.addEventListener('keydown', this.__onRailKeyDown);
     this.addEventListener('click', this.__onRailClick);
     this.addEventListener('side-nav-item-toggle', this.__onItemToggle);
-    this.addEventListener('side-nav-item-pin', this.__onItemPin);
   }
 
   /** @protected */
@@ -321,14 +292,6 @@ class SideNav extends SideNavChildrenMixin(
     if ((props.has('_currentItem') && props.get('_currentItem')) || !this.compact) {
       this._openedItem = null;
     }
-
-    const docked = !!(this.compact && this.pinned && this._currentItem && this._currentItem._hasPanel);
-    if (docked && this._openedItem === this._currentItem) {
-      this._openedItem = null;
-    }
-    if (docked !== this.docked) {
-      this._setDocked(docked);
-    }
   }
 
   /** @protected */
@@ -349,14 +312,7 @@ class SideNav extends SideNavChildrenMixin(
       });
     }
 
-    if (
-      props.has('compact') ||
-      props.has('_items') ||
-      props.has('pinned') ||
-      props.has('docked') ||
-      props.has('_openedItem') ||
-      props.has('_currentItem')
-    ) {
+    if (props.has('compact') || props.has('_items') || props.has('_openedItem') || props.has('_currentItem')) {
       this.__applyRailState(props.get('_openedItem'));
     }
   }
@@ -488,16 +444,6 @@ class SideNav extends SideNavChildrenMixin(
   }
 
   /** @private */
-  get __dockedItem() {
-    return this.docked ? this._currentItem : null;
-  }
-
-  /** @private */
-  get __shownItem() {
-    return this._openedItem || this.__dockedItem;
-  }
-
-  /** @private */
   get __isOverlayOpen() {
     return !!this._openedItem;
   }
@@ -512,7 +458,6 @@ class SideNav extends SideNavChildrenMixin(
   /** @private */
   __applyRailState(prevOpened) {
     const opened = this._openedItem;
-    const docked = this.__dockedItem;
     // Moving along the rail swaps the overlays at once, only the first open and the last close animate
     const isSwap = !!(prevOpened && opened && prevOpened !== opened);
 
@@ -528,59 +473,15 @@ class SideNav extends SideNavChildrenMixin(
     }
 
     this._items.forEach((item) => {
-      const isDocked = item === docked;
-      const isShown = item === opened || isDocked;
-      let isSwitching = false;
-      if (item._panelShown && item._isFocusInPanel()) {
-        if (!isShown) {
-          // Keep the focus in the side nav when its panel hides
-          item._button.focus({ focusVisible: isKeyboardActive() });
-        } else {
-          isSwitching = item._panelDocked !== isDocked;
-        }
+      const isShown = item === opened;
+      if (item._panelShown && !isShown && item._isFocusInPanel()) {
+        // Keep the focus in the side nav when its panel hides
+        item._button.focus({ focusVisible: isKeyboardActive() });
       }
-      const active = getDeepActiveElement();
       item._rail = this.compact;
-      item._pinned = this.pinned;
-      item._canPin = item === this._currentItem;
       item._panelSwap = isSwap && (item === opened || item === prevOpened);
       item._panelShown = isShown;
-      item._panelDocked = isDocked;
-      if (isSwitching) {
-        this.__restoreFocusAfterSwitch(item, active);
-      }
     });
-  }
-
-  /**
-   * Switching between overlay and docked re-renders the panel wrapper.
-   * Restores the focus to the new pin button, or to the slotted element.
-   * @private
-   */
-  async __restoreFocusAfterSwitch(item, active) {
-    this.__isSwitchingMode = true;
-    const wasPin = active.matches('[part~="pin"]');
-
-    await item.updateComplete;
-    const popover = item.shadowRoot.querySelector('vaadin-popover');
-    if (popover) {
-      await popover.updateComplete;
-      await popover.$.overlay.updateComplete;
-    }
-
-    // The pin button goes away with the popover when the app shows the pinned pages
-    const target = (wasPin && item._pinButton) || (active.isConnected ? active : item._button);
-    if (getDeepActiveElement() !== target) {
-      target.focus({ focusVisible: isKeyboardActive() });
-    }
-    if (getDeepActiveElement() !== target) {
-      // The overlay renders its content in the next frame
-      await new Promise((resolve) => {
-        requestAnimationFrame(resolve);
-      });
-      target.focus({ focusVisible: isKeyboardActive() });
-    }
-    this.__isSwitchingMode = false;
   }
 
   /**
@@ -627,17 +528,14 @@ class SideNav extends SideNavChildrenMixin(
     }
 
     if (!item._hasPanel) {
-      // Hover never changes the drawer width: the docked panel stays
+      // Hovering an item without a panel closes the overlay
       if (this.__isOverlayOpen) {
         this._openedItem = null;
       }
       return;
     }
 
-    if (item === this.__dockedItem) {
-      // The docked item opens no overlay
-      this._openedItem = null;
-    } else if (this._openedItem) {
+    if (this._openedItem) {
       this._openedItem = item;
     } else {
       this.__openTimeout = setTimeout(() => {
@@ -669,7 +567,7 @@ class SideNav extends SideNavChildrenMixin(
 
   /** @private */
   __onRailFocusOut(event) {
-    if (this.__isSwitchingMode || !this._openedItem) {
+    if (!this._openedItem) {
       return;
     }
 
@@ -682,14 +580,6 @@ class SideNav extends SideNavChildrenMixin(
 
   /** @private */
   __onRailKeyDown(event) {
-    const docked = this.__dockedItem;
-    if (event.key === 'Escape' && !this._openedItem && docked && docked._isFocusInPanel()) {
-      event.preventDefault();
-      event.stopPropagation();
-      docked._button.focus({ focusVisible: true });
-      return;
-    }
-
     if (event.key !== 'Escape' || !this._openedItem) {
       return;
     }
@@ -737,13 +627,7 @@ class SideNav extends SideNavChildrenMixin(
     this.__clearTimers();
 
     // A mouse click keeps the panel opened on hover
-    if (event.detail.isMouse && this.__shownItem === item) {
-      return;
-    }
-
-    if (this.docked && item === this.__dockedItem) {
-      // The docked item opens no overlay, Tab reaches the dock after the column
-      this._openedItem = null;
+    if (event.detail.isMouse && this._openedItem === item) {
       return;
     }
 
@@ -780,14 +664,6 @@ class SideNav extends SideNavChildrenMixin(
     if (target) {
       target.focus({ focusVisible: true });
     }
-  }
-
-  /** @private */
-  __onItemPin(event) {
-    this.__clearTimers();
-    // Keep the same panel shown, in the other mode
-    this._openedItem = event.target;
-    this.pinned = !this.pinned;
   }
 }
 

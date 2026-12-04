@@ -238,38 +238,10 @@ class SideNavItem extends SideNavChildrenMixin(
       },
 
       /**
-       * Rail mode: whether the panel is shown, as an overlay or docked.
+       * Rail mode: whether the overlay is shown.
        * @private
        */
       _panelShown: {
-        type: Boolean,
-        value: false,
-      },
-
-      /**
-       * Rail mode: whether the shown panel is docked in the side nav.
-       * @private
-       */
-      _panelDocked: {
-        type: Boolean,
-        value: false,
-      },
-
-      /**
-       * Rail mode: the `pinned` state of the side nav.
-       * @private
-       */
-      _pinned: {
-        type: Boolean,
-        value: false,
-      },
-
-      /**
-       * Rail mode: whether the panel shows the pin button. Only the panel
-       * of the current item can be pinned.
-       * @private
-       */
-      _canPin: {
         type: Boolean,
         value: false,
       },
@@ -280,15 +252,6 @@ class SideNavItem extends SideNavChildrenMixin(
        * @private
        */
       _iconOnTop: {
-        type: Boolean,
-        value: false,
-      },
-
-      /**
-       * Rail mode: whether the overlay opens over the docked panel.
-       * @private
-       */
-      _overDock: {
         type: Boolean,
         value: false,
       },
@@ -326,13 +289,7 @@ class SideNavItem extends SideNavChildrenMixin(
 
   /** @protected */
   get _button() {
-    // The docked item is a link: its child items are in the docked panel
-    return this.__isDockedLink ? this.shadowRoot.querySelector('#link') : this.shadowRoot.querySelector('button');
-  }
-
-  /** @private */
-  get __isDockedLink() {
-    return this.__isDocked && this.path != null;
+    return this.shadowRoot.querySelector('button');
   }
 
   /**
@@ -343,17 +300,12 @@ class SideNavItem extends SideNavChildrenMixin(
     return this._items.length > 0 || this.__hasPanel;
   }
 
-  /** @protected */
-  get _pinButton() {
-    return this.shadowRoot.querySelector('[part~="pin"]');
-  }
-
   /**
-   * The popover, or the docked panel.
+   * The popover with child items.
    * @protected
    */
   get _panelElement() {
-    return this.shadowRoot.querySelector('vaadin-popover, [part~="panel"]');
+    return this.shadowRoot.querySelector('vaadin-popover');
   }
 
   /**
@@ -374,20 +326,6 @@ class SideNavItem extends SideNavChildrenMixin(
    * @protected
    * @override
    */
-  willUpdate(props) {
-    super.willUpdate(props);
-
-    // The popover goes away when docked: clear its popup attributes on the toggle button
-    const popover = this.__isDocked && this.shadowRoot && this.shadowRoot.querySelector('vaadin-popover');
-    if (popover) {
-      popover.target = null;
-    }
-  }
-
-  /**
-   * @protected
-   * @override
-   */
   updated(props) {
     super.updated(props);
 
@@ -399,16 +337,16 @@ class SideNavItem extends SideNavChildrenMixin(
       this.__updateHasCurrentChild();
     }
 
-    this.toggleAttribute('overlay-open', !!this._rail && this._panelShown && !this._panelDocked);
+    this.toggleAttribute('overlay-open', !!this._rail && this._panelShown);
 
-    // Rail mode re-renders the popover when the panel stops being docked
+    // The popover renders when the item becomes compact
     const popover = this.compact && this.shadowRoot.querySelector('vaadin-popover');
     if (popover && popover.target !== this._button) {
       popover.target = this._button;
     }
 
     if (popover && this._rail) {
-      popover.opened = this._panelShown && !this._panelDocked;
+      popover.opened = this._panelShown;
     }
 
     if (props.has('_iconOnTop')) {
@@ -455,7 +393,7 @@ class SideNavItem extends SideNavChildrenMixin(
   /** @protected */
   render() {
     // The whole item opens the popover, and the link moves into the popover
-    const noLink = this.disabled || (this.__isPopoverParent && !this.__isDockedLink);
+    const noLink = this.disabled || this.__isPopoverParent;
     return html`
       <div id="content" part="content" @click="${this._onContentClick}">
         <a
@@ -475,58 +413,54 @@ class SideNavItem extends SideNavChildrenMixin(
         </a>
         <button
           part="toggle-button"
-          ?hidden="${this.__isDockedLink}"
           ?disabled="${this.disabled}"
           @click="${this._onButtonClick}"
           aria-controls="${this.compact ? nothing : 'children'}"
           aria-expanded="${this.compact ? nothing : this.expanded}"
-          aria-labelledby="${this.__isDocked ? 'link' : 'link i18n'}"
+          aria-labelledby="link i18n"
         ></button>
       </div>
       ${
-        this.__isDocked
-          ? nothing
-          : this.compact
-            ? html`
-                <vaadin-popover
-                  position="end-top"
-                  aria-labelledby="link"
-                  exportparts="overlay, content: overlay-content"
-                  ?rail="${this._rail}"
-                  ?over-dock="${this._overDock}"
-                  ?swap="${this._panelSwap}"
-                  .trigger="${this._rail ? railTrigger : popoverTrigger}"
-                  .noCloseOnEsc="${this._rail}"
-                  .noCloseOnOutsideClick="${this._rail}"
-                  @focusin="${this.__onPopoverFocusIn}"
-                >
-                  ${this.__renderPopoverHeader()}
-                  <ul id="children" part="children" role="list" @click="${this.__onPopoverContentClick}">
-                    <slot name="children"></slot>
-                  </ul>
-                  ${this.__hasPanel ? html`<slot name="panel"></slot>` : nothing}
-                </vaadin-popover>
-              `
-            : html`
-                <ul
-                  id="children"
-                  part="children"
-                  role="list"
-                  ?hidden="${!this.expanded}"
-                  aria-hidden="${this.expanded ? 'false' : 'true'}"
-                >
+        this.compact
+          ? html`
+              <vaadin-popover
+                position="end-top"
+                aria-labelledby="link"
+                exportparts="overlay, content: overlay-content"
+                ?rail="${this._rail}"
+                ?swap="${this._panelSwap}"
+                .trigger="${this._rail ? railTrigger : popoverTrigger}"
+                .noCloseOnEsc="${this._rail}"
+                .noCloseOnOutsideClick="${this._rail}"
+                @focusin="${this.__onPopoverFocusIn}"
+              >
+                ${this.__renderPopoverHeader()}
+                <ul id="children" part="children" role="list" @click="${this.__onPopoverContentClick}">
                   <slot name="children"></slot>
                 </ul>
-                ${
-                  this.__hasPanel
-                    ? html`
-                        <div part="panel-content" ?hidden="${!this.expanded}">
-                          <slot name="panel"></slot>
-                        </div>
-                      `
-                    : nothing
-                }
-              `
+                ${this.__hasPanel ? html`<slot name="panel"></slot>` : nothing}
+              </vaadin-popover>
+            `
+          : html`
+              <ul
+                id="children"
+                part="children"
+                role="list"
+                ?hidden="${!this.expanded}"
+                aria-hidden="${this.expanded ? 'false' : 'true'}"
+              >
+                <slot name="children"></slot>
+              </ul>
+              ${
+                this.__hasPanel
+                  ? html`
+                      <div part="panel-content" ?hidden="${!this.expanded}">
+                        <slot name="panel"></slot>
+                      </div>
+                    `
+                  : nothing
+              }
+            `
       }
       <div hidden id="i18n">${this.__effectiveI18n.toggle}</div>
       <slot name="tooltip"></slot>
@@ -585,11 +519,6 @@ class SideNavItem extends SideNavChildrenMixin(
   }
 
   /** @private */
-  get __isDocked() {
-    return this._panelDocked && this.__isPopoverParent;
-  }
-
-  /** @private */
   __renderPopoverHeader() {
     const label =
       this.path == null
@@ -615,18 +544,6 @@ class SideNavItem extends SideNavChildrenMixin(
       <div part="popover-header">
         ${label}
         <slot name="panel-action"></slot>
-        ${
-          this._canPin
-            ? html`
-                <button
-                  part="pin"
-                  aria-pressed="${this._pinned ? 'true' : 'false'}"
-                  aria-label="${this._pinned ? 'Unpin panel' : 'Pin panel'}"
-                  @click="${this.__onPinClick}"
-                ></button>
-              `
-            : nothing
-        }
       </div>
     `;
   }
@@ -668,14 +585,11 @@ class SideNavItem extends SideNavChildrenMixin(
       this._button.focus();
     } else {
       const link = popover.querySelector('[part="popover-link"]');
-      (link || this.querySelector(':scope > [slot="panel-action"]') || this._pinButton).focus();
+      const target = link || this.querySelector(':scope > [slot="panel-action"]');
+      if (target) {
+        target.focus();
+      }
     }
-  }
-
-  /** @private */
-  __onPinClick() {
-    /** @internal to not document it in CEM */
-    this.dispatchEvent(new CustomEvent('side-nav-item-pin', { bubbles: true }));
   }
 
   /** @private */

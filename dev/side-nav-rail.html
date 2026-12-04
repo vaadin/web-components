@@ -11,6 +11,7 @@
       }
 
       vaadin-app-layout {
+        height: 100vh;
         --vaadin-app-layout-drawer-width: auto;
       }
 
@@ -130,37 +131,61 @@
         display: none;
       }
 
-      /* The main landmark of the view: the pinned section nav, then the page content */
+      /* The section nav sits between the rail and the main landmark of the view */
       .page {
         display: flex;
         box-sizing: border-box;
-        min-height: 100%;
+        height: 100%;
+      }
+
+      /* The view card is the main landmark, the section nav sits on the app background next to the rail */
+      vaadin-app-layout::part(content) {
+        height: 100%;
+        border-color: transparent;
+        background: none;
       }
 
       .section-nav {
         box-sizing: border-box;
-        display: flex;
         flex: none;
-        flex-direction: column;
-        gap: var(--vaadin-gap-s);
         width: 16rem;
-        padding: var(--vaadin-padding-s);
-        border-inline-end: 1px solid var(--vaadin-border-color-secondary);
-        background: var(--vaadin-background-container);
+        overflow: hidden;
+        transition:
+          width 200ms ease,
+          visibility 0s;
+      }
+
+      /* Collapsed: slides closed, then leaves the Tab order and the accessibility tree */
+      .section-nav[collapsed] {
+        width: 0;
+        visibility: hidden;
+        transition:
+          width 200ms ease,
+          visibility 0s 200ms;
       }
 
       .section-nav[hidden] {
         display: none;
       }
 
-      .section-nav-header {
+      @media (prefers-reduced-motion: reduce) {
+        .section-nav,
+        .section-nav[collapsed] {
+          transition: none;
+        }
+      }
+
+      .section-nav-inner {
+        box-sizing: border-box;
         display: flex;
-        align-items: center;
-        gap: var(--vaadin-gap-xs);
+        flex-direction: column;
+        gap: var(--vaadin-gap-s);
+        width: 16rem;
+        height: 100%;
+        padding: var(--vaadin-padding-s) var(--vaadin-padding-s) var(--vaadin-padding-s) 0;
       }
 
       .section-nav-title {
-        flex: auto;
         padding: var(--vaadin-padding-block-container) var(--vaadin-padding-inline-container);
         font-size: 1.125rem;
         font-weight: 600;
@@ -169,15 +194,50 @@
       }
 
       .page-content {
+        box-sizing: border-box;
         flex: auto;
         min-width: 0;
         padding: 1rem 1.5rem;
+        overflow: auto;
+        border: 1px solid var(--vaadin-border-color-secondary);
+        border-radius: var(--aura-app-layout-radius, 0);
+        background: var(--aura-surface-color, var(--vaadin-background-color));
       }
 
       .controls {
         display: flex;
+        flex-wrap: wrap;
         gap: 1rem;
         margin-bottom: 1rem;
+      }
+
+      /* View header: the section nav toggle, then the page title */
+      .view-header {
+        display: flex;
+        align-items: center;
+        gap: var(--vaadin-gap-s);
+        margin-bottom: 1rem;
+      }
+
+      .view-header h1 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+
+      .section-toggle svg {
+        width: var(--vaadin-icon-size, 1lh);
+        height: var(--vaadin-icon-size, 1lh);
+      }
+
+      .crumb {
+        color: var(--vaadin-text-color-secondary);
+        font-weight: 400;
+      }
+
+      .placeholder {
+        min-height: 60vh;
+        border-radius: 0.5rem;
+        background: linear-gradient(45deg, hsl(0 0% 50% / 0.15), hsl(0 0% 50% / 0.05));
       }
     </style>
     <script type="module">
@@ -190,7 +250,7 @@
         createSectionNavs,
         DEFAULT_PATH,
         firstPath,
-        renderPlaceholder,
+        pageOf,
         sectionOf,
         SECTIONS,
       } from './starpass-nav.js';
@@ -202,25 +262,38 @@
 
       const appLayout = document.querySelector('vaadin-app-layout');
       const nav = document.querySelector('.main-nav');
-      const view = document.querySelector('.view');
       const sectionNav = document.querySelector('.section-nav');
+      const sectionNavInner = document.querySelector('.section-nav-inner');
+      const sectionToggle = document.querySelector('.section-toggle');
+      const sectionToggleTooltip = sectionToggle.querySelector('vaadin-tooltip');
+      const viewTitle = document.querySelector('.view-header h1');
       const compactCheckbox = document.querySelector('#compact');
       const iconOnTopCheckbox = document.querySelector('#icon-on-top');
+      const railCurrentCheckbox = document.querySelector('#rail-current');
       const drawerButtons = document.querySelectorAll('.drawer vaadin-button');
 
-      // Pinned: the view shows the pages of the current section in a nav at the start of the main landmark
+      // App state: whether the user wants the section nav, kept across reloads
+      const STORAGE_KEY = 'side-nav-rail-section-nav';
+      let sectionNavOpen = localStorage.getItem(STORAGE_KEY) === 'true';
+
+      // The section nav exists in the rail layout, for a section with pages
+      const hasSectionNav = () => nav.compact && !!sectionOf(window.location.pathname);
+      const isSectionNavShown = () => hasSectionNav() && sectionNavOpen;
+
+      // The section nav: a separate side nav per group, built from the same data as the rail
       let sectionNavId = null;
       function renderSectionNav() {
-        const section = nav.docked ? sectionOf(window.location.pathname) : null;
+        const section = hasSectionNav() ? sectionOf(window.location.pathname) : null;
         sectionNav.hidden = !section;
+        sectionNav.toggleAttribute('collapsed', !isSectionNavShown());
         if (!section) {
-          sectionNav.replaceChildren();
+          sectionNavInner.replaceChildren();
           sectionNavId = null;
           return;
         }
         if (section.id === sectionNavId) {
           // Same section: keep the focus, only update the current page
-          sectionNav.querySelectorAll('vaadin-side-nav').forEach((sideNav) => {
+          sectionNavInner.querySelectorAll('vaadin-side-nav').forEach((sideNav) => {
             sideNav.location = window.location.pathname;
           });
           return;
@@ -228,8 +301,6 @@
         sectionNavId = section.id;
         sectionNav.setAttribute('aria-label', section.label);
 
-        const header = document.createElement('div');
-        header.className = 'section-nav-header';
         const title = document.createElement('a');
         title.className = 'section-nav-title';
         title.href = firstPath(section);
@@ -238,26 +309,6 @@
           event.preventDefault();
           navigate(title.getAttribute('href'));
         });
-        const unpin = document.createElement('vaadin-button');
-        unpin.setAttribute('theme', 'tertiary icon');
-        unpin.setAttribute('aria-label', 'Unpin panel');
-        unpin.innerHTML = `
-          <vaadin-icon icon="vaadin:angle-double-left"></vaadin-icon>
-          <vaadin-tooltip slot="tooltip" text="Unpin panel"></vaadin-tooltip>
-        `;
-        unpin.addEventListener('click', async () => {
-          nav.pinned = false;
-          // The section nav goes away: move the focus to the rail item of the section
-          const item = nav.querySelector(
-            ':scope > vaadin-side-nav-item[current], :scope > vaadin-side-nav-item[has-current-child]',
-          );
-          if (item) {
-            await nav.updateComplete;
-            await item.updateComplete;
-            item._button.focus({ focusVisible: true });
-          }
-        });
-        header.append(title, unpin);
 
         const navs = createSectionNavs(section, {
           onNavigate: ({ path }) => navigate(path),
@@ -265,13 +316,47 @@
         });
         // The groups are not landmarks of their own inside the section nav
         navs.forEach((sideNav) => sideNav.setAttribute('role', 'group'));
-        sectionNav.replaceChildren(header, ...navs);
+        sectionNavInner.replaceChildren(title, ...navs);
+      }
+
+      // The toggle stays in place, so the focus stays on it
+      function renderToggle() {
+        const shown = isSectionNavShown();
+        sectionToggle.hidden = !hasSectionNav();
+        sectionToggle.setAttribute('aria-expanded', String(shown));
+        sectionToggleTooltip.text = shown ? 'Hide section navigation' : 'Show section navigation';
+      }
+
+      // Rail items: the app decides whether the rail keeps the pages of the shown section
+      const railChildren = new Map();
+      function syncRailChildren() {
+        const current = sectionOf(window.location.pathname);
+        const strip = !railCurrentCheckbox.checked && isSectionNavShown();
+        railChildren.forEach(({ item, nodes }, id) => {
+          const keep = !(strip && current && current.id === id);
+          const attached = nodes[0].parentElement === item;
+          if (keep && !attached) {
+            item.append(...nodes);
+          } else if (!keep && attached) {
+            nodes.forEach((node) => node.remove());
+          }
+        });
+      }
+
+      function renderView() {
+        const path = window.location.pathname;
+        const section = sectionOf(path);
+        const page = pageOf(path);
+        // The view shows the section in its title only when the section nav is hidden
+        const crumb = section && !isSectionNavShown() ? `<span class="crumb">${section.label} › </span>` : '';
+        viewTitle.innerHTML = `${crumb}${page ? page.label : 'StarPass'}`;
       }
 
       function update() {
         renderSectionNav();
-        // The view shows a breadcrumb only when the section nav is hidden
-        renderPlaceholder(view, window.location.pathname, { breadcrumb: !nav.docked });
+        renderToggle();
+        syncRailChildren();
+        renderView();
       }
 
       function navigate(path) {
@@ -281,6 +366,12 @@
       }
       window.navigate = navigate;
 
+      sectionToggle.addEventListener('click', () => {
+        sectionNavOpen = !sectionNavOpen;
+        localStorage.setItem(STORAGE_KEY, String(sectionNavOpen));
+        update();
+      });
+
       // The side-navs in the panel slot have no callback: their link clicks reach this one
       nav.onNavigate = ({ path }) => navigate(path);
 
@@ -288,25 +379,29 @@
       SECTIONS.forEach((section) => {
         const item = createSectionItem(section);
         const [firstNav, ...panelNavs] = createSectionNavs(section);
+        const nodes = [];
 
         firstNav.querySelectorAll(':scope > vaadin-side-nav-item').forEach((child) => {
           child.slot = 'children';
-          item.append(child);
+          nodes.push(child);
         });
 
         panelNavs.forEach((panelNav) => {
           panelNav.slot = 'panel';
-          item.append(panelNav);
+          nodes.push(panelNav);
         });
 
+        item.append(...nodes);
+        railChildren.set(section.id, { item, nodes });
         nav.append(item);
       });
 
       // Compact: rail or expanded side-nav
       function syncCompact() {
         nav.compact = compactCheckbox.checked;
-        // The icon on top layout only applies to the rail
+        // The icon on top layout and the section nav only apply to the rail
         iconOnTopCheckbox.disabled = !nav.compact;
+        railCurrentCheckbox.disabled = !nav.compact;
         drawerButtons.forEach((button) => {
           button.setAttribute('theme', nav.compact ? 'tertiary icon' : 'tertiary');
         });
@@ -326,7 +421,8 @@
       iconOnTopCheckbox.addEventListener('change', syncIconOnTop);
       syncIconOnTop();
 
-      nav.addEventListener('docked-changed', update);
+      railCurrentCheckbox.addEventListener('change', update);
+
       window.addEventListener('popstate', () => {
         nav.location = window.location.pathname;
         update();
@@ -374,16 +470,48 @@
           </vaadin-button>
         </div>
       </div>
-      <main class="page">
-        <nav class="section-nav" hidden></nav>
-        <div class="page-content">
+      <div class="page">
+        <nav class="section-nav" id="section-nav" collapsed hidden>
+          <div class="section-nav-inner"></div>
+        </nav>
+        <main class="page-content">
+          <div class="view-header">
+            <vaadin-button
+              class="section-toggle"
+              theme="tertiary icon"
+              aria-label="Section navigation"
+              aria-controls="section-nav"
+              aria-expanded="false"
+              hidden
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="18" height="18" x="3" y="3" rx="2" />
+                <path d="M9 3v18" />
+              </svg>
+              <vaadin-tooltip slot="tooltip" text="Show section navigation"></vaadin-tooltip>
+            </vaadin-button>
+            <h1></h1>
+          </div>
           <div class="controls">
             <vaadin-checkbox id="compact" label="Compact" checked></vaadin-checkbox>
             <vaadin-checkbox id="icon-on-top" label="Icon on top"></vaadin-checkbox>
+            <vaadin-checkbox
+              id="rail-current"
+              label="Rail opens a panel for the current section"
+              checked
+            ></vaadin-checkbox>
           </div>
-          <div class="view"></div>
-        </div>
-      </main>
+          <div class="placeholder"></div>
+        </main>
+      </div>
     </vaadin-app-layout>
   </body>
 </html>
