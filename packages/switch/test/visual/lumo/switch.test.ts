@@ -129,6 +129,14 @@ describe('switch', () => {
           await visualDiff(div, `${dir}-helper-text`);
         });
 
+        it('helper text and error message without label', async () => {
+          element.label = '';
+          element.helperText = 'Helper text';
+          element.errorMessage = 'Error message';
+          element.invalid = true;
+          await visualDiff(div, `${dir}-no-label-helper-text-error-message`);
+        });
+
         it('required wide', async () => {
           element.required = true;
           element.style.width = '300px';
