@@ -44,12 +44,14 @@ const sideNav = css`
     margin: 0;
   }
 
-  :host([mode='icon-only']) [part='label'] {
+  :host([mode='icon-only']) [part='label'],
+  :host([mode='icon-on-top']) [part='label'] {
     align-self: stretch;
     justify-content: center;
   }
 
-  :host([mode='icon-only']) slot[name='label'] {
+  :host([mode='icon-only']) slot[name='label'],
+  :host([mode='icon-on-top']) slot[name='label'] {
     display: block;
     position: absolute;
     width: 1px;
@@ -58,7 +60,8 @@ const sideNav = css`
     clip-path: inset(50%);
   }
 
-  :host([mode='icon-only']:not([collapsible])) [part='label'] {
+  :host([mode='icon-only']:not([collapsible])) [part='label'],
+  :host([mode='icon-on-top']:not([collapsible])) [part='label'] {
     display: none;
   }
 `;

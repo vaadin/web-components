@@ -120,6 +120,9 @@ class SideNav extends SideNavChildrenMixin(
        * - `default`: the items show the prefix, the label and the suffix.
        * - `icon-only`: the items only show the prefix. The side nav label is
        *   visually hidden, and only the toggle button stays visible.
+       * - `icon-on-top`: the items show the label under the prefix, in a smaller
+       *   font. The side nav label is visually hidden, and only the toggle button
+       *   stays visible.
        *
        * Nested items are not affected. See the `mode` property of
        * `<vaadin-side-nav-item>` for details.

@@ -92,4 +92,18 @@ describe('side-nav', () => {
     await nextRender();
     await visualDiff(div, 'icon-only');
   });
+
+  it('icon-on-top', async () => {
+    const items = [...document.querySelectorAll('vaadin-side-nav-item')];
+    items[0].setAttribute('current', '');
+    const suffix = document.createElement('span');
+    suffix.setAttribute('slot', 'suffix');
+    suffix.textContent = '12';
+    items[1].appendChild(suffix);
+    items[2].querySelector('span').textContent = 'Deleted messages';
+    element.mode = 'icon-on-top';
+    element.style.width = 'fit-content';
+    await nextRender();
+    await visualDiff(div, 'icon-on-top');
+  });
 });

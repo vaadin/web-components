@@ -122,7 +122,27 @@ const sideNavItem = css`
     opacity: 0;
   }
 
-  :host([mode='icon-only'][has-prefix]) slot[name='suffix'] {
+  :host([mode='icon-on-top'][has-prefix]) [part='content'] {
+    box-sizing: border-box;
+    width: 4.5rem;
+    padding: var(--vaadin-padding-xs) 0.125rem;
+  }
+
+  :host([mode='icon-on-top'][has-prefix]) [part='link'] {
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  :host([mode='icon-on-top'][has-prefix]) slot:not([name]) {
+    width: 100%;
+    margin-inline: 0;
+    font-size: 0.8em;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  :host([mode='icon-only'][has-prefix]) slot[name='suffix'],
+  :host([mode='icon-on-top'][has-prefix]) slot[name='suffix'] {
     display: block;
     max-width: 0;
     max-height: 0;

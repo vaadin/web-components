@@ -48,7 +48,8 @@
     cursor: var(--lumo-clickable-cursor);
   }
 
-  :host([mode='icon-only']) [part='toggle-button'] {
+  :host([mode='icon-only']) [part='toggle-button'],
+  :host([mode='icon-on-top']) [part='toggle-button'] {
     margin-inline: calc(var(--lumo-space-s) * -1);
   }
 
