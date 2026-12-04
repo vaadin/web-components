@@ -90,6 +90,18 @@ describe('a11y', () => {
       buttons[0].click();
       expect(buttons[0].getAttribute('aria-expanded')).to.equal('false');
     });
+
+    it('should not set aria-selected on submenu items', async () => {
+      buttons[0].click();
+      await oneEvent(subMenu._overlayElement, 'vaadin-overlay-open');
+      const items = [...subMenu.querySelectorAll('vaadin-menu-bar-item')];
+      expect(items).to.not.be.empty;
+      items.forEach((item) => {
+        expect(item.getAttribute('role')).to.equal('menuitem');
+        expect(item.hasAttribute('aria-selected')).to.be.false;
+      });
+      buttons[0].click();
+    });
   });
 
   describe('focus restoration', () => {

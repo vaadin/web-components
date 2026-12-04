@@ -100,9 +100,22 @@ export const ItemMixin = (superClass) =>
       return !this.disabled && !(event.type === 'keydown' && event.defaultPrevented);
     }
 
+    /**
+     * Whether `selected` is reflected to the `aria-selected` attribute.
+     * Items with a `menuitem` role override this to return `false`,
+     * as that role does not support `aria-selected`.
+     *
+     * @protected
+     */
+    get _reflectSelectedToAria() {
+      return true;
+    }
+
     /** @private */
     _selectedChanged(selected) {
-      this.setAttribute('aria-selected', selected);
+      if (this._reflectSelectedToAria) {
+        this.setAttribute('aria-selected', selected);
+      }
     }
 
     /**

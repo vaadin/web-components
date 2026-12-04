@@ -21,6 +21,17 @@ import { ItemMixin } from '../src/vaadin-item-mixin.js';
 describe('ItemMixin', () => {
   const tag = defineLit('item-mixin', '<slot></slot>', (Base) => class extends ItemMixin(PolylitMixin(Base)) {});
 
+  const noAriaTag = defineLit(
+    'item-mixin-no-aria',
+    '<slot></slot>',
+    (Base) =>
+      class extends ItemMixin(PolylitMixin(Base)) {
+        get _reflectSelectedToAria() {
+          return false;
+        }
+      },
+  );
+
   let item;
 
   describe('properties', () => {
@@ -48,6 +59,20 @@ describe('ItemMixin', () => {
         item.selected = true;
         await nextUpdate(item);
         expect(item.getAttribute('aria-selected')).to.equal('true');
+      });
+
+      it('should not set aria-selected when _reflectSelectedToAria is false', async () => {
+        const menuItem = fixtureSync(`<${noAriaTag}></${noAriaTag}>`);
+        await nextRender();
+        expect(menuItem.hasAttribute('aria-selected')).to.be.false;
+
+        menuItem.selected = true;
+        await nextUpdate(menuItem);
+        expect(menuItem.hasAttribute('aria-selected')).to.be.false;
+
+        menuItem.selected = false;
+        await nextUpdate(menuItem);
+        expect(menuItem.hasAttribute('aria-selected')).to.be.false;
       });
     });
 

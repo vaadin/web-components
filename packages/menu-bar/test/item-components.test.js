@@ -54,6 +54,14 @@ describe('item components', () => {
       expect(buttons[2].item.component.textContent).to.equal('Item 3');
     });
 
+    it('should not set aria-selected on an item component inside a button', () => {
+      const items = buttons.map((button) => button.querySelector('vaadin-menu-bar-item')).filter(Boolean);
+      expect(items.length).to.be.above(0);
+      items.forEach((item) => {
+        expect(item.hasAttribute('aria-selected')).to.be.false;
+      });
+    });
+
     it('should update buttons when replacing item component with text', async () => {
       menu.items = [{ text: 'Item 0' }, ...menu.items.slice(1)];
       await nextRender();

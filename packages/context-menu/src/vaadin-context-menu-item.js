@@ -60,6 +60,15 @@ class ContextMenuItem extends ItemMixin(ThemableMixin(DirMixin(PolylitMixin(Lumo
     return contextMenuItemStyles;
   }
 
+  /**
+   * Menu items use the `menuitem` role, which does not support `aria-selected`.
+   * @protected
+   * @override
+   */
+  get _reflectSelectedToAria() {
+    return false;
+  }
+
   /** @protected */
   render() {
     return html`
