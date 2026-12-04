@@ -38,6 +38,7 @@
   },
   "devDependencies": {
     "@vaadin/button": "25.4.0-alpha3",
-    "@vaadin/grid": "25.4.0-alpha3"
+    "@vaadin/grid": "25.4.0-alpha3",
+    "@vaadin/tabs": "25.5.0-alpha0"
   }
 }

@@ -1,4 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
+import { sendKeys } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextFrame } from '@vaadin/testing-helpers';
 
 window.Vaadin ||= {};
@@ -33,7 +34,7 @@ describe('scroll-driven title', () => {
           headerProgress,
           0.02,
         );
-        expect(Number(getComputedStyle(footer).getPropertyValue('--_vaadin-view-footer-progress'))).to.be.closeTo(
+        expect(Number(getComputedStyle(footer).getPropertyValue('--vaadin-view-footer-progress'))).to.be.closeTo(
           footerProgress,
           0.02,
         );
@@ -41,9 +42,45 @@ describe('scroll-driven title', () => {
     }
   });
 
+  it('skips hidden header actions when tabbing and restores them as they fade in', async () => {
+    const view = fixtureSync(`
+      <vaadin-view-layout style="height: 200px">
+        <button slot="header-prefix">Back</button>
+        <div slot="header-suffix" theme="header-reveal"><button>Export</button></div>
+        <button>Continue</button>
+        <div style="height: 400px"></div>
+      </vaadin-view-layout>
+    `);
+    const [back, action, next] = view.querySelectorAll('button');
+    if (!CSS.supports('animation-timeline: scroll(self block)')) {
+      await nextFrame();
+      action.focus();
+      expect(document.activeElement).to.equal(action);
+      return;
+    }
+    for (const [offset, target] of [
+      [0, next],
+      [24, action],
+      [48, action],
+      [0, next],
+    ]) {
+      view.scrollTop = offset;
+      await nextFrame();
+      await nextFrame();
+      back.focus({ preventScroll: true });
+      if (target === next) {
+        action.focus({ preventScroll: true });
+        expect(document.activeElement).to.equal(back);
+      }
+      await sendKeys({ press: 'Tab' });
+      expect(document.activeElement).to.equal(target);
+    }
+  });
+
   it('reveals the title as the marked heading exits, and reverses on scroll back', async () => {
     const view = fixtureSync(`
       <vaadin-view-layout header-title="Bookings" style="height: 200px; --vaadin-view-layout-header-background: white">
+        <div slot="header-suffix" theme="header-reveal"><button>Export</button></div>
         <h2 class="view-title-trigger" style="height: 80px">Bookings</h2>
         <div style="height: 400px"></div>
       </vaadin-view-layout>
@@ -73,6 +110,10 @@ describe('scroll-driven title', () => {
       view.scrollTop = offset;
       await nextFrame();
       await nextFrame();
+      const action = view.querySelector('button');
+      action.focus({ preventScroll: true });
+      expect(document.activeElement === action).to.equal(expected > 0);
+      action.blur();
       const context = document.createElement('canvas').getContext('2d');
       context.fillStyle = getComputedStyle(header).backgroundColor;
       context.fillRect(0, 0, 1, 1);

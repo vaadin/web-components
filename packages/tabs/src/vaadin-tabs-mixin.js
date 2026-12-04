@@ -90,6 +90,9 @@ export const TabsMixin = (superClass) =>
       // Disconnected to unobserve any removed items
       this.__itemsResizeObserver.disconnect();
 
+      // The scrolling viewport can change width independently of the host and items.
+      this.__itemsResizeObserver.observe(this._scrollerElement);
+
       // Observe current items
       (items || []).forEach((item) => {
         this.__itemsResizeObserver.observe(item);

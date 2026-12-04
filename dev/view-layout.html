@@ -2,107 +2,307 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>View Layout</title>
     <script type="module" src="./common.js"></script>
-    <script type="module">
-      window.Vaadin ||= {};
-      window.Vaadin.featureFlags ||= {};
-      window.Vaadin.featureFlags.viewLayoutComponent = true;
-      await import('@vaadin/view-layout');
-      await import('@vaadin/button');
-      await import('@vaadin/grid');
-      const grid = document.querySelector('#bookings');
-      grid.items = [
-        { guest: 'Alex Morgan', room: 'Garden suite', nights: 3 },
-        { guest: 'Sam Rivera', room: 'Courtyard double', nights: 2 },
-        { guest: 'Robin Shah', room: 'Terrace studio', nights: 4 },
-      ];
-    </script>
-  </head>
+    <script type="module" src="./view-layout.js"></script>
+    <style>
+      vaadin-view-layout {
+        width: 100%;
+        height: min(38rem, 75vh);
+        border: 1px solid var(--vaadin-border-color-secondary);
+        border-radius: var(--vaadin-radius-l);
+        background: var(--vaadin-background-color);
+        color: var(--vaadin-text-color);
+        --vaadin-view-layout-content-max-width: 66rem;
+        --vaadin-view-layout-padding-inline: clamp(1rem, 4vw, 2rem);
+      }
 
+      vaadin-view-header {
+        padding-block: 0.75rem;
+      }
+
+      vaadin-tabs[edge-to-edge] {
+        border-block-end: 1px solid var(--vaadin-border-color-secondary);
+        padding-block: var(--vaadin-padding-s);
+      }
+
+      .roster {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+
+      .roster li {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        justify-content: space-between;
+        border-block-start: 1px solid var(--vaadin-border-color-secondary);
+        padding-block: 0.875rem;
+      }
+
+      .roster small {
+        display: block;
+        margin-block-start: 0.25rem;
+        color: var(--vaadin-text-color-secondary);
+      }
+
+      #workshop {
+        --vaadin-view-layout-content-max-width: 46rem;
+      }
+
+      #workshop [slot='header'] {
+        display: grid;
+        gap: var(--vaadin-gap-s);
+      }
+
+      #workshop-tabs {
+        justify-self: start;
+        min-width: 0;
+      }
+
+      .programme {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .programme li {
+        display: grid;
+        grid-template-columns: 3.5rem minmax(0, 1fr);
+        gap: var(--vaadin-gap-m);
+        padding-block: 1rem;
+        border-block-start: 1px solid var(--vaadin-border-color-secondary);
+      }
+
+      .programme time {
+        font-variant-numeric: tabular-nums;
+        color: var(--vaadin-text-color-secondary);
+      }
+
+      .programme p {
+        margin: 0.375rem 0 0;
+      }
+
+      dialog {
+        font: inherit;
+        color: var(--vaadin-text-color);
+        background: var(--vaadin-background-color);
+        padding: 1.5rem;
+        border: 1px solid var(--vaadin-border-color-secondary);
+        border-radius: var(--vaadin-radius-l);
+      }
+
+      dialog h2 {
+        margin-block-start: 0;
+      }
+
+      dialog input {
+        display: block;
+        padding: 0.5rem;
+        font: inherit;
+        margin-block: 0.5rem 1rem;
+      }
+    </style>
+  </head>
   <body>
     <section class="section">
-      <h2 class="heading">Scroll to reveal the header title</h2>
-      <div style="height: 18rem; width: 100%; border: 1px solid #ccc">
-        <vaadin-view-layout header-title="Garden suite">
-          <vaadin-button slot="header-prefix" aria-label="Back">&larr;</vaadin-button>
-          <h2 class="view-title-trigger">Garden suite</h2>
-          <p>A quiet room overlooking the courtyard.</p>
-          <section style="min-height: 12rem"><h3>Arrival</h3><p>Check in at reception from 14:00.</p></section>
-          <section style="min-height: 12rem"><h3>Departure</h3><p>Return your keys before 11:00.</p></section>
-          <vaadin-button slot="footer">Book suite</vaadin-button>
-        </vaadin-view-layout>
-      </div>
-    </section>
+      <h2 class="heading">Workspace administration</h2>
+      <vaadin-view-layout header-title="Workspace settings" theme="constrain-header constrain-footer">
+        <div slot="header-suffix" theme="header-reveal">
+          <vaadin-button theme="small">Export</vaadin-button>
+          <vaadin-button theme="primary small">Invite members</vaadin-button>
+        </div>
+        <vaadin-view-header class="view-title-trigger">
+          <h1 slot="title" theme="view-title">Workspace settings</h1>
+          <p slot="description">Manage access and invitations for the Northline Studio workspace.</p>
+          <vaadin-button slot="actions" id="export-members">Export</vaadin-button>
+          <vaadin-button slot="actions" theme="primary" data-invite>Invite members</vaadin-button>
+        </vaadin-view-header>
 
-    <section class="section">
-      <h2 class="heading">Content width and edge-to-edge children</h2>
-      <div style="width: 100%; border: 1px solid #ccc">
-        <vaadin-view-layout
-          header-title="Guest arrivals"
-          theme="constrain-header constrain-footer"
-          style="--vaadin-view-layout-content-max-width: 36rem"
-        >
-          <p>Three bookings are due to arrive today. Review the room assignments before check-in.</p>
-          <vaadin-grid id="bookings" edge-to-edge all-rows-visible accessible-name="Arrivals">
-            <vaadin-grid-column path="guest"></vaadin-grid-column>
-            <vaadin-grid-column path="room"></vaadin-grid-column>
-            <vaadin-grid-column path="nights" text-align="end"></vaadin-grid-column>
-          </vaadin-grid>
-          <hr edge-to-edge />
-          <p>Check-in opens at 14:00. Keys are available from reception.</p>
-          <vaadin-button slot="footer">Add booking</vaadin-button>
-        </vaadin-view-layout>
-      </div>
-    </section>
+        <vaadin-tabs edge-to-edge id="settings-tabs" aria-label="Workspace settings">
+          <vaadin-tab id="members-tab" aria-controls="members">Members</vaadin-tab>
+          <vaadin-tab id="invitations-tab" aria-controls="invitations">Invitations</vaadin-tab>
+        </vaadin-tabs>
 
-    <section class="section">
-      <h2 class="heading">Header title (string)</h2>
-      <div style="height: 300px; width: 100%; border: 1px solid #ccc">
-        <vaadin-view-layout header-title="Bookings">
-          <p>Content goes here. The title above is rendered from the <code>header-title</code> property.</p>
-        </vaadin-view-layout>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2 class="heading">Full slot composition</h2>
-      <div style="height: 300px; width: 100%; border: 1px solid #ccc">
-        <vaadin-view-layout>
-          <vaadin-button slot="header-prefix" theme="tertiary" aria-label="Back">&larr;</vaadin-button>
-          <h2 slot="title" theme="view-title">Booking Details</h2>
-          <vaadin-button slot="header-suffix" theme="tertiary">Edit</vaadin-button>
-
-          <div>
-            <p>Scrollable content.</p>
-            <p style="height: 400px; background: #f0f0f0">Tall block to force scrolling.</p>
-            <p>End of content.</p>
-          </div>
-
-          <div slot="footer">
-            <vaadin-button>Cancel</vaadin-button>
-            <vaadin-button theme="primary">Save</vaadin-button>
-          </div>
-        </vaadin-view-layout>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2 class="heading">Header override (title slot hidden)</h2>
-      <div style="height: 300px; width: 100%; border: 1px solid #ccc">
-        <vaadin-view-layout header-title="This title is hidden by the header override">
-          <vaadin-button slot="header-prefix" theme="tertiary" aria-label="Back">&larr;</vaadin-button>
-          <div slot="header"><strong>Custom header content</strong> replacing the title area</div>
-          <vaadin-button slot="header-suffix" theme="tertiary">Edit</vaadin-button>
-
-          <p
-            >When a <code>slot="header"</code> child is present, the host gets <code>has-header</code> and the title
-            slot is hidden.</p
+        <section id="members" role="tabpanel" aria-labelledby="members-tab">
+          <vaadin-view-header theme="section">
+            <h2 slot="title" theme="view-title">Team members</h2>
+            <p slot="description">6 people have access to Northline Studio.</p>
+            <vaadin-button slot="actions" data-invite>Invite members</vaadin-button>
+          </vaadin-view-header>
+          <ul id="member-list" class="roster"></ul>
+        </section>
+        <section id="invitations" hidden role="tabpanel" aria-labelledby="invitations-tab">
+          <vaadin-view-header theme="section">
+            <h2 slot="title" theme="view-title">Pending invitations</h2>
+            <p slot="description">People invited to join this workspace as members.</p>
+          </vaadin-view-header>
+          <ul id="invite-list" class="roster"
+            ><li>kai@example.com <small>Pending</small></li></ul
           >
-        </vaadin-view-layout>
-      </div>
+        </section>
+      </vaadin-view-layout>
     </section>
+
+    <section class="section">
+      <h2 class="heading">Front desk</h2>
+      <vaadin-view-layout header-title="Arrival board" theme="constrain-header constrain-footer">
+        <vaadin-view-header>
+          <h2 slot="title" theme="view-title">Friday arrivals</h2>
+          <p slot="description">Courtyard House · 4 December 2026</p>
+        </vaadin-view-header>
+        <p>Five rooms are due for check-in this afternoon. The garden suites are ready for early arrivals.</p>
+        <vaadin-grid edge-to-edge id="bookings" all-rows-visible accessible-name="Expected arrivals">
+          <vaadin-grid-column path="guest" header="Guest"></vaadin-grid-column>
+          <vaadin-grid-column path="room" header="Room"></vaadin-grid-column>
+          <vaadin-grid-column path="arrival" header="ETA" text-align="end"></vaadin-grid-column>
+        </vaadin-grid>
+        <vaadin-view-header theme="section">
+          <h3 slot="title" theme="view-title">Shift handover</h3>
+          <p slot="description">Notes from the morning reception team.</p>
+        </vaadin-view-header>
+        <ul class="roster">
+          <li
+            ><div>Garden suite 2<small>Leave the courtyard key with the welcome envelope.</small></div></li
+          >
+          <li
+            ><div>Terrace studio<small>Housekeeping will bring the extra cot before 16:00.</small></div></li
+          >
+          <li
+            ><div>Late arrival<small>Robin will call reception from the station.</small></div></li
+          >
+        </ul>
+        <span slot="footer">Evening reception · Extension 101</span>
+      </vaadin-view-layout>
+    </section>
+
+    <section class="section">
+      <h2 class="heading">Workshop guide</h2>
+      <vaadin-view-layout id="workshop" theme="constrain-header" aria-labelledby="workshop-title">
+        <div slot="header">
+          <vaadin-view-header>
+            <h2 slot="title" theme="view-title" id="workshop-title">The art of paper repair</h2>
+            <p slot="description">Saturday, 5 December · Print Room, North Quay Museum</p>
+          </vaadin-view-header>
+          <vaadin-tabs id="workshop-tabs" aria-label="Workshop guide">
+            <vaadin-tab id="programme-tab" aria-controls="programme-panel">Programme</vaadin-tab>
+            <vaadin-tab id="materials-tab" aria-controls="materials-panel">Materials</vaadin-tab>
+            <vaadin-tab id="venue-tab" aria-controls="venue-panel">Getting here</vaadin-tab>
+          </vaadin-tabs>
+        </div>
+
+        <section id="programme-panel" role="tabpanel" aria-labelledby="programme-tab" tabindex="0">
+          <h3>At the workbench</h3>
+          <p
+            >Follow one sheet from the first inspection to the final mend. You’ll take home your repaired print and a
+            set of labelled paper samples.</p
+          >
+          <ol class="programme">
+            <li
+              ><time>09:30</time
+              ><div
+                ><strong>Doors open</strong><p>Meet the conservators over coffee and choose a practice print.</p></div
+              ></li
+            >
+            <li
+              ><time>10:00</time
+              ><div
+                ><strong>Read the paper</strong
+                ><p>Use a light box to find the grain, watermarks and earlier repairs.</p></div
+              ></li
+            >
+            <li
+              ><time>10:45</time
+              ><div
+                ><strong>Prepare a mend</strong
+                ><p>Water-tear a strip of kozo tissue and mix a small batch of wheat-starch paste.</p></div
+              ></li
+            >
+            <li
+              ><time>11:30</time
+              ><div
+                ><strong>Repair the tear</strong
+                ><p>Align the torn fibres, lay the tissue and dry the repair between blotters.</p></div
+              ></li
+            >
+            <li
+              ><time>12:15</time
+              ><div
+                ><strong>Compare the results</strong
+                ><p>View the finished mends in raking light and record which tissue worked best.</p></div
+              ></li
+            >
+            <li
+              ><time>12:45</time
+              ><div
+                ><strong>Pack your print</strong><p>Fold a protective sleeve before the studio closes at 13:00.</p></div
+              ></li
+            >
+          </ol>
+        </section>
+
+        <section id="materials-panel" role="tabpanel" aria-labelledby="materials-tab" tabindex="0" hidden>
+          <h3>Your bench kit</h3>
+          <p
+            >All tools and practice prints are supplied. Leave original artwork at home so you can experiment freely.</p
+          >
+          <ul class="roster">
+            <li
+              ><div>Kozo tissue sampler<small>Three weights for comparing strength and transparency.</small></div></li
+            >
+            <li
+              ><div>Paste and brush<small>A lidded paste dish, bamboo spatula and fine water brush.</small></div></li
+            >
+            <li
+              ><div
+                >Drying pack<small>Blotting paper, release sheet and a flat weight for pressing the mend.</small></div
+              ></li
+            >
+          </ul>
+        </section>
+
+        <section id="venue-panel" role="tabpanel" aria-labelledby="venue-tab" tabindex="0" hidden>
+          <h3>North Quay Museum</h3>
+          <p
+            >Enter through the blue courtyard gate on Mill Lane. The Print Room is on the ground floor, past the ticket
+            desk.</p
+          >
+          <ul class="roster">
+            <li
+              ><div
+                >Arrival<small>The courtyard opens at 09:30. Give your name at the desk for a studio pass.</small></div
+              ></li
+            >
+            <li
+              ><div
+                >Step-free access<small
+                  >Use the riverside entrance beside the cycle stands. Reception can show you to the accessible
+                  workbench.</small
+                ></div
+              ></li
+            >
+            <li
+              ><div
+                >Lockers<small
+                  >Stow coats and bags opposite the Print Room. Flat print sleeves can stay at the bench.</small
+                ></div
+              ></li
+            >
+          </ul>
+        </section>
+      </vaadin-view-layout>
+    </section>
+
+    <dialog id="invite-dialog" aria-labelledby="invite-title">
+      <form method="dialog">
+        <h2 id="invite-title">Invite a member</h2>
+        <label>Email address <input type="email" name="email" required autocomplete="email" /></label>
+        <button formnovalidate value="cancel">Cancel</button>
+        <button value="invite">Add invitation</button>
+      </form>
+    </dialog>
   </body>
 </html>

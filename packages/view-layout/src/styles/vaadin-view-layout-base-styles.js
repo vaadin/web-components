@@ -11,7 +11,7 @@ import { addGlobalStyles } from '@vaadin/component-base/src/css-utils.js';
 addGlobalStyles(
   'vaadin-view-layout',
   css`
-    @property --_vaadin-view-footer-progress {
+    @property --vaadin-view-footer-progress {
       syntax: '<number>';
       inherits: false;
       initial-value: 0;
@@ -30,9 +30,12 @@ export const viewTitleSlotStyles = css`
   @supports (animation-timeline: scroll(self block)) and (animation-range: 0% 48px) {
     vaadin-view-layout {
       --vaadin-view-title-progress: 1;
+      --_header-reveal-timeline: --vaadin-view-scroll;
+      --_header-reveal-range: 0% min(48px, 100%);
+      scroll-timeline: --vaadin-view-scroll block;
       animation: vaadin-reveal-view-title auto linear both;
-      animation-timeline: scroll(self block);
-      animation-range: 0% min(48px, 100%);
+      animation-timeline: var(--_header-reveal-timeline);
+      animation-range: var(--_header-reveal-range);
     }
 
     vaadin-view-layout:has(> .view-title-trigger:is(:not([slot]), [slot=''])) > [slot='title'] {
@@ -45,8 +48,8 @@ export const viewTitleSlotStyles = css`
         timeline-scope: --vaadin-view-title;
         position: relative;
         anchor-scope: --vaadin-view-header, --vaadin-view-marker;
-        animation-timeline: --vaadin-view-title;
-        animation-range: exit 0% exit 100%;
+        --_header-reveal-timeline: --vaadin-view-title;
+        --_header-reveal-range: exit 0% exit 100%;
 
         &::part(header) {
           anchor-name: --vaadin-view-header;
@@ -74,6 +77,25 @@ export const viewTitleSlotStyles = css`
       }
     }
 
+    vaadin-view-layout
+      > [theme~='header-reveal']:is([slot='header'], [slot='header-prefix'], [slot='header-suffix'], [slot='title']) {
+      opacity: var(--vaadin-view-title-progress);
+      animation: vaadin-reveal-header-controls auto linear both;
+      animation-timeline: var(--_header-reveal-timeline);
+      animation-range: var(--_header-reveal-range);
+    }
+
+    /* Visibility becomes visible between the endpoints, as soon as the fade begins. */
+    @keyframes vaadin-reveal-header-controls {
+      from {
+        visibility: hidden;
+      }
+
+      to {
+        visibility: visible;
+      }
+    }
+
     @keyframes vaadin-reveal-view-title {
       from {
         --vaadin-view-title-progress: 0;
@@ -82,6 +104,32 @@ export const viewTitleSlotStyles = css`
       to {
         --vaadin-view-title-progress: 1;
       }
+    }
+  }
+`;
+
+// Style the exposed Tabs parts in the same tree as the slotted strip.
+export const viewTabsSlotStyles = css`
+  vaadin-view-layout > vaadin-tabs[edge-to-edge]:not([orientation='vertical']):is(:not([slot]), [slot='']) {
+    --_view-tabs-inset: max(var(--_view-gutter), (100% - var(--vaadin-view-layout-content-max-width, 100%)) / 2);
+    padding-inline: 0;
+    border-inline-width: 0;
+    border-radius: 0;
+
+    &::part(tabs) {
+      /* Tabs measures item offsets relative to the scrolling viewport. */
+      position: relative;
+      min-inline-size: 0;
+      padding-inline: 0;
+      margin-inline: var(--_view-tabs-inset);
+    }
+
+    &::part(back-button) {
+      inset-inline-start: var(--_view-tabs-inset);
+    }
+
+    &::part(forward-button) {
+      inset-inline-end: var(--_view-tabs-inset);
     }
   }
 `;
@@ -104,6 +152,7 @@ export const viewLayoutStyles = css`
 
   [part='header'] {
     inset-block-start: 0;
+    padding-inline: var(--_view-block-padding);
     background-color: transparent;
   }
 
@@ -117,15 +166,16 @@ export const viewLayoutStyles = css`
 
   [part='footer'] {
     inset-block-end: 0;
+    padding-inline: var(--_view-gutter);
     background-color: color-mix(
       in srgb,
-      var(--vaadin-view-layout-footer-background, var(--_view-surface)) calc(var(--_vaadin-view-footer-progress) * 100%),
+      var(--vaadin-view-layout-footer-background, var(--_view-surface)) calc(var(--vaadin-view-footer-progress) * 100%),
       transparent
     );
   }
 
   :host([overflow~='bottom']) [part='footer'] {
-    --_vaadin-view-footer-progress: 1;
+    --vaadin-view-footer-progress: 1;
   }
 
   @supports (animation-timeline: scroll(nearest block)) and (animation-range: calc(100% - 48px) 100%) {
@@ -137,11 +187,11 @@ export const viewLayoutStyles = css`
 
     @keyframes fade-view-footer {
       from {
-        --_vaadin-view-footer-progress: 1;
+        --vaadin-view-footer-progress: 1;
       }
 
       to {
-        --_vaadin-view-footer-progress: 0;
+        --vaadin-view-footer-progress: 0;
       }
     }
   }
@@ -153,7 +203,7 @@ export const viewLayoutStyles = css`
     flex: none;
     backdrop-filter: blur(12px);
     display: flex;
-    padding: var(--_view-block-padding);
+    padding-block: var(--_view-block-padding);
     align-items: center;
     gap: var(--vaadin-gap-s, 0.5rem);
   }
@@ -161,15 +211,7 @@ export const viewLayoutStyles = css`
   :host([theme~='constrain-header']) [part='header'],
   :host([theme~='constrain-footer']) [part='footer'] {
     --_column-inset: calc((100% - var(--vaadin-view-layout-content-max-width, 100%)) / 2);
-    padding-inline: max(var(--_view-block-padding), var(--_column-inset));
-  }
-
-  /* The leading title already has the content gutter inside the header. */
-  :host([theme~='constrain-header'][has-title]:not([has-header-prefix], [has-header])) [part='header'] {
-    padding-inline-start: max(
-      var(--_view-block-padding),
-      var(--_column-inset) - var(--_view-gutter) + var(--_view-block-padding)
-    );
+    padding-inline: max(var(--_view-gutter), var(--_column-inset));
   }
 
   :host(:not([has-header], [has-title], [has-header-prefix], [has-header-suffix])) [part='header'],
@@ -188,7 +230,7 @@ export const viewLayoutStyles = css`
     text-transform: none !important;
   }
 
-  :host([has-title]:not([has-header-prefix], [has-header])) slot[name='title'] {
+  :host([has-title]:not([has-header-prefix], [has-header], [theme~='constrain-header'])) slot[name='title'] {
     display: flex;
     flex: 1;
     min-width: 0;

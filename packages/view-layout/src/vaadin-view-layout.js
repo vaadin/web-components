@@ -7,7 +7,7 @@ import { html } from 'lit';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { SlotStylesMixin } from '@vaadin/component-base/src/slot-styles-mixin.js';
 import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
-import { viewLayoutStyles, viewTitleSlotStyles } from './styles/vaadin-view-layout-base-styles.js';
+import { viewLayoutStyles, viewTabsSlotStyles, viewTitleSlotStyles } from './styles/vaadin-view-layout-base-styles.js';
 import { TitleController } from './title-controller.js';
 
 /**
@@ -63,7 +63,7 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
 
   /** @protected */
   get slotStyles() {
-    return [...super.slotStyles, viewTitleSlotStyles.cssText];
+    return [...super.slotStyles, viewTitleSlotStyles.cssText, viewTabsSlotStyles.cssText];
   }
 
   static get properties() {

@@ -100,15 +100,36 @@ describe('content width', () => {
     expect(footer.getBoundingClientRect().left).to.equal(footerStart);
   });
 
-  it('aligns the title with narrow content and pads the footer uniformly', () => {
+  it('aligns a constrained custom header with both edges of the content column', async () => {
+    const header = document.createElement('div');
+    header.slot = 'header';
+    header.textContent = 'Workshop guide';
+    view.append(header);
+    view.setAttribute('theme', 'constrain-header');
+    await nextFrame();
+
+    for (const width of [300, 350, 600]) {
+      view.style.width = `${width}px`;
+      const column = content.getBoundingClientRect();
+      expect(header.getBoundingClientRect().left).to.equal(column.left);
+      expect(header.getBoundingClientRect().right).to.equal(column.right);
+    }
+  });
+
+  it('aligns the title and footer with the content gutter in a narrow view', () => {
     view.style.width = '300px';
     const left = view.getBoundingClientRect().left + 20;
     for (const child of [view.querySelector('[slot="title"]'), content]) {
       expect(child.getBoundingClientRect().left).to.equal(left);
     }
-    for (const name of ['header', 'footer']) {
-      const style = getComputedStyle(view.shadowRoot.querySelector(`[part="${name}"]`));
-      expect(style.paddingInlineStart).to.equal(style.paddingBlockStart);
+    const headerStyle = getComputedStyle(view.shadowRoot.querySelector('[part="header"]'));
+    expect(headerStyle.paddingInlineStart).to.equal(headerStyle.paddingBlockStart);
+    const footer = view.querySelector('[slot="footer"]');
+    footer.style.flex = '1';
+    for (const theme of ['', 'constrain-footer']) {
+      view.setAttribute('theme', theme);
+      expect(footer.getBoundingClientRect().left).to.equal(content.getBoundingClientRect().left);
+      expect(footer.getBoundingClientRect().right).to.equal(content.getBoundingClientRect().right);
     }
     expect(content.getBoundingClientRect().width).to.equal(260);
     expect(grid.getBoundingClientRect().width).to.equal(300);
