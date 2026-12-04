@@ -418,42 +418,43 @@ describe('checkbox', () => {
       expect(Math.round(rect.height)).to.be.at.least(24);
     });
 
-    [undefined, 'reverse'].forEach((theme) => {
-      it(`should cover the empty space next to the checkbox part with the input when there is no label${theme ? ` in ${theme} theme` : ''}`, () => {
-        if (theme) {
-          checkbox.setAttribute('theme', theme);
-        }
+    describe('empty space', () => {
+      let part;
+
+      // Element hit in the first row at the given horizontal position
+      function elementInFirstRowAt(x) {
+        return document.elementFromPoint(x, middleOfNode(part).y);
+      }
+
+      beforeEach(() => {
         checkbox.style.width = '400px';
-        const partRect = checkbox.shadowRoot.querySelector('[part="checkbox"]').getBoundingClientRect();
-        const hostRect = checkbox.getBoundingClientRect();
-        const x = theme ? (hostRect.left + partRect.left) / 2 : (partRect.right + hostRect.right) / 2;
-        expect(document.elementFromPoint(x, partRect.top + partRect.height / 2)).to.equal(input);
+        part = checkbox.shadowRoot.querySelector('[part="checkbox"]');
       });
-    });
 
-    it('should cover the empty space above the helper text with the input when there is no label', async () => {
-      checkbox.style.width = '400px';
-      checkbox.helperText = 'Helper';
-      await nextUpdate(checkbox);
-      const helper = checkbox.querySelector('[slot="helper"]');
-      const { x, y } = middleOfNode(helper);
-      expect(document.elementFromPoint(x, y)).to.equal(helper);
+      it('should cover the empty space next to the checkbox part with the input', () => {
+        const x = (part.getBoundingClientRect().right + checkbox.getBoundingClientRect().right) / 2;
+        expect(elementInFirstRowAt(x)).to.equal(input);
+      });
 
-      const partRect = checkbox.shadowRoot.querySelector('[part="checkbox"]').getBoundingClientRect();
-      expect(document.elementFromPoint(x, partRect.top + partRect.height / 2)).to.equal(input);
-    });
+      it('should cover the empty space next to the checkbox part with the input in reverse theme', () => {
+        checkbox.setAttribute('theme', 'reverse');
+        const x = (checkbox.getBoundingClientRect().left + part.getBoundingClientRect().left) / 2;
+        expect(elementInFirstRowAt(x)).to.equal(input);
+      });
 
-    it('should cover the empty space above the error message with the input when there is no label', async () => {
-      checkbox.style.width = '400px';
-      checkbox.errorMessage = 'Error';
-      checkbox.invalid = true;
-      await nextUpdate(checkbox);
-      const error = checkbox.querySelector('[slot="error-message"]');
-      const { x, y } = middleOfNode(error);
-      expect(document.elementFromPoint(x, y)).to.equal(error);
-
-      const partRect = checkbox.shadowRoot.querySelector('[part="checkbox"]').getBoundingClientRect();
-      expect(document.elementFromPoint(x, partRect.top + partRect.height / 2)).to.equal(input);
+      [
+        ['helper text', 'helper', { helperText: 'Helper' }],
+        ['error message', 'error-message', { errorMessage: 'Error', invalid: true }],
+      ].forEach(([name, slot, props]) => {
+        it(`should cover the empty space above the ${name} with the input`, async () => {
+          Object.assign(checkbox, props);
+          await nextUpdate(checkbox);
+          const node = checkbox.querySelector(`[slot="${slot}"]`);
+          const { x, y } = middleOfNode(node);
+          expect(document.elementFromPoint(x, y)).to.equal(node);
+          expect(elementInFirstRowAt(x)).to.equal(input);
+        });
+      });
     });
   });
 });
