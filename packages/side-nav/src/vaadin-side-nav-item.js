@@ -138,9 +138,11 @@ class SideNavItem extends SideNavChildrenMixin(
        * The display mode of the item. Supported values:
        * - `default`: the item shows the prefix, the label and the suffix.
        * - `icon-only`: the item only shows the prefix. The label and the suffix
-       *   are visually hidden but stay in the accessibility tree.
+       *   are visually hidden but stay in the accessibility tree. A `vaadin-badge`
+       *   in the suffix shows as a dot on the prefix.
        * - `icon-on-top`: the item shows the label under the prefix, in a smaller
        *   font. The suffix is visually hidden but stays in the accessibility tree.
+       *   A `vaadin-badge` in the suffix shows as a dot next to the prefix.
        *
        * The `icon-only` and `icon-on-top` modes only apply when the item has
        * a prefix.
