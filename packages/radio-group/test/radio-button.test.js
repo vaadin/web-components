@@ -348,5 +348,13 @@ describe('radio-button', () => {
       expect(inputRect.width).to.be.at.least(partRect.width);
       expect(inputRect.height).to.be.at.least(partRect.height);
     });
+
+    it('should cover the empty space next to the radio part with the input when there is no label', () => {
+      radio.style.width = '400px';
+      const part = radio.shadowRoot.querySelector('[part="radio"]');
+      const x = (part.getBoundingClientRect().right + radio.getBoundingClientRect().right) / 2;
+      const { y } = middleOfNode(part);
+      expect(document.elementFromPoint(x, y)).to.equal(input);
+    });
   });
 });
