@@ -7,8 +7,10 @@ import '@vaadin/vaadin-lumo-styles/components/side-nav.css';
 import '@vaadin/vaadin-lumo-styles/components/icon.css';
 import '@vaadin/vaadin-lumo-styles/components/tooltip.css';
 import '@vaadin/tooltip/test/not-animated-styles.css';
+import '@vaadin/vaadin-lumo-styles/components/badge.css';
 import '../not-animated-styles.css';
 import '../../../vaadin-side-nav.js';
+import '@vaadin/badge';
 import '@vaadin/icon';
 import '@vaadin/icons';
 import { Tooltip } from '@vaadin/tooltip/src/vaadin-tooltip.js';
@@ -145,6 +147,17 @@ describe('side-nav-item', () => {
       await nextRender();
       await visualDiff(div, 'icon-only-tooltip');
     });
+
+    it('badge', async () => {
+      const badge = document.createElement('vaadin-badge');
+      badge.setAttribute('slot', 'suffix');
+      badge.setAttribute('theme', 'number-only');
+      badge.number = 12;
+      badge.textContent = 'new items';
+      element.querySelector('[slot="suffix"]').replaceWith(badge);
+      await nextRender();
+      await visualDiff(div, 'icon-only-badge');
+    });
   });
 
   describe('icon-on-top', () => {
@@ -190,6 +203,17 @@ describe('side-nav-item', () => {
       element.shadowRoot.querySelector('[part="toggle-button"]').click();
       await nextRender();
       await visualDiff(div, 'icon-on-top-popover');
+    });
+
+    it('badge', async () => {
+      const badge = document.createElement('vaadin-badge');
+      badge.setAttribute('slot', 'suffix');
+      badge.setAttribute('theme', 'number-only');
+      badge.number = 12;
+      badge.textContent = 'new items';
+      element.querySelector('[slot="suffix"]').replaceWith(badge);
+      await nextRender();
+      await visualDiff(div, 'icon-on-top-badge');
     });
   });
 

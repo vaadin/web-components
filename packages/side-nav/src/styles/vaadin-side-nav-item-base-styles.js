@@ -215,6 +215,31 @@ const sideNavItem = css`
     --_icon-indent-2: 0;
   }
 
+  :host([mode^='icon'][has-prefix]) [part='link'] {
+    position: relative;
+  }
+
+  :host([mode^='icon'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge) {
+    position: absolute;
+    inset-block-start: -0.125rem;
+    inset-inline-end: -0.125rem;
+    box-sizing: border-box;
+    width: 0.5rem;
+    min-width: 0;
+    height: 0.5rem;
+    margin: 0;
+    padding: 0.5rem 0 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 50%;
+    background: currentColor;
+    --vaadin-badge-background: currentColor;
+  }
+
+  :host([mode='icon-on-top'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge) {
+    inset-inline: calc(50% + 0.25rem) auto;
+  }
+
   @media (forced-colors: active) {
     [part='content'] {
       border: 1px solid Canvas !important;
