@@ -66,4 +66,23 @@ describe('side-nav', () => {
     await nextRender();
     await visualDiff(div, 'disabled-item');
   });
+
+  it('icon-only items', async () => {
+    const items = [...document.querySelectorAll('vaadin-side-nav-item')];
+    items[0].setAttribute('current', '');
+    const suffix = document.createElement('span');
+    suffix.setAttribute('slot', 'suffix');
+    suffix.textContent = '12';
+    items[1].appendChild(suffix);
+    const child = document.createElement('vaadin-side-nav-item');
+    child.setAttribute('slot', 'children');
+    items[2].appendChild(child);
+    items.forEach((item) => {
+      item.mode = 'icon-only';
+    });
+    element.querySelector('[slot="label"]').remove();
+    element.style.width = 'fit-content';
+    await nextRender();
+    await visualDiff(div, 'icon-only-items');
+  });
 });
