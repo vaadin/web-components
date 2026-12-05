@@ -39,10 +39,11 @@
     margin: 0 0 0.4em;
   }
 
-  /* Required: the indicator sits at the end of the label, inside its end padding */
-  &[required]::part(label) {
+  /* Required: a zero-width anchor keeps the indicator after the label text, inside its end
+     padding. The label part stays static, so the base row cover of the label spans the host.
+     Without a label, the base hides the label part with the indicator. */
+  &[has-label][required]::part(label) {
     display: flex;
-    position: relative;
     max-width: max-content;
     /* The slotted label reserves the room; drop the base's part end padding */
     padding-inline-end: 0;
@@ -53,9 +54,15 @@
   }
 
   &[required]::part(required-indicator) {
-    width: auto;
+    position: relative;
+    width: 0;
+  }
+
+  &[required]::part(required-indicator)::after {
+    position: absolute;
     inset-block-start: var(--lumo-space-xs);
     inset-inline: auto var(--lumo-space-xs);
+    white-space: nowrap;
   }
 
   /* A helper or error below adds its own spacing */
