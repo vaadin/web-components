@@ -239,6 +239,19 @@ class Breadcrumbs extends KeyboardDirectionMixin(
    * @private
    */
   __updateOverflow() {
+    const overflowHadFocus = this.shadowRoot.activeElement === this.$.overflow;
+
+    this.__computeOverflow();
+
+    // Hiding the focused overflow button would drop focus to `body`.
+    // Move it to where `focus()` lands instead.
+    if (overflowHadFocus && !this.__hasOverflow) {
+      this.focus();
+    }
+  }
+
+  /** @private */
+  __computeOverflow() {
     const items = this.__getAllItems();
     this.__restoreSlots(items);
 
