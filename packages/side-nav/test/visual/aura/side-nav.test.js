@@ -44,4 +44,12 @@ describe('side-nav', () => {
     await nextRender();
     await visualDiff(div, 'icon-only');
   });
+
+  it('icon-only non-collapsible', async () => {
+    element.mode = 'icon-only';
+    element.style.width = 'fit-content';
+    element.insertAdjacentHTML('afterbegin', '<span slot="label">Messages</span>');
+    await nextRender();
+    await visualDiff(div, 'icon-only-non-collapsible');
+  });
 });

@@ -57,6 +57,14 @@ describe('side-nav', () => {
       await nextRender();
       await visualDiff(div, 'icon-only');
     });
+
+    it('icon-only non-collapsible', async () => {
+      element.collapsible = false;
+      element.mode = 'icon-only';
+      element.style.width = 'fit-content';
+      await nextRender();
+      await visualDiff(div, 'icon-only-non-collapsible');
+    });
   });
 
   ['ltr', 'rtl'].forEach((dir) => {
