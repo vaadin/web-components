@@ -6,9 +6,13 @@
 import { html, nothing, render, svg } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { repeat } from 'lit/directives/repeat.js';
+import { announce } from '@vaadin/a11y-base/src/announce.js';
+import { timeOut } from '@vaadin/component-base/src/async.js';
+import { Debouncer } from '@vaadin/component-base/src/debounce.js';
 import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
 import { OverflowController } from '@vaadin/component-base/src/overflow-controller.js';
 import { SlotStylesMixin } from '@vaadin/component-base/src/slot-styles-mixin.js';
+import { generateUniqueId } from '@vaadin/component-base/src/unique-id-utils.js';
 import { gridColumnConfiguratorSlotStyles } from './styles/vaadin-grid-column-configurator-base-styles.js';
 
 const DEFAULT_I18N = {
@@ -17,6 +21,9 @@ const DEFAULT_I18N = {
   sortAlphabetically: 'Sort alphabetically',
   allColumns: 'All columns',
   filteredColumns: 'All filtered columns',
+  filterResultNone: 'No matching columns',
+  filterResultOne: '1 matching column',
+  filterResultMany: '{count} matching columns',
 };
 
 // Lucide icons "search" and "arrow-down-a-z" (ISC license)
@@ -181,7 +188,10 @@ export const GridColumnConfiguratorMixin = (superClass) =>
      *   filterFieldLabel: 'Filter columns',
      *   sortAlphabetically: 'Sort alphabetically',
      *   allColumns: 'All columns',
-     *   filteredColumns: 'All filtered columns'
+     *   filteredColumns: 'All filtered columns',
+     *   filterResultNone: 'No matching columns',
+     *   filterResultOne: '1 matching column',
+     *   filterResultMany: '{count} matching columns'
      * }
      * ```
      * @type {GridColumnConfiguratorI18n | undefined}
@@ -207,6 +217,11 @@ export const GridColumnConfiguratorMixin = (superClass) =>
 
     /** @type {Array<Array<HTMLElement>> | undefined} */
     #columnTree;
+
+    /** @type {Debouncer | undefined} */
+    #announceDebouncer;
+
+    #titleId = `vaadin-grid-column-configurator-title-${generateUniqueId()}`;
 
     // Reactive controllers added to the grid and its columns, so that the
     // list updates when columns are added, removed, hidden or reordered.
@@ -320,8 +335,11 @@ export const GridColumnConfiguratorMixin = (superClass) =>
       const columns = items.flatMap(getLeafColumns);
       const { checked, indeterminate } = getVisibilityState(columns);
 
+      // The title is in light DOM, so that a dialog or a popover can use it
+      // as its accessible name with `aria-labelledby`.
       render(
         html`
+          <div slot="title" id="${this.#titleId}" role="heading" aria-level="${this.headingLevel}">${i18n.title}</div>
           ${
             this.filterFieldVisible
               ? html`
@@ -390,7 +408,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
                 .indeterminate="${live(indeterminate)}"
                 @change="${(event) => setColumnsVisible(columns, event.target.checked)}"
               ></vaadin-checkbox>
-              ${item.children ? this.#renderChildList(item.children) : nothing}
+              ${item.children ? this.#renderChildList(item.name, item.children) : nothing}
             </li>
           `;
         },
@@ -402,9 +420,9 @@ export const GridColumnConfiguratorMixin = (superClass) =>
      * explicit role, since WebKit drops it for lists without markers.
      * @private
      */
-    #renderChildList(items) {
+    #renderChildList(name, items) {
       return html`
-        <ol role="list">
+        <ol role="list" aria-label="${name}">
           ${this.#renderItems(items)}
         </ol>
       `;
@@ -413,6 +431,30 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     /** @private */
     #onFilterValueChanged(event) {
       this.__filterText = event.detail.value;
+      this.#announceDebouncer = Debouncer.debounce(this.#announceDebouncer, timeOut.after(500), () =>
+        this.#announceFilterResult(),
+      );
+    }
+
+    /**
+     * Announces the number of columns that match the filter, since the
+     * list update is not announced otherwise.
+     * @private
+     */
+    #announceFilterResult() {
+      const filter = this.__filterText.trim().toLowerCase();
+      if (!filter || !this.__filterFocused) {
+        return;
+      }
+      const count = filterItems(this.#getItems(), filter).flatMap(getLeafColumns).length;
+      const i18n = this.__effectiveI18n;
+      if (count === 0) {
+        announce(i18n.filterResultNone);
+      } else if (count === 1) {
+        announce(i18n.filterResultOne);
+      } else {
+        announce(i18n.filterResultMany.replace('{count}', count));
+      }
     }
 
     /** @private */

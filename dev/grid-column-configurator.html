@@ -53,7 +53,7 @@
       <vaadin-button id="column-config-button" theme="icon" aria-label="Configure columns">
         <vaadin-icon icon="vaadin:cog"></vaadin-icon>
       </vaadin-button>
-      <vaadin-popover for="column-config-button" position="bottom-end" accessible-name="Columns">
+      <vaadin-popover for="column-config-button" position="bottom-end">
         <vaadin-grid-column-configurator></vaadin-grid-column-configurator>
       </vaadin-popover>
 
@@ -85,6 +85,12 @@
       document.querySelectorAll('vaadin-grid-column-configurator').forEach((configurator) => {
         configurator.grid = grid;
       });
+
+      // Name the popover with the configurator title, not a second "Columns"
+      const popover = document.querySelector('vaadin-popover');
+      const popoverConfigurator = popover.querySelector('vaadin-grid-column-configurator');
+      await popoverConfigurator.updateComplete;
+      popover.accessibleNameRef = popoverConfigurator.querySelector('[slot="title"]').id;
     </script>
   </body>
 </html>

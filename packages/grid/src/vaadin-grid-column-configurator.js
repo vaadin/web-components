@@ -37,7 +37,7 @@ import { GridColumnConfiguratorMixin } from './vaadin-grid-column-configurator-m
  * Part name | Description
  * ----------|-------------
  * `header`  | The header with the title, the filter field and the column order toggle
- * `title`   | The title heading
+ * `title`   | The wrapper of the title heading
  * `list`    | The scrollable `<ol>` element wrapping the column items
  *
  * The following state attributes are available for styling:
@@ -79,14 +79,12 @@ class GridColumnConfigurator extends GridColumnConfiguratorMixin(
   render() {
     return html`
       <div part="header">
-        <div part="title" id="title" role="heading" aria-level="${this.headingLevel}">
-          ${this.__effectiveI18n.title}
-        </div>
+        <div part="title"><slot name="title"></slot></div>
         <slot name="filter-field"></slot>
         <slot name="column-order-toggle"></slot>
       </div>
       <slot name="toggle-all"></slot>
-      <ol part="list" role="list" aria-labelledby="title">
+      <ol part="list" role="list" aria-label="${this.__effectiveI18n.title}">
         <slot></slot>
       </ol>
     `;
