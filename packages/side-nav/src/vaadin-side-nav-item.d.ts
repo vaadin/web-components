@@ -63,6 +63,7 @@ export type SideNavItemEventMap = HTMLElementEventMap & SideNavItemCustomEventMa
  * `content`       | The element that wraps link and toggle button
  * `children`      | The element that wraps child items
  * `link`          | The clickable anchor used for navigation
+ * `label`         | The element that wraps the item's text content
  * `toggle-button` | The toggle button
  *
  * The following state attributes are available for styling:

@@ -61,6 +61,7 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  * `content`       | The element that wraps link and toggle button
  * `children`      | The element that wraps child items
  * `link`          | The clickable anchor used for navigation
+ * `label`         | The element that wraps the item's text content
  * `toggle-button` | The toggle button
  *
  * The following state attributes are available for styling:
@@ -281,7 +282,9 @@ class SideNavItem extends SideNavChildrenMixin(
           aria-current="${this.current ? 'page' : 'false'}"
         >
           <slot name="prefix" @slotchange="${this.__onSlotChange}"></slot>
-          <slot></slot>
+          <span part="label">
+            <slot></slot>
+          </span>
           <div class="sr-only">${this.__tooltipText}</div>
           <slot name="suffix" @slotchange="${this.__onSlotChange}"></slot>
         </a>
