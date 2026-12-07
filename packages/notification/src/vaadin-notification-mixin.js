@@ -347,10 +347,8 @@ export const NotificationMixin = (superClass) =>
      * card is removed. A card that is not rendered, has no animation name, or has a zero
      * duration does not fire `animationend`.
      *
-     * `getStateAnimations()` cannot replace this: the card declares the same keyframes for both
-     * states, so nothing restarts when it closes right after the opening animation ended, and no
-     * animation is found. The computed style still reports the declared animation, which is what
-     * the card needs in order to stay in the DOM until its height has collapsed.
+     * Animation objects are not used, since WebKit then creates no closing animation for a card
+     * whose opening ends in the same frame as another card is removed.
      * @private
      */
     __shouldAnimateCard() {
@@ -386,7 +384,12 @@ export const NotificationMixin = (superClass) =>
         this._card.setAttribute('opening', '');
         this._appendNotificationCard();
         if (this.__shouldAnimateCard()) {
-          this.__onCardAnimationEnd(() => this.__cleanUpOpeningClosingState());
+          this.__onCardAnimationEnd(() => {
+            this.__cleanUpOpeningClosingState();
+            // Workaround: trigger style re-calculation, otherwise the browser reuses
+            // ended animation on close and does not fire `animationend` event.
+            getComputedStyle(this._card).getPropertyValue('animation-name');
+          });
         } else {
           this.__cleanUpOpeningClosingState();
         }

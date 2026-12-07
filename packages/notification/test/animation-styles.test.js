@@ -81,6 +81,18 @@ describe('notification card animation styles', () => {
       expect(closedSpy).to.be.calledOnce;
     });
 
+    it('should fire closed when closing right after the opening animation ends', async () => {
+      // Make the closing animation end at the same time as the opening one
+      card.style.animationDelay = '0s';
+      notification.opened = true;
+      await oneEvent(card, 'animationend');
+
+      notification.close();
+      await oneEvent(notification, 'closed');
+
+      expect(card.parentNode).to.be.not.ok;
+    });
+
     it('should fill the animation of the overlay part forwards while closing', async () => {
       notification.opened = true;
       await oneEvent(card, 'animationend');
