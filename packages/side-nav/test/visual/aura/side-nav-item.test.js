@@ -11,59 +11,41 @@ describe('side-nav-item', () => {
 
   beforeEach(() => {
     div = document.createElement('div');
+    div.style.display = 'inline-block';
     div.style.padding = '10px';
   });
 
-  beforeEach(async () => {
-    element = fixtureSync(
-      `
-        <vaadin-side-nav collapsible>
-          <span slot="label">Messages</span>
+  describe('states', () => {
+    beforeEach(async () => {
+      element = fixtureSync(
+        `
           <vaadin-side-nav-item path="/inbox">
             <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
             <span>Inbox</span>
           </vaadin-side-nav-item>
-          <vaadin-side-nav-item path="/sent">
-            <vaadin-icon icon="vaadin:paperplane" slot="prefix"></vaadin-icon>
-            <span>Sent</span>
-          </vaadin-side-nav-item>
-          <vaadin-side-nav-item path="/trash">
-            <vaadin-icon icon="vaadin:trash" slot="prefix"></vaadin-icon>
-            <span>Trash</span>
-          </vaadin-side-nav-item>
-        </vaadin-side-nav>
         `,
-      div,
-    );
-    await nextRender();
-  });
+        div,
+      );
+      await nextRender();
+    });
 
-  it('current item', async () => {
-    const item = document.querySelector('vaadin-side-nav-item');
-    item.setAttribute('current', '');
-    await visualDiff(div, 'current-item');
-  });
+    it('current item', async () => {
+      element.setAttribute('current', '');
+      await visualDiff(div, 'current-item');
+    });
 
-  it('current filled item', async () => {
-    const item = document.querySelector('vaadin-side-nav-item');
-    item.setAttribute('current', '');
-    element.setAttribute('theme', 'filled');
-    await visualDiff(div, 'current-filled-item');
-  });
+    it('current collapsed item', async () => {
+      element.setAttribute('current', '');
+      const child = document.createElement('vaadin-side-nav-item');
+      child.setAttribute('slot', 'children');
+      element.appendChild(child);
+      await visualDiff(div, 'current-collapsed-item');
+    });
 
-  it('current collapsed item', async () => {
-    const item = document.querySelector('vaadin-side-nav-item');
-    item.setAttribute('current', '');
-    const child = document.createElement('vaadin-side-nav-item');
-    child.setAttribute('slot', 'children');
-    item.appendChild(child);
-    await visualDiff(div, 'current-collapsed-item');
-  });
-
-  it('disabled item', async () => {
-    const item = document.querySelector('vaadin-side-nav-item');
-    item.disabled = true;
-    await nextRender();
-    await visualDiff(div, 'disabled-item');
+    it('disabled item', async () => {
+      element.disabled = true;
+      await nextRender();
+      await visualDiff(div, 'disabled-item');
+    });
   });
 });

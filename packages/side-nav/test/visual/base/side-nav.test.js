@@ -43,6 +43,13 @@ describe('side-nav', () => {
       await sendKeys({ press: 'Tab' });
       await visualDiff(div, 'focused-label');
     });
+
+    it('overflowing item', async () => {
+      const span = document.querySelector('vaadin-side-nav-item span');
+      span.textContent = 'Very long item that does not fit';
+      element.style.maxWidth = '200px';
+      await visualDiff(div, 'overflowing-item');
+    });
   });
 
   ['ltr', 'rtl'].forEach((dir) => {

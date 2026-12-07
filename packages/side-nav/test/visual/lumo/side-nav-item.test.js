@@ -1,6 +1,7 @@
 import { sendKeys } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
+import '@vaadin/vaadin-lumo-styles/src/global/index.css';
 import '@vaadin/vaadin-lumo-styles/src/props/index.css';
 import '@vaadin/vaadin-lumo-styles/components/side-nav.css';
 import '@vaadin/vaadin-lumo-styles/components/icon.css';
@@ -14,6 +15,7 @@ describe('side-nav-item', () => {
 
   beforeEach(() => {
     div = document.createElement('div');
+    div.style.display = 'inline-block';
     div.style.padding = '10px';
   });
 
@@ -21,21 +23,10 @@ describe('side-nav-item', () => {
     beforeEach(async () => {
       element = fixtureSync(
         `
-        <vaadin-side-nav collapsible>
-          <span slot="label">Messages</span>
           <vaadin-side-nav-item path="/inbox">
             <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
             <span>Inbox</span>
           </vaadin-side-nav-item>
-          <vaadin-side-nav-item path="/sent">
-            <vaadin-icon icon="vaadin:paperplane" slot="prefix"></vaadin-icon>
-            <span>Sent</span>
-          </vaadin-side-nav-item>
-          <vaadin-side-nav-item path="/trash">
-            <vaadin-icon icon="vaadin:trash" slot="prefix"></vaadin-icon>
-            <span>Trash</span>
-          </vaadin-side-nav-item>
-        </vaadin-side-nav>
         `,
         div,
       );
@@ -44,37 +35,26 @@ describe('side-nav-item', () => {
 
     it('focused item', async () => {
       await sendKeys({ press: 'Tab' });
-      await sendKeys({ press: 'Tab' });
       await visualDiff(div, 'focused-item');
     });
 
     it('current item', async () => {
-      const item = document.querySelector('vaadin-side-nav-item');
-      item.setAttribute('current', '');
+      element.setAttribute('current', '');
       await visualDiff(div, 'current-item');
     });
 
     it('current collapsed item', async () => {
-      const item = document.querySelector('vaadin-side-nav-item');
-      item.setAttribute('current', '');
+      element.setAttribute('current', '');
       const child = document.createElement('vaadin-side-nav-item');
       child.setAttribute('slot', 'children');
-      item.appendChild(child);
+      element.appendChild(child);
       await visualDiff(div, 'current-collapsed-item');
     });
 
     it('disabled item', async () => {
-      const item = document.querySelector('vaadin-side-nav-item');
-      item.disabled = true;
+      element.disabled = true;
       await nextRender();
       await visualDiff(div, 'disabled-item');
-    });
-
-    it('overflowing item', async () => {
-      const span = document.querySelector('vaadin-side-nav-item span');
-      span.textContent = 'Very long item that does not fit';
-      element.style.maxWidth = '200px';
-      await visualDiff(div, 'overflowing-item');
     });
   });
 
@@ -93,7 +73,6 @@ describe('side-nav-item', () => {
           element = fixtureSync(
             `
               <vaadin-side-nav>
-                <span slot="label">Main menu</span>
                 <vaadin-side-nav-item>
                   <vaadin-icon icon="vaadin:chart" slot="prefix"></vaadin-icon>
                   Item 1
