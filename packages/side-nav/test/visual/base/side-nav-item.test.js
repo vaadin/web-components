@@ -29,28 +29,28 @@ describe('side-nav-item', () => {
       await nextRender();
     });
 
-    it('focused item', async () => {
+    it('focused', async () => {
       await sendKeys({ press: 'Tab' });
-      await visualDiff(div, 'focused-item');
+      await visualDiff(div, 'focused');
     });
 
-    it('current item', async () => {
+    it('current', async () => {
       element.setAttribute('current', '');
-      await visualDiff(div, 'current-item');
+      await visualDiff(div, 'current');
     });
 
-    it('current collapsed item', async () => {
+    it('current collapsed', async () => {
       element.setAttribute('current', '');
       const child = document.createElement('vaadin-side-nav-item');
       child.setAttribute('slot', 'children');
       element.appendChild(child);
-      await visualDiff(div, 'current-collapsed-item');
+      await visualDiff(div, 'current-collapsed');
     });
 
-    it('disabled item', async () => {
+    it('disabled', async () => {
       element.disabled = true;
       await nextRender();
-      await visualDiff(div, 'disabled-item');
+      await visualDiff(div, 'disabled');
     });
   });
 
@@ -64,7 +64,7 @@ describe('side-nav-item', () => {
         document.documentElement.removeAttribute('dir');
       });
 
-      describe(`${dir}-item-expanded`, () => {
+      describe(`${dir}-children`, () => {
         beforeEach(() => {
           element = fixtureSync(
             `
@@ -95,13 +95,13 @@ describe('side-nav-item', () => {
           );
         });
 
-        it('item collapsed', async () => {
-          await visualDiff(div, `${dir}-item-collapsed`);
+        it('collapsed', async () => {
+          await visualDiff(div, `${dir}-collapsed`);
         });
 
-        it('item expanded', async () => {
+        it('expanded', async () => {
           element.querySelector('vaadin-side-nav-item').expanded = true;
-          await visualDiff(div, `${dir}-item-expanded`);
+          await visualDiff(div, `${dir}-expanded`);
         });
       });
     });

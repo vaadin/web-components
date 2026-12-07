@@ -29,23 +29,23 @@ describe('side-nav-item', () => {
       await nextRender();
     });
 
-    it('current item', async () => {
+    it('current', async () => {
       element.setAttribute('current', '');
-      await visualDiff(div, 'current-item');
+      await visualDiff(div, 'current');
     });
 
-    it('current collapsed item', async () => {
+    it('current collapsed', async () => {
       element.setAttribute('current', '');
       const child = document.createElement('vaadin-side-nav-item');
       child.setAttribute('slot', 'children');
       element.appendChild(child);
-      await visualDiff(div, 'current-collapsed-item');
+      await visualDiff(div, 'current-collapsed');
     });
 
-    it('disabled item', async () => {
+    it('disabled', async () => {
       element.disabled = true;
       await nextRender();
-      await visualDiff(div, 'disabled-item');
+      await visualDiff(div, 'disabled');
     });
   });
 });
