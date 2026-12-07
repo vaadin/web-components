@@ -346,6 +346,9 @@ export const NotificationMixin = (superClass) =>
      * Detect whether an animation runs on the card, so that its end can be awaited before the
      * card is removed. A card that is not rendered, has no animation name, or has a zero
      * duration does not fire `animationend`.
+     *
+     * Animation objects are not used, since WebKit then creates no closing animation for a card
+     * whose opening ends in the same frame as another card is removed.
      * @private
      */
     __shouldAnimateCard() {
