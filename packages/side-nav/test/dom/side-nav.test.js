@@ -37,6 +37,13 @@ describe('vaadin-side-nav', () => {
       await nextRender();
       await expect(sideNav).dom.to.equalSnapshot();
     });
+
+    it('icon-only', async () => {
+      sideNav.collapsible = true;
+      sideNav.mode = 'icon-only';
+      await nextRender();
+      await expect(sideNav).dom.to.equalSnapshot();
+    });
   });
 
   describe('shadow', () => {
@@ -53,6 +60,13 @@ describe('vaadin-side-nav', () => {
     it('collapsed', async () => {
       sideNav.collapsible = true;
       sideNav.collapsed = true;
+      await nextRender();
+      await expect(sideNav).shadowDom.to.equalSnapshot();
+    });
+
+    it('icon-only', async () => {
+      sideNav.collapsible = true;
+      sideNav.mode = 'icon-only';
       await nextRender();
       await expect(sideNav).shadowDom.to.equalSnapshot();
     });
