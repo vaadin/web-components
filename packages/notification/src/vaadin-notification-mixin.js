@@ -7,6 +7,7 @@ import { render } from 'lit';
 import { isTemplateResult } from 'lit/directive-helpers.js';
 import { isIOS } from '@vaadin/component-base/src/browser-utils.js';
 import { OverlayClassMixin } from '@vaadin/component-base/src/overlay-class-mixin.js';
+import { getStateAnimations } from '@vaadin/overlay/src/vaadin-overlay-utils.js';
 import { ThemePropertyMixin } from '@vaadin/vaadin-themable-mixin/vaadin-theme-property-mixin.js';
 
 /**
@@ -339,38 +340,31 @@ export const NotificationMixin = (superClass) =>
     __cleanUpOpeningClosingState() {
       this._card.removeAttribute('opening');
       this._card.removeAttribute('closing');
-      this._card.removeEventListener('animationend', this.__animationEndListener);
+      delete this.__cardAnimationHandler;
     }
 
     /**
-     * Detect whether an animation runs on the card, so that its end can be awaited before the
-     * card is removed. A card that is not rendered, has no animation name, or has a zero
-     * duration does not fire `animationend`.
+     * Run the callback once every animation of the card that reports its state has ended,
+     * or right away when there is none.
      * @private
      */
-    __shouldAnimateCard() {
-      const style = getComputedStyle(this._card);
-      const name = style.getPropertyValue('animation-name');
-      const hasDuration = style
-        .getPropertyValue('animation-duration')
-        .split(',')
-        .some((duration) => parseFloat(duration) > 0);
-      return style.getPropertyValue('display') !== 'none' && name && name !== 'none' && hasDuration;
-    }
+    __enqueueCardAnimation(callback) {
+      const animations = getStateAnimations(this._card);
+      if (animations.length === 0) {
+        callback();
+        return;
+      }
 
-    /**
-     * Run the callback when the animation of the card itself ends. Animations of the
-     * notification content also end on the card, as the content is in its light DOM.
-     * @private
-     */
-    __onCardAnimationEnd(callback) {
-      this.__animationEndListener = (event) => {
-        if (event.target !== this._card) {
+      const finish = () => {
+        // The state was cleaned up or superseded since, so the callback no longer applies
+        if (this.__cardAnimationHandler !== finish) {
           return;
         }
         callback();
       };
-      this._card.addEventListener('animationend', this.__animationEndListener);
+      this.__cardAnimationHandler = finish;
+      // A cancelled animation rejects, which ends the state just as finishing does
+      Promise.all(animations.map((animation) => animation.finished)).then(finish, finish);
     }
 
     /** @private */
@@ -380,16 +374,12 @@ export const NotificationMixin = (superClass) =>
 
         this._card.setAttribute('opening', '');
         this._appendNotificationCard();
-        if (this.__shouldAnimateCard()) {
-          this.__onCardAnimationEnd(() => {
-            this.__cleanUpOpeningClosingState();
-            // Workaround: trigger style re-calculation, otherwise the browser reuses
-            // ended animation on close and does not fire `animationend` event.
-            getComputedStyle(this._card).getPropertyValue('animation-name');
-          });
-        } else {
+        this.__enqueueCardAnimation(() => {
           this.__cleanUpOpeningClosingState();
-        }
+          // Workaround: trigger style re-calculation, otherwise the browser reuses
+          // ended animation on close and there is no closing animation to wait for.
+          getComputedStyle(this._card).getPropertyValue('animation-name');
+        });
         this._didAnimateNotificationAppend = true;
       } else {
         this._didAnimateNotificationAppend = false;
@@ -448,14 +438,10 @@ export const NotificationMixin = (superClass) =>
       this.__cleanUpOpeningClosingState();
 
       this._card.setAttribute('closing', '');
-      if (this.__shouldAnimateCard()) {
-        this.__onCardAnimationEnd(() => {
-          this._removeNotificationCard();
-          this.__cleanUpOpeningClosingState();
-        });
-      } else {
+      this.__enqueueCardAnimation(() => {
+        this.__cleanUpOpeningClosingState();
         this._removeNotificationCard();
-      }
+      });
     }
 
     /** @private */

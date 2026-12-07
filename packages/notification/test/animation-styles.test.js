@@ -43,10 +43,12 @@ describe('notification card animation styles', () => {
       overlay = card.shadowRoot.querySelector('[part="overlay"]');
     });
 
-    it('should animate the card', () => {
+    it('should toggle opening attribute on the card until the opening animation ends', async () => {
       notification.opened = true;
+      expect(card.hasAttribute('opening')).to.be.true;
 
-      expect(notification.__shouldAnimateCard()).to.be.true;
+      await oneEvent(card, 'animationend');
+      expect(card.hasAttribute('opening')).to.be.false;
     });
 
     it('should run the overlay animations on the card', () => {
