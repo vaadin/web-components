@@ -62,7 +62,6 @@ describe('side-nav-item', () => {
             <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
             <span>Inbox</span>
             <span slot="suffix">12</span>
-            <vaadin-side-nav-item slot="children">Child</vaadin-side-nav-item>
           </vaadin-side-nav-item>
         `,
         div,
@@ -77,6 +76,14 @@ describe('side-nav-item', () => {
     it('current', async () => {
       element.setAttribute('current', '');
       await visualDiff(div, 'icon-only-current');
+    });
+
+    it('children', async () => {
+      const child = document.createElement('vaadin-side-nav-item');
+      child.setAttribute('slot', 'children');
+      element.appendChild(child);
+      await nextRender();
+      await visualDiff(div, 'icon-only-children');
     });
   });
 
