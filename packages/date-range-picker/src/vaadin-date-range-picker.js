@@ -54,6 +54,7 @@ import { DateRangePickerMixin } from './vaadin-date-range-picker-mixin.js';
  * `has-helper`         | Set when the element has helper text or slot
  * `has-error-message`  | Set when the element has an error message
  * `has-tooltip`        | Set when the element has a slotted tooltip
+ * `invalid`            | Set when the element is invalid
  * `focused`            | Set when the element is focused
  * `focus-ring`         | Set when the element is keyboard focused
  * `readonly`           | Set when the element is readonly
