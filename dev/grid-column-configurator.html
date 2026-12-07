@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid column configurator</title>
+    <script type="module" src="./common.js"></script>
+
+    <script type="module">
+      import '@vaadin/button';
+      import '@vaadin/grid/all-imports';
+      import '@vaadin/grid/vaadin-grid-column-configurator.js';
+      import '@vaadin/icon';
+      import '@vaadin/icons';
+      import '@vaadin/popover';
+    </script>
+  </head>
+
+  <body>
+    <style>
+      .configurator-demo {
+        display: flex;
+        gap: 1rem;
+        height: 360px;
+      }
+
+      .configurator-demo vaadin-grid {
+        flex: 1;
+        height: 100%;
+      }
+
+      .configurator-demo aside {
+        padding-inline: 0.5rem;
+        border-inline-start: 1px solid var(--vaadin-border-color-secondary);
+      }
+    </style>
+
+    <div class="configurator-demo">
+      <vaadin-grid>
+        <vaadin-grid-column-group header="Name">
+          <vaadin-grid-column path="firstName"></vaadin-grid-column>
+          <vaadin-grid-column path="middleName" hidden></vaadin-grid-column>
+          <vaadin-grid-column path="lastName"></vaadin-grid-column>
+        </vaadin-grid-column-group>
+        <vaadin-grid-column path="address"></vaadin-grid-column>
+        <vaadin-grid-column path="phone"></vaadin-grid-column>
+        <vaadin-grid-column path="email"></vaadin-grid-column>
+        <vaadin-grid-column path="role" hidden></vaadin-grid-column>
+        <vaadin-grid-column path="lastActivity"></vaadin-grid-column>
+      </vaadin-grid>
+
+      <vaadin-button id="column-config-button" theme="icon" aria-label="Configure columns">
+        <vaadin-icon icon="vaadin:cog"></vaadin-icon>
+      </vaadin-button>
+      <vaadin-popover for="column-config-button" position="bottom-end" accessible-name="Columns">
+        <vaadin-grid-column-configurator></vaadin-grid-column-configurator>
+      </vaadin-popover>
+
+      <aside>
+        <vaadin-grid-column-configurator
+          filter-field-visible
+          column-order-toggle-visible
+        ></vaadin-grid-column-configurator>
+      </aside>
+    </div>
+
+    <script type="module">
+      const firstNames = ['Aria', 'Ben', 'Chloe', 'Daniel', 'Emma', 'Felix', 'Grace', 'Henry'];
+      const lastNames = ['Smith', 'Jones', 'Brown', 'Taylor', 'Wilson', 'Davies', 'Evans', 'Walker'];
+      const roles = ['Admin', 'Editor', 'Viewer'];
+
+      const grid = document.querySelector('vaadin-grid');
+      grid.items = Array.from({ length: 50 }, (_, i) => ({
+        firstName: firstNames[i % firstNames.length],
+        middleName: firstNames[(i + 3) % firstNames.length],
+        lastName: lastNames[(i * 3) % lastNames.length],
+        address: `${i + 1} Main Street`,
+        phone: `+358 40 ${String(1000000 + i * 7919).slice(-7)}`,
+        email: `user${i + 1}@example.com`,
+        role: roles[i % roles.length],
+        lastActivity: new Date(2026, 0, 1 + i).toLocaleDateString(),
+      }));
+
+      document.querySelectorAll('vaadin-grid-column-configurator').forEach((configurator) => {
+        configurator.grid = grid;
+      });
+    </script>
+  </body>
+</html>
