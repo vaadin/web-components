@@ -7,14 +7,14 @@ import '@vaadin/icon';
 import '@vaadin/icons';
 
 describe('side-nav', () => {
-  let div;
+  let div, element;
 
   beforeEach(async () => {
     div = document.createElement('div');
     div.style.padding = '10px';
-    fixtureSync(
+    element = fixtureSync(
       `
-        <vaadin-side-nav theme="filled">
+        <vaadin-side-nav>
           <vaadin-side-nav-item path="/inbox">
             <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
             <span>Inbox</span>
@@ -31,6 +31,7 @@ describe('side-nav', () => {
   });
 
   it('filled', async () => {
+    element.setAttribute('theme', 'filled');
     document.querySelector('vaadin-side-nav-item').setAttribute('current', '');
     await visualDiff(div, 'filled');
   });

@@ -96,12 +96,12 @@ describe('side-nav-item', () => {
         });
 
         it('collapsed', async () => {
-          await visualDiff(div, `${dir}-collapsed`);
+          await visualDiff(div, `${dir}-children-collapsed`);
         });
 
         it('expanded', async () => {
           element.querySelector('vaadin-side-nav-item').expanded = true;
-          await visualDiff(div, `${dir}-expanded`);
+          await visualDiff(div, `${dir}-children-expanded`);
         });
       });
     });
