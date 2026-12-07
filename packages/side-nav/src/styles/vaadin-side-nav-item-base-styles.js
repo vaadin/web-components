@@ -65,7 +65,7 @@ const sideNavItem = css`
     display: none !important;
   }
 
-  slot:not([name]) {
+  [part='label'] {
     display: block;
     flex: auto;
     min-width: 0;

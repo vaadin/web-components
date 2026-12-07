@@ -41,7 +41,7 @@
     min-height: var(--lumo-icon-size-m);
   }
 
-  slot:not([name]) {
+  [part='label'] {
     margin-inline: var(--lumo-space-s);
   }
 

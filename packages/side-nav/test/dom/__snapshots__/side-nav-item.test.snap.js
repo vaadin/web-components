@@ -183,8 +183,10 @@ snapshots["vaadin-side-nav-item shadow default"] =
   >
     <slot name="prefix">
     </slot>
-    <slot>
-    </slot>
+    <span part="label">
+      <slot>
+      </slot>
+    </span>
     <div class="sr-only">
     </div>
     <slot name="suffix">
@@ -232,8 +234,10 @@ snapshots["vaadin-side-nav-item shadow expanded"] =
   >
     <slot name="prefix">
     </slot>
-    <slot>
-    </slot>
+    <span part="label">
+      <slot>
+      </slot>
+    </span>
     <div class="sr-only">
     </div>
     <slot name="suffix">
@@ -281,8 +285,10 @@ snapshots["vaadin-side-nav-item shadow current"] =
   >
     <slot name="prefix">
     </slot>
-    <slot>
-    </slot>
+    <span part="label">
+      <slot>
+      </slot>
+    </span>
     <div class="sr-only">
     </div>
     <slot name="suffix">
@@ -330,8 +336,10 @@ snapshots["vaadin-side-nav-item shadow path"] =
   >
     <slot name="prefix">
     </slot>
-    <slot>
-    </slot>
+    <span part="label">
+      <slot>
+      </slot>
+    </span>
     <div class="sr-only">
     </div>
     <slot name="suffix">
@@ -379,8 +387,10 @@ snapshots["vaadin-side-nav-item shadow null path"] =
   >
     <slot name="prefix">
     </slot>
-    <slot>
-    </slot>
+    <span part="label">
+      <slot>
+      </slot>
+    </span>
     <div class="sr-only">
     </div>
     <slot name="suffix">
@@ -428,8 +438,10 @@ snapshots["vaadin-side-nav-item shadow i18n"] =
   >
     <slot name="prefix">
     </slot>
-    <slot>
-    </slot>
+    <span part="label">
+      <slot>
+      </slot>
+    </span>
     <div class="sr-only">
     </div>
     <slot name="suffix">
