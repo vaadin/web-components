@@ -73,7 +73,7 @@
     "typescript": "^6.0.3"
   },
   "resolutions": {
-    "playwright": "1.65.1"
+    "playwright": "1.65.2"
   },
   "lint-staged": {
     "*.{js,ts}": [
