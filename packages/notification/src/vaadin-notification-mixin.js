@@ -346,11 +346,6 @@ export const NotificationMixin = (superClass) =>
      * Detect whether an animation runs on the card, so that its end can be awaited before the
      * card is removed. A card that is not rendered, has no animation name, or has a zero
      * duration does not fire `animationend`.
-     *
-     * `getStateAnimations()` cannot replace this: the card declares the same keyframes for both
-     * states, so nothing restarts when it closes right after the opening animation ended, and no
-     * animation is found. The computed style still reports the declared animation, which is what
-     * the card needs in order to stay in the DOM until its height has collapsed.
      * @private
      */
     __shouldAnimateCard() {
@@ -386,7 +381,12 @@ export const NotificationMixin = (superClass) =>
         this._card.setAttribute('opening', '');
         this._appendNotificationCard();
         if (this.__shouldAnimateCard()) {
-          this.__onCardAnimationEnd(() => this.__cleanUpOpeningClosingState());
+          this.__onCardAnimationEnd(() => {
+            this.__cleanUpOpeningClosingState();
+            // Workaround: trigger style re-calculation, otherwise the browser reuses
+            // ended animation on close and does not fire `animationend` event.
+            getComputedStyle(this._card).getPropertyValue('animation-name');
+          });
         } else {
           this.__cleanUpOpeningClosingState();
         }
