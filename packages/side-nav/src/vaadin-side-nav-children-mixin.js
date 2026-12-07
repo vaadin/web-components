@@ -69,10 +69,10 @@ export const SideNavChildrenMixin = (superClass) =>
     firstUpdated() {
       super.firstUpdated();
 
-      this.__updateItems(this.__itemsSlot);
+      const itemsSlot = this.__itemsSlot;
+      this.__updateItems(itemsSlot);
 
       this.shadowRoot.addEventListener('slotchange', (event) => {
-        const itemsSlot = this.__itemsSlot;
         if (event.composedPath().includes(itemsSlot)) {
           this.__updateItems(itemsSlot);
         }
