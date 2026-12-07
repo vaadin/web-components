@@ -7,6 +7,17 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { DateRangePickerMixin } from './vaadin-date-range-picker-mixin.js';
 
 /**
+ * Fired whenever the field is validated.
+ */
+export type DateRangePickerValidatedEvent = CustomEvent<{ valid: boolean }>;
+
+export interface DateRangePickerCustomEventMap {
+  validated: DateRangePickerValidatedEvent;
+}
+
+export interface DateRangePickerEventMap extends HTMLElementEventMap, DateRangePickerCustomEventMap {}
+
+/**
  * `<vaadin-date-range-picker>` is an input field that allows to enter a date range
  * by typing or by picking the dates from a calendar.
  *
@@ -92,8 +103,22 @@ import { DateRangePickerMixin } from './vaadin-date-range-picker-mixin.js';
  * | `--vaadin-input-field-value-line-height`         |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @fires {CustomEvent} validated - Fired whenever the field is validated.
  */
-declare class DateRangePicker extends DateRangePickerMixin(ElementMixin(HTMLElement)) {}
+declare class DateRangePicker extends DateRangePickerMixin(ElementMixin(HTMLElement)) {
+  addEventListener<K extends keyof DateRangePickerEventMap>(
+    type: K,
+    listener: (this: DateRangePicker, ev: DateRangePickerEventMap[K]) => void,
+    options?: AddEventListenerOptions | boolean,
+  ): void;
+
+  removeEventListener<K extends keyof DateRangePickerEventMap>(
+    type: K,
+    listener: (this: DateRangePicker, ev: DateRangePickerEventMap[K]) => void,
+    options?: EventListenerOptions | boolean,
+  ): void;
+}
 
 declare global {
   interface HTMLElementTagNameMap {

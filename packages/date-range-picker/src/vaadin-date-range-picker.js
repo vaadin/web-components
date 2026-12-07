@@ -102,6 +102,8 @@ import { DateRangePickerMixin } from './vaadin-date-range-picker-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @fires {CustomEvent} validated - Fired whenever the field is validated.
+ *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-date-range-picker
  * @extends HTMLElement
