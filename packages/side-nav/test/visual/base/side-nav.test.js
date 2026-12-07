@@ -52,18 +52,18 @@ describe('side-nav', () => {
     });
 
     it('icon-only', async () => {
+      element.collapsible = false;
       element.mode = 'icon-only';
       element.style.width = 'fit-content';
       await nextRender();
       await visualDiff(div, 'icon-only');
     });
 
-    it('icon-only non-collapsible', async () => {
-      element.collapsible = false;
+    it('icon-only collapsible', async () => {
       element.mode = 'icon-only';
       element.style.width = 'fit-content';
       await nextRender();
-      await visualDiff(div, 'icon-only-non-collapsible');
+      await visualDiff(div, 'icon-only-collapsible');
     });
   });
 

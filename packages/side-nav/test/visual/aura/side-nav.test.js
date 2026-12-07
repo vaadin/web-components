@@ -37,7 +37,6 @@ describe('side-nav', () => {
   });
 
   it('icon-only', async () => {
-    element.collapsible = true;
     element.mode = 'icon-only';
     element.style.width = 'fit-content';
     element.insertAdjacentHTML('afterbegin', '<span slot="label">Messages</span>');
@@ -45,11 +44,12 @@ describe('side-nav', () => {
     await visualDiff(div, 'icon-only');
   });
 
-  it('icon-only non-collapsible', async () => {
+  it('icon-only collapsible', async () => {
+    element.collapsible = true;
     element.mode = 'icon-only';
     element.style.width = 'fit-content';
     element.insertAdjacentHTML('afterbegin', '<span slot="label">Messages</span>');
     await nextRender();
-    await visualDiff(div, 'icon-only-non-collapsible');
+    await visualDiff(div, 'icon-only-collapsible');
   });
 });
