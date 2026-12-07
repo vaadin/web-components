@@ -6,7 +6,11 @@ import type { FieldMixinClass } from '@vaadin/field-base/src/field-mixin.js';
 import type { LabelMixinClass } from '@vaadin/field-base/src/label-mixin.js';
 import type { ValidateMixinClass } from '@vaadin/field-base/src/validate-mixin.js';
 import type { DateRangePickerMixinClass } from '../../src/vaadin-date-range-picker-mixin.js';
-import type { DateRangePicker, DateRangePickerValidatedEvent } from '../../vaadin-date-range-picker.js';
+import type {
+  DateRangePicker,
+  DateRangePickerInvalidChangedEvent,
+  DateRangePickerValidatedEvent,
+} from '../../vaadin-date-range-picker.js';
 
 const assertType = <TExpected>(actual: TExpected) => actual;
 
@@ -15,6 +19,11 @@ const picker = document.createElement('vaadin-date-range-picker');
 assertType<DateRangePicker>(picker);
 
 // Events
+picker.addEventListener('invalid-changed', (event) => {
+  assertType<DateRangePickerInvalidChangedEvent>(event);
+  assertType<boolean>(event.detail.value);
+});
+
 picker.addEventListener('validated', (event) => {
   assertType<DateRangePickerValidatedEvent>(event);
   assertType<boolean>(event.detail.valid);

@@ -7,11 +7,18 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { DateRangePickerMixin } from './vaadin-date-range-picker-mixin.js';
 
 /**
+ * Fired when the `invalid` property changes.
+ */
+export type DateRangePickerInvalidChangedEvent = CustomEvent<{ value: boolean }>;
+
+/**
  * Fired whenever the field is validated.
  */
 export type DateRangePickerValidatedEvent = CustomEvent<{ valid: boolean }>;
 
 export interface DateRangePickerCustomEventMap {
+  'invalid-changed': DateRangePickerInvalidChangedEvent;
+
   validated: DateRangePickerValidatedEvent;
 }
 
@@ -104,6 +111,7 @@ export interface DateRangePickerEventMap extends HTMLElementEventMap, DateRangeP
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
  * @fires {CustomEvent} validated - Fired whenever the field is validated.
  */
 declare class DateRangePicker extends DateRangePickerMixin(ElementMixin(HTMLElement)) {
