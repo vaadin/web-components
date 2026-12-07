@@ -50,6 +50,7 @@
     "@vaadin/context-menu": "25.5.0-alpha0",
     "@vaadin/custom-field": "25.5.0-alpha0",
     "@vaadin/date-picker": "25.5.0-alpha0",
+    "@vaadin/date-range-picker": "25.5.0-alpha0",
     "@vaadin/date-time-picker": "25.5.0-alpha0",
     "@vaadin/details": "25.5.0-alpha0",
     "@vaadin/dialog": "25.5.0-alpha0",
