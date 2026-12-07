@@ -241,8 +241,7 @@ class SideNavItem extends SideNavChildrenMixin(
       this.__updateCurrent();
     }
 
-    // Ensure all the child items are disabled
-    if (props.has('disabled') || props.has('_itemsCount')) {
+    if (props.has('disabled') || props.has('_items')) {
       this._items.forEach((item) => {
         item.disabled = this.disabled;
       });
