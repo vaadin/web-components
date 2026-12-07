@@ -3,11 +3,18 @@ import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '../not-animated-styles.css';
 import '../../../src/vaadin-side-nav.js';
+import '@vaadin/tooltip/test/not-animated-styles.css';
 import '@vaadin/icon';
 import '@vaadin/icons';
+import { Tooltip } from '@vaadin/tooltip/src/vaadin-tooltip.js';
+import { mouseenter } from '@vaadin/tooltip/test/helpers.js';
 
 describe('side-nav-item', () => {
   let div, element;
+
+  before(() => {
+    Tooltip.setDefaultHoverDelay(0);
+  });
 
   beforeEach(() => {
     div = document.createElement('div');
@@ -125,6 +132,13 @@ describe('side-nav-item', () => {
       element.shadowRoot.querySelector('[part="toggle-button"]').click();
       await nextRender();
       await visualDiff(div, 'icon-only-popover-current');
+    });
+
+    it('tooltip', async () => {
+      div.style.paddingInlineEnd = '100px';
+      mouseenter(element.shadowRoot.querySelector('[part="content"]'));
+      await nextRender();
+      await visualDiff(div, 'icon-only-tooltip');
     });
   });
 
