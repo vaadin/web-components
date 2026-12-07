@@ -6,7 +6,7 @@ import '../../../vaadin-side-nav.js';
 import '@vaadin/icon';
 import '@vaadin/icons';
 
-describe('side-nav', () => {
+describe('side-nav-item', () => {
   let div, element;
 
   beforeEach(() => {
@@ -44,7 +44,7 @@ describe('side-nav', () => {
     await visualDiff(div, 'current-item');
   });
 
-  it('current item', async () => {
+  it('current filled item', async () => {
     const item = document.querySelector('vaadin-side-nav-item');
     item.setAttribute('current', '');
     element.setAttribute('theme', 'filled');

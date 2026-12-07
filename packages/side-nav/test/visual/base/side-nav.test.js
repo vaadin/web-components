@@ -43,41 +43,6 @@ describe('side-nav', () => {
       await sendKeys({ press: 'Tab' });
       await visualDiff(div, 'focused-label');
     });
-
-    it('focused item', async () => {
-      await sendKeys({ press: 'Tab' });
-      await sendKeys({ press: 'Tab' });
-      await visualDiff(div, 'focused-item');
-    });
-
-    it('current item', async () => {
-      const item = document.querySelector('vaadin-side-nav-item');
-      item.setAttribute('current', '');
-      await visualDiff(div, 'current-item');
-    });
-
-    it('current collapsed item', async () => {
-      const item = document.querySelector('vaadin-side-nav-item');
-      item.setAttribute('current', '');
-      const child = document.createElement('vaadin-side-nav-item');
-      child.setAttribute('slot', 'children');
-      item.appendChild(child);
-      await visualDiff(div, 'current-collapsed-item');
-    });
-
-    it('disabled item', async () => {
-      const item = document.querySelector('vaadin-side-nav-item');
-      item.disabled = true;
-      await nextRender();
-      await visualDiff(div, 'disabled-item');
-    });
-
-    it('overflowing item', async () => {
-      const span = document.querySelector('vaadin-side-nav-item span');
-      span.textContent = 'Very long item that does not fit';
-      element.style.maxWidth = '200px';
-      await visualDiff(div, 'overflowing-item');
-    });
   });
 
   ['ltr', 'rtl'].forEach((dir) => {
@@ -138,48 +103,6 @@ describe('side-nav', () => {
         it('collapsed', async () => {
           element.collapsed = true;
           await visualDiff(div, `${dir}-collapsed`);
-        });
-      });
-
-      describe(`${dir}-item-expanded`, () => {
-        beforeEach(() => {
-          element = fixtureSync(
-            `
-              <vaadin-side-nav>
-                <span slot="label">Main menu</span>
-                <vaadin-side-nav-item>
-                  <vaadin-icon icon="vaadin:chart" slot="prefix"></vaadin-icon>
-                  Item 1
-                  <span slot="suffix">2</span>
-                  <vaadin-side-nav-item slot="children">
-                    <vaadin-icon icon="vaadin:chart" slot="prefix"></vaadin-icon>
-                    Child item 1
-                    <span slot="suffix">12</span>
-                  </vaadin-side-nav-item>
-                  <vaadin-side-nav-item slot="children">
-                    <vaadin-icon icon="vaadin:chart" slot="prefix"></vaadin-icon>
-                    Child item 2
-                    <span slot="suffix">13</span>
-                  </vaadin-side-nav-item>
-                </vaadin-side-nav-item>
-                <vaadin-side-nav-item>
-                  <vaadin-icon icon="vaadin:chart" slot="prefix"></vaadin-icon>
-                  Item 2
-                  <span slot="suffix">3</span>
-                </vaadin-side-nav-item>
-              </vaadin-side-nav>
-            `,
-            div,
-          );
-        });
-
-        it('item collapsed', async () => {
-          await visualDiff(div, `${dir}-item-collapsed`);
-        });
-
-        it('item expanded', async () => {
-          element.querySelector('vaadin-side-nav-item').expanded = true;
-          await visualDiff(div, `${dir}-item-expanded`);
         });
       });
     });
