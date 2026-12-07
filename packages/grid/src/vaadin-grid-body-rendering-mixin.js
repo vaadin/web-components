@@ -303,7 +303,7 @@ export const BodyRenderingMixin = (superClass) =>
       [...row.children].forEach((cell) => {
         const column = cell._column;
         const renderer = column ? column._getBodyCellRenderer?.(cell) : this.rowDetailsRenderer;
-        if (!renderer || cell.hidden || column?.isConnected === false) {
+        if (!renderer || (cell.hidden && !cell._renderer) || column?.isConnected === false) {
           return;
         }
 
