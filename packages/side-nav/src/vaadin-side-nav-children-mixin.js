@@ -59,15 +59,22 @@ export const SideNavChildrenMixin = (superClass) =>
       return 'children';
     }
 
+    /** @private */
+    get __itemsSlot() {
+      const name = this._itemsSlotName;
+      return this.shadowRoot.querySelector(name ? `slot[name="${name}"]` : 'slot:not([name])');
+    }
+
     /** @protected */
     firstUpdated() {
       super.firstUpdated();
 
-      this.__updateItems();
+      this.__updateItems(this.__itemsSlot);
 
       this.shadowRoot.addEventListener('slotchange', (event) => {
-        if (event.target.name === this._itemsSlotName) {
-          this.__updateItems();
+        const itemsSlot = this.__itemsSlot;
+        if (event.composedPath().includes(itemsSlot)) {
+          this.__updateItems(itemsSlot);
         }
       });
     }
@@ -91,8 +98,8 @@ export const SideNavChildrenMixin = (superClass) =>
     }
 
     /** @private */
-    __updateItems() {
-      const items = [...this.children].filter((child) => child.slot === this._itemsSlotName);
+    __updateItems(slot) {
+      const items = slot.assignedElements({ flatten: true });
       if (items.length !== this._items.length || items.some((item, index) => item !== this._items[index])) {
         this._items = items;
       }
