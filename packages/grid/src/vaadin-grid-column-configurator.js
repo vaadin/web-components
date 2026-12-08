@@ -33,6 +33,8 @@ import { GridColumnConfiguratorMixin } from './vaadin-grid-column-configurator-m
  * <vaadin-grid-column-configurator for="grid"></vaadin-grid-column-configurator>
  * ```
  *
+ * Content with `slot="footer"` is shown below the list of columns.
+ *
  * ### Styling
  *
  * The following shadow DOM parts are available for styling:
@@ -91,6 +93,7 @@ class GridColumnConfigurator extends GridColumnConfiguratorMixin(
         <slot></slot>
       </ol>
       <slot name="column-options"></slot>
+      <slot name="footer"></slot>
     `;
   }
 }

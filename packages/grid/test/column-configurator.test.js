@@ -803,4 +803,16 @@ describe('column configurator options', () => {
       expect(getLabels(configurator)).to.eql(['Given name', 'Family name', 'Email address', 'Other']);
     });
   });
+
+  describe('footer', () => {
+    it('should show slotted footer content below the list', async () => {
+      const footer = document.createElement('div');
+      footer.slot = 'footer';
+      footer.textContent = 'Footer';
+      configurator.appendChild(footer);
+      await update();
+      const list = configurator.shadowRoot.querySelector('[part="list"]');
+      expect(footer.getBoundingClientRect().top).to.be.at.least(list.getBoundingClientRect().bottom);
+    });
+  });
 });
