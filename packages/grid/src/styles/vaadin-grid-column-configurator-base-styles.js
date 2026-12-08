@@ -36,6 +36,11 @@ export const gridColumnConfiguratorStyles = css`
     white-space: nowrap;
   }
 
+  [part~='header'][hidden],
+  [part~='title'][hidden] {
+    display: none;
+  }
+
   /* Keep the heading in the accessibility tree while the search field covers it */
   :host([search-expanded]) [part~='title'] {
     position: absolute;
@@ -50,6 +55,11 @@ export const gridColumnConfiguratorStyles = css`
     flex: none;
     min-width: 0;
     padding: 0;
+  }
+
+  /* Keeps the button at the end when there is no title */
+  ::slotted([slot='sort-button']) {
+    margin-inline-start: auto;
   }
 
   :host(:not([search-expanded])) ::slotted([slot='search-field']) {

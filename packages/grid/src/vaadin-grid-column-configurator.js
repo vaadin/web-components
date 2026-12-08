@@ -44,7 +44,7 @@ import { GridColumnConfiguratorMixin } from './vaadin-grid-column-configurator-m
  *
  * Attribute         | Description
  * ------------------|-------------
- * `search-expanded` | Set when the search field is focused or has a value
+ * `search-expanded` | Set when the search field is focused or has a value, or when the title is not shown
  * `overflow`        | Set to `top`, `bottom`, both, or none, depending on the list scroll position
  *
  * The following custom CSS properties are available for styling:
@@ -78,8 +78,8 @@ class GridColumnConfigurator extends GridColumnConfiguratorMixin(
   /** @protected */
   render() {
     return html`
-      <div part="header">
-        <div part="title"><slot name="title"></slot></div>
+      <div part="header" ?hidden="${!(this.titleVisible || this.searchFieldVisible || this.sortButtonVisible)}">
+        <div part="title" ?hidden="${!this.titleVisible}"><slot name="title"></slot></div>
         <slot name="search-field"></slot>
         <slot name="sort-button"></slot>
       </div>

@@ -53,7 +53,7 @@ export type GridColumnConfiguratorEventMap = HTMLElementEventMap & GridColumnCon
  *
  * Attribute         | Description
  * ------------------|-------------
- * `search-expanded` | Set when the search field is focused or has a value
+ * `search-expanded` | Set when the search field is focused or has a value, or when the title is not shown
  * `overflow`        | Set to `top`, `bottom`, both, or none, depending on the list scroll position
  *
  * The following custom CSS properties are available for styling:

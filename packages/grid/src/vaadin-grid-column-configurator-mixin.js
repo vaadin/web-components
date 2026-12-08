@@ -146,6 +146,16 @@ export const GridColumnConfiguratorMixin = (superClass) =>
         },
 
         /**
+         * When true, the title is shown. The text of the title is set
+         * with the `title` property of `i18n`.
+         * @attr {boolean} title-visible
+         */
+        titleVisible: {
+          type: Boolean,
+          value: false,
+        },
+
+        /**
          * When true, a field to search the list of columns is shown.
          * @attr {boolean} search-field-visible
          */
@@ -327,7 +337,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
 
       this.toggleAttribute(
         'search-expanded',
-        this.searchFieldVisible && (this.__filterFocused || this.__filterText !== ''),
+        this.searchFieldVisible && (!this.titleVisible || this.__filterFocused || this.__filterText !== ''),
       );
 
       this.#syncObservers();
@@ -424,7 +434,15 @@ export const GridColumnConfiguratorMixin = (superClass) =>
       // as its accessible name with `aria-labelledby`.
       render(
         html`
-          <div slot="title" id="${this.#titleId}" role="heading" aria-level="${this.headingLevel}">${i18n.title}</div>
+          ${
+            this.titleVisible
+              ? html`
+                  <div slot="title" id="${this.#titleId}" role="heading" aria-level="${this.headingLevel}">
+                    ${i18n.title}
+                  </div>
+                `
+              : nothing
+          }
           ${
             this.searchFieldVisible
               ? html`

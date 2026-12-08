@@ -44,6 +44,13 @@ export declare class GridColumnConfiguratorMixinClass {
   target: HTMLElement | undefined;
 
   /**
+   * When true, the title is shown. The text of the title is set
+   * with the `title` property of `i18n`.
+   * @attr {boolean} title-visible
+   */
+  titleVisible: boolean;
+
+  /**
    * When true, a field to search the list of columns is shown.
    * @attr {boolean} search-field-visible
    */

@@ -137,6 +137,47 @@ describe('column configurator', () => {
     });
   });
 
+  describe('title', () => {
+    function getTitle() {
+      return configurator.querySelector('[slot="title"]');
+    }
+
+    it('should not render the title by default', () => {
+      expect(getTitle()).to.be.null;
+      expect(configurator.shadowRoot.querySelector('[part="header"]').hidden).to.be.true;
+    });
+
+    it('should render the title as a heading when titleVisible is set', async () => {
+      configurator.titleVisible = true;
+      await update();
+      expect(getTitle().textContent.trim()).to.equal('Columns');
+      expect(getTitle().getAttribute('role')).to.equal('heading');
+      expect(getTitle().getAttribute('aria-level')).to.equal('3');
+      expect(configurator.shadowRoot.querySelector('[part="header"]').hidden).to.be.false;
+    });
+
+    it('should use the title from i18n', async () => {
+      configurator.titleVisible = true;
+      configurator.i18n = { title: 'Spalten' };
+      await update();
+      expect(getTitle().textContent.trim()).to.equal('Spalten');
+    });
+
+    it('should name the list with the title text when the title is not shown', () => {
+      expect(configurator.shadowRoot.querySelector('[part="list"]').getAttribute('aria-label')).to.equal('Columns');
+    });
+
+    it('should keep the search field expanded when the title is not shown', async () => {
+      configurator.searchFieldVisible = true;
+      await update();
+      expect(configurator.hasAttribute('search-expanded')).to.be.true;
+
+      configurator.titleVisible = true;
+      await update();
+      expect(configurator.hasAttribute('search-expanded')).to.be.false;
+    });
+  });
+
   describe('list order', () => {
     it('should list the columns in the order of the grid by default', () => {
       expect(configurator.listOrder).to.equal('actual');
