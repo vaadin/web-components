@@ -60,13 +60,15 @@ export type SideNavMode = 'icon-only';
  *
  * The following shadow DOM parts are available for styling:
  *
- * Part name       | Description
- * ----------------|----------------
- * `content`       | The element that wraps link and toggle button
- * `children`      | The element that wraps child items
- * `link`          | The clickable anchor used for navigation
- * `label`         | The element that wraps the item's text content
- * `toggle-button` | The toggle button
+ * Part name         | Description
+ * ------------------|----------------
+ * `content`         | The element that wraps link and toggle button
+ * `children`        | The element that wraps child items
+ * `link`            | The clickable anchor used for navigation
+ * `label`           | The element that wraps the item's text content
+ * `toggle-button`   | The toggle button
+ * `overlay`         | The popover panel with child items in `icon-only` mode
+ * `overlay-content` | The popover content wrapper with child items in `icon-only` mode
  *
  * The following state attributes are available for styling:
  *
@@ -119,7 +121,8 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
    * The display mode of the item. When not set, the item shows the prefix,
    * the label and the suffix. Supported values:
    * - `icon-only`: the item only shows the prefix. The label and the suffix
-   *   are visually hidden but stay in the accessibility tree.
+   *   are visually hidden but stay in the accessibility tree. The child items
+   *   are rendered in a popover, which a click anywhere on the item opens.
    *
    * The `icon-only` mode only applies when the item has a prefix.
    */
