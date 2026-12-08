@@ -19,7 +19,7 @@ function isContentCell(column, level, columnTree) {
   return isLastRow || column.localName === 'vaadin-grid-column-group';
 }
 
-function isHeaderRowVisible(columns, level, columnTree) {
+export function isHeaderRowVisible(columns, level, columnTree) {
   return columns.some((column) => {
     if (column.hidden || !isContentCell(column, level, columnTree)) {
       return false;
@@ -39,7 +39,7 @@ function isHeaderRowVisible(columns, level, columnTree) {
   });
 }
 
-function isFooterRowVisible(columns, level, columnTree) {
+export function isFooterRowVisible(columns, level, columnTree) {
   return columns.some((column) => {
     if (column.hidden || !isContentCell(column, level, columnTree)) {
       return false;
@@ -54,16 +54,6 @@ function isFooterRowVisible(columns, level, columnTree) {
  */
 export const HeaderFooterRenderingMixin = (superClass) =>
   class HeaderFooterRenderingMixin extends superClass {
-    /** @private */
-    __getHeaderRowCount(columnTree) {
-      return columnTree.filter((columns, level) => isHeaderRowVisible(columns, level, columnTree)).length;
-    }
-
-    /** @private */
-    __getFooterRowCount(columnTree) {
-      return columnTree.filter((columns, level) => isFooterRowVisible(columns, level, columnTree)).length;
-    }
-
     /** @private */
     __scheduleRenderHeaderFooter() {
       this.__renderHeaderFooterDebouncer = Debouncer.debounce(this.__renderHeaderFooterDebouncer, microTask, () => {

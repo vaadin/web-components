@@ -3,6 +3,7 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { isFooterRowVisible, isHeaderRowVisible } from './vaadin-grid-header-footer-rendering-mixin.js';
 import { findTreeToggleCell, getClosestCell, iterateChildren, iterateRowCells } from './vaadin-grid-helpers.js';
 
 export const A11yMixin = (superClass) =>
@@ -31,6 +32,16 @@ export const A11yMixin = (superClass) =>
     }
 
     /** @private */
+    __a11yGetHeaderRowCount(columnTree) {
+      return columnTree.filter((columns, level) => isHeaderRowVisible(columns, level, columnTree)).length;
+    }
+
+    /** @private */
+    __a11yGetFooterRowCount(columnTree) {
+      return columnTree.filter((columns, level) => isFooterRowVisible(columns, level, columnTree)).length;
+    }
+
+    /** @private */
     __a11yGetBodyRowCount(flatSize, emptyState) {
       // The empty state is announced as a single row
       return emptyState ? 1 : flatSize || 0;
@@ -42,8 +53,8 @@ export const A11yMixin = (superClass) =>
         return;
       }
 
-      const headerRowsCount = this.__getHeaderRowCount(_columnTree);
-      const footerRowsCount = this.__getFooterRowCount(_columnTree);
+      const headerRowsCount = this.__a11yGetHeaderRowCount(_columnTree);
+      const footerRowsCount = this.__a11yGetFooterRowCount(_columnTree);
       const bodyRowsCount = this.__a11yGetBodyRowCount(flatSize, emptyState);
       const rowsCount = bodyRowsCount + headerRowsCount + footerRowsCount;
 
@@ -67,7 +78,7 @@ export const A11yMixin = (superClass) =>
 
     /** @private */
     __a11yUpdateFooterRows() {
-      const headerRowCount = this.__getHeaderRowCount(this._columnTree);
+      const headerRowCount = this.__a11yGetHeaderRowCount(this._columnTree);
       const bodyRowCount = this.__a11yGetBodyRowCount(this._flatSize, this.__emptyState);
       this.__a11yUpdateRowIndices(this.$.footer, headerRowCount + bodyRowCount);
     }
