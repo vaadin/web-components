@@ -57,10 +57,13 @@ export default function () {
         id="people-grid"
         items={items}
         onColumnVisibilityChange={({ detail }) => {
-          setHidden((state) => ({
-            ...state,
-            ...Object.fromEntries(detail.columns.map((column) => [column.path, column.hidden])),
-          }));
+          setHidden((state) => {
+            const newState = { ...state };
+            detail.columns.forEach((column) => {
+              newState[column.path!] = column.hidden;
+            });
+            return newState;
+          });
         }}
       >
         <GridColumnGroup header="Name">
