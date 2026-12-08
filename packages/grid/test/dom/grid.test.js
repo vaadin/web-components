@@ -107,11 +107,11 @@ describe('vaadin-grid', () => {
       await expect(grid.$.footer).dom.to.equalSnapshot();
     });
 
-    it('with footer and hidden column', async () => {
+    it('with footer only on group', async () => {
       grid.querySelector('vaadin-grid-column-group').footerRenderer = (root) => {
         root.textContent = 'Footer';
       };
-      grid.querySelector('vaadin-grid-column').hidden = true;
+      grid.querySelector('vaadin-grid-column').footerRenderer = null;
       await nextFrame();
       await expect(grid.$.footer).dom.to.equalSnapshot();
     });

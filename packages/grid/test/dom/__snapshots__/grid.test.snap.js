@@ -3158,7 +3158,7 @@ snapshots["vaadin-grid column custom part names default"] =
 `;
 /* end snapshot vaadin-grid column custom part names default */
 
-snapshots["vaadin-grid column groups with footer and hidden column"] = 
+snapshots["vaadin-grid column groups with footer only on group"] = 
 `<tfoot
   id="footer"
   role="rowgroup"
@@ -3174,10 +3174,20 @@ snapshots["vaadin-grid column groups with footer and hidden column"] =
     tabindex="-1"
   >
     <td
-      class="cell first-column-cell footer-cell last-column-cell"
+      class="cell first-column-cell footer-cell"
       first-column=""
+      part="cell footer-cell first-column-cell"
+      role="gridcell"
+      style="width:100px;flex-grow:1;"
+      tabindex="-1"
+    >
+      <slot name="vaadin-grid-footer-cell-content-1-1">
+      </slot>
+    </td>
+    <td
+      class="cell footer-cell last-column-cell"
       last-column=""
-      part="cell footer-cell last-column-cell first-column-cell"
+      part="cell footer-cell last-column-cell"
       role="gridcell"
       style="width:100px;flex-grow:1;"
       tabindex="-1"
@@ -3195,14 +3205,14 @@ snapshots["vaadin-grid column groups with footer and hidden column"] =
     tabindex="-1"
   >
     <td
-      aria-colspan="1"
+      aria-colspan="2"
       class="cell first-column-cell first-footer-row-cell footer-cell last-column-cell last-footer-row-cell"
-      colspan="1"
+      colspan="2"
       first-column=""
       last-column=""
       part="cell footer-cell first-column-cell last-column-cell first-footer-row-cell last-footer-row-cell"
       role="gridcell"
-      style="width: calc(100px); flex-grow: 1;"
+      style="width:calc(100px + 100px);flex-grow:2;"
       tabindex="0"
     >
       <slot name="vaadin-grid-footer-cell-content-0-0">
@@ -3211,5 +3221,5 @@ snapshots["vaadin-grid column groups with footer and hidden column"] =
   </tr>
 </tfoot>
 `;
-/* end snapshot vaadin-grid column groups with footer and hidden column */
+/* end snapshot vaadin-grid column groups with footer only on group */
 
