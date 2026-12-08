@@ -36,7 +36,7 @@ import { GridColumnConfiguratorMixin } from './vaadin-grid-column-configurator-m
  *
  * Part name | Description
  * ----------|-------------
- * `header`  | The header with the title, the filter field and the column order toggle
+ * `header`  | The header with the title, the search field and the sort button
  * `title`   | The wrapper of the title heading
  * `list`    | The scrollable `<ol>` element wrapping the column items
  *
@@ -44,7 +44,7 @@ import { GridColumnConfiguratorMixin } from './vaadin-grid-column-configurator-m
  *
  * Attribute         | Description
  * ------------------|-------------
- * `filter-expanded` | Set when the filter field is focused or has a value
+ * `search-expanded` | Set when the search field is focused or has a value
  * `overflow`        | Set to `top`, `bottom`, both, or none, depending on the list scroll position
  *
  * The following custom CSS properties are available for styling:
@@ -80,8 +80,8 @@ class GridColumnConfigurator extends GridColumnConfiguratorMixin(
     return html`
       <div part="header">
         <div part="title"><slot name="title"></slot></div>
-        <slot name="filter-field"></slot>
-        <slot name="column-order-toggle"></slot>
+        <slot name="search-field"></slot>
+        <slot name="sort-button"></slot>
       </div>
       <slot name="toggle-all"></slot>
       <ol part="list" role="list" aria-label="${this.__effectiveI18n.title}">

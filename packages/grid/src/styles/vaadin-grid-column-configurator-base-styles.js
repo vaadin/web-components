@@ -36,8 +36,8 @@ export const gridColumnConfiguratorStyles = css`
     white-space: nowrap;
   }
 
-  /* Keep the heading in the accessibility tree while the filter field covers it */
-  :host([filter-expanded]) [part~='title'] {
+  /* Keep the heading in the accessibility tree while the search field covers it */
+  :host([search-expanded]) [part~='title'] {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -45,19 +45,19 @@ export const gridColumnConfiguratorStyles = css`
     clip-path: inset(50%);
   }
 
-  ::slotted([slot='filter-field']) {
+  ::slotted([slot='search-field']) {
     --vaadin-field-default-width: var(--vaadin-input-field-height, 2.25rem);
     flex: none;
     min-width: 0;
     padding: 0;
   }
 
-  :host(:not([filter-expanded])) ::slotted([slot='filter-field']) {
+  :host(:not([search-expanded])) ::slotted([slot='search-field']) {
     --vaadin-input-field-background: transparent;
     --vaadin-input-field-border-color: transparent;
   }
 
-  :host([filter-expanded]) ::slotted([slot='filter-field']) {
+  :host([search-expanded]) ::slotted([slot='search-field']) {
     flex: 1 1 0;
   }
 
@@ -101,7 +101,7 @@ export const gridColumnConfiguratorSlotStyles = css`
     );
   }
 
-  :where(vaadin-grid-column-configurator) > :where([slot='filter-field']) > :where([slot='prefix']) {
+  :where(vaadin-grid-column-configurator) > :where([slot='search-field']) > :where([slot='prefix']) {
     pointer-events: none;
   }
 `;

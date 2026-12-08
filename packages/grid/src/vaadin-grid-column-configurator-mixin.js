@@ -17,7 +17,7 @@ import { gridColumnConfiguratorSlotStyles } from './styles/vaadin-grid-column-co
 
 const DEFAULT_I18N = {
   title: 'Columns',
-  filterFieldLabel: 'Filter columns',
+  searchFieldLabel: 'Search columns',
   sortAlphabetically: 'Sort alphabetically',
   allColumns: 'All columns',
   filteredColumns: 'All filtered columns',
@@ -117,19 +117,19 @@ export const GridColumnConfiguratorMixin = (superClass) =>
         },
 
         /**
-         * When true, a field to filter the list of columns is shown.
-         * @attr {boolean} filter-field-visible
+         * When true, a field to search the list of columns is shown.
+         * @attr {boolean} search-field-visible
          */
-        filterFieldVisible: {
+        searchFieldVisible: {
           type: Boolean,
           value: false,
         },
 
         /**
          * When true, a button to sort the list of columns alphabetically is shown.
-         * @attr {boolean} column-order-toggle-visible
+         * @attr {boolean} sort-button-visible
          */
-        columnOrderToggleVisible: {
+        sortButtonVisible: {
           type: Boolean,
           value: false,
         },
@@ -185,7 +185,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
      * ```js
      * {
      *   title: 'Columns',
-     *   filterFieldLabel: 'Filter columns',
+     *   searchFieldLabel: 'Search columns',
      *   sortAlphabetically: 'Sort alphabetically',
      *   allColumns: 'All columns',
      *   filteredColumns: 'All filtered columns',
@@ -265,8 +265,8 @@ export const GridColumnConfiguratorMixin = (superClass) =>
       super.updated(props);
 
       this.toggleAttribute(
-        'filter-expanded',
-        this.filterFieldVisible && (this.__filterFocused || this.__filterText !== ''),
+        'search-expanded',
+        this.searchFieldVisible && (this.__filterFocused || this.__filterText !== ''),
       );
 
       this.#syncObservers();
@@ -324,7 +324,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     /** @private */
     #renderLightDom() {
       const i18n = this.__effectiveI18n;
-      const filter = this.filterFieldVisible ? this.__filterText.trim().toLowerCase() : '';
+      const filter = this.searchFieldVisible ? this.__filterText.trim().toLowerCase() : '';
       const alphabetic = this.columnOrder === 'alphabetic';
 
       let items = filterItems(this.#getItems(), filter);
@@ -341,13 +341,13 @@ export const GridColumnConfiguratorMixin = (superClass) =>
         html`
           <div slot="title" id="${this.#titleId}" role="heading" aria-level="${this.headingLevel}">${i18n.title}</div>
           ${
-            this.filterFieldVisible
+            this.searchFieldVisible
               ? html`
                   <vaadin-text-field
-                    slot="filter-field"
+                    slot="search-field"
                     .value="${live(this.__filterText)}"
-                    placeholder="${i18n.filterFieldLabel}"
-                    accessible-name="${i18n.filterFieldLabel}"
+                    placeholder="${i18n.searchFieldLabel}"
+                    accessible-name="${i18n.searchFieldLabel}"
                     clear-button-visible
                     @value-changed="${this.#onFilterValueChanged}"
                     @focusin="${this.#onFilterFocusIn}"
@@ -359,13 +359,13 @@ export const GridColumnConfiguratorMixin = (superClass) =>
               : nothing
           }
           ${
-            this.columnOrderToggleVisible
+            this.sortButtonVisible
               ? html`
                   <vaadin-button
-                    slot="column-order-toggle"
+                    slot="sort-button"
                     theme="tertiary icon"
                     aria-pressed="${alphabetic}"
-                    @click="${this.#onColumnOrderToggleClick}"
+                    @click="${this.#onSortButtonClick}"
                   >
                     <vaadin-icon .svg="${sortIcon}"></vaadin-icon>
                     <vaadin-tooltip
@@ -468,7 +468,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     }
 
     /** @private */
-    #onColumnOrderToggleClick() {
+    #onSortButtonClick() {
       this.columnOrder = this.columnOrder === 'alphabetic' ? 'actual' : 'alphabetic';
     }
 
