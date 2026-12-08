@@ -5,6 +5,15 @@
  */
 import '@vaadin/component-base/src/styles/style-props.js';
 import { css } from 'lit';
+import { registerCSSProperty } from '@vaadin/component-base/src/css-utils.js';
+
+// Registered so that the values compute to absolute lengths where they are set,
+// which lets content elements use them and lets style queries compare them.
+['--vaadin-view-layout-content-inset', '--vaadin-view-layout-gutter', '--_vaadin-view-layout-outer-inset'].forEach(
+  (name) => {
+    registerCSSProperty({ name, syntax: '<length>', inherits: true, initialValue: '0px' });
+  },
+);
 
 export const viewLayoutStyles = css`
   :host {
@@ -13,20 +22,17 @@ export const viewLayoutStyles = css`
     --vaadin-scroller-padding-inline: var(--vaadin-padding-l);
     --_gutter: var(--vaadin-view-layout-padding-inline, var(--vaadin-scroller-padding-inline));
     --_padding-block: var(--vaadin-view-layout-padding-block, var(--vaadin-scroller-padding-block));
-    --_content-max-width: var(--vaadin-view-layout-content-max-width, 100%);
-    /* The distance from the layout edge to the content column. Percentages resolve
-       against the full layout width wherever this is used. */
+    --_content-max-width: var(--vaadin-view-layout-content-max-width, calc(infinity * 1px));
+    /* The distance from the layout edge to the content column, and the space outside
+       the gutters. Percentages resolve against the full layout width wherever these are used. */
     --_inset: max(var(--_gutter), (100% - var(--_content-max-width)) / 2);
+    --_outer-inset: max(0px, var(--_inset) - var(--_gutter));
     --_slot-gap: var(--vaadin-gap-s);
     --_focus-ring-width: var(--vaadin-focus-ring-width);
     --_focus-ring-color: var(--vaadin-focus-ring-color);
 
     display: grid;
-    grid-template-columns:
-      [full-start] var(--_inset)
-      [content-start] minmax(0, 1fr)
-      [content-end] var(--_inset)
-      [full-end];
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     height: 100%;
     padding: 0;
@@ -66,7 +72,6 @@ export const viewLayoutStyles = css`
     display: none;
     position: sticky;
     z-index: 1;
-    grid-column: full;
     align-items: center;
     min-inline-size: 0;
     padding-block: var(--_padding-block);
@@ -151,14 +156,49 @@ export const viewLayoutStyles = css`
   [part~='content'] {
     display: grid;
     grid-row: 2;
-    grid-column: full;
-    grid-template-columns: subgrid;
+    grid-template-columns:
+      [full-start] var(--_outer-inset)
+      [gutter-start] var(--_gutter)
+      [content-start] minmax(0, 1fr)
+      [content-end] var(--_gutter)
+      [gutter-end] var(--_outer-inset)
+      [full-end];
     align-content: start;
     row-gap: var(--vaadin-view-layout-gap, var(--vaadin-gap-m));
     padding-block: var(--_padding-block);
+    /* Lets the content elements resolve the read-only properties against the layout width. */
+    container-type: inline-size;
+  }
+
+  [part~='content'] > slot {
+    --vaadin-view-layout-gutter: var(--_gutter);
+    --vaadin-view-layout-content-inset: max(var(--_gutter), (100cqi - var(--_content-max-width)) / 2);
+    --_vaadin-view-layout-outer-inset: max(0px, var(--vaadin-view-layout-content-inset) - var(--_gutter));
   }
 
   slot:not([name])::slotted(*) {
     grid-column: content;
+  }
+
+  slot:not([name])::slotted([data-view-layout-span='gutter']) {
+    grid-column: gutter;
+  }
+
+  slot:not([name])::slotted([data-view-layout-span='full']) {
+    grid-column: full;
+  }
+
+  /* A span that reaches the layout edges sits flush against them. The important
+     declarations override the styles of the element and of its theme. */
+  slot:not([name])::slotted([data-view-layout-span='full']) {
+    border-inline-width: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  @container style(--_vaadin-view-layout-outer-inset: 0px) {
+    slot:not([name])::slotted([data-view-layout-span='gutter']) {
+      border-inline-width: 0 !important;
+      border-radius: 0 !important;
+    }
   }
 `;

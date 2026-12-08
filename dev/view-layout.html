@@ -12,6 +12,7 @@
     </script>
     <script type="module">
       import '@vaadin/button';
+      import '@vaadin/card';
       import '@vaadin/checkbox';
       import '@vaadin/icon';
       import '@vaadin/icons';
@@ -23,7 +24,11 @@
       const layout = document.querySelector('vaadin-view-layout');
 
       document.querySelector('#max-width').addEventListener('value-changed', (e) => {
-        layout.style.setProperty('--vaadin-view-layout-content-max-width', e.detail.value);
+        if (e.detail.value === 'none') {
+          layout.style.removeProperty('--vaadin-view-layout-content-max-width');
+        } else {
+          layout.style.setProperty('--vaadin-view-layout-content-max-width', e.detail.value);
+        }
       });
 
       document.querySelector('#long-content').addEventListener('checked-changed', (e) => {
@@ -34,6 +39,15 @@
 
       document.querySelector('#long-start').addEventListener('checked-changed', (e) => {
         document.querySelector('#start-label').hidden = !e.detail.value;
+      });
+
+      const hero = document.querySelector('.hero');
+      document.querySelector('#show-hero').addEventListener('checked-changed', (e) => {
+        if (e.detail.value) {
+          layout.querySelector(':scope > :not([slot])').before(hero);
+        } else {
+          hero.remove();
+        }
       });
 
       const footerElements = [...layout.querySelectorAll(':scope > [slot^="footer"]')];
@@ -76,6 +90,26 @@
       p {
         margin: 0;
       }
+
+      .hero {
+        display: grid;
+        place-items: end start;
+        min-height: 12rem;
+        padding: var(--vaadin-padding-xl) var(--vaadin-view-layout-content-inset);
+        box-sizing: border-box;
+        color: white;
+        font-weight: 600;
+        font-size: 1.5rem;
+        background: linear-gradient(135deg, #0b6bcb, #7b2ff7);
+        border-radius: 1rem;
+      }
+
+      .callout {
+        padding: var(--vaadin-padding-m) var(--vaadin-view-layout-content-inset);
+        background: color-mix(in srgb, #0b6bcb 10%, transparent);
+        border: 1px solid color-mix(in srgb, #0b6bcb 40%, transparent);
+        border-radius: var(--vaadin-radius-l);
+      }
     </style>
   </head>
   <body>
@@ -88,17 +122,32 @@
       <vaadin-button slot="header-end" theme="tertiary">Share</vaadin-button>
       <vaadin-button slot="header-end">Edit</vaadin-button>
 
+      <div class="hero" data-view-layout-span="full">Sea view room, 204</div>
+
       <div class="controls">
         <vaadin-select id="max-width" label="Content max-width" value="40rem"></vaadin-select>
         <vaadin-checkbox id="long-content" label="Long content" checked></vaadin-checkbox>
         <vaadin-checkbox id="long-start" label="Long header-start content"></vaadin-checkbox>
         <vaadin-checkbox id="show-footer" label="Footer" checked></vaadin-checkbox>
+        <vaadin-checkbox id="show-hero" label="Hero" checked></vaadin-checkbox>
       </div>
 
       <p>
         The header, the content and the footer share the same left and right edges. The start and end slots of the
         header and the footer sit at the layout edges, inside the gutter.
       </p>
+
+      <vaadin-card data-view-layout-span="gutter" theme="outlined">
+        <div slot="title">Gutter span</div>
+        <div slot="subtitle">data-view-layout-span="gutter"</div>
+        This card extends into the gutters. It keeps its inline borders and rounded corners until it reaches the layout
+        edges.
+      </vaadin-card>
+
+      <div class="callout" data-view-layout-span="full">
+        This block spans the full layout width, without inline borders or rounded corners. Its padding uses
+        <code>--vaadin-view-layout-content-inset</code>, so its text stays aligned with the content column.
+      </div>
 
       <vaadin-text-field label="Guest name" value="Ada Lovelace"></vaadin-text-field>
       <vaadin-text-field label="Room" value="Sea view, 204"></vaadin-text-field>
@@ -144,7 +193,7 @@
     <script type="module">
       const select = document.querySelector('#max-width');
       select.items = [
-        { label: 'None', value: '100%' },
+        { label: 'None', value: 'none' },
         { label: '30rem', value: '30rem' },
         { label: '40rem', value: '40rem' },
         { label: '60rem', value: '60rem' },

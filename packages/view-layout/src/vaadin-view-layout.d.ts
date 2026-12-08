@@ -31,6 +31,16 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  * content stays on one line. When the layout is too narrow, the slots share the space
  * and their content truncates.
  *
+ * A direct content element can span wider than the content column with the
+ * `data-view-layout-span` attribute:
+ *
+ * - `data-view-layout-span="full"` spans the full layout width. The element loses its
+ *   inline borders and rounded corners, so it sits flush against the layout edges.
+ *   As the first content element, it also sits flush under the header.
+ * - `data-view-layout-span="gutter"` spans the content column and the gutters on both
+ *   sides of it. When it reaches the layout edges, it loses its inline borders and
+ *   rounded corners.
+ *
  * The header and the footer stay in place when the content scrolls. A header or footer
  * that has no content is hidden. When the content is shorter than the layout, the footer
  * stays at the bottom of the layout.
@@ -70,10 +80,18 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  *
  * Custom CSS property                        | Description
  * :------------------------------------------|:-------------
- * `--vaadin-view-layout-content-max-width`   | The maximum width of the content column, excluding the gutters
+ * `--vaadin-view-layout-content-max-width`   | The maximum width of the content column, excluding the gutters. Must be a length.
  * `--vaadin-view-layout-gap`                 | The space between the content elements
  * `--vaadin-view-layout-padding-block`       | The vertical padding of the header, the content and the footer. Falls back to `--vaadin-scroller-padding-block`.
  * `--vaadin-view-layout-padding-inline`      | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`.
+ *
+ * The following read-only custom CSS properties are available to the content elements,
+ * for example to align their own content with the content column:
+ *
+ * Custom CSS property                        | Description
+ * :------------------------------------------|:-------------
+ * `--vaadin-view-layout-content-inset`       | The distance from the layout edge to the content column
+ * `--vaadin-view-layout-gutter`              | The width of the gutter
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  */

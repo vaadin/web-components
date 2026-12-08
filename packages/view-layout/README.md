@@ -55,6 +55,38 @@ vaadin-view-layout {
 }
 ```
 
+### Wider content
+
+A direct content element can span wider than the content column with the `data-view-layout-span` attribute:
+
+| Value    | Span                                                   | Inline borders and rounded corners                |
+| -------- | ------------------------------------------------------ | ------------------------------------------------- |
+| `full`   | The full layout width                                  | Removed                                           |
+| `gutter` | The content column and the gutters on both sides of it | Removed when the element reaches the layout edges |
+
+A `full` span as the first content element, such as a hero image, also sits flush under the header.
+
+```html
+<vaadin-view-layout>
+  <h2 slot="header">Booking details</h2>
+  <img data-view-layout-span="full" src="room.jpg" alt="" />
+  <vaadin-card data-view-layout-span="gutter">…</vaadin-card>
+</vaadin-view-layout>
+```
+
+Content elements can use two read-only properties, for example to align their own content with the content column:
+
+| Custom CSS property                  | Description                                             |
+| ------------------------------------ | ------------------------------------------------------- |
+| `--vaadin-view-layout-content-inset` | The distance from the layout edge to the content column |
+| `--vaadin-view-layout-gutter`        | The width of the gutter                                 |
+
+```css
+.banner {
+  padding-inline: var(--vaadin-view-layout-content-inset);
+}
+```
+
 ### Header and footer
 
 The header and the footer have three slots each:
@@ -75,7 +107,7 @@ Elements in the header and the footer that get keyboard focus, and elements scro
 
 | Custom CSS property                      | Description                                                                                                      | Default                   |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `--vaadin-view-layout-content-max-width` | The maximum width of the content column, excluding the gutters                                                   | `100%`                    |
+| `--vaadin-view-layout-content-max-width` | The maximum width of the content column, excluding the gutters. Must be a length.                                | No limit                  |
 | `--vaadin-view-layout-gap`               | The space between the content elements                                                                           | `var(--vaadin-gap-m)`     |
 | `--vaadin-view-layout-padding-block`     | The vertical padding of the header, the content and the footer. Falls back to `--vaadin-scroller-padding-block`. | `var(--vaadin-padding-m)` |
 | `--vaadin-view-layout-padding-inline`    | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`.   | `var(--vaadin-padding-l)` |

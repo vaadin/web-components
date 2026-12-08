@@ -5,6 +5,7 @@
  */
 import { html } from 'lit';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
+import { SlotStylesMixin } from '@vaadin/component-base/src/slot-styles-mixin.js';
 import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
 import { viewLayoutStyles } from './styles/vaadin-view-layout-base-styles.js';
 
@@ -42,6 +43,16 @@ const SLOT_STATE_ATTRIBUTES = {
  * slot aside, so it no longer aligns with the content column. The header and footer
  * content stays on one line. When the layout is too narrow, the slots share the space
  * and their content truncates.
+ *
+ * A direct content element can span wider than the content column with the
+ * `data-view-layout-span` attribute:
+ *
+ * - `data-view-layout-span="full"` spans the full layout width. The element loses its
+ *   inline borders and rounded corners, so it sits flush against the layout edges.
+ *   As the first content element, it also sits flush under the header.
+ * - `data-view-layout-span="gutter"` spans the content column and the gutters on both
+ *   sides of it. When it reaches the layout edges, it loses its inline borders and
+ *   rounded corners.
  *
  * The header and the footer stay in place when the content scrolls. A header or footer
  * that has no content is hidden. When the content is shorter than the layout, the footer
@@ -82,10 +93,18 @@ const SLOT_STATE_ATTRIBUTES = {
  *
  * Custom CSS property                        | Description
  * :------------------------------------------|:-------------
- * `--vaadin-view-layout-content-max-width`   | The maximum width of the content column, excluding the gutters
+ * `--vaadin-view-layout-content-max-width`   | The maximum width of the content column, excluding the gutters. Must be a length.
  * `--vaadin-view-layout-gap`                 | The space between the content elements
  * `--vaadin-view-layout-padding-block`       | The vertical padding of the header, the content and the footer. Falls back to `--vaadin-scroller-padding-block`.
  * `--vaadin-view-layout-padding-inline`      | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`.
+ *
+ * The following read-only custom CSS properties are available to the content elements,
+ * for example to align their own content with the content column:
+ *
+ * Custom CSS property                        | Description
+ * :------------------------------------------|:-------------
+ * `--vaadin-view-layout-content-inset`       | The distance from the layout edge to the content column
+ * `--vaadin-view-layout-gutter`              | The width of the gutter
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
@@ -100,7 +119,7 @@ const SLOT_STATE_ATTRIBUTES = {
  * @customElement vaadin-view-layout
  * @extends Scroller
  */
-class ViewLayout extends Scroller {
+class ViewLayout extends SlotStylesMixin(Scroller) {
   static get is() {
     return 'vaadin-view-layout';
   }
@@ -115,6 +134,22 @@ class ViewLayout extends Scroller {
 
   /** @type {ResizeObserver} */
   #resizeObserver;
+
+  /** @protected */
+  get slotStyles() {
+    const tag = this.localName;
+    const content = ":is(:not([slot]), [slot=''])";
+
+    // A full-width first content element, such as a hero image, sits flush under the header.
+    return [
+      ...super.slotStyles,
+      `
+        ${tag}:has(> [data-view-layout-span='full']${content}:not(${content} ~ *))::part(content) {
+          padding-block-start: 0;
+        }
+      `,
+    ];
+  }
 
   /** @protected */
   render() {
