@@ -1,5 +1,14 @@
 import { expect } from '@vaadin/chai-plugins';
-import { arrowDown, arrowLeft, arrowRight, arrowUp, fixtureSync, nextFrame, nextRender } from '@vaadin/testing-helpers';
+import {
+  arrowDown,
+  arrowLeft,
+  arrowRight,
+  arrowUp,
+  fixtureSync,
+  nextFrame,
+  nextRender,
+  nextResize,
+} from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import './tabs-test-styles.js';
 import '../src/vaadin-tabs.js';
@@ -258,6 +267,46 @@ describe('scrollable tabs', () => {
           expect(tabs._scrollerElement.scrollLeft).to.be.approximately(0, 1);
         });
       });
+    });
+  });
+
+  describe('horizontal with scroller inset', () => {
+    beforeEach(async () => {
+      tabs.style.width = '515px';
+      tabs.style.setProperty('--_vaadin-tabs-inset-inline', '100px');
+      await nextResize(scroller);
+      await nextRender();
+    });
+
+    it('should keep the scroller inside the inset', () => {
+      const tabsRect = tabs.getBoundingClientRect();
+      const scrollerRect = scroller.getBoundingClientRect();
+      expect(scrollerRect.left - tabsRect.left).to.equal(100);
+      expect(tabsRect.right - scrollerRect.right).to.equal(100);
+    });
+
+    it('should have overflow when the scroller is narrower than the items', () => {
+      expect(tabs.getAttribute('overflow')).to.equal('end');
+    });
+
+    it('should update overflow when only the inset changes', async () => {
+      // Fit the items exactly, so that only the inset makes them overflow
+      tabs.style.maxWidth = 'none';
+      tabs.style.width = `${scroller.scrollWidth}px`;
+      tabs.style.removeProperty('--_vaadin-tabs-inset-inline');
+      await nextResize(scroller);
+      expect(tabs.hasAttribute('overflow')).to.be.false;
+
+      tabs.style.setProperty('--_vaadin-tabs-inset-inline', '100px');
+      await nextResize(scroller);
+      expect(tabs.getAttribute('overflow')).to.equal('end');
+    });
+
+    it('should not scroll when the first item is selected', async () => {
+      tabs._scrollToItem(items.length - 1);
+      tabs._scrollToItem(0);
+      await nextRender();
+      expect(scroller.scrollLeft).to.equal(0);
     });
   });
 

@@ -195,6 +195,20 @@ export const viewLayoutStyles = css`
     border-radius: 0 !important;
   }
 
+  /* A spanning Grid uses the gutter as the outer padding of its first and last column. */
+  slot:not([name])::slotted(:is(vaadin-grid, vaadin-grid-pro)[data-view-layout-span]) {
+    --_vaadin-grid-edge-padding-inline: var(--vaadin-view-layout-gutter);
+  }
+
+  /* Spanning horizontal Tabs keep the tabs and the scroll buttons inside the content column. */
+  slot:not([name])::slotted(vaadin-tabs[data-view-layout-span='full']:not([orientation='vertical'])) {
+    --_vaadin-tabs-inset-inline: var(--vaadin-view-layout-content-inset);
+  }
+
+  slot:not([name])::slotted(vaadin-tabs[data-view-layout-span='gutter']:not([orientation='vertical'])) {
+    --_vaadin-tabs-inset-inline: var(--vaadin-view-layout-gutter);
+  }
+
   @container style(--_vaadin-view-layout-outer-inset: 0px) {
     slot:not([name])::slotted([data-view-layout-span='gutter']) {
       border-inline-width: 0 !important;

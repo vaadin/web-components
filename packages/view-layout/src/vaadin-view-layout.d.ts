@@ -41,6 +41,10 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  *   sides of it. When it reaches the layout edges, it loses its inline borders and
  *   rounded corners.
  *
+ * A spanning `<vaadin-grid>` uses the gutter width as the outer padding of its first
+ * and last column. Spanning horizontal `<vaadin-tabs>` keep their tabs and scroll
+ * buttons inside the content column.
+ *
  * The header and the footer stay in place when the content scrolls. A header or footer
  * that has no content is hidden. When the content is shorter than the layout, the footer
  * stays at the bottom of the layout.

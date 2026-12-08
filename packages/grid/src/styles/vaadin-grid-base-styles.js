@@ -404,10 +404,25 @@ export const gridStyles = css`
     display: block;
     overflow: hidden;
     text-overflow: var(--vaadin-grid-cell-text-overflow, ellipsis);
-    padding: var(--vaadin-grid-cell-padding, var(--_default-cell-padding));
     flex: 1;
     min-height: 1lh;
     min-width: 0;
+  }
+
+  /* The cell padding is in a layer so that the outer edges of the first and last
+     column can override it, and fall back to it when no edge padding is set. */
+  @layer vaadin-grid-cell-padding {
+    ::slotted(vaadin-grid-cell-content) {
+      padding: var(--vaadin-grid-cell-padding, var(--_default-cell-padding));
+    }
+  }
+
+  .first-column-cell ::slotted(vaadin-grid-cell-content) {
+    padding-inline-start: var(--_vaadin-grid-edge-padding-inline, revert-layer);
+  }
+
+  .last-column-cell ::slotted(vaadin-grid-cell-content) {
+    padding-inline-end: var(--_vaadin-grid-edge-padding-inline, revert-layer);
   }
 
   .details-cell,

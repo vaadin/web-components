@@ -59,6 +59,13 @@ export const tabsStyles = css`
   :host([orientation='horizontal']) [part='tabs'] {
     flex-direction: row;
     scrollbar-width: none;
+    /* Lets a parent layout keep the tabs and the scroll buttons inside a narrower column. */
+    margin-inline: var(--_vaadin-tabs-inset-inline, 0px);
+    min-width: 0;
+  }
+
+  :host([orientation='horizontal']) [part$='button'] {
+    margin-inline: var(--_vaadin-tabs-inset-inline, 0px);
   }
 
   /* scrollbar-width is supported in Safari 18.2, use the following for earlier */

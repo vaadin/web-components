@@ -14,9 +14,11 @@
       import '@vaadin/button';
       import '@vaadin/card';
       import '@vaadin/checkbox';
+      import '@vaadin/grid';
       import '@vaadin/icon';
       import '@vaadin/icons';
       import '@vaadin/select';
+      import '@vaadin/tabs';
       import '@vaadin/text-area';
       import '@vaadin/text-field';
       import '@vaadin/view-layout';
@@ -49,6 +51,33 @@
           hero.remove();
         }
       });
+
+      const spanSelects = { '#tabs-span': 'vaadin-tabs', '#grid-span': 'vaadin-grid' };
+      Object.entries(spanSelects).forEach(([select, target]) => {
+        document.querySelector(select).addEventListener('value-changed', (e) => {
+          const el = layout.querySelector(`:scope > ${target}`);
+          if (e.detail.value === 'none') {
+            el.removeAttribute('data-view-layout-span');
+          } else {
+            el.setAttribute('data-view-layout-span', e.detail.value);
+          }
+        });
+      });
+
+      const statuses = ['Confirmed', 'Checked in', 'Pending', 'Cancelled'];
+      layout.querySelector('vaadin-grid').items = Array.from({ length: 6 }, (_, i) => ({
+        guest: [
+          'Ada Lovelace',
+          'Alan Turing',
+          'Grace Hopper',
+          'Linus Torvalds',
+          'Margaret Hamilton',
+          'Tim Berners-Lee',
+        ][i],
+        room: 200 + i * 3,
+        nights: (i % 4) + 1,
+        status: statuses[i % statuses.length],
+      }));
 
       const footerElements = [...layout.querySelectorAll(':scope > [slot^="footer"]')];
       document.querySelector('#show-footer').addEventListener('checked-changed', (e) => {
@@ -124,12 +153,25 @@
 
       <div class="hero" data-view-layout-span="full">Sea view room, 204</div>
 
+      <vaadin-tabs data-view-layout-span="full">
+        <vaadin-tab>Overview</vaadin-tab>
+        <vaadin-tab>Guests</vaadin-tab>
+        <vaadin-tab>Room</vaadin-tab>
+        <vaadin-tab>Billing</vaadin-tab>
+        <vaadin-tab>Invoices</vaadin-tab>
+        <vaadin-tab>Messages</vaadin-tab>
+        <vaadin-tab>Housekeeping</vaadin-tab>
+        <vaadin-tab>History</vaadin-tab>
+      </vaadin-tabs>
+
       <div class="controls">
         <vaadin-select id="max-width" label="Content max-width" value="40rem"></vaadin-select>
         <vaadin-checkbox id="long-content" label="Long content" checked></vaadin-checkbox>
         <vaadin-checkbox id="long-start" label="Long header-start content"></vaadin-checkbox>
         <vaadin-checkbox id="show-footer" label="Footer" checked></vaadin-checkbox>
         <vaadin-checkbox id="show-hero" label="Hero" checked></vaadin-checkbox>
+        <vaadin-select id="tabs-span" label="Tabs span" value="full"></vaadin-select>
+        <vaadin-select id="grid-span" label="Grid span" value="full"></vaadin-select>
       </div>
 
       <p>
@@ -148,6 +190,13 @@
         This block spans the full layout width, without inline borders or rounded corners. Its padding uses
         <code>--vaadin-view-layout-content-inset</code>, so its text stays aligned with the content column.
       </div>
+
+      <vaadin-grid data-view-layout-span="full" all-rows-visible>
+        <vaadin-grid-column path="guest" header="Guest"></vaadin-grid-column>
+        <vaadin-grid-column path="room" header="Room"></vaadin-grid-column>
+        <vaadin-grid-column path="nights" header="Nights"></vaadin-grid-column>
+        <vaadin-grid-column path="status" header="Status"></vaadin-grid-column>
+      </vaadin-grid>
 
       <vaadin-text-field label="Guest name" value="Ada Lovelace"></vaadin-text-field>
       <vaadin-text-field label="Room" value="Sea view, 204"></vaadin-text-field>
@@ -191,6 +240,14 @@
     </vaadin-view-layout>
 
     <script type="module">
+      const spanItems = [
+        { label: 'None', value: 'none' },
+        { label: 'Gutter', value: 'gutter' },
+        { label: 'Full', value: 'full' },
+      ];
+      document.querySelector('#tabs-span').items = spanItems;
+      document.querySelector('#grid-span').items = spanItems;
+
       const select = document.querySelector('#max-width');
       select.items = [
         { label: 'None', value: 'none' },

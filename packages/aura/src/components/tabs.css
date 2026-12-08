@@ -15,7 +15,7 @@ vaadin-tabs {
 
 vaadin-tabs::part(tabs) {
   padding: 3px;
-  margin: -3px;
+  margin: -3px calc(var(--_vaadin-tabs-inset-inline, 0px) - 3px);
 }
 
 vaadin-tabs[overflow]::part(tabs) {

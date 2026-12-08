@@ -66,6 +66,11 @@ A direct content element can span wider than the content column with the `data-v
 
 A `full` span as the first content element, such as a hero image, also sits flush under the header.
 
+Some components adjust to a span:
+
+- `<vaadin-grid>` uses the gutter width as the outer padding of its first and last column.
+- Horizontal `<vaadin-tabs>` keep their tabs and scroll buttons inside the content column.
+
 ```html
 <vaadin-view-layout>
   <h2 slot="header">Booking details</h2>

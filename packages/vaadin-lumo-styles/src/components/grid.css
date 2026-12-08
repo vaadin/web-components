@@ -200,7 +200,22 @@
     overflow: hidden;
     text-overflow: var(--vaadin-grid-cell-text-overflow, ellipsis);
     cursor: inherit;
-    padding: var(--_cell-padding);
+  }
+
+  /* The cell padding is in a layer so that the outer edges of the first and last
+     column can override it, and fall back to it when no edge padding is set. */
+  @layer vaadin-grid-cell-padding {
+    .cell ::slotted(vaadin-grid-cell-content) {
+      padding: var(--_cell-padding);
+    }
+  }
+
+  .first-column-cell ::slotted(vaadin-grid-cell-content) {
+    padding-inline-start: var(--_vaadin-grid-edge-padding-inline, revert-layer);
+  }
+
+  .last-column-cell ::slotted(vaadin-grid-cell-content) {
+    padding-inline-end: var(--_vaadin-grid-edge-padding-inline, revert-layer);
   }
 
   [hidden] {

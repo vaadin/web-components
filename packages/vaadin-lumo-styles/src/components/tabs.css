@@ -37,7 +37,7 @@
     display: flex;
     align-self: stretch;
     overflow-x: auto;
-    margin: 0 0.75rem;
+    margin: 0 calc(0.75rem + var(--_vaadin-tabs-inset-inline, 0px));
   }
 
   :host([orientation='horizontal']) [part='tabs'] ::slotted(vaadin-tab:not([theme~='icon-on-top'])) {
@@ -76,6 +76,7 @@
     height: 100%;
     transition: 0.2s opacity;
     top: 0;
+    margin-inline: var(--_vaadin-tabs-inset-inline, 0);
   }
 
   [part='forward-button']:hover,

@@ -90,6 +90,9 @@ export const TabsMixin = (superClass) =>
       // Disconnected to unobserve any removed items
       this.__itemsResizeObserver.disconnect();
 
+      // The scrolling viewport can change width independently of the host and the items
+      this.__itemsResizeObserver.observe(this._scrollerElement);
+
       // Observe current items
       (items || []).forEach((item) => {
         this.__itemsResizeObserver.observe(item);
@@ -118,16 +121,15 @@ export const TabsMixin = (superClass) =>
       } else {
         const backButtonWidth = this.shadowRoot.querySelector(`[part="back-button"]`).offsetWidth;
         const forwardButtonWidth = this.shadowRoot.querySelector(`[part="forward-button"]`).offsetWidth;
+        // The item offset is relative to the host, which can differ from the scroller start (margins)
+        const itemOffset = item.offsetLeft - this._scrollerElement.offsetLeft;
 
         if (itemRect.right > scrollerRect.right - forwardButtonWidth - overflowIndicatorCompensation) {
           this._scrollerElement.scrollLeft =
-            item.offsetLeft -
-            (scrollerRect.width - itemRect.width) +
-            forwardButtonWidth +
-            overflowIndicatorCompensation;
+            itemOffset - (scrollerRect.width - itemRect.width) + forwardButtonWidth + overflowIndicatorCompensation;
         }
         if (itemRect.left < scrollerRect.left + backButtonWidth + overflowIndicatorCompensation) {
-          this._scrollerElement.scrollLeft = item.offsetLeft - backButtonWidth - overflowIndicatorCompensation;
+          this._scrollerElement.scrollLeft = itemOffset - backButtonWidth - overflowIndicatorCompensation;
         }
       }
     }
