@@ -324,8 +324,14 @@ export const ColumnReorderingMixin = (superClass) =>
         });
       }
 
-      column.frozen = frozen;
-      column.frozenToEnd = frozenToEnd;
+      // A group does not pass an unset frozen state on to its columns
+      this._columnTree
+        .flat()
+        .filter((col) => column.contains(col))
+        .forEach((col) => {
+          col.frozen = frozen;
+          col.frozenToEnd = frozenToEnd;
+        });
 
       this.__scheduleRenderBody();
       this.__scheduleRenderSizer();

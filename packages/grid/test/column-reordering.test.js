@@ -1005,6 +1005,45 @@ describe('reordering grid with columns groups', () => {
     expectVisualOrder(grid, [21, 22, 12, 11]);
   });
 
+  describe('freezing on behalf of the user', () => {
+    let group, groupColumns;
+
+    beforeEach(() => {
+      group = grid.querySelectorAll('vaadin-grid-column-group')[1];
+      groupColumns = [...group.querySelectorAll('vaadin-grid-column')];
+      groupColumns.forEach((column) => {
+        column.freezable = true;
+      });
+    });
+
+    it('should freeze the columns of the group', async () => {
+      grid._freezeColumn(group, 'start');
+      await nextFrame();
+      expect(groupColumns.map((column) => column.frozen)).to.eql([true, true]);
+      expectVisualOrder(grid, [21, 22, 11, 12]);
+    });
+
+    it('should unfreeze the columns of the group', () => {
+      grid._freezeColumn(group, 'start');
+      grid._freezeColumn(group, null);
+      expect(group.frozen).to.be.false;
+      expect(groupColumns.map((column) => column.frozen)).to.eql([false, false]);
+    });
+
+    it('should move the columns of the group from the start to the end', () => {
+      grid._freezeColumn(group, 'start');
+      grid._freezeColumn(group, 'end');
+      expect(groupColumns.map((column) => column.frozen)).to.eql([false, false]);
+      expect(groupColumns.map((column) => column.frozenToEnd)).to.eql([true, true]);
+    });
+
+    it('should not freeze a group with a column that is not freezable', () => {
+      groupColumns[1].freezable = false;
+      grid._freezeColumn(group, 'start');
+      expect(group.frozen).to.be.false;
+    });
+  });
+
   describe('physical reordering', () => {
     let groups;
 
