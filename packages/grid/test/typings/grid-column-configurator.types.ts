@@ -23,6 +23,7 @@ assertType<ThemableMixinClass>(configurator);
 // Properties
 assertType<string | undefined>(configurator.for);
 assertType<HTMLElement | undefined>(configurator.target);
+assertType<boolean>(configurator.titleVisible);
 assertType<boolean>(configurator.searchFieldVisible);
 assertType<boolean>(configurator.sortButtonVisible);
 assertType<GridColumnConfiguratorListOrder>(configurator.listOrder);
