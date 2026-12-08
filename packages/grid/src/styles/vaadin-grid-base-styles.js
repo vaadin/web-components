@@ -87,6 +87,13 @@ export const gridStyles = css`
     z-index: 0;
   }
 
+  #headersuffix {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    z-index: 1;
+  }
+
   #header,
   #footer {
     display: block;

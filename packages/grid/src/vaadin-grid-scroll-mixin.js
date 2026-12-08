@@ -484,6 +484,9 @@ export const ScrollMixin = (superClass) =>
       const scrollLeft = Math.max(0, this.$.table.scrollLeft);
       const normalizedScrollLeft = getNormalizedScrollLeft(this.$.table, this.getAttribute('dir'));
 
+      // Keep the header suffix off the vertical scrollbar
+      this.$.headersuffix.style.insetInlineEnd = `${this.$.table.offsetWidth - clientWidth}px`;
+
       // Position header, footer and items container
       const transform = `translate(${-scrollLeft}px, 0)`;
       this.$.header.style.transform = transform;

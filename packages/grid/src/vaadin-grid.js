@@ -159,6 +159,12 @@ const DEFAULT_I18N = {
  * };
  * ```
  *
+ * ### Header suffix
+ *
+ * Content with `slot="header-suffix"` is shown on top of the end of the header,
+ * and stays there when the grid is scrolled. Use it, for example, for a button
+ * that opens a `<vaadin-grid-column-configurator>`.
+ *
  * ### Styling
  *
  * The following shadow DOM parts are available for styling:
@@ -364,6 +370,10 @@ class Grid extends GridMixin(I18nMixin(ElementMixin(ThemableMixin(PolylitMixin(L
         ?column-reordering-allowed="${this.columnReorderingAllowed}"
         ?empty-state="${this.__emptyState}"
       >
+        <div id="headersuffix">
+          <slot name="header-suffix"></slot>
+        </div>
+
         <table
           id="table"
           role="treegrid"
