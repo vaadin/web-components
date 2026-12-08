@@ -233,4 +233,71 @@ describe('column configurator', () => {
       });
     });
   });
+
+  describe('provided items', () => {
+    let spy, gridSpy;
+
+    beforeEach(async () => {
+      configurator._items = [
+        {
+          key: 'address',
+          name: 'Address',
+          children: [
+            { key: 'street', name: 'Street', hidden: false },
+            { key: 'city', name: 'City', hidden: true },
+          ],
+        },
+        { key: 'id', name: 'Id', hidden: false, hidingDisabled: true },
+      ];
+      spy = sinon.spy();
+      configurator.addEventListener('items-visibility-change', spy);
+      gridSpy = sinon.spy();
+      grid.addEventListener('column-visibility-change', gridSpy);
+      await update();
+    });
+
+    it('should list the provided items instead of the grid columns', () => {
+      expect(getLabels(configurator)).to.eql(['Address', 'Street', 'City', 'Id']);
+    });
+
+    it('should set the checkbox states from the provided items', () => {
+      expect(getCheckbox(configurator, 'Street').checked).to.be.true;
+      expect(getCheckbox(configurator, 'City').checked).to.be.false;
+      expect(getCheckbox(configurator, 'Address').indeterminate).to.be.true;
+      expect(getCheckbox(configurator, 'Id').disabled).to.be.true;
+    });
+
+    it('should fire items-visibility-change with the key of the toggled item', async () => {
+      toggle(getCheckbox(configurator, 'Street'));
+      await update();
+      expect(spy).to.be.calledOnce;
+      expect(spy.firstCall.args[0].detail).to.eql({ keys: ['street'], hidden: true });
+      expect(getCheckbox(configurator, 'Street').checked).to.be.false;
+    });
+
+    it('should fire one items-visibility-change with the keys of the changed items when toggling all', () => {
+      toggle(getToggleAll(configurator));
+      expect(spy).to.be.calledOnce;
+      expect(spy.firstCall.args[0].detail).to.eql({ keys: ['city'], hidden: false });
+    });
+
+    it('should not change the grid columns', () => {
+      toggle(getToggleAll(configurator));
+      expect(gridSpy).to.be.not.called;
+      expect(grid.querySelector('[path="lastName"]').hidden).to.be.true;
+    });
+
+    it('should update the list when new items are provided', async () => {
+      configurator._items = [{ key: 'id', name: 'Id', hidden: true }];
+      await update();
+      expect(getLabels(configurator)).to.eql(['Id']);
+      expect(getCheckbox(configurator, 'Id').checked).to.be.false;
+    });
+
+    it('should list the grid columns again when the provided items are cleared', async () => {
+      configurator._items = undefined;
+      await update();
+      expect(getLabels(configurator)).to.eql(['Name', 'First name', 'Last name', 'Email']);
+    });
+  });
 });

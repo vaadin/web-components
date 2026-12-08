@@ -62,22 +62,22 @@ function getColumnName(column) {
   return column._headerCell?._content.textContent.trim() || '';
 }
 
-function getLeafColumns(item) {
-  return item.children ? item.children.flatMap(getLeafColumns) : [item.column];
+function getLeafItems(item) {
+  return item.children ? item.children.flatMap(getLeafItems) : [item];
 }
 
 /**
- * Returns the state of a checkbox that toggles the given columns. Columns
- * that the user cannot hide only count when there are no other columns.
+ * Returns the state of a checkbox that toggles the given items. Items
+ * that the user cannot hide only count when there are no other items.
  */
-function getVisibilityState(columns) {
-  const toggleableColumns = columns.filter((column) => !column.hidingDisabled);
-  const stateColumns = toggleableColumns.length > 0 ? toggleableColumns : columns;
-  const visibleCount = stateColumns.filter((column) => !column.hidden).length;
+function getVisibilityState(items) {
+  const toggleableItems = items.filter((item) => !item.hidingDisabled);
+  const stateItems = toggleableItems.length > 0 ? toggleableItems : items;
+  const visibleCount = stateItems.filter((item) => !item.hidden).length;
   return {
-    checked: stateColumns.length > 0 && visibleCount === stateColumns.length,
-    indeterminate: visibleCount > 0 && visibleCount < stateColumns.length,
-    disabled: toggleableColumns.length === 0,
+    checked: stateItems.length > 0 && visibleCount === stateItems.length,
+    indeterminate: visibleCount > 0 && visibleCount < stateItems.length,
+    disabled: toggleableItems.length === 0,
   };
 }
 
@@ -171,6 +171,23 @@ export const GridColumnConfiguratorMixin = (superClass) =>
         headingLevel: {
           type: Number,
           value: 3,
+        },
+
+        /**
+         * The items to list instead of the columns of the `target` grid.
+         * Each item has a `key`, a `name`, the `hidden` and `hidingDisabled`
+         * flags and, for a group, the `children` items.
+         *
+         * Showing or hiding such items does not change any column. It fires
+         * the `items-visibility-change` event with the keys of the changed
+         * items, for the provider of the items to apply.
+         *
+         * Used by Vaadin Flow, where the columns are managed on the server.
+         * @protected
+         */
+        _items: {
+          type: Array,
+          attribute: false,
         },
 
         /** @private */
@@ -320,7 +337,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
 
     /** @private */
     #syncObservers() {
-      const grid = this.isConnected ? this.target : null;
+      const grid = this.isConnected && !this._items ? this.target : null;
       if (grid !== this.#observedGrid) {
         this.#observedGrid?.removeController?.(this.#gridController);
         grid?.addController?.(this.#gridController);
@@ -343,12 +360,21 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     }
 
     /**
+     * Returns the items to list: the provided items, or else the columns
+     * of the grid.
+     * @private
+     */
+    #getItems() {
+      return this._items || this.#getColumnItems();
+    }
+
+    /**
      * Returns the column tree of the grid in the current column order.
      * Columns without a name are left out, and the children of a group
      * without a name move up a level.
      * @private
      */
-    #getItems(parent = this.target) {
+    #getColumnItems(parent = this.target) {
       if (!this.target?._getChildColumns) {
         return [];
       }
@@ -356,13 +382,14 @@ export const GridColumnConfiguratorMixin = (superClass) =>
         ._getChildColumns(parent)
         .sort((a, b) => (a._order || 0) - (b._order || 0))
         .flatMap((column) => {
-          const childItems = this.#getItems(column);
+          const childItems = this.#getColumnItems(column);
           const children = childItems.length ? childItems : undefined;
           const name = getColumnName(column);
           if (!name) {
             return children || [];
           }
-          return [{ column, name, children }];
+          const { hidden, hidingDisabled } = column;
+          return [{ key: column, column, name, hidden, hidingDisabled, children }];
         });
     }
 
@@ -377,8 +404,8 @@ export const GridColumnConfiguratorMixin = (superClass) =>
         items = sortItems(items);
       }
 
-      const columns = items.flatMap(getLeafColumns);
-      const { checked, indeterminate, disabled } = getVisibilityState(columns);
+      const leafItems = items.flatMap(getLeafItems);
+      const { checked, indeterminate, disabled } = getVisibilityState(leafItems);
 
       // The title is in light DOM, so that a dialog or a popover can use it
       // as its accessible name with `aria-labelledby`.
@@ -428,7 +455,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
             .checked="${live(checked)}"
             .indeterminate="${live(indeterminate)}"
             ?disabled="${disabled}"
-            @change="${(event) => this.#setColumnsVisible(columns, event.target.checked)}"
+            @change="${(event) => this.#setItemsVisible(leafItems, event.target.checked)}"
           ></vaadin-checkbox>
           ${this.#renderItems(items)}
         `,
@@ -441,10 +468,10 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     #renderItems(items) {
       return repeat(
         items,
-        (item) => item.column,
+        (item) => item.key,
         (item) => {
-          const columns = getLeafColumns(item);
-          const { checked, indeterminate, disabled } = getVisibilityState(columns);
+          const leafItems = getLeafItems(item);
+          const { checked, indeterminate, disabled } = getVisibilityState(leafItems);
           return html`
             <li>
               <vaadin-checkbox
@@ -452,7 +479,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
                 .checked="${live(checked)}"
                 .indeterminate="${live(indeterminate)}"
                 ?disabled="${disabled}"
-                @change="${(event) => this.#setColumnsVisible(columns, event.target.checked)}"
+                @change="${(event) => this.#setItemsVisible(leafItems, event.target.checked)}"
               ></vaadin-checkbox>
               ${item.children ? this.#renderChildList(item.name, item.children) : nothing}
             </li>
@@ -475,13 +502,36 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     }
 
     /**
-     * Shows or hides the columns through the grid, which leaves out the
-     * columns that the user cannot hide and fires an event for the rest.
+     * Shows or hides the columns of the items through the grid, which leaves
+     * out the columns that the user cannot hide and fires an event for the
+     * rest. Provided items are only updated and reported with an event.
      * @private
      */
-    #setColumnsVisible(columns, visible) {
-      this.target._setColumnsHidden(columns, !visible);
-      // Restore the checkbox state in case no column was changed
+    #setItemsVisible(items, visible) {
+      const hidden = !visible;
+      if (this._items) {
+        const changedItems = items.filter((item) => !item.hidingDisabled && !!item.hidden !== hidden);
+        if (changedItems.length > 0) {
+          changedItems.forEach((item) => {
+            item.hidden = hidden;
+          });
+          /** @internal to not document it in CEM */
+          this.dispatchEvent(
+            new CustomEvent('items-visibility-change', {
+              detail: {
+                keys: changedItems.map((item) => item.key),
+                hidden,
+              },
+            }),
+          );
+        }
+      } else {
+        this.target._setColumnsHidden(
+          items.map((item) => item.column),
+          hidden,
+        );
+      }
+      // Restore the checkbox state in case nothing was changed
       this.requestUpdate();
     }
 
@@ -503,7 +553,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
       if (!filter || !this.__filterFocused) {
         return;
       }
-      const count = filterItems(this.#getItems(), filter).flatMap(getLeafColumns).length;
+      const count = filterItems(this.#getItems(), filter).flatMap(getLeafItems).length;
       const i18n = this.__effectiveI18n;
       if (count === 0) {
         announce(i18n.filterResultNone);
