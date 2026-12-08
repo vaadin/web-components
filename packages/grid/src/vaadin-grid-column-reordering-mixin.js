@@ -248,6 +248,18 @@ export const ColumnReorderingMixin = (superClass) =>
     }
 
     /**
+     * Returns the child columns (or column groups) of the grid or of the
+     * given column group in visual order, hidden ones included.
+     *
+     * @param {!HTMLElement} parent
+     * @return {!Array<!GridColumn>}
+     * @protected
+     */
+    _getChildColumnsInOrder(parent = this) {
+      return [...this._getChildColumns(parent)].sort((a, b) => (a._order || 0) - (b._order || 0));
+    }
+
+    /**
      * @param {number} x
      * @param {number} y
      * @return {HTMLElement | undefined}

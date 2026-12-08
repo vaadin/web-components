@@ -409,22 +409,19 @@ export const GridColumnConfiguratorMixin = (superClass) =>
      * @private
      */
     #getColumnItems(parent = this.target) {
-      if (!this.target?._getChildColumns) {
+      if (!this.target?._getChildColumnsInOrder) {
         return [];
       }
-      return this.target
-        ._getChildColumns(parent)
-        .sort((a, b) => (a._order || 0) - (b._order || 0))
-        .flatMap((column) => {
-          const childItems = this.#getColumnItems(column);
-          const children = childItems.length ? childItems : undefined;
-          const name = getColumnName(column);
-          if (!name) {
-            return children || [];
-          }
-          const { hidden, hidingDisabled } = column;
-          return [{ key: column, column, name, hidden, hidingDisabled, children }];
-        });
+      return this.target._getChildColumnsInOrder(parent).flatMap((column) => {
+        const childItems = this.#getColumnItems(column);
+        const children = childItems.length ? childItems : undefined;
+        const name = getColumnName(column);
+        if (!name) {
+          return children || [];
+        }
+        const { hidden, hidingDisabled } = column;
+        return [{ key: column, column, name, hidden, hidingDisabled, children }];
+      });
     }
 
     /** @private */

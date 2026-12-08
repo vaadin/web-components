@@ -196,6 +196,12 @@ describe('column configurator', () => {
       expect(getLabels(configurator)).to.eql(['Name', 'First name', 'Last name', 'Email']);
     });
 
+    it('should follow the order of the grid after the columns are reordered', async () => {
+      grid._swapColumnOrders(grid.querySelector('vaadin-grid-column-group'), grid.querySelector('[path="email"]'));
+      await update();
+      expect(getLabels(configurator)).to.eql(['Email', 'Name', 'First name', 'Last name']);
+    });
+
     it('should sort the columns by name, within their group, when set to alphabetic', async () => {
       configurator.listOrder = 'alphabetic';
       await update();
