@@ -227,13 +227,54 @@ export const ColumnReorderingMixin = (superClass) =>
       this._lastDragClientX = null;
       this._reorderGhost.style.visibility = 'hidden';
 
+      this.__dispatchColumnReorder();
+    }
+
+    /** @private */
+    __dispatchColumnReorder() {
       this.dispatchEvent(
         new CustomEvent('column-reorder', {
           detail: {
             columns: this._getColumnsInOrder(),
+            allColumns: this._columnTree.at(-1).toSorted((a, b) => a._order - b._order),
           },
         }),
       );
+    }
+
+    /**
+     * Returns whether the user is allowed to move the column (or column
+     * group) by one position among its sibling columns, hidden ones
+     * included: `-1` towards the start, `1` towards the end.
+     *
+     * @param {!GridColumn} column
+     * @param {number} direction
+     * @return {boolean}
+     * @protected
+     */
+    _canMoveColumn(column, direction) {
+      if (!this.columnReorderingAllowed) {
+        return false;
+      }
+      const siblings = this._getChildColumnsInOrder(column.parentElement);
+      return !!this._isSwapAllowed(column, siblings[siblings.indexOf(column) + direction]);
+    }
+
+    /**
+     * Moves the column (or column group) by one position on behalf of the
+     * user and fires the `column-reorder` event.
+     *
+     * @param {!GridColumn} column
+     * @param {number} direction
+     * @protected
+     */
+    _moveColumn(column, direction) {
+      if (!this._canMoveColumn(column, direction)) {
+        return;
+      }
+      const siblings = this._getChildColumnsInOrder(column.parentElement);
+      this._swapColumnOrders(column, siblings[siblings.indexOf(column) + direction]);
+      this.__dispatchColumnReorder();
     }
 
     /**

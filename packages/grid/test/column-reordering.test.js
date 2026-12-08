@@ -393,6 +393,81 @@ describe('reordering simple grid', () => {
       expect(e.detail.columns.map((column) => column.getAttribute('index'))).to.eql(['2', '1', '3', '4']);
     });
 
+    it('should fire `column-reorder` event with hidden columns in allColumns', () => {
+      grid.querySelector('[index="3"]').hidden = true;
+      const spy = sinon.spy();
+      grid.addEventListener('column-reorder', spy);
+      dragAndDropOver(headerContent[0], headerContent[1]);
+      const { columns, allColumns } = spy.firstCall.args[0].detail;
+      expect(columns.map((column) => column.getAttribute('index'))).to.eql(['2', '1', '4']);
+      expect(allColumns.map((column) => column.getAttribute('index'))).to.eql(['2', '1', '3', '4']);
+    });
+
+    describe('moving on behalf of the user', () => {
+      let columns;
+
+      beforeEach(() => {
+        columns = [...grid.querySelectorAll('vaadin-grid-column')];
+      });
+
+      it('should move the column towards the end', async () => {
+        grid._moveColumn(columns[0], 1);
+        await nextFrame();
+        expectVisualOrder(grid, [2, 1, 3, 4]);
+      });
+
+      it('should move the column towards the start', async () => {
+        grid._moveColumn(columns[3], -1);
+        await nextFrame();
+        expectVisualOrder(grid, [1, 2, 4, 3]);
+      });
+
+      it('should fire `column-reorder` event when moving the column', () => {
+        const spy = sinon.spy();
+        grid.addEventListener('column-reorder', spy);
+        grid._moveColumn(columns[0], 1);
+        expect(spy.calledOnce).to.be.true;
+        const { allColumns } = spy.firstCall.args[0].detail;
+        expect(allColumns.map((column) => column.getAttribute('index'))).to.eql(['2', '1', '3', '4']);
+      });
+
+      it('should move the column past a hidden column', () => {
+        columns[1].hidden = true;
+        const spy = sinon.spy();
+        grid.addEventListener('column-reorder', spy);
+        grid._moveColumn(columns[0], 1);
+        const { allColumns } = spy.firstCall.args[0].detail;
+        expect(allColumns.map((column) => column.getAttribute('index'))).to.eql(['2', '1', '3', '4']);
+      });
+
+      it('should not move the first column towards the start', () => {
+        const spy = sinon.spy();
+        grid.addEventListener('column-reorder', spy);
+        expect(grid._canMoveColumn(columns[0], -1)).to.be.false;
+        grid._moveColumn(columns[0], -1);
+        expect(spy.called).to.be.false;
+      });
+
+      it('should not move the last column towards the end', () => {
+        expect(grid._canMoveColumn(columns[3], 1)).to.be.false;
+      });
+
+      it('should not move the column when reordering is not allowed', () => {
+        grid.columnReorderingAllowed = false;
+        const spy = sinon.spy();
+        grid.addEventListener('column-reorder', spy);
+        expect(grid._canMoveColumn(columns[0], 1)).to.be.false;
+        grid._moveColumn(columns[0], 1);
+        expect(spy.called).to.be.false;
+      });
+
+      it('should not move the column past a frozen column', () => {
+        columns[0].frozen = true;
+        expect(grid._canMoveColumn(columns[1], -1)).to.be.false;
+        expect(grid._canMoveColumn(columns[1], 1)).to.be.true;
+      });
+    });
+
     it('should restore cell order to match column DOM order when _resetColumnOrder is called', () => {
       // Drag the first column over the last column so cells are reordered to [2, 3, 4, 1]
       dragOver(headerContent[0], headerContent[3]);
