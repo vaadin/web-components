@@ -6,22 +6,22 @@
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import {
-  type GridColumnConfiguratorColumnOrder,
+  type GridColumnConfiguratorListOrder,
   GridColumnConfiguratorMixin,
 } from './vaadin-grid-column-configurator-mixin.js';
 
 export {
-  GridColumnConfiguratorColumnOrder,
+  GridColumnConfiguratorListOrder,
   GridColumnConfiguratorI18n,
 } from './vaadin-grid-column-configurator-mixin.js';
 
 /**
- * Fired when the `columnOrder` property changes.
+ * Fired when the `listOrder` property changes.
  */
-export type GridColumnConfiguratorColumnOrderChangedEvent = CustomEvent<{ value: GridColumnConfiguratorColumnOrder }>;
+export type GridColumnConfiguratorListOrderChangedEvent = CustomEvent<{ value: GridColumnConfiguratorListOrder }>;
 
 export interface GridColumnConfiguratorCustomEventMap {
-  'column-order-changed': GridColumnConfiguratorColumnOrderChangedEvent;
+  'list-order-changed': GridColumnConfiguratorListOrderChangedEvent;
 }
 
 export type GridColumnConfiguratorEventMap = HTMLElementEventMap & GridColumnConfiguratorCustomEventMap;
@@ -65,7 +65,7 @@ export type GridColumnConfiguratorEventMap = HTMLElementEventMap & GridColumnCon
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
- * @fires {CustomEvent} column-order-changed - Fired when the `columnOrder` property changes.
+ * @fires {CustomEvent} list-order-changed - Fired when the `listOrder` property changes.
  */
 declare class GridColumnConfigurator extends GridColumnConfiguratorMixin(ElementMixin(ThemableMixin(HTMLElement))) {
   addEventListener<K extends keyof GridColumnConfiguratorEventMap>(

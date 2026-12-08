@@ -7,7 +7,7 @@ import type { Constructor } from '@open-wc/dedupe-mixin';
 import type { I18nMixinClass } from '@vaadin/component-base/src/i18n-mixin.js';
 import type { SlotStylesMixinClass } from '@vaadin/component-base/src/slot-styles-mixin.js';
 
-export type GridColumnConfiguratorColumnOrder = 'actual' | 'alphabetic';
+export type GridColumnConfiguratorListOrder = 'actual' | 'alphabetic';
 
 export interface GridColumnConfiguratorI18n {
   title?: string;
@@ -59,9 +59,9 @@ export declare class GridColumnConfiguratorMixinClass {
    * The order of the column list: `actual` lists columns in the order
    * of the grid, `alphabetic` sorts them by name. The order of the
    * columns in the grid does not change.
-   * @attr {actual|alphabetic} column-order
+   * @attr {actual|alphabetic} list-order
    */
-  columnOrder: GridColumnConfiguratorColumnOrder;
+  listOrder: GridColumnConfiguratorListOrder;
 
   /**
    * The `aria-level` of the title heading.

@@ -4,9 +4,9 @@ import type { ThemableMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-th
 import type { GridColumnConfiguratorMixinClass } from '../../src/vaadin-grid-column-configurator-mixin.js';
 import type {
   GridColumnConfigurator,
-  GridColumnConfiguratorColumnOrder,
-  GridColumnConfiguratorColumnOrderChangedEvent,
   GridColumnConfiguratorI18n,
+  GridColumnConfiguratorListOrder,
+  GridColumnConfiguratorListOrderChangedEvent,
 } from '../../vaadin-grid-column-configurator.js';
 
 const assertType = <TExpected>(actual: TExpected) => actual;
@@ -25,7 +25,7 @@ assertType<string | undefined>(configurator.for);
 assertType<HTMLElement | undefined>(configurator.target);
 assertType<boolean>(configurator.searchFieldVisible);
 assertType<boolean>(configurator.sortButtonVisible);
-assertType<GridColumnConfiguratorColumnOrder>(configurator.columnOrder);
+assertType<GridColumnConfiguratorListOrder>(configurator.listOrder);
 assertType<number>(configurator.headingLevel);
 assertType<GridColumnConfiguratorI18n | undefined>(configurator.i18n);
 
@@ -34,7 +34,7 @@ assertType<GridColumnConfiguratorI18n>({});
 assertType<GridColumnConfiguratorI18n>({ title: 'title', searchFieldLabel: 'searchFieldLabel' });
 
 // Events
-configurator.addEventListener('column-order-changed', (event) => {
-  assertType<GridColumnConfiguratorColumnOrderChangedEvent>(event);
-  assertType<GridColumnConfiguratorColumnOrder>(event.detail.value);
+configurator.addEventListener('list-order-changed', (event) => {
+  assertType<GridColumnConfiguratorListOrderChangedEvent>(event);
+  assertType<GridColumnConfiguratorListOrder>(event.detail.value);
 });

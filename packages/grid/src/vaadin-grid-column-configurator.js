@@ -56,7 +56,7 @@ import { GridColumnConfiguratorMixin } from './vaadin-grid-column-configurator-m
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
- * @fires {CustomEvent} column-order-changed - Fired when the `columnOrder` property changes.
+ * @fires {CustomEvent} list-order-changed - Fired when the `listOrder` property changes.
  *
  * @customElement vaadin-grid-column-configurator
  * @extends HTMLElement

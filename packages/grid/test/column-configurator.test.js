@@ -137,6 +137,50 @@ describe('column configurator', () => {
     });
   });
 
+  describe('list order', () => {
+    it('should list the columns in the order of the grid by default', () => {
+      expect(configurator.listOrder).to.equal('actual');
+      expect(getLabels(configurator)).to.eql(['Name', 'First name', 'Last name', 'Email']);
+    });
+
+    it('should sort the columns by name, within their group, when set to alphabetic', async () => {
+      configurator.listOrder = 'alphabetic';
+      await update();
+      expect(getLabels(configurator)).to.eql(['Email', 'Name', 'First name', 'Last name']);
+    });
+
+    it('should not change the order of the grid columns when set to alphabetic', async () => {
+      configurator.listOrder = 'alphabetic';
+      await update();
+      expect(grid._getColumnsInOrder().map((column) => column.path)).to.eql(['firstName', 'email']);
+    });
+
+    it('should toggle the list order with the sort button', async () => {
+      configurator.sortButtonVisible = true;
+      await update();
+      const button = configurator.querySelector('[slot="sort-button"]');
+
+      button.click();
+      await update();
+      expect(configurator.listOrder).to.equal('alphabetic');
+      expect(button.getAttribute('aria-pressed')).to.equal('true');
+
+      button.click();
+      await update();
+      expect(configurator.listOrder).to.equal('actual');
+      expect(button.getAttribute('aria-pressed')).to.equal('false');
+    });
+
+    it('should fire list-order-changed when the list order changes', async () => {
+      const spy = sinon.spy();
+      configurator.addEventListener('list-order-changed', spy);
+      configurator.listOrder = 'alphabetic';
+      await update();
+      expect(spy).to.be.calledOnce;
+      expect(spy.firstCall.args[0].detail.value).to.equal('alphabetic');
+    });
+  });
+
   describe('visibility', () => {
     let firstName, lastName, email, spy;
 

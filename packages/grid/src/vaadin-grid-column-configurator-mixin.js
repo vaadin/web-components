@@ -167,10 +167,10 @@ export const GridColumnConfiguratorMixin = (superClass) =>
          * The order of the column list: `actual` lists columns in the order
          * of the grid, `alphabetic` sorts them by name. The order of the
          * columns in the grid does not change.
-         * @attr {actual|alphabetic} column-order
-         * @type {!GridColumnConfiguratorColumnOrder}
+         * @attr {actual|alphabetic} list-order
+         * @type {!GridColumnConfiguratorListOrder}
          */
-        columnOrder: {
+        listOrder: {
           type: String,
           value: 'actual',
           notify: true,
@@ -410,7 +410,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     #renderLightDom() {
       const i18n = this.__effectiveI18n;
       const filter = this.searchFieldVisible ? this.__filterText.trim().toLowerCase() : '';
-      const alphabetic = this.columnOrder === 'alphabetic';
+      const alphabetic = this.listOrder === 'alphabetic';
 
       let items = filterItems(this.#getItems(), filter);
       if (alphabetic) {
@@ -585,7 +585,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
 
     /** @private */
     #onSortButtonClick() {
-      this.columnOrder = this.columnOrder === 'alphabetic' ? 'actual' : 'alphabetic';
+      this.listOrder = this.listOrder === 'alphabetic' ? 'actual' : 'alphabetic';
     }
 
     /**
