@@ -278,6 +278,67 @@ export const ColumnReorderingMixin = (superClass) =>
     }
 
     /**
+     * Returns whether the user is allowed to freeze and unfreeze the
+     * column (or column group): it is a child of the grid and all of its
+     * columns are `freezable`.
+     *
+     * @param {!GridColumn} column
+     * @return {boolean}
+     * @protected
+     */
+    _canFreezeColumn(column) {
+      const leafColumns = this._columnTree.at(-1).filter((leaf) => column.contains(leaf));
+      return column.parentElement === this && leafColumns.length > 0 && leafColumns.every((leaf) => leaf.freezable);
+    }
+
+    /**
+     * Freezes the column (or column group) to the start or to the end of
+     * the grid, or unfreezes it, on behalf of the user. The column moves
+     * next to the other columns frozen to the same side. Fires the
+     * `column-freeze` event, and the `column-reorder` event if the column
+     * moved.
+     *
+     * @param {!GridColumn} column
+     * @param {'start' | 'end' | null} position
+     * @protected
+     */
+    _freezeColumn(column, position) {
+      const frozen = position === 'start';
+      const frozenToEnd = position === 'end';
+      if (!this._canFreezeColumn(column) || (!!column.frozen === frozen && !!column.frozenToEnd === frozenToEnd)) {
+        return;
+      }
+
+      const siblings = this._getChildColumnsInOrder();
+      const others = siblings.filter((sibling) => sibling !== column);
+      const startCount = others.filter((sibling) => sibling.frozen).length;
+      const endCount = others.filter((sibling) => sibling.frozenToEnd).length;
+      // An unfrozen column stays next to the side it was frozen to
+      const toStart = frozen || (!frozenToEnd && column.frozen);
+      const newOrder = others.toSpliced(toStart ? startCount : others.length - endCount, 0, column);
+      const moved = newOrder.some((sibling, index) => sibling !== siblings[index]);
+      if (moved) {
+        const orders = siblings.map((sibling) => sibling._order);
+        newOrder.forEach((sibling, index) => {
+          sibling._order = orders[index];
+        });
+      }
+
+      column.frozen = frozen;
+      column.frozenToEnd = frozenToEnd;
+
+      this.__scheduleRenderBody();
+      this.__scheduleRenderSizer();
+      this.__scheduleRenderHeaderFooter();
+      this._debounceUpdateFrozenColumn();
+
+      this.dispatchEvent(new CustomEvent('column-freeze', { detail: { column } }));
+      if (moved) {
+        this.__dispatchColumnReorder();
+      }
+    }
+
+    /**
      * Returns the columns (or column groups) on the specified header level in visual order.
      * By default, the bottom level is used.
      *

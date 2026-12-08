@@ -304,6 +304,7 @@ export interface GridI18n {
  * @fires {CustomEvent} active-item-changed - Fired when the `activeItem` property changes.
  * @fires {CustomEvent} cell-activate - Fired when the cell is activated with click or keyboard.
  * @fires {CustomEvent} cell-focus - Fired when a cell is focused with click or keyboard navigation. Use the `context` property to read event details.
+ * @fires {CustomEvent} column-freeze - Fired when the user freezes or unfreezes a column of the grid.
  * @fires {CustomEvent} column-reorder - Fired when the columns in the grid are reordered.
  * @fires {CustomEvent} column-resize - Fired when the grid column resize is finished.
  * @fires {CustomEvent} column-visibility-change - Fired when the user shows or hides columns of the grid.

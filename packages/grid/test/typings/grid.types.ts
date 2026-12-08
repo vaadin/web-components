@@ -37,6 +37,7 @@ import {
   type GridBodyRenderer,
   type GridCellActivateEvent,
   type GridCellFocusEvent,
+  type GridColumnFreezeEvent,
   type GridColumnReorderEvent,
   type GridColumnResizeEvent,
   type GridColumnVisibilityChangeEvent,
@@ -111,9 +112,15 @@ narrowedGrid.addEventListener('cell-focus', (event) => {
   assertType<GridEventContext<TestGridItem>>(event.detail.context);
 });
 
+narrowedGrid.addEventListener('column-freeze', (event) => {
+  assertType<GridColumnFreezeEvent<TestGridItem>>(event);
+  assertType<GridColumn<TestGridItem>>(event.detail.column);
+});
+
 narrowedGrid.addEventListener('column-reorder', (event) => {
   assertType<GridColumnReorderEvent<TestGridItem>>(event);
   assertType<Array<GridColumn<TestGridItem>>>(event.detail.columns);
+  assertType<Array<GridColumn<TestGridItem>>>(event.detail.allColumns);
 });
 
 narrowedGrid.addEventListener('column-resize', (event) => {
@@ -278,6 +285,7 @@ assertType<boolean>(narrowedColumn.frozen);
 assertType<boolean>(narrowedColumn.frozenToEnd);
 assertType<boolean>(narrowedColumn.hidden);
 assertType<boolean>(narrowedColumn.hidingDisabled);
+assertType<boolean>(narrowedColumn.freezable);
 assertType<boolean>(narrowedColumn.rowHeader);
 assertType<string | null | undefined>(narrowedColumn.header);
 assertType<string | null | undefined>(narrowedColumn.label);

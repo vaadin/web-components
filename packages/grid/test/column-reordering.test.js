@@ -744,6 +744,104 @@ describe('reordering simple grid', () => {
     });
   });
 
+  describe('freezing on behalf of the user', () => {
+    let columns, freezeSpy, reorderSpy;
+
+    function getOrder() {
+      return grid._getChildColumnsInOrder().map((column) => Number(column.getAttribute('index')));
+    }
+
+    beforeEach(() => {
+      columns = [...grid.querySelectorAll('vaadin-grid-column')];
+      columns.forEach((column) => {
+        column.freezable = true;
+      });
+      freezeSpy = sinon.spy();
+      reorderSpy = sinon.spy();
+      grid.addEventListener('column-freeze', freezeSpy);
+      grid.addEventListener('column-reorder', reorderSpy);
+    });
+
+    it('should freeze the column to the start and move it first', async () => {
+      grid._freezeColumn(columns[2], 'start');
+      await nextFrame();
+      expect(columns[2].frozen).to.be.true;
+      expect(getOrder()).to.eql([3, 1, 2, 4]);
+      expectVisualOrder(grid, [3, 1, 2, 4]);
+    });
+
+    it('should move the column after the columns that are frozen to the start', () => {
+      grid._freezeColumn(columns[3], 'start');
+      grid._freezeColumn(columns[2], 'start');
+      expect(getOrder()).to.eql([4, 3, 1, 2]);
+    });
+
+    it('should freeze the column to the end and move it last', async () => {
+      grid._freezeColumn(columns[1], 'end');
+      await nextFrame();
+      expect(columns[1].frozenToEnd).to.be.true;
+      expect(getOrder()).to.eql([1, 3, 4, 2]);
+      expectVisualOrder(grid, [1, 3, 4, 2]);
+    });
+
+    it('should move the column before the columns that are frozen to the end', () => {
+      grid._freezeColumn(columns[0], 'end');
+      grid._freezeColumn(columns[1], 'end');
+      expect(getOrder()).to.eql([3, 4, 2, 1]);
+    });
+
+    it('should unfreeze the column and move it after the columns frozen to the start', () => {
+      grid._freezeColumn(columns[0], 'start');
+      grid._freezeColumn(columns[1], 'start');
+      grid._freezeColumn(columns[0], null);
+      expect(columns[0].frozen).to.be.false;
+      expect(getOrder()).to.eql([2, 1, 3, 4]);
+    });
+
+    it('should unfreeze the column and move it before the columns frozen to the end', () => {
+      grid._freezeColumn(columns[3], 'end');
+      grid._freezeColumn(columns[2], 'end');
+      grid._freezeColumn(columns[3], null);
+      expect(columns[3].frozenToEnd).to.be.false;
+      expect(getOrder()).to.eql([1, 2, 4, 3]);
+    });
+
+    it('should move the column from the start to the end', () => {
+      grid._freezeColumn(columns[0], 'start');
+      grid._freezeColumn(columns[0], 'end');
+      expect(columns[0].frozen).to.be.false;
+      expect(columns[0].frozenToEnd).to.be.true;
+      expect(getOrder()).to.eql([2, 3, 4, 1]);
+    });
+
+    it('should fire `column-freeze` and `column-reorder` events', () => {
+      grid._freezeColumn(columns[2], 'start');
+      expect(freezeSpy.calledOnce).to.be.true;
+      expect(freezeSpy.firstCall.args[0].detail.column).to.equal(columns[2]);
+      expect(reorderSpy.calledOnce).to.be.true;
+      expect(reorderSpy.firstCall.args[0].detail.allColumns).to.eql([columns[2], columns[0], columns[1], columns[3]]);
+    });
+
+    it('should not fire `column-reorder` event when the column does not move', () => {
+      grid._freezeColumn(columns[0], 'start');
+      expect(freezeSpy.calledOnce).to.be.true;
+      expect(reorderSpy.called).to.be.false;
+    });
+
+    it('should not fire `column-freeze` event when the state does not change', () => {
+      grid._freezeColumn(columns[0], null);
+      expect(freezeSpy.called).to.be.false;
+    });
+
+    it('should not freeze a column that is not freezable', () => {
+      columns[2].freezable = false;
+      expect(grid._canFreezeColumn(columns[2])).to.be.false;
+      grid._freezeColumn(columns[2], 'start');
+      expect(columns[2].frozen).to.be.false;
+      expect(freezeSpy.called).to.be.false;
+    });
+  });
+
   describe('frozen columns', () => {
     beforeEach(() => {
       const columns = grid.querySelectorAll('vaadin-grid-column');

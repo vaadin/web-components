@@ -76,6 +76,11 @@ export type GridCellActivateEvent<TItem> = CustomEvent<{ model: GridItemModel<TI
 export type GridCellFocusEvent<TItem> = CustomEvent<{ context: GridEventContext<TItem> }>;
 
 /**
+ * Fired when the user freezes or unfreezes a column of the grid.
+ */
+export type GridColumnFreezeEvent<TItem> = CustomEvent<{ column: GridColumn<TItem> }>;
+
+/**
  * Fired when the columns in the grid are reordered.
  */
 export type GridColumnReorderEvent<TItem> = CustomEvent<{
@@ -147,6 +152,8 @@ export interface GridCustomEventMap<TItem> {
   'cell-activate': GridCellActivateEvent<TItem>;
 
   'cell-focus': GridCellFocusEvent<TItem>;
+
+  'column-freeze': GridColumnFreezeEvent<TItem>;
 
   'column-reorder': GridColumnReorderEvent<TItem>;
 

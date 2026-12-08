@@ -767,6 +767,20 @@ export const GridColumnMixin = (superClass) =>
         },
 
         /**
+         * When true, the user can freeze the column to the start or to the
+         * end of the grid and unfreeze it, for example with
+         * `<vaadin-grid-column-configurator>`. The column can still be
+         * frozen with the `frozen` and `frozenToEnd` properties.
+         *
+         * @attr {boolean} freezable
+         */
+        freezable: {
+          type: Boolean,
+          value: false,
+          sync: true,
+        },
+
+        /**
          * Custom function for rendering the cell content.
          * Receives three arguments:
          *
