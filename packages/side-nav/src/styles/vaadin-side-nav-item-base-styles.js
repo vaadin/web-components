@@ -148,7 +148,7 @@ const sideNavItem = css`
   }
 
   /* Toggle covers the whole item, chevron in the corner */
-  :host([mode='icon-only'][has-prefix]) [part='toggle-button'] {
+  :host([mode^='icon'][has-prefix]) [part='toggle-button'] {
     position: absolute;
     inset: 0;
     display: flex;
@@ -161,7 +161,7 @@ const sideNavItem = css`
     rotate: none !important;
   }
 
-  :host([mode='icon-only'][has-prefix]) [part='toggle-button']::before {
+  :host([mode^='icon'][has-prefix]) [part='toggle-button']::before {
     width: calc(var(--vaadin-icon-size, 1lh) / 2);
     height: calc(var(--vaadin-icon-size, 1lh) / 2);
     mask-size: 100%;
@@ -209,7 +209,7 @@ const sideNavItem = css`
   }
 
   /* Child items in the popover start a new hierarchy */
-  :host([mode='icon-only'][has-prefix]) [part='children'] {
+  :host([mode^='icon'][has-prefix]) [part='children'] {
     --_level: 0;
     --_icon-indent: 0;
     --_icon-indent-2: 0;

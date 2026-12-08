@@ -120,11 +120,13 @@ class SideNav extends SideNavChildrenMixin(
        * the prefix, the label and the suffix. Supported values:
        * - `icon-only`: the items only show the prefix. The label shows as
        *   a tooltip on hover and keyboard focus. The side nav label is visually
-       *   hidden, and only the toggle button stays visible. The child items
-       *   of the root items are rendered in a popover.
+       *   hidden, and only the toggle button stays visible.
        * - `icon-on-top`: the items show the label under the prefix, in a smaller
        *   font. The side nav label is visually hidden, and only the toggle button
        *   stays visible.
+       *
+       * In both icon modes, the child items of the root items are rendered
+       * in a popover.
        */
       mode: {
         type: String,

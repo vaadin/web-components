@@ -65,8 +65,8 @@ import { SideNavItemTooltipController } from './vaadin-side-nav-item-tooltip-con
  * `link`            | The clickable anchor used for navigation
  * `label`           | The element that wraps the item's text content
  * `toggle-button`   | The toggle button
- * `overlay`         | The popover panel with child items in `icon-only` mode
- * `overlay-content` | The popover content wrapper with child items in `icon-only` mode
+ * `overlay`         | The popover panel with child items in icon modes
+ * `overlay-content` | The popover content wrapper with child items in icon modes
  * `popover-link`    | The link to the item's path, shown above the child items in the popover
  * `popover-label`   | The item's label, shown above the child items in the popover when there is no path
  *
@@ -146,14 +146,16 @@ class SideNavItem extends SideNavChildrenMixin(
        * the label and the suffix. Supported values:
        * - `icon-only`: the item only shows the prefix. The label and the suffix
        *   are visually hidden but stay in the accessibility tree. The label shows
-       *   as a tooltip on hover and keyboard focus. The child items are rendered
-       *   in a popover, which a click anywhere on the item opens. The popover
-       *   shows the link to `path` above the child items.
+       *   as a tooltip on hover and keyboard focus.
        * - `icon-on-top`: the item shows the label under the prefix, in a smaller
        *   font. The suffix is visually hidden but stays in the accessibility tree.
        *
        * The `icon-only` and `icon-on-top` modes only apply when the item has
        * a prefix.
+       *
+       * In `icon-only` and `icon-on-top` modes, the child items are rendered
+       * in a popover, which a click anywhere on the item opens. The popover
+       * shows the link to `path` above the child items.
        */
       mode: {
         type: String,
@@ -455,7 +457,7 @@ class SideNavItem extends SideNavChildrenMixin(
 
   /** @private */
   get __isPopoverParent() {
-    return this.mode === 'icon-only' && this.__hasPrefix && this._items.length > 0;
+    return this.mode?.startsWith('icon') && this.__hasPrefix && this._items.length > 0;
   }
 
   /** @private */
