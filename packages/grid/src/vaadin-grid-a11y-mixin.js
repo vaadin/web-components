@@ -33,13 +33,13 @@ export const A11yMixin = (superClass) =>
     /** @private */
     __a11yGetHeaderRowCount(_columnTree) {
       return _columnTree.filter((level) =>
-        level.some((col) => col.headerRenderer || (col.path && col.header !== null) || col.header),
+        level.some((col) => !col.hidden && (col.headerRenderer || (col.path && col.header !== null) || col.header)),
       ).length;
     }
 
     /** @private */
     __a11yGetFooterRowCount(_columnTree) {
-      return _columnTree.filter((level) => level.some((col) => col.footerRenderer)).length;
+      return _columnTree.filter((level) => level.some((col) => !col.hidden && col.footerRenderer)).length;
     }
 
     /** @private */
