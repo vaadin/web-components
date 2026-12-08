@@ -790,4 +790,107 @@ describe('a11y', () => {
       });
     });
   });
+
+  describe('in shadow root', () => {
+    let host, lastGlobalFocusable, first, last;
+
+    before(() => {
+      customElements.define(
+        'slotted-popover-host',
+        class extends HTMLElement {
+          constructor() {
+            super();
+            this.attachShadow({ mode: 'open' }).innerHTML = `
+              <button>Target</button>
+              <vaadin-popover>
+                <slot></slot>
+              </vaadin-popover>
+            `;
+          }
+        },
+      );
+    });
+
+    beforeEach(async () => {
+      [host, lastGlobalFocusable] = fixtureSync(`
+        <div>
+          <slotted-popover-host>
+            <button>First</button>
+            <button>Last</button>
+          </slotted-popover-host>
+          <input id="last-global-focusable" />
+        </div>
+      `).children;
+      [first, last] = host.children;
+      target = host.shadowRoot.querySelector('button');
+      popover = host.shadowRoot.querySelector('vaadin-popover');
+      popover.target = target;
+      await nextRender();
+      overlay = popover.shadowRoot.querySelector('vaadin-popover-overlay');
+    });
+
+    describe('click trigger', () => {
+      beforeEach(async () => {
+        target.focus();
+        target.click();
+        await oneEvent(overlay, 'vaadin-overlay-open');
+      });
+
+      it('should focus the next element after target on last slotted child Tab', async () => {
+        last.focus();
+        await sendKeys({ press: 'Tab' });
+
+        expect(getDeepActiveElement()).to.equal(lastGlobalFocusable);
+      });
+
+      it('should focus the popover on first slotted child Shift Tab', async () => {
+        first.focus();
+        await sendKeys({ press: 'Shift+Tab' });
+
+        expect(getDeepActiveElement()).to.equal(popover);
+      });
+    });
+
+    describe('focus trigger', () => {
+      beforeEach(async () => {
+        popover.trigger = ['focus'];
+        target.focus();
+        await oneEvent(overlay, 'vaadin-overlay-open');
+      });
+
+      it('should not close when focus moves to slotted content', async () => {
+        // Move focus to the popover
+        await sendKeys({ press: 'Tab' });
+
+        // Move focus to the first slotted child
+        await sendKeys({ press: 'Tab' });
+        await nextRender();
+
+        expect(getDeepActiveElement()).to.equal(first);
+        expect(popover.opened).to.be.true;
+      });
+
+      it('should not close on target focusout to slotted content', async () => {
+        focusout(target, first);
+        await nextUpdate(popover);
+
+        expect(popover.opened).to.be.true;
+      });
+    });
+
+    describe('hover trigger', () => {
+      beforeEach(async () => {
+        popover.trigger = ['hover'];
+        mouseenter(target);
+        await oneEvent(overlay, 'vaadin-overlay-open');
+      });
+
+      it('should not close on target mouseleave to slotted content', async () => {
+        mouseleave(target, first);
+        await nextUpdate(popover);
+
+        expect(popover.opened).to.be.true;
+      });
+    });
+  });
 });
