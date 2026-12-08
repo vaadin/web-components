@@ -1326,6 +1326,34 @@ describe('PolylitMixin', () => {
         expect(element.shadowRoot.textContent).to.equal('foo');
       });
     });
+
+    describe('error in willUpdate', () => {
+      const tag = defineCE(
+        class extends TestElement {
+          willUpdate(props) {
+            super.willUpdate(props);
+
+            if (props.has('value') && this.value === 'error') {
+              throw new Error('willUpdate error');
+            }
+          }
+        },
+      );
+
+      beforeEach(() => {
+        setupElement(tag);
+      });
+
+      it('should synchronously render sync property after an error in willUpdate', () => {
+        expect(() => {
+          element.value = 'error';
+        }).to.throw('willUpdate error');
+
+        element.value = 'bar';
+        expect(element.shadowRoot.textContent).to.equal('bar');
+        expect(valueChangedSpy).to.be.calledOnceWith('bar');
+      });
+    });
   });
 
   describe('setProperties()', () => {
