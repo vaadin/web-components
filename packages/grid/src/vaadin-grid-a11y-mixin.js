@@ -33,12 +33,12 @@ export const A11yMixin = (superClass) =>
 
     /** @private */
     __a11yGetHeaderRowCount(columnTree) {
-      return columnTree.filter((columns, level) => isHeaderRowVisible(columns, level, columnTree)).length;
+      return columnTree.filter(isHeaderRowVisible).length;
     }
 
     /** @private */
     __a11yGetFooterRowCount(columnTree) {
-      return columnTree.filter((columns, level) => isFooterRowVisible(columns, level, columnTree)).length;
+      return columnTree.filter(isFooterRowVisible).length;
     }
 
     /** @private */
