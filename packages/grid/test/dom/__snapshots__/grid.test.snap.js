@@ -2014,7 +2014,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
       style="transform: translate(0px, 0px); height: 71px;"
     >
       <tr
-        aria-rowindex="1"
+        aria-rowindex="2"
         aria-selected="false"
         class="body-row drag-disabled-row drop-disabled-row even-row first-row row"
         drag-disabled=""
@@ -2041,7 +2041,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
         </td>
       </tr>
       <tr
-        aria-rowindex="2"
+        aria-rowindex="3"
         aria-selected="false"
         class="body-row drag-disabled-row drop-disabled-row last-row odd-row row"
         drag-disabled=""
