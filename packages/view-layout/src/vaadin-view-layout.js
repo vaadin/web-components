@@ -8,6 +8,15 @@ import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
 import { viewLayoutStyles } from './styles/vaadin-view-layout-base-styles.js';
 
+const SLOT_STATE_ATTRIBUTES = {
+  'header-start': 'has-header-start',
+  header: 'has-header',
+  'header-end': 'has-header-end',
+  'footer-start': 'has-footer-start',
+  footer: 'has-footer',
+  'footer-end': 'has-footer-end',
+};
+
 /**
  * `<vaadin-view-layout>` is a scrollable layout for a view, with a sticky header and footer.
  * It aligns the left and right edges of the header, the content and the footer.
@@ -57,11 +66,17 @@ import { viewLayoutStyles } from './styles/vaadin-view-layout-base-styles.js';
  *
  * The following state attributes are available for styling:
  *
- * Attribute    | Description
- * -------------|-------------
- * `focus-ring` | Set when the element is focused using the keyboard.
- * `focused`    | Set when the element is focused.
- * `overflow`   | Set to `top`, `bottom`, `start`, `end`, all of them, or none.
+ * Attribute          | Description
+ * -------------------|-------------
+ * `focus-ring`       | Set when the element is focused using the keyboard.
+ * `focused`          | Set when the element is focused.
+ * `has-header-start` | Set when the `header-start` slot has content.
+ * `has-header`       | Set when the `header` slot has content.
+ * `has-header-end`   | Set when the `header-end` slot has content.
+ * `has-footer-start` | Set when the `footer-start` slot has content.
+ * `has-footer`       | Set when the `footer` slot has content.
+ * `has-footer-end`   | Set when the `footer-end` slot has content.
+ * `overflow`         | Set to `top`, `bottom`, `start`, `end`, all of them, or none.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -105,9 +120,9 @@ class ViewLayout extends Scroller {
   render() {
     return html`
       <div part="header">
-        <slot name="header-start" class="start"></slot>
-        <slot name="header" class="middle"></slot>
-        <slot name="header-end" class="end"></slot>
+        <slot name="header-start" class="start" @slotchange="${this.#onSlotChange}"></slot>
+        <slot name="header" class="middle" @slotchange="${this.#onSlotChange}"></slot>
+        <slot name="header-end" class="end" @slotchange="${this.#onSlotChange}"></slot>
       </div>
 
       <div part="content">
@@ -115,9 +130,9 @@ class ViewLayout extends Scroller {
       </div>
 
       <div part="footer">
-        <slot name="footer-start" class="start"></slot>
-        <slot name="footer" class="middle"></slot>
-        <slot name="footer-end" class="end"></slot>
+        <slot name="footer-start" class="start" @slotchange="${this.#onSlotChange}"></slot>
+        <slot name="footer" class="middle" @slotchange="${this.#onSlotChange}"></slot>
+        <slot name="footer-end" class="end" @slotchange="${this.#onSlotChange}"></slot>
       </div>
     `;
   }
@@ -129,6 +144,15 @@ class ViewLayout extends Scroller {
     this.#resizeObserver = new ResizeObserver((entries) => this.#onResize(entries));
     this.#resizeObserver.observe(this.shadowRoot.querySelector('[part="header"]'));
     this.#resizeObserver.observe(this.shadowRoot.querySelector('[part="footer"]'));
+  }
+
+  /**
+   * Reflect whether a header or footer slot has content.
+   * @param {Event} event
+   */
+  #onSlotChange(event) {
+    const slot = event.target;
+    this.toggleAttribute(SLOT_STATE_ATTRIBUTES[slot.name], slot.assignedNodes().length > 0);
   }
 
   /**

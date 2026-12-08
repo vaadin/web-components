@@ -54,11 +54,17 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  *
  * The following state attributes are available for styling:
  *
- * Attribute    | Description
- * -------------|-------------
- * `focus-ring` | Set when the element is focused using the keyboard.
- * `focused`    | Set when the element is focused.
- * `overflow`   | Set to `top`, `bottom`, `start`, `end`, all of them, or none.
+ * Attribute          | Description
+ * -------------------|-------------
+ * `focus-ring`       | Set when the element is focused using the keyboard.
+ * `focused`          | Set when the element is focused.
+ * `has-header-start` | Set when the `header-start` slot has content.
+ * `has-header`       | Set when the `header` slot has content.
+ * `has-header-end`   | Set when the `header-end` slot has content.
+ * `has-footer-start` | Set when the `footer-start` slot has content.
+ * `has-footer`       | Set when the `footer` slot has content.
+ * `has-footer-end`   | Set when the `footer-end` slot has content.
+ * `overflow`         | Set to `top`, `bottom`, `start`, `end`, all of them, or none.
  *
  * The following custom CSS properties are available for styling:
  *

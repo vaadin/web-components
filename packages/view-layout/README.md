@@ -82,6 +82,8 @@ Elements in the header and the footer that get keyboard focus, and elements scro
 
 The `header`, `content` and `footer` shadow parts are available for styling.
 
+The `has-header-start`, `has-header`, `has-header-end`, `has-footer-start`, `has-footer` and `has-footer-end` attributes are set on the layout when the corresponding slot has content.
+
 ## Contributing
 
 Read the [contributing guide](https://vaadin.com/docs/latest/contributing) to learn about our development process, how to propose bugfixes and improvements, and how to test your changes to Vaadin components.

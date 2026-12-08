@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { fixtureSync, nextRender, nextResize } from '@vaadin/testing-helpers';
+import { fixtureSync, nextFrame, nextRender, nextResize } from '@vaadin/testing-helpers';
 import './enable-feature-flag.js';
 import '../vaadin-view-layout.js';
 import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
@@ -62,6 +62,49 @@ describe('vaadin-view-layout', () => {
       const child = layout.querySelector('#content');
       expect(child.assignedSlot.name).to.equal('');
       expect(child.assignedSlot.parentElement.getAttribute('part')).to.equal('content');
+    });
+  });
+
+  describe('state attributes', () => {
+    beforeEach(async () => {
+      layout = fixtureSync('<vaadin-view-layout><div>Content</div></vaadin-view-layout>');
+      await nextRender();
+    });
+
+    ['header-start', 'header', 'header-end', 'footer-start', 'footer', 'footer-end'].forEach((name) => {
+      it(`should toggle has-${name} attribute on ${name} slot content`, async () => {
+        const child = document.createElement('div');
+        child.slot = name;
+        layout.appendChild(child);
+        await nextFrame();
+        expect(layout.hasAttribute(`has-${name}`)).to.be.true;
+
+        child.remove();
+        await nextFrame();
+        expect(layout.hasAttribute(`has-${name}`)).to.be.false;
+      });
+    });
+
+    it('should not set has-* attributes for content in nested elements', async () => {
+      const card = document.createElement('div');
+      card.innerHTML = '<div slot="header">Nested header</div><div slot="footer">Nested footer</div>';
+      layout.appendChild(card);
+      await nextFrame();
+      expect(layout.hasAttribute('has-header')).to.be.false;
+      expect(layout.hasAttribute('has-footer')).to.be.false;
+    });
+
+    it('should set has-* attributes for initial slot content', async () => {
+      layout = fixtureSync(`
+        <vaadin-view-layout>
+          <div slot="header">Header</div>
+          <div slot="footer-end">Footer end</div>
+        </vaadin-view-layout>
+      `);
+      await nextRender();
+      expect(layout.hasAttribute('has-header')).to.be.true;
+      expect(layout.hasAttribute('has-footer-end')).to.be.true;
+      expect(layout.hasAttribute('has-header-start')).to.be.false;
     });
   });
 

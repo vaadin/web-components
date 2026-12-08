@@ -21,14 +21,6 @@ export const viewLayoutStyles = css`
     --_focus-ring-width: var(--vaadin-focus-ring-width);
     --_focus-ring-color: var(--vaadin-focus-ring-color);
 
-    /* Slot content flags, reset so that they don't inherit into nested layouts. */
-    --_header-display: none;
-    --_footer-display: none;
-    --_header-start-gap: 0px;
-    --_header-end-gap: 0px;
-    --_footer-start-gap: 0px;
-    --_footer-end-gap: 0px;
-
     display: grid;
     grid-template-columns:
       [full-start] var(--_inset)
@@ -69,63 +61,9 @@ export const viewLayoutStyles = css`
     display: none;
   }
 
-  /* Firefox and Safari support :has() inside :host(), but Safari does not support a leading
-     child combinator in it. Requiring the parent to be a View Layout excludes elements in nested
-     components such as Card, but not the slotted elements of a nested View Layout.
-     Chrome does not support :has() inside :host(), but matches the host as the scope root.
-     Each rule stays separate so that an unsupported selector drops only its own rule. */
-  :host(:has([slot^='header']:is(vaadin-view-layout > *))) {
-    --_header-display: flex;
-  }
-
-  :host(:has([slot^='footer']:is(vaadin-view-layout > *))) {
-    --_footer-display: flex;
-  }
-
-  :host(:has([slot='header-start']:is(vaadin-view-layout > *))) {
-    --_header-start-gap: var(--_slot-gap);
-  }
-
-  :host(:has([slot='header-end']:is(vaadin-view-layout > *))) {
-    --_header-end-gap: var(--_slot-gap);
-  }
-
-  :host(:has([slot='footer-start']:is(vaadin-view-layout > *))) {
-    --_footer-start-gap: var(--_slot-gap);
-  }
-
-  :host(:has([slot='footer-end']:is(vaadin-view-layout > *))) {
-    --_footer-end-gap: var(--_slot-gap);
-  }
-
-  @scope {
-    :scope:has(> [slot^='header']) {
-      --_header-display: flex;
-    }
-
-    :scope:has(> [slot^='footer']) {
-      --_footer-display: flex;
-    }
-
-    :scope:has(> [slot='header-start']) {
-      --_header-start-gap: var(--_slot-gap);
-    }
-
-    :scope:has(> [slot='header-end']) {
-      --_header-end-gap: var(--_slot-gap);
-    }
-
-    :scope:has(> [slot='footer-start']) {
-      --_footer-start-gap: var(--_slot-gap);
-    }
-
-    :scope:has(> [slot='footer-end']) {
-      --_footer-end-gap: var(--_slot-gap);
-    }
-  }
-
   [part~='header'],
   [part~='footer'] {
+    display: none;
     position: sticky;
     z-index: 1;
     grid-column: full;
@@ -136,13 +74,11 @@ export const viewLayoutStyles = css`
   }
 
   [part~='header'] {
-    display: var(--_header-display);
     grid-row: 1;
     inset-block-start: 0;
   }
 
   [part~='footer'] {
-    display: var(--_footer-display);
     grid-row: 3;
     inset-block-end: 0;
   }
@@ -176,20 +112,28 @@ export const viewLayoutStyles = css`
     justify-content: flex-end;
   }
 
-  slot[name='header-start'] {
-    padding-inline: var(--_gutter) var(--_header-start-gap);
+  :host(:is([has-header-start], [has-header], [has-header-end])) [part~='header'],
+  :host(:is([has-footer-start], [has-footer], [has-footer-end])) [part~='footer'] {
+    display: flex;
   }
 
-  slot[name='header-end'] {
-    padding-inline: var(--_header-end-gap) var(--_gutter);
+  .start {
+    padding-inline-start: var(--_gutter);
   }
 
-  slot[name='footer-start'] {
-    padding-inline: var(--_gutter) var(--_footer-start-gap);
+  .end {
+    padding-inline-end: var(--_gutter);
   }
 
-  slot[name='footer-end'] {
-    padding-inline: var(--_footer-end-gap) var(--_gutter);
+  /* Separate the start and end content from the middle slot. */
+  :host([has-header-start]) slot[name='header-start'],
+  :host([has-footer-start]) slot[name='footer-start'] {
+    padding-inline-end: var(--_slot-gap);
+  }
+
+  :host([has-header-end]) slot[name='header-end'],
+  :host([has-footer-end]) slot[name='footer-end'] {
+    padding-inline-start: var(--_slot-gap);
   }
 
   /* The header and footer content stays on one line and truncates when it runs out of space. */
