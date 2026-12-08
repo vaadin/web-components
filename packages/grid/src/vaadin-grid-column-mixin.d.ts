@@ -70,6 +70,13 @@ export declare class ColumnBaseMixinClass<TItem, Column extends ColumnBaseMixinC
   header: string | null | undefined;
 
   /**
+   * The name of the column to show in places that list the columns
+   * of the grid, such as `<vaadin-grid-column-configurator>`.
+   * When not set, the header text of the column is used.
+   */
+  label: string | null | undefined;
+
+  /**
    * Aligns the columns cell content horizontally.
    *
    * @attr {start|center|end|left|right} text-align
@@ -135,6 +142,15 @@ export declare class GridColumnMixinClass<
    * @attr {number} flex-grow
    */
   flexGrow: number;
+
+  /**
+   * When true, the user cannot show or hide the column, for example
+   * with `<vaadin-grid-column-configurator>`. The column can still
+   * be shown and hidden with the `hidden` property.
+   *
+   * @attr {boolean} hiding-disabled
+   */
+  hidingDisabled: boolean;
 
   /**
    * Custom function for rendering the cell content.

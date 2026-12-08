@@ -95,6 +95,16 @@ export const ColumnBaseMixin = (superClass) =>
         },
 
         /**
+         * The name of the column to show in places that list the columns
+         * of the grid, such as `<vaadin-grid-column-configurator>`.
+         * When not set, the header text of the column is used.
+         */
+        label: {
+          type: String,
+          sync: true,
+        },
+
+        /**
          * Aligns the columns cell content horizontally.
          *
          * @attr {start|center|end|left|right} text-align
@@ -739,6 +749,19 @@ export const GridColumnMixin = (superClass) =>
         flexGrow: {
           type: Number,
           value: 1,
+          sync: true,
+        },
+
+        /**
+         * When true, the user cannot show or hide the column, for example
+         * with `<vaadin-grid-column-configurator>`. The column can still
+         * be shown and hidden with the `hidden` property.
+         *
+         * @attr {boolean} hiding-disabled
+         */
+        hidingDisabled: {
+          type: Boolean,
+          value: false,
           sync: true,
         },
 
