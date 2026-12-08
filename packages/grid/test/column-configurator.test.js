@@ -178,6 +178,18 @@ describe('column configurator', () => {
     });
   });
 
+  describe('all columns checkbox', () => {
+    it('should not render the checkbox by default', () => {
+      expect(getToggleAll(configurator)).to.be.null;
+    });
+
+    it('should render the checkbox when allColumnsCheckboxVisible is set', async () => {
+      configurator.allColumnsCheckboxVisible = true;
+      await update();
+      expect(getToggleAll(configurator).label).to.equal('All columns');
+    });
+  });
+
   describe('list order', () => {
     it('should list the columns in the order of the grid by default', () => {
       expect(configurator.listOrder).to.equal('actual');
@@ -227,6 +239,7 @@ describe('column configurator', () => {
 
     beforeEach(async () => {
       configurator.searchFieldVisible = true;
+      configurator.allColumnsCheckboxVisible = true;
       await update();
       searchField = configurator.querySelector('[slot="search-field"]');
     });
@@ -269,12 +282,14 @@ describe('column configurator', () => {
   describe('visibility', () => {
     let firstName, lastName, email, spy;
 
-    beforeEach(() => {
+    beforeEach(async () => {
       firstName = grid.querySelector('[path="firstName"]');
       lastName = grid.querySelector('[path="lastName"]');
       email = grid.querySelector('[path="email"]');
       spy = sinon.spy();
       grid.addEventListener('column-visibility-change', spy);
+      configurator.allColumnsCheckboxVisible = true;
+      await update();
     });
 
     it('should check the checkboxes of visible columns', () => {
@@ -367,6 +382,7 @@ describe('column configurator', () => {
     let spy, gridSpy;
 
     beforeEach(async () => {
+      configurator.allColumnsCheckboxVisible = true;
       configurator._items = [
         {
           key: 'address',

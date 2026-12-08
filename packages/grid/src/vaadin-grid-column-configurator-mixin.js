@@ -174,6 +174,17 @@ export const GridColumnConfiguratorMixin = (superClass) =>
         },
 
         /**
+         * When true, a checkbox to show or hide all columns at once is
+         * shown above the list. While the list is searched, the checkbox
+         * applies to the matching columns only.
+         * @attr {boolean} all-columns-checkbox-visible
+         */
+        allColumnsCheckboxVisible: {
+          type: Boolean,
+          value: false,
+        },
+
+        /**
          * The order of the column list: `actual` lists columns in the order
          * of the grid, `alphabetic` sorts them by name. The order of the
          * columns in the grid does not change.
@@ -480,14 +491,20 @@ export const GridColumnConfiguratorMixin = (superClass) =>
                 `
               : nothing
           }
-          <vaadin-checkbox
-            slot="toggle-all"
-            label="${filter ? i18n.matchingColumns : i18n.allColumns}"
-            .checked="${live(checked)}"
-            .indeterminate="${live(indeterminate)}"
-            ?disabled="${disabled}"
-            @change="${(event) => this.#setItemsVisible(leafItems, event.target.checked)}"
-          ></vaadin-checkbox>
+          ${
+            this.allColumnsCheckboxVisible
+              ? html`
+                  <vaadin-checkbox
+                    slot="toggle-all"
+                    label="${filter ? i18n.matchingColumns : i18n.allColumns}"
+                    .checked="${live(checked)}"
+                    .indeterminate="${live(indeterminate)}"
+                    ?disabled="${disabled}"
+                    @change="${(event) => this.#setItemsVisible(leafItems, event.target.checked)}"
+                  ></vaadin-checkbox>
+                `
+              : nothing
+          }
           ${this.#renderItems(items)}
         `,
         this,

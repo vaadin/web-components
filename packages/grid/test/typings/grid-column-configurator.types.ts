@@ -26,6 +26,7 @@ assertType<HTMLElement | undefined>(configurator.target);
 assertType<boolean>(configurator.titleVisible);
 assertType<boolean>(configurator.searchFieldVisible);
 assertType<boolean>(configurator.sortButtonVisible);
+assertType<boolean>(configurator.allColumnsCheckboxVisible);
 assertType<GridColumnConfiguratorListOrder>(configurator.listOrder);
 assertType<number>(configurator.headingLevel);
 assertType<GridColumnConfiguratorI18n | undefined>(configurator.i18n);

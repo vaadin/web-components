@@ -63,6 +63,14 @@ export declare class GridColumnConfiguratorMixinClass {
   sortButtonVisible: boolean;
 
   /**
+   * When true, a checkbox to show or hide all columns at once is
+   * shown above the list. While the list is searched, the checkbox
+   * applies to the matching columns only.
+   * @attr {boolean} all-columns-checkbox-visible
+   */
+  allColumnsCheckboxVisible: boolean;
+
+  /**
    * The order of the column list: `actual` lists columns in the order
    * of the grid, `alphabetic` sorts them by name. The order of the
    * columns in the grid does not change.

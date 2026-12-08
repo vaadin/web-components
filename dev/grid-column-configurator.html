@@ -54,13 +54,18 @@
         <vaadin-icon icon="vaadin:cog"></vaadin-icon>
       </vaadin-button>
       <vaadin-popover for="column-config-button" position="bottom-end">
-        <vaadin-grid-column-configurator for="grid" title-visible></vaadin-grid-column-configurator>
+        <vaadin-grid-column-configurator
+          for="grid"
+          title-visible
+          all-columns-checkbox-visible
+        ></vaadin-grid-column-configurator>
       </vaadin-popover>
 
       <aside>
         <vaadin-grid-column-configurator
           for="grid"
           title-visible
+          all-columns-checkbox-visible
           search-field-visible
           sort-button-visible
         ></vaadin-grid-column-configurator>
