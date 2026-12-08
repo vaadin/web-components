@@ -3,8 +3,10 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
+import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
-import { DateRangePickerMixin } from './vaadin-date-range-picker-mixin.js';
+import { FieldMixin } from '@vaadin/field-base/src/field-mixin.js';
 
 /**
  * Fired when the `invalid` property changes.
@@ -115,7 +117,17 @@ export interface DateRangePickerEventMap extends HTMLElementEventMap, DateRangeP
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
  * @fires {CustomEvent} validated - Fired whenever the field is validated.
  */
-declare class DateRangePicker extends DateRangePickerMixin(ElementMixin(HTMLElement)) {
+declare class DateRangePicker extends FieldMixin(FocusMixin(DisabledMixin(ElementMixin(HTMLElement)))) {
+  /**
+   * When present, it specifies that the field is read-only.
+   */
+  readonly: boolean;
+
+  /**
+   * Specify that this control should have input focus when the page loads.
+   */
+  autofocus: boolean;
+
   addEventListener<K extends keyof DateRangePickerEventMap>(
     type: K,
     listener: (this: DateRangePicker, ev: DateRangePickerEventMap[K]) => void,

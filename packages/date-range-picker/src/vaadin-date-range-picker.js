@@ -5,15 +5,18 @@
  */
 import '@vaadin/input-container/src/vaadin-input-container.js';
 import { html, LitElement } from 'lit';
-import { isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
+import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
+import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
+import { isElementFocused, isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
+import { TooltipController } from '@vaadin/component-base/src/tooltip-controller.js';
+import { FieldMixin } from '@vaadin/field-base/src/field-mixin.js';
 import { inputFieldShared } from '@vaadin/field-base/src/styles/input-field-shared-styles.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { dateRangePickerStyles } from './styles/vaadin-date-range-picker-base-styles.js';
-import { DateRangePickerMixin } from './vaadin-date-range-picker-mixin.js';
 
 /**
  * `<vaadin-date-range-picker>` is an input field that allows to enter a date range
@@ -110,7 +113,9 @@ import { DateRangePickerMixin } from './vaadin-date-range-picker-mixin.js';
  * @customElement vaadin-date-range-picker
  * @extends HTMLElement
  */
-class DateRangePicker extends DateRangePickerMixin(ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement)))) {
+class DateRangePicker extends FieldMixin(
+  FocusMixin(DisabledMixin(ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement))))),
+) {
   static get is() {
     return 'vaadin-date-range-picker';
   }
@@ -122,6 +127,30 @@ class DateRangePicker extends DateRangePickerMixin(ElementMixin(PolylitMixin(Lum
   static get styles() {
     return [inputFieldShared, dateRangePickerStyles];
   }
+
+  static get properties() {
+    return {
+      /**
+       * When present, it specifies that the field is read-only.
+       */
+      readonly: {
+        type: Boolean,
+        value: false,
+        reflectToAttribute: true,
+      },
+
+      /**
+       * Specify that this control should have input focus when the page loads.
+       */
+      autofocus: {
+        type: Boolean,
+      },
+    };
+  }
+
+  #startInput;
+
+  #tooltipController;
 
   /** @protected */
   render() {
@@ -156,6 +185,48 @@ class DateRangePicker extends DateRangePickerMixin(ElementMixin(PolylitMixin(Lum
         <slot name="tooltip"></slot>
       </div>
     `;
+  }
+
+  /** @protected */
+  firstUpdated(props) {
+    super.firstUpdated(props);
+
+    this.#startInput = this.querySelector('[slot="start-input"]');
+
+    this.#tooltipController = new TooltipController(this);
+    this.#tooltipController.setPosition('top');
+    this.addController(this.#tooltipController);
+
+    if (this.autofocus && !this.disabled) {
+      requestAnimationFrame(() => this.focus());
+    }
+  }
+
+  /**
+   * Override method from `FocusMixin` to focus the start input.
+   *
+   * @param {FocusOptions=} options
+   * @protected
+   * @override
+   */
+  focus(options) {
+    if (!this.#startInput || this.disabled) {
+      return;
+    }
+
+    // Only forward the native option, `focusVisible` is handled below.
+    this.#startInput.focus({ preventScroll: !!options?.preventScroll });
+
+    // Focus did not move, e.g. while hidden in a closed dialog
+    if (!isElementFocused(this.#startInput)) {
+      return;
+    }
+
+    // Set focus-ring attribute on programmatic focus by default
+    // unless explicitly disabled by `{ focusVisible: false }`.
+    if (options?.focusVisible !== false) {
+      this.setAttribute('focus-ring', '');
+    }
   }
 
   #renderInput(slot) {

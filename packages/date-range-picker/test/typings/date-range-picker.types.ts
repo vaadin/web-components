@@ -5,7 +5,6 @@ import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin
 import type { FieldMixinClass } from '@vaadin/field-base/src/field-mixin.js';
 import type { LabelMixinClass } from '@vaadin/field-base/src/label-mixin.js';
 import type { ValidateMixinClass } from '@vaadin/field-base/src/validate-mixin.js';
-import type { DateRangePickerMixinClass } from '../../src/vaadin-date-range-picker-mixin.js';
 import type {
   DateRangePicker,
   DateRangePickerInvalidChangedEvent,
@@ -38,7 +37,6 @@ assertType<boolean>(picker.readonly);
 assertType<boolean>(picker.autofocus);
 
 // Mixins
-assertType<DateRangePickerMixinClass>(picker);
 assertType<DisabledMixinClass>(picker);
 assertType<ElementMixinClass>(picker);
 assertType<FieldMixinClass>(picker);
