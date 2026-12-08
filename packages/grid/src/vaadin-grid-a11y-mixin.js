@@ -3,7 +3,8 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { findTreeToggleCell, getClosestCell, iterateChildren, iterateRowCells } from './vaadin-grid-helpers.js';
+import { isFooterRowVisible, isHeaderRowVisible } from './vaadin-grid-header-footer-rendering-mixin.js';
+import { findTreeToggleCell, getClosestCell, iterateRowCells } from './vaadin-grid-helpers.js';
 
 export const A11yMixin = (superClass) =>
   class A11yMixin extends superClass {
@@ -31,15 +32,13 @@ export const A11yMixin = (superClass) =>
     }
 
     /** @private */
-    __a11yGetHeaderRowCount(_columnTree) {
-      return _columnTree.filter((level) =>
-        level.some((col) => col.headerRenderer || (col.path && col.header !== null) || col.header),
-      ).length;
+    __a11yGetHeaderRowCount(columnTree) {
+      return columnTree.filter(isHeaderRowVisible).length;
     }
 
     /** @private */
-    __a11yGetFooterRowCount(_columnTree) {
-      return _columnTree.filter((level) => level.some((col) => col.footerRenderer)).length;
+    __a11yGetFooterRowCount(columnTree) {
+      return columnTree.filter(isFooterRowVisible).length;
     }
 
     /** @private */
@@ -68,7 +67,7 @@ export const A11yMixin = (superClass) =>
 
     /** @private */
     __a11yUpdateHeaderRows() {
-      iterateChildren(this.$.header, (headerRow, index) => {
+      this.$.header.querySelectorAll('tr:not([hidden])').forEach((headerRow, index) => {
         headerRow.setAttribute('aria-rowindex', index + 1);
       });
     }
@@ -76,7 +75,7 @@ export const A11yMixin = (superClass) =>
     /** @private */
     __a11yUpdateFooterRows() {
       const bodyRowCount = this._flatSize || 0;
-      iterateChildren(this.$.footer, (footerRow, index) => {
+      this.$.footer.querySelectorAll('tr:not([hidden])').forEach((footerRow, index) => {
         footerRow.setAttribute(
           'aria-rowindex',
           this.__a11yGetHeaderRowCount(this._columnTree) + bodyRowCount + index + 1,
