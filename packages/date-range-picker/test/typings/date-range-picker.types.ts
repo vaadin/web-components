@@ -1,0 +1,45 @@
+import '../../vaadin-date-range-picker.js';
+import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
+import type { FocusMixinClass } from '@vaadin/a11y-base/src/focus-mixin.js';
+import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
+import type { FieldMixinClass } from '@vaadin/field-base/src/field-mixin.js';
+import type { LabelMixinClass } from '@vaadin/field-base/src/label-mixin.js';
+import type { ValidateMixinClass } from '@vaadin/field-base/src/validate-mixin.js';
+import type {
+  DateRangePicker,
+  DateRangePickerInvalidChangedEvent,
+  DateRangePickerValidatedEvent,
+} from '../../vaadin-date-range-picker.js';
+
+const assertType = <TExpected>(actual: TExpected) => actual;
+
+const picker = document.createElement('vaadin-date-range-picker');
+
+assertType<DateRangePicker>(picker);
+
+// Events
+picker.addEventListener('invalid-changed', (event) => {
+  assertType<DateRangePickerInvalidChangedEvent>(event);
+  assertType<boolean>(event.detail.value);
+});
+
+picker.addEventListener('validated', (event) => {
+  assertType<DateRangePickerValidatedEvent>(event);
+  assertType<boolean>(event.detail.valid);
+});
+
+// Properties
+assertType<string | null | undefined>(picker.label);
+assertType<string | null | undefined>(picker.helperText);
+assertType<string | null | undefined>(picker.errorMessage);
+assertType<boolean>(picker.disabled);
+assertType<boolean>(picker.readonly);
+assertType<boolean>(picker.autofocus);
+
+// Mixins
+assertType<DisabledMixinClass>(picker);
+assertType<ElementMixinClass>(picker);
+assertType<FieldMixinClass>(picker);
+assertType<FocusMixinClass>(picker);
+assertType<LabelMixinClass>(picker);
+assertType<ValidateMixinClass>(picker);

@@ -10,6 +10,7 @@ import { CheckboxGroup } from '@vaadin/checkbox-group/src/vaadin-checkbox-group.
 import { ComboBox } from '@vaadin/combo-box/src/vaadin-combo-box.js';
 import { CustomField } from '@vaadin/custom-field/src/vaadin-custom-field.js';
 import { DatePicker } from '@vaadin/date-picker/src/vaadin-date-picker.js';
+import { DateRangePicker } from '@vaadin/date-range-picker/src/vaadin-date-range-picker.js';
 import { DateTimePicker } from '@vaadin/date-time-picker/src/vaadin-date-time-picker.js';
 import { Details } from '@vaadin/details/src/vaadin-details.js';
 import { EmailField } from '@vaadin/email-field/src/vaadin-email-field.js';
@@ -29,6 +30,9 @@ import { TextField } from '@vaadin/text-field/src/vaadin-text-field.js';
 import { TimePicker } from '@vaadin/time-picker/src/vaadin-time-picker.js';
 import { Tooltip } from '@vaadin/tooltip/src/vaadin-tooltip.js';
 import { mouseenter, mouseleave } from '@vaadin/tooltip/test/helpers.js';
+
+// Defines the experimental date range picker
+window.Vaadin.featureFlags.dateRangePickerComponent = true;
 
 before(() => {
   Tooltip.setDefaultFocusDelay(0);
@@ -69,6 +73,7 @@ before(() => {
     ariaTargetSelector: 'input',
     applyShouldNotShowCondition: (datePicker) => datePicker.click(),
   },
+  { tagName: DateRangePicker.is, position: 'top' },
   {
     tagName: DateTimePicker.is,
     position: 'top',
