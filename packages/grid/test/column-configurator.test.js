@@ -317,6 +317,24 @@ describe('column configurator', () => {
     });
   });
 
+  describe('focus', () => {
+    it('should focus the checkbox of the first listed column', async () => {
+      configurator.allColumnsCheckboxVisible = true;
+      configurator.searchFieldVisible = true;
+      await update();
+      configurator.focus();
+      expect(document.activeElement).to.equal(getCheckbox(configurator, 'Name').inputElement);
+    });
+
+    it('should skip the columns that the user cannot hide', async () => {
+      grid.querySelector('[path="firstName"]').hidingDisabled = true;
+      grid.querySelector('[path="lastName"]').hidingDisabled = true;
+      await update();
+      configurator.focus();
+      expect(document.activeElement).to.equal(getCheckbox(configurator, 'Email').inputElement);
+    });
+  });
+
   describe('visibility', () => {
     let firstName, lastName, email, spy;
 

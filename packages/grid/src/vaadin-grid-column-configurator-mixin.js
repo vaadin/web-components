@@ -379,6 +379,17 @@ export const GridColumnConfiguratorMixin = (superClass) =>
       this.addEventListener('keydown', (event) => this.#onKeyDown(event));
     }
 
+    /**
+     * Moves focus to the checkbox of the first listed column that the user
+     * can show and hide.
+     *
+     * @param {FocusOptions=} options
+     */
+    focus(options) {
+      const checkboxes = [...this.querySelectorAll(':scope > li vaadin-checkbox')];
+      checkboxes.find((checkbox) => !checkbox.disabled)?.focus(options);
+    }
+
     /** @protected */
     connectedCallback() {
       super.connectedCallback();
