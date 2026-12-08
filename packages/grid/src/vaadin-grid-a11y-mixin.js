@@ -3,7 +3,7 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { findTreeToggleCell, getClosestCell, iterateRowCells } from './vaadin-grid-helpers.js';
+import { findTreeToggleCell, getClosestCell, iterateChildren, iterateRowCells } from './vaadin-grid-helpers.js';
 
 export const A11yMixin = (superClass) =>
   class A11yMixin extends superClass {
@@ -55,6 +55,37 @@ export const A11yMixin = (superClass) =>
       // Otherwise, use the number of body columns, if present
       const columnsCount = emptyState ? 1 : (rowsCount && bodyColumns?.length) || 0;
       this.$.table.setAttribute('aria-colcount', columnsCount);
+
+      this.__a11yUpdateHeaderRows();
+      this.__a11yUpdateFooterRows();
+    }
+
+    /** @private */
+    __a11yUpdateHeaderRows() {
+      this.__a11yUpdateRowIndices(this.$.header, 0);
+    }
+
+    /** @private */
+    __a11yUpdateFooterRows() {
+      const headerRowCount = this.__getHeaderRowCount(this._columnTree);
+      const bodyRowCount = this.__a11yGetBodyRowCount(this._flatSize, this.__emptyState);
+      this.__a11yUpdateRowIndices(this.$.footer, headerRowCount + bodyRowCount);
+    }
+
+    /**
+     * Numbers the visible rows of a header or footer section, starting after `offset`.
+     * @private
+     */
+    __a11yUpdateRowIndices(section, offset) {
+      let rowIndex = offset;
+      iterateChildren(section, (row) => {
+        if (row.hidden) {
+          row.removeAttribute('aria-rowindex');
+        } else {
+          rowIndex += 1;
+          row.setAttribute('aria-rowindex', rowIndex);
+        }
+      });
     }
 
     /**

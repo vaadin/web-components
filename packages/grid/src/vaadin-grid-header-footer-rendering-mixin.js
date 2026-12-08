@@ -54,13 +54,6 @@ function isFooterRowVisible(columns, level, columnTree) {
  */
 export const HeaderFooterRenderingMixin = (superClass) =>
   class HeaderFooterRenderingMixin extends superClass {
-    #headerRowCount;
-
-    static get observers() {
-      // The footer rows' aria-rowindex depends on the number of body rows
-      return ['__scheduleRenderHeaderFooter(_flatSize, __emptyState)'];
-    }
-
     /** @private */
     __getHeaderRowCount(columnTree) {
       return columnTree.filter((columns, level) => isHeaderRowVisible(columns, level, columnTree)).length;
@@ -93,19 +86,12 @@ export const HeaderFooterRenderingMixin = (superClass) =>
       this.#renderHeader(sortedColumnTree);
       this.#renderFooter(sortedColumnTree);
 
-      // The body rows' aria-rowindex depends on the number of header rows
-      const headerRowCount = this.__getHeaderRowCount(sortedColumnTree);
-      if (headerRowCount !== this.#headerRowCount) {
-        this.#headerRowCount = headerRowCount;
-        this.__renderBody();
-      }
-
       this._resetKeyboardNavigation();
       this.__a11yUpdateGridSize(this._flatSize, this._columnTree, this.__emptyState);
     }
 
     #renderHeader(columnTree) {
-      const rows = this.#getRows(columnTree, 'header', 0);
+      const rows = this.#getRows(columnTree, 'header');
       render(rows.map(this.#headerRowTemplate), this.$.header, { host: this });
 
       this.$.table.toggleAttribute('has-header', !!this.$.header.querySelector('tr:not([hidden])'));
@@ -121,7 +107,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
       });
     }
 
-    #headerRowTemplate = ({ level, cells, isLastRow, isFirstRow, isRowVisible, rowIndex }) => {
+    #headerRowTemplate = ({ level, cells, isLastRow, isFirstRow, isRowVisible }) => {
       const rowParts = {
         'first-header-row': isFirstRow,
         'last-header-row': isLastRow,
@@ -133,7 +119,6 @@ export const HeaderFooterRenderingMixin = (superClass) =>
           part="row header-row${partMap(rowParts)}"
           class="row header-row${classMap(rowParts)}"
           tabindex="-1"
-          aria-rowindex="${ifDefined(rowIndex)}"
           ?hidden=${!isRowVisible}
         >
           ${repeat(
@@ -189,9 +174,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
     };
 
     #renderFooter(columnTree) {
-      const rowIndexOffset =
-        this.__getHeaderRowCount(columnTree) + this.__a11yGetBodyRowCount(this._flatSize, this.__emptyState);
-      const rows = this.#getRows(columnTree, 'footer', rowIndexOffset);
+      const rows = this.#getRows(columnTree, 'footer');
       render(rows.map(this.#footerRowTemplate), this.$.footer, { host: this });
 
       this.$.table.toggleAttribute('has-footer', !!this.$.footer.querySelector('tr:not([hidden])'));
@@ -207,7 +190,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
       });
     }
 
-    #footerRowTemplate = ({ level, cells, isLastRow, isFirstRow, isRowVisible, rowIndex }) => {
+    #footerRowTemplate = ({ level, cells, isLastRow, isFirstRow, isRowVisible }) => {
       const rowParts = {
         'first-footer-row': isFirstRow,
         'last-footer-row': isLastRow,
@@ -219,7 +202,6 @@ export const HeaderFooterRenderingMixin = (superClass) =>
           part="row footer-row${partMap(rowParts)}"
           class="row footer-row${classMap(rowParts)}"
           tabindex="-1"
-          aria-rowindex="${ifDefined(rowIndex)}"
           ?hidden=${!isRowVisible}
         >
           ${repeat(
@@ -273,7 +255,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
       `;
     };
 
-    #getRows(columnTree, section, rowIndexOffset) {
+    #getRows(columnTree, section) {
       let rows = columnTree.map((columns, level) => {
         const visibleColumns = columns.filter((column) => !column.hidden);
 
@@ -305,7 +287,6 @@ export const HeaderFooterRenderingMixin = (superClass) =>
           ...row,
           isFirstRow: row === visibleRows.at(0),
           isLastRow: row === visibleRows.at(-1),
-          rowIndex: row.isRowVisible ? rowIndexOffset + visibleRows.indexOf(row) + 1 : undefined,
         };
       });
     }

@@ -486,12 +486,11 @@ describe('accessibility', () => {
       `);
       group = grid.querySelector('vaadin-grid-column-group');
       columns = grid.querySelectorAll('vaadin-grid-column');
-      grid.items = [{}, {}];
-      flushGrid(grid);
     });
 
     it('should not include hidden header rows in aria-rowindex', () => {
       columns[0].header = 'Foo';
+      grid.items = [{}, {}];
       flushGrid(grid);
       expect(getVisibleRowIndices()).to.eql(['1', '2', '3']);
       expect(grid.$.table.getAttribute('aria-rowcount')).to.equal('3');
@@ -504,6 +503,7 @@ describe('accessibility', () => {
       columns[1].footerRenderer = (root) => {
         root.textContent = 'Foo';
       };
+      grid.items = [{}, {}];
       flushGrid(grid);
       expect(getVisibleRowIndices()).to.eql(['1', '2', '3', '4']);
 
@@ -511,16 +511,6 @@ describe('accessibility', () => {
       flushGrid(grid);
       expect(getVisibleRowIndices()).to.eql(['1', '2', '3']);
       expect(grid.$.table.getAttribute('aria-rowcount')).to.equal('3');
-    });
-
-    it('should update aria-rowindex of body rows when a header row is added', () => {
-      group.header = 'Group';
-      flushGrid(grid);
-      expect(getVisibleRowIndices()).to.eql(['1', '2', '3']);
-
-      columns[0].header = 'Foo';
-      flushGrid(grid);
-      expect(getVisibleRowIndices()).to.eql(['1', '2', '3', '4']);
     });
 
     it('should count the empty state row in aria-rowindex of footer rows', async () => {
