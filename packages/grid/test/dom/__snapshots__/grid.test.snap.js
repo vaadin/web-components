@@ -3158,3 +3158,58 @@ snapshots["vaadin-grid column custom part names default"] =
 `;
 /* end snapshot vaadin-grid column custom part names default */
 
+snapshots["vaadin-grid column groups with footer and hidden column"] = 
+`<tfoot
+  id="footer"
+  role="rowgroup"
+  style="transform: translate(0px, 0px);"
+>
+  <tr
+    aria-rowindex="4"
+    class="footer-row row"
+    hidden=""
+    part="row footer-row"
+    role="row"
+    style="--_grid-horizontal-scroll-position: 0px;"
+    tabindex="-1"
+  >
+    <td
+      class="cell first-column-cell footer-cell last-column-cell"
+      first-column=""
+      last-column=""
+      part="cell footer-cell last-column-cell first-column-cell"
+      role="gridcell"
+      style="width:100px;flex-grow:1;"
+      tabindex="-1"
+    >
+      <slot name="vaadin-grid-footer-cell-content-1-2">
+      </slot>
+    </td>
+  </tr>
+  <tr
+    aria-rowindex="4"
+    class="first-footer-row footer-row last-footer-row row"
+    part="row footer-row first-footer-row last-footer-row"
+    role="row"
+    style="--_grid-horizontal-scroll-position: 0px;"
+    tabindex="-1"
+  >
+    <td
+      aria-colspan="1"
+      class="cell first-column-cell first-footer-row-cell footer-cell last-column-cell last-footer-row-cell"
+      colspan="1"
+      first-column=""
+      last-column=""
+      part="cell footer-cell first-column-cell last-column-cell first-footer-row-cell last-footer-row-cell"
+      role="gridcell"
+      style="width: calc(100px); flex-grow: 1;"
+      tabindex="0"
+    >
+      <slot name="vaadin-grid-footer-cell-content-0-0">
+      </slot>
+    </td>
+  </tr>
+</tfoot>
+`;
+/* end snapshot vaadin-grid column groups with footer and hidden column */
+
