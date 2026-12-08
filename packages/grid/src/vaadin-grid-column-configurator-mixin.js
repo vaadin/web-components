@@ -46,10 +46,13 @@ const sortIcon = svg`
 `;
 
 /**
- * Returns the name to show for a column: the header text, the header
- * generated from the path, or the text content of the header cell.
+ * Returns the name to show for a column: the label, the header text, the
+ * header generated from the path, or the text content of the header cell.
  */
 function getColumnName(column) {
+  if (column.label) {
+    return column.label;
+  }
   if (column.header) {
     return column.header;
   }
@@ -63,18 +66,19 @@ function getLeafColumns(item) {
   return item.children ? item.children.flatMap(getLeafColumns) : [item.column];
 }
 
+/**
+ * Returns the state of a checkbox that toggles the given columns. Columns
+ * that the user cannot hide only count when there are no other columns.
+ */
 function getVisibilityState(columns) {
-  const visibleCount = columns.filter((column) => !column.hidden).length;
+  const toggleableColumns = columns.filter((column) => !column.hidingDisabled);
+  const stateColumns = toggleableColumns.length > 0 ? toggleableColumns : columns;
+  const visibleCount = stateColumns.filter((column) => !column.hidden).length;
   return {
-    checked: columns.length > 0 && visibleCount === columns.length,
-    indeterminate: visibleCount > 0 && visibleCount < columns.length,
+    checked: stateColumns.length > 0 && visibleCount === stateColumns.length,
+    indeterminate: visibleCount > 0 && visibleCount < stateColumns.length,
+    disabled: toggleableColumns.length === 0,
   };
-}
-
-function setColumnsVisible(columns, visible) {
-  columns.forEach((column) => {
-    column.hidden = !visible;
-  });
 }
 
 /**
@@ -374,7 +378,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
       }
 
       const columns = items.flatMap(getLeafColumns);
-      const { checked, indeterminate } = getVisibilityState(columns);
+      const { checked, indeterminate, disabled } = getVisibilityState(columns);
 
       // The title is in light DOM, so that a dialog or a popover can use it
       // as its accessible name with `aria-labelledby`.
@@ -423,8 +427,8 @@ export const GridColumnConfiguratorMixin = (superClass) =>
             label="${filter ? i18n.filteredColumns : i18n.allColumns}"
             .checked="${live(checked)}"
             .indeterminate="${live(indeterminate)}"
-            ?disabled="${columns.length === 0}"
-            @change="${(event) => setColumnsVisible(columns, event.target.checked)}"
+            ?disabled="${disabled}"
+            @change="${(event) => this.#setColumnsVisible(columns, event.target.checked)}"
           ></vaadin-checkbox>
           ${this.#renderItems(items)}
         `,
@@ -440,14 +444,15 @@ export const GridColumnConfiguratorMixin = (superClass) =>
         (item) => item.column,
         (item) => {
           const columns = getLeafColumns(item);
-          const { checked, indeterminate } = getVisibilityState(columns);
+          const { checked, indeterminate, disabled } = getVisibilityState(columns);
           return html`
             <li>
               <vaadin-checkbox
                 label="${item.name}"
                 .checked="${live(checked)}"
                 .indeterminate="${live(indeterminate)}"
-                @change="${(event) => setColumnsVisible(columns, event.target.checked)}"
+                ?disabled="${disabled}"
+                @change="${(event) => this.#setColumnsVisible(columns, event.target.checked)}"
               ></vaadin-checkbox>
               ${item.children ? this.#renderChildList(item.name, item.children) : nothing}
             </li>
@@ -467,6 +472,17 @@ export const GridColumnConfiguratorMixin = (superClass) =>
           ${this.#renderItems(items)}
         </ol>
       `;
+    }
+
+    /**
+     * Shows or hides the columns through the grid, which leaves out the
+     * columns that the user cannot hide and fires an event for the rest.
+     * @private
+     */
+    #setColumnsVisible(columns, visible) {
+      this.target._setColumnsHidden(columns, !visible);
+      // Restore the checkbox state in case no column was changed
+      this.requestUpdate();
     }
 
     /** @private */

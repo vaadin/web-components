@@ -15,6 +15,18 @@ function getLabels(configurator) {
   return getCheckboxes(configurator).map((checkbox) => checkbox.label);
 }
 
+function getCheckbox(configurator, label) {
+  return getCheckboxes(configurator).find((checkbox) => checkbox.label === label);
+}
+
+function getToggleAll(configurator) {
+  return configurator.querySelector(':scope > [slot="toggle-all"]');
+}
+
+function toggle(checkbox) {
+  checkbox.querySelector('input').click();
+}
+
 describe('column configurator', () => {
   let wrapper, grid, configurator;
 
@@ -97,6 +109,128 @@ describe('column configurator', () => {
       await nextFrame();
       expect(console.warn).to.be.calledOnce;
       expect(configurator.target).to.equal(grid);
+    });
+  });
+
+  describe('label', () => {
+    it('should use the column label instead of the header', async () => {
+      grid.querySelector('[path="email"]').label = 'Email address';
+      await update();
+      expect(getLabels(configurator)).to.include('Email address').and.not.include('Email');
+    });
+
+    it('should use the column group label instead of the header', async () => {
+      grid.querySelector('vaadin-grid-column-group').label = 'Full name';
+      await update();
+      expect(getLabels(configurator)).to.include('Full name').and.not.include('Name');
+    });
+
+    it('should list a column that only has a label', async () => {
+      const column = document.createElement('vaadin-grid-column');
+      column.headerRenderer = (root) => {
+        root.innerHTML = '<span></span>';
+      };
+      column.label = 'Actions';
+      grid.appendChild(column);
+      await update();
+      expect(getLabels(configurator)).to.eql(['Name', 'First name', 'Last name', 'Email', 'Actions']);
+    });
+  });
+
+  describe('visibility', () => {
+    let firstName, lastName, email, spy;
+
+    beforeEach(() => {
+      firstName = grid.querySelector('[path="firstName"]');
+      lastName = grid.querySelector('[path="lastName"]');
+      email = grid.querySelector('[path="email"]');
+      spy = sinon.spy();
+      grid.addEventListener('column-visibility-change', spy);
+    });
+
+    it('should check the checkboxes of visible columns', () => {
+      expect(getCheckbox(configurator, 'First name').checked).to.be.true;
+      expect(getCheckbox(configurator, 'Last name').checked).to.be.false;
+      expect(getCheckbox(configurator, 'Name').indeterminate).to.be.true;
+      expect(getToggleAll(configurator).indeterminate).to.be.true;
+    });
+
+    it('should hide the column when unchecking its checkbox', async () => {
+      toggle(getCheckbox(configurator, 'Email'));
+      await update();
+      expect(email.hidden).to.be.true;
+      expect(getCheckbox(configurator, 'Email').checked).to.be.false;
+    });
+
+    it('should fire column-visibility-change on the grid with the changed column', () => {
+      toggle(getCheckbox(configurator, 'Last name'));
+      expect(spy).to.be.calledOnce;
+      expect(spy.firstCall.args[0].detail.columns).to.eql([lastName]);
+      expect(lastName.hidden).to.be.false;
+    });
+
+    it('should fire one column-visibility-change with the changed columns when toggling a group', () => {
+      toggle(getCheckbox(configurator, 'Name'));
+      expect(spy).to.be.calledOnce;
+      expect(spy.firstCall.args[0].detail.columns).to.eql([lastName]);
+    });
+
+    it('should fire one column-visibility-change with the changed columns when toggling all columns', async () => {
+      toggle(getToggleAll(configurator));
+      await update();
+      toggle(getToggleAll(configurator));
+      expect(spy).to.be.calledTwice;
+      expect(spy.firstCall.args[0].detail.columns).to.eql([lastName]);
+      expect(spy.secondCall.args[0].detail.columns).to.eql([firstName, lastName, email]);
+      expect([firstName, lastName, email].every((column) => column.hidden)).to.be.true;
+    });
+
+    it('should not fire column-visibility-change when the column is hidden programmatically', async () => {
+      email.hidden = true;
+      await update();
+      expect(spy).to.be.not.called;
+      expect(getCheckbox(configurator, 'Email').checked).to.be.false;
+    });
+
+    describe('hiding disabled', () => {
+      beforeEach(async () => {
+        email.hidingDisabled = true;
+        await update();
+      });
+
+      it('should disable the checkbox of the column', () => {
+        expect(getCheckbox(configurator, 'Email').disabled).to.be.true;
+        expect(getCheckbox(configurator, 'Email').checked).to.be.true;
+      });
+
+      it('should enable the checkbox when hiding is enabled again', async () => {
+        email.hidingDisabled = false;
+        await update();
+        expect(getCheckbox(configurator, 'Email').disabled).to.be.false;
+      });
+
+      it('should not hide the column when toggling all columns', async () => {
+        toggle(getToggleAll(configurator));
+        await update();
+        toggle(getToggleAll(configurator));
+        expect(email.hidden).to.be.false;
+        expect(spy.secondCall.args[0].detail.columns).to.eql([firstName, lastName]);
+      });
+
+      it('should not count the column in the state of the all columns checkbox', async () => {
+        firstName.hidden = true;
+        await update();
+        expect(getToggleAll(configurator).checked).to.be.false;
+        expect(getToggleAll(configurator).indeterminate).to.be.false;
+      });
+
+      it('should disable the group checkbox when all its columns have hiding disabled', async () => {
+        firstName.hidingDisabled = true;
+        lastName.hidingDisabled = true;
+        await update();
+        expect(getCheckbox(configurator, 'Name').disabled).to.be.true;
+        expect(getToggleAll(configurator).disabled).to.be.true;
+      });
     });
   });
 });

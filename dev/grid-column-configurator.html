@@ -39,12 +39,12 @@
     <div class="configurator-demo">
       <vaadin-grid id="grid">
         <vaadin-grid-column-group header="Name">
-          <vaadin-grid-column path="firstName"></vaadin-grid-column>
+          <vaadin-grid-column path="firstName" hiding-disabled></vaadin-grid-column>
           <vaadin-grid-column path="middleName" hidden></vaadin-grid-column>
           <vaadin-grid-column path="lastName"></vaadin-grid-column>
         </vaadin-grid-column-group>
         <vaadin-grid-column path="address"></vaadin-grid-column>
-        <vaadin-grid-column path="phone"></vaadin-grid-column>
+        <vaadin-grid-column path="phone" header="Tel." label="Phone number"></vaadin-grid-column>
         <vaadin-grid-column path="email"></vaadin-grid-column>
         <vaadin-grid-column path="role" hidden></vaadin-grid-column>
         <vaadin-grid-column path="lastActivity"></vaadin-grid-column>
