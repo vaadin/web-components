@@ -8,15 +8,25 @@ import { html, LitElement } from 'lit';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
 import { isElementFocused, isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
+import { KeyboardMixin } from '@vaadin/a11y-base/src/keyboard-mixin.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
+import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
 import { TooltipController } from '@vaadin/component-base/src/tooltip-controller.js';
+import { extractDateParts, formatISODate, parseDate } from '@vaadin/date-picker/src/vaadin-date-picker-helper.js';
+import { datePickerI18nDefaults } from '@vaadin/date-picker/src/vaadin-date-picker-mixin.js';
 import { FieldMixin } from '@vaadin/field-base/src/field-mixin.js';
 import { inputFieldShared } from '@vaadin/field-base/src/styles/input-field-shared-styles.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { dateRangePickerStyles } from './styles/vaadin-date-range-picker-base-styles.js';
+
+const DEFAULT_I18N = Object.freeze({
+  referenceDate: datePickerI18nDefaults.referenceDate,
+  formatDate: datePickerI18nDefaults.formatDate,
+  parseDate: datePickerI18nDefaults.parseDate,
+});
 
 /**
  * `<vaadin-date-range-picker>` is an input field that allows to enter a date range
@@ -53,6 +63,7 @@ import { dateRangePickerStyles } from './styles/vaadin-date-range-picker-base-st
  * Attribute            | Description
  * ---------------------|---------------------------------
  * `disabled`           | Set when the element is disabled
+ * `has-value`          | Set when the element has a value
  * `has-label`          | Set when the element has a label
  * `has-helper`         | Set when the element has helper text or slot
  * `has-error-message`  | Set when the element has an error message
@@ -106,15 +117,17 @@ import { dateRangePickerStyles } from './styles/vaadin-date-range-picker-base-st
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @fires {Event} change - Fired when the user commits a value change.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
+ * @fires {CustomEvent} value-changed - Fired when the `value` property changes.
  * @fires {CustomEvent} validated - Fired whenever the field is validated.
  *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-date-range-picker
  * @extends HTMLElement
  */
-class DateRangePicker extends FieldMixin(
-  FocusMixin(DisabledMixin(ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement))))),
+class DateRangePicker extends I18nMixin(
+  FieldMixin(FocusMixin(DisabledMixin(KeyboardMixin(ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement))))))),
 ) {
   static get is() {
     return 'vaadin-date-range-picker';
@@ -131,6 +144,22 @@ class DateRangePicker extends FieldMixin(
   static get properties() {
     return {
       /**
+       * The selected range as an ISO 8601 time interval of two dates,
+       * `"YYYY-MM-DD/YYYY-MM-DD"`, or an empty string when no range is selected.
+       * Both the start and the end date are part of the range.
+       *
+       * The value only holds complete ranges. While only one of the dates is
+       * entered, or text that cannot be parsed, the value is an empty string.
+       * Setting a value that cannot be parsed has no effect, and the previous value is kept.
+       */
+      value: {
+        type: String,
+        value: '',
+        notify: true,
+        sync: true,
+      },
+
+      /**
        * When present, it specifies that the field is read-only.
        */
       readonly: {
@@ -145,12 +174,83 @@ class DateRangePicker extends FieldMixin(
       autofocus: {
         type: Boolean,
       },
+
+      /** @private */
+      __startText: {
+        type: String,
+        value: '',
+        attribute: false,
+      },
+
+      /** @private */
+      __endText: {
+        type: String,
+        value: '',
+        attribute: false,
+      },
     };
+  }
+
+  static get defaultI18n() {
+    return DEFAULT_I18N;
+  }
+
+  /**
+   * The object used to localize this component. To change the default
+   * localization, replace this with an object that provides all properties, or
+   * just the individual properties you want to change.
+   *
+   * The object has the following JSON structure and default values:
+   * ```js
+   * {
+   *   // Used for adjusting the year value when parsing dates with short years.
+   *   // The year values between 0 and 99 are evaluated and adjusted.
+   *   // Example: for a referenceDate of 1970-10-30;
+   *   //   dateToBeParsed: 40-10-30, result: 1940-10-30
+   *   //   dateToBeParsed: 80-10-30, result: 1980-10-30
+   *   //   dateToBeParsed: 10-10-30, result: 2010-10-30
+   *   // Supported date format: ISO 8601 `"YYYY-MM-DD"` (default)
+   *   // The default value is the current date.
+   *   referenceDate: '',
+   *
+   *   // A function to format given `Object` as
+   *   // date string. Object is in the format `{ day: ..., month: ..., year: ... }`
+   *   // Note: The argument month is 0-based. This means that January = 0 and December = 11.
+   *   formatDate: d => {
+   *     // returns a string representation of the given
+   *     // object in 'MM/DD/YYYY' -format
+   *   },
+   *
+   *   // A function to parse the given text to an `Object` in the format `{ day: ..., month: ..., year: ... }`.
+   *   // Must properly parse (at least) text formatted by `formatDate`.
+   *   // Note: The argument month is 0-based. This means that January = 0 and December = 11.
+   *   parseDate: text => {
+   *     // Parses a string in 'MM/DD/YY', 'MM/DD' or 'DD' -format to
+   *     // an `Object` in the format `{ day: ..., month: ..., year: ... }`.
+   *   }
+   * }
+   * ```
+   * @type {DateRangePickerI18n | undefined}
+   */
+  get i18n() {
+    return super.i18n;
+  }
+
+  set i18n(value) {
+    super.i18n = value;
   }
 
   #startInput;
 
   #tooltipController;
+
+  /** @type {Date | null} */
+  #startDate = null;
+
+  /** @type {Date | null} */
+  #endDate = null;
+
+  #committedValue = '';
 
   /** @protected */
   render() {
@@ -168,9 +268,15 @@ class DateRangePicker extends FieldMixin(
           .invalid="${this.invalid}"
         >
           <slot name="prefix" slot="prefix"></slot>
-          <slot name="start-input" ${slotContent(this.#renderInput('start-input'))}></slot>
+          <slot
+            name="start-input"
+            ${slotContent(this.#renderInput('start-input', this.__startText, this.#onStartInput))}
+          ></slot>
           <span part="separator" aria-hidden="true">–</span>
-          <slot name="end-input" ${slotContent(this.#renderInput('end-input'))}></slot>
+          <slot
+            name="end-input"
+            ${slotContent(this.#renderInput('end-input', this.__endText, this.#onEndInput))}
+          ></slot>
           <div part="field-button toggle-button" slot="suffix" aria-hidden="true"></div>
         </vaadin-input-container>
 
@@ -188,6 +294,33 @@ class DateRangePicker extends FieldMixin(
   }
 
   /** @protected */
+  willUpdate(props) {
+    super.willUpdate(props);
+
+    let datesChanged = false;
+
+    // A value that differs from the current dates was set by the application.
+    // It becomes the committed value, so that it does not count as a user change.
+    if (props.has('value') && this.value !== this.#formatValue()) {
+      const dates = this.#parseValue(this.value);
+      if (this.value && !dates) {
+        this.value = props.get('value') ?? '';
+      } else {
+        [this.#startDate, this.#endDate] = dates ?? [null, null];
+        this.value = this.#formatValue();
+        this.#committedValue = this.value;
+        datesChanged = true;
+      }
+    }
+
+    // The text properties are not sync, so that setting them here does not start another update.
+    if (datesChanged || props.has('__effectiveI18n')) {
+      this.__startText = this.#formatDate(this.#startDate);
+      this.__endText = this.#formatDate(this.#endDate);
+    }
+  }
+
+  /** @protected */
   firstUpdated(props) {
     super.firstUpdated(props);
 
@@ -199,6 +332,15 @@ class DateRangePicker extends FieldMixin(
 
     if (this.autofocus && !this.disabled) {
       requestAnimationFrame(() => this.focus());
+    }
+  }
+
+  /** @protected */
+  updated(props) {
+    super.updated(props);
+
+    if (props.has('value')) {
+      this.toggleAttribute('has-value', !!this.value);
     }
   }
 
@@ -229,10 +371,70 @@ class DateRangePicker extends FieldMixin(
     }
   }
 
-  #renderInput(slot) {
+  /**
+   * Override method from `FocusMixin` to keep the focused state while focus
+   * moves between the inputs, which are both part of the field.
+   *
+   * @param {FocusEvent} event
+   * @return {boolean}
+   * @protected
+   * @override
+   */
+  _shouldRemoveFocus(event) {
+    return !this.contains(event.relatedTarget);
+  }
+
+  /**
+   * Override method from `FocusMixin` to commit typed text when focus leaves the field.
+   *
+   * @param {boolean} focused
+   * @protected
+   * @override
+   */
+  _setFocused(focused) {
+    super._setFocused(focused);
+
+    if (!focused) {
+      this.#commitInputValues('blur');
+    }
+  }
+
+  /**
+   * Override method from `KeyboardMixin` to commit typed text on Enter.
+   *
+   * @param {KeyboardEvent} _event
+   * @protected
+   * @override
+   */
+  _onEnter(_event) {
+    this.#commitInputValues('enter');
+  }
+
+  #renderInput(slot, text, onInput) {
     return html`
-      <input type="text" slot="${slot}" autocomplete="off" .disabled="${this.disabled}" .readOnly="${this.readonly}" />
+      <input
+        type="text"
+        slot="${slot}"
+        autocomplete="off"
+        .disabled="${this.disabled}"
+        .readOnly="${this.readonly}"
+        .value="${text}"
+        @input="${onInput}"
+        @change="${this.#onInputChange}"
+      />
     `;
+  }
+
+  #onStartInput(event) {
+    this.__startText = event.target.value;
+  }
+
+  #onEndInput(event) {
+    this.__endText = event.target.value;
+  }
+
+  #onInputChange(event) {
+    event.stopPropagation();
   }
 
   #onLabelClick() {
@@ -245,6 +447,71 @@ class DateRangePicker extends FieldMixin(
     if (event.target.part.contains('input-field')) {
       this.focus({ focusVisible: isKeyboardActive() });
     }
+  }
+
+  /**
+   * @param {'blur' | 'enter'} source what caused the commit
+   */
+  #commitInputValues(source) {
+    this.#startDate = this.#parseDate(this.__startText);
+    this.#endDate = this.#parseDate(this.__endText);
+
+    if (this.#startDate) {
+      this.__startText = this.#formatDate(this.#startDate);
+    }
+    if (this.#endDate) {
+      this.__endText = this.#formatDate(this.#endDate);
+    }
+
+    this.value = this.#formatValue();
+    const changed = this.#committedValue !== this.value;
+
+    // Validate an unchanged value only on blur, and not when the document
+    // lost focus, which happens on browser tab switch.
+    if (changed || (source === 'blur' && document.hasFocus())) {
+      this._requestValidation();
+    }
+
+    if (changed) {
+      this.#committedValue = this.value;
+      this.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
+
+  #formatValue() {
+    if (!this.#startDate || !this.#endDate) {
+      return '';
+    }
+    return `${formatISODate(this.#startDate)}/${formatISODate(this.#endDate)}`;
+  }
+
+  #parseValue(value) {
+    if (!value) {
+      return null;
+    }
+    const parts = value.split('/');
+    const [start, end] = parts.map((part) => parseDate(part));
+    if (parts.length !== 2 || !start || !end) {
+      return null;
+    }
+    return [start, end];
+  }
+
+  #formatDate(date) {
+    return date ? this.__effectiveI18n.formatDate(extractDateParts(date)) : '';
+  }
+
+  #parseDate(text) {
+    const i18n = this.__effectiveI18n;
+    if (!text || !i18n.parseDate) {
+      return null;
+    }
+    const parts = i18n.parseDate(text);
+    const date = parts && parseDate(`${parts.year}-${parts.month + 1}-${parts.day}`);
+    if (date && !isNaN(date.getTime())) {
+      return date;
+    }
+    return null;
   }
 }
 

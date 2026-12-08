@@ -38,6 +38,7 @@
   "dependencies": {
     "@vaadin/a11y-base": "25.5.0-alpha0",
     "@vaadin/component-base": "25.5.0-alpha0",
+    "@vaadin/date-picker": "25.5.0-alpha0",
     "@vaadin/field-base": "25.5.0-alpha0",
     "@vaadin/input-container": "25.5.0-alpha0",
     "@vaadin/vaadin-themable-mixin": "25.5.0-alpha0",

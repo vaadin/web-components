@@ -5,13 +5,30 @@
  */
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
+import { KeyboardMixin } from '@vaadin/a11y-base/src/keyboard-mixin.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
+import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
+import type { DatePickerI18n } from '@vaadin/date-picker/src/vaadin-date-picker-mixin.js';
 import { FieldMixin } from '@vaadin/field-base/src/field-mixin.js';
+
+export type DateRangePickerI18n = Pick<DatePickerI18n, 'formatDate' | 'parseDate' | 'referenceDate'>;
+
+/**
+ * Fired when the user commits a value change.
+ */
+export type DateRangePickerChangeEvent = Event & {
+  target: DateRangePicker;
+};
 
 /**
  * Fired when the `invalid` property changes.
  */
 export type DateRangePickerInvalidChangedEvent = CustomEvent<{ value: boolean }>;
+
+/**
+ * Fired when the `value` property changes.
+ */
+export type DateRangePickerValueChangedEvent = CustomEvent<{ value: string }>;
 
 /**
  * Fired whenever the field is validated.
@@ -21,10 +38,14 @@ export type DateRangePickerValidatedEvent = CustomEvent<{ valid: boolean }>;
 export interface DateRangePickerCustomEventMap {
   'invalid-changed': DateRangePickerInvalidChangedEvent;
 
+  'value-changed': DateRangePickerValueChangedEvent;
+
   validated: DateRangePickerValidatedEvent;
 }
 
-export interface DateRangePickerEventMap extends HTMLElementEventMap, DateRangePickerCustomEventMap {}
+export interface DateRangePickerEventMap extends HTMLElementEventMap, DateRangePickerCustomEventMap {
+  change: DateRangePickerChangeEvent;
+}
 
 /**
  * `<vaadin-date-range-picker>` is an input field that allows to enter a date range
@@ -61,6 +82,7 @@ export interface DateRangePickerEventMap extends HTMLElementEventMap, DateRangeP
  * Attribute            | Description
  * ---------------------|---------------------------------
  * `disabled`           | Set when the element is disabled
+ * `has-value`          | Set when the element has a value
  * `has-label`          | Set when the element has a label
  * `has-helper`         | Set when the element has helper text or slot
  * `has-error-message`  | Set when the element has an error message
@@ -114,10 +136,27 @@ export interface DateRangePickerEventMap extends HTMLElementEventMap, DateRangeP
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @fires {Event} change - Fired when the user commits a value change.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
+ * @fires {CustomEvent} value-changed - Fired when the `value` property changes.
  * @fires {CustomEvent} validated - Fired whenever the field is validated.
  */
-declare class DateRangePicker extends FieldMixin(FocusMixin(DisabledMixin(ElementMixin(HTMLElement)))) {
+declare class DateRangePicker extends FieldMixin(
+  FocusMixin(
+    DisabledMixin(KeyboardMixin(ElementMixin(I18nMixin<typeof HTMLElement, DateRangePickerI18n>(HTMLElement)))),
+  ),
+) {
+  /**
+   * The selected range as an ISO 8601 time interval of two dates,
+   * `"YYYY-MM-DD/YYYY-MM-DD"`, or an empty string when no range is selected.
+   * Both the start and the end date are part of the range.
+   *
+   * The value only holds complete ranges. While only one of the dates is
+   * entered, or text that cannot be parsed, the value is an empty string.
+   * Setting a value that cannot be parsed has no effect, and the previous value is kept.
+   */
+  value: string;
+
   /**
    * When present, it specifies that the field is read-only.
    */
@@ -127,6 +166,44 @@ declare class DateRangePicker extends FieldMixin(FocusMixin(DisabledMixin(Elemen
    * Specify that this control should have input focus when the page loads.
    */
   autofocus: boolean;
+
+  /**
+   * The object used to localize this component. To change the default
+   * localization, replace this with an object that provides all properties, or
+   * just the individual properties you want to change.
+   *
+   * The object has the following JSON structure and default values:
+   * ```js
+   * {
+   *   // Used for adjusting the year value when parsing dates with short years.
+   *   // The year values between 0 and 99 are evaluated and adjusted.
+   *   // Example: for a referenceDate of 1970-10-30;
+   *   //   dateToBeParsed: 40-10-30, result: 1940-10-30
+   *   //   dateToBeParsed: 80-10-30, result: 1980-10-30
+   *   //   dateToBeParsed: 10-10-30, result: 2010-10-30
+   *   // Supported date format: ISO 8601 `"YYYY-MM-DD"` (default)
+   *   // The default value is the current date.
+   *   referenceDate: '',
+   *
+   *   // A function to format given `Object` as
+   *   // date string. Object is in the format `{ day: ..., month: ..., year: ... }`
+   *   // Note: The argument month is 0-based. This means that January = 0 and December = 11.
+   *   formatDate: d => {
+   *     // returns a string representation of the given
+   *     // object in 'MM/DD/YYYY' -format
+   *   },
+   *
+   *   // A function to parse the given text to an `Object` in the format `{ day: ..., month: ..., year: ... }`.
+   *   // Must properly parse (at least) text formatted by `formatDate`.
+   *   // Note: The argument month is 0-based. This means that January = 0 and December = 11.
+   *   parseDate: text => {
+   *     // Parses a string in 'MM/DD/YY', 'MM/DD' or 'DD' -format to
+   *     // an `Object` in the format `{ day: ..., month: ..., year: ... }`.
+   *   }
+   * }
+   * ```
+   */
+  i18n: DateRangePickerI18n | undefined;
 
   addEventListener<K extends keyof DateRangePickerEventMap>(
     type: K,
