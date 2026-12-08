@@ -96,6 +96,41 @@ describe('GridColumnConfigurator', () => {
     expect(columns[0].hidden).to.be.true;
   });
 
+  it('should fire onHiddenChanged on the column that the user hides', async () => {
+    const onHiddenChanged = vi.fn();
+
+    await render(
+      <>
+        <GridColumnConfigurator for="grid" />
+        <Grid<Item> id="grid" items={items}>
+          <GridColumn<Item> path="name" />
+          <GridColumn<Item> path="surname" onHiddenChanged={onHiddenChanged} />
+        </Grid>
+      </>,
+    );
+
+    const configurator = await getConfigurator(2);
+    getCheckboxes(configurator)[1].querySelector('input')!.click();
+
+    await until(() => onHiddenChanged.mock.lastCall?.[0].detail.value === true);
+  });
+
+  it('should render the title and the all columns checkbox when they are set visible', async () => {
+    await render(
+      <>
+        <GridColumnConfigurator for="grid" titleVisible allColumnsCheckboxVisible />
+        <Grid<Item> id="grid" items={items}>
+          <GridColumn<Item> path="name" />
+        </Grid>
+      </>,
+    );
+
+    const configurator = await getConfigurator(1);
+    await until(() => !!configurator.querySelector('[slot="title"]'));
+    expect(configurator.querySelector('[slot="title"]')!.textContent!.trim()).to.equal('Columns');
+    expect(configurator.querySelector<CheckboxElement>('[slot="toggle-all"]')!.label).to.equal('All columns');
+  });
+
   it('should not let the user hide a column with hidingDisabled', async () => {
     await render(
       <>
