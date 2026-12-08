@@ -151,6 +151,17 @@ describe('vaadin-grid', () => {
       await nextFrame();
       await expect(grid).shadowDom.to.equalSnapshot();
     });
+
+    it('with group and column footer', async () => {
+      grid.querySelector('vaadin-grid-column').footerRenderer = (root) => {
+        root.textContent = 'Col';
+      };
+      grid.querySelector('vaadin-grid-column-group').footerRenderer = (root) => {
+        root.textContent = 'Group';
+      };
+      await nextFrame();
+      await expect(grid).shadowDom.to.equalSnapshot();
+    });
   });
 
   describe('column reordering', () => {

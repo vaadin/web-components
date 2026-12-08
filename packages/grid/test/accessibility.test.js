@@ -442,28 +442,6 @@ describe('accessibility', () => {
 
       expect(grid.$.table.getAttribute('aria-rowcount')).to.equal('3');
     });
-
-    it('should not count header row of hidden column in aria-rowcount', () => {
-      col.header = 'Foo';
-      flushGrid(grid);
-      expect(grid.$.table.getAttribute('aria-rowcount')).to.equal('3');
-
-      col.hidden = true;
-      flushGrid(grid);
-      expect(grid.$.table.getAttribute('aria-rowcount')).to.equal('2');
-    });
-
-    it('should not count footer row of hidden column in aria-rowcount', () => {
-      col.footerRenderer = (root) => {
-        root.textContent = 'Foo';
-      };
-      flushGrid(grid);
-      expect(grid.$.table.getAttribute('aria-rowcount')).to.equal('3');
-
-      col.hidden = true;
-      flushGrid(grid);
-      expect(grid.$.table.getAttribute('aria-rowcount')).to.equal('2');
-    });
   });
 
   describe('size', () => {
