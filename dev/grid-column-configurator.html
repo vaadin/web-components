@@ -9,6 +9,7 @@
 
     <script type="module">
       import '@vaadin/button';
+      import '@vaadin/context-menu';
       import '@vaadin/grid/all-imports';
       import '@vaadin/grid/vaadin-grid-column-configurator.js';
       import '@vaadin/icon';
@@ -75,7 +76,11 @@
       </aside>
     </div>
 
+    <vaadin-context-menu id="header-menu"></vaadin-context-menu>
+
     <script type="module">
+      import { getColumnOptions, updateColumnOptions } from '@vaadin/grid/src/vaadin-grid-column-options.js';
+
       const firstNames = ['Aria', 'Ben', 'Chloe', 'Daniel', 'Emma', 'Felix', 'Grace', 'Henry'];
       const lastNames = ['Smith', 'Jones', 'Brown', 'Taylor', 'Wilson', 'Davies', 'Evans', 'Walker'];
       const roles = ['Admin', 'Editor', 'Viewer'];
@@ -97,6 +102,42 @@
       const popoverConfigurator = popover.querySelector('vaadin-grid-column-configurator');
       await popoverConfigurator.updateComplete;
       popover.accessibleNameRef = popoverConfigurator.querySelector('[slot="title"]').id;
+
+      // Move focus to the first column when the popover opens
+      popover.addEventListener('opened-changed', (event) => {
+        if (event.detail.value) {
+          requestAnimationFrame(() => popoverConfigurator.focus());
+        }
+      });
+
+      // The column options as a context menu of the header cells
+      const headerMenu = document.querySelector('#header-menu');
+      let headerMenuColumn;
+      const getHeaderMenuOptions = () =>
+        getColumnOptions(grid, headerMenuColumn, document.querySelector('aside > *').__effectiveI18n, 50);
+
+      headerMenu.listenOn = grid;
+      grid.addEventListener(
+        'vaadin-contextmenu',
+        (event) => {
+          const { section, column } = grid.getEventContext(event);
+          headerMenuColumn = section === 'header' ? column : undefined;
+          headerMenu.items = getHeaderMenuOptions();
+          if (headerMenu.items.length === 0) {
+            // Keeps the menu closed
+            event.stopPropagation();
+          }
+        },
+        true,
+      );
+      headerMenu.addEventListener(
+        'item-selected',
+        (event) => {
+          event.detail.value.action();
+          updateColumnOptions(headerMenu, getHeaderMenuOptions());
+        },
+        true,
+      );
     </script>
   </body>
 </html>
