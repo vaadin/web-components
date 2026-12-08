@@ -4,8 +4,10 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import type { GridDefaultItem } from './vaadin-grid.js';
-import type { GridColumn, GridColumnMixin } from './vaadin-grid-column.js';
+import type { GridColumn, GridColumnEventMap, GridColumnMixin } from './vaadin-grid-column.js';
 import type { GridTreeColumnMixinClass } from './vaadin-grid-tree-column-mixin.js';
+
+export type GridTreeColumnEventMap = GridColumnEventMap;
 
 /**
  * `<vaadin-grid-tree-column>` is a helper element for the `<vaadin-grid>`
@@ -19,13 +21,27 @@ import type { GridTreeColumnMixinClass } from './vaadin-grid-tree-column-mixin.j
  *  <vaadin-grid-column>
  *    ...
  * ```
+ *
+ * @fires {CustomEvent} hidden-changed - Fired when the `hidden` property changes.
  */
 declare class GridTreeColumn<TItem = GridDefaultItem> extends HTMLElement {
   hidden: boolean;
 }
 
 interface GridTreeColumn<TItem = GridDefaultItem>
-  extends GridTreeColumnMixinClass<TItem>, GridColumnMixin<TItem, GridColumn<TItem>>, GridColumn<TItem> {}
+  extends GridTreeColumnMixinClass<TItem>, GridColumnMixin<TItem, GridColumn<TItem>>, GridColumn<TItem> {
+  addEventListener<K extends keyof GridTreeColumnEventMap>(
+    type: K,
+    listener: (this: GridTreeColumn<TItem>, ev: GridTreeColumnEventMap[K]) => void,
+    options?: AddEventListenerOptions | boolean,
+  ): void;
+
+  removeEventListener<K extends keyof GridTreeColumnEventMap>(
+    type: K,
+    listener: (this: GridTreeColumn<TItem>, ev: GridTreeColumnEventMap[K]) => void,
+    options?: EventListenerOptions | boolean,
+  ): void;
+}
 
 declare global {
   interface HTMLElementTagNameMap {

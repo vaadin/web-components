@@ -84,6 +84,7 @@ export const ColumnBaseMixin = (superClass) =>
           type: Boolean,
           value: false,
           sync: true,
+          notify: true,
         },
 
         /**

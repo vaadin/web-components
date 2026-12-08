@@ -19,6 +19,17 @@ export type GridHeaderFooterRenderer<TItem, Column extends ColumnBaseMixinClass<
   column: Column,
 ) => void;
 
+/**
+ * Fired when the `hidden` property changes.
+ */
+export type GridColumnHiddenChangedEvent = CustomEvent<{ value: boolean }>;
+
+export interface GridColumnCustomEventMap {
+  'hidden-changed': GridColumnHiddenChangedEvent;
+}
+
+export interface GridColumnEventMap extends HTMLElementEventMap, GridColumnCustomEventMap {}
+
 export declare function ColumnBaseMixin<
   TItem,
   Column extends GridColumnMixin<TItem, Column>,

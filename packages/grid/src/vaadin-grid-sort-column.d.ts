@@ -23,6 +23,7 @@ export * from './vaadin-grid-sort-column-mixin.js';
  * ```
  *
  * @fires {CustomEvent} direction-changed - Fired when the `direction` property changes.
+ * @fires {CustomEvent} hidden-changed - Fired when the `hidden` property changes.
  */
 declare class GridSortColumn<TItem = GridDefaultItem> extends HTMLElement {
   hidden: boolean;

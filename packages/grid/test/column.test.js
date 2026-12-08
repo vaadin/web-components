@@ -131,6 +131,26 @@ describe('column', () => {
         expect(column.hidden).to.be.false;
       });
 
+      it('should fire hidden-changed when the column is hidden and shown', () => {
+        const spy = sinon.spy();
+        column.addEventListener('hidden-changed', spy);
+
+        column.hidden = true;
+        expect(spy).to.be.calledOnce;
+        expect(spy.firstCall.args[0].detail.value).to.be.true;
+
+        column.hidden = false;
+        expect(spy).to.be.calledTwice;
+        expect(spy.secondCall.args[0].detail.value).to.be.false;
+      });
+
+      it('should not bubble hidden-changed to the grid', () => {
+        const spy = sinon.spy();
+        grid.addEventListener('hidden-changed', spy);
+        column.hidden = true;
+        expect(spy).to.be.not.called;
+      });
+
       it('should not be bound to column-group header cells', () => {
         column.hidden = true;
         flushGrid(grid);

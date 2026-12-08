@@ -4,6 +4,7 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import type { Constructor } from '@open-wc/dedupe-mixin';
+import type { GridColumnCustomEventMap } from './vaadin-grid-column-mixin.js';
 import { GridSelectionColumnBaseMixinClass } from './vaadin-grid-selection-column-base-mixin.js';
 
 /**
@@ -11,7 +12,7 @@ import { GridSelectionColumnBaseMixinClass } from './vaadin-grid-selection-colum
  */
 export type GridSelectionColumnSelectAllChangedEvent = CustomEvent<{ value: boolean }>;
 
-export interface GridSelectionColumnCustomEventMap {
+export interface GridSelectionColumnCustomEventMap extends GridColumnCustomEventMap {
   'select-all-changed': GridSelectionColumnSelectAllChangedEvent;
 }
 

@@ -9,7 +9,7 @@
  * license.
  */
 import type { GridDefaultItem } from '@vaadin/grid/src/vaadin-grid.js';
-import type { GridColumn, GridColumnMixin } from '@vaadin/grid/src/vaadin-grid-column.js';
+import type { GridColumn, GridColumnEventMap, GridColumnMixin } from '@vaadin/grid/src/vaadin-grid-column.js';
 import type { GridProEditColumnMixinClass } from './vaadin-grid-pro-edit-column-mixin.js';
 
 export * from './vaadin-grid-pro-edit-column-mixin.js';
@@ -34,7 +34,19 @@ declare class GridProEditColumn<TItem = GridDefaultItem> extends HTMLElement {
 }
 
 interface GridProEditColumn<TItem = GridDefaultItem>
-  extends GridProEditColumnMixinClass<TItem>, GridColumnMixin<TItem, GridColumn<TItem>>, GridColumn<TItem> {}
+  extends GridProEditColumnMixinClass<TItem>, GridColumnMixin<TItem, GridColumn<TItem>>, GridColumn<TItem> {
+  addEventListener<K extends keyof GridColumnEventMap>(
+    type: K,
+    listener: (this: GridProEditColumn<TItem>, ev: GridColumnEventMap[K]) => void,
+    options?: AddEventListenerOptions | boolean,
+  ): void;
+
+  removeEventListener<K extends keyof GridColumnEventMap>(
+    type: K,
+    listener: (this: GridProEditColumn<TItem>, ev: GridColumnEventMap[K]) => void,
+    options?: EventListenerOptions | boolean,
+  ): void;
+}
 
 declare global {
   interface HTMLElementTagNameMap {

@@ -30,6 +30,7 @@ import { GridSelectionColumnMixin } from './vaadin-grid-selection-column-mixin.j
  *
  * __The default content can also be overridden__
  *
+ * @fires {CustomEvent} hidden-changed - Fired when the `hidden` property changes.
  * @fires {CustomEvent} select-all-changed - Fired when the `selectAll` property changes.
  *
  * @customElement vaadin-grid-selection-column

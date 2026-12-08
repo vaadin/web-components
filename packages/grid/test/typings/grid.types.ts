@@ -61,7 +61,12 @@ import {
   type GridSorterDefinition,
   type GridSorterDirection,
 } from '../../vaadin-grid.js';
-import type { ColumnBaseMixinClass, GridColumn, GridColumnTextAlign } from '../../vaadin-grid-column.js';
+import type {
+  ColumnBaseMixinClass,
+  GridColumn,
+  GridColumnHiddenChangedEvent,
+  GridColumnTextAlign,
+} from '../../vaadin-grid-column.js';
 
 interface TestGridItem {
   testProperty: string;
@@ -261,6 +266,11 @@ const narrowedColumn = genericColumn as GridColumn<TestGridItem>;
 assertType<HTMLElement>(narrowedColumn);
 assertType<ColumnBaseMixinClass<TestGridItem, GridColumn>>(narrowedColumn);
 
+narrowedColumn.addEventListener('hidden-changed', (event) => {
+  assertType<GridColumnHiddenChangedEvent>(event);
+  assertType<boolean>(event.detail.value);
+});
+
 assertType<number | null | undefined>(narrowedColumn.flexGrow);
 assertType<string | null | undefined>(narrowedColumn.width);
 assertType<boolean | null | undefined>(narrowedColumn.resizable);
@@ -343,6 +353,10 @@ assertType<GridSorterDirection | null | undefined>(narrowedSortColumn.direction)
 narrowedSortColumn.addEventListener('direction-changed', (event) => {
   assertType<GridSortColumnDirectionChangedEvent>(event);
   assertType<GridSorterDirection>(event.detail.value);
+});
+
+narrowedSortColumn.addEventListener('hidden-changed', (event) => {
+  assertType<GridColumnHiddenChangedEvent>(event);
 });
 
 /* GridSorter */

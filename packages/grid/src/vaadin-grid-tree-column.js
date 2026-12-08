@@ -20,6 +20,8 @@ import { GridTreeColumnMixin } from './vaadin-grid-tree-column-mixin.js';
  *  <vaadin-grid-column>
  *    ...
  * ```
+ * @fires {CustomEvent} hidden-changed - Fired when the `hidden` property changes.
+ *
  * @customElement vaadin-grid-tree-column
  * @extends GridColumn
  */

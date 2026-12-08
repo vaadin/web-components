@@ -38,6 +38,8 @@ export * from './vaadin-grid-column-group-mixin.js';
  * column2.renderer = (root, column, model) => { ... };
  * ```
  *
+ * @fires {CustomEvent} hidden-changed - Fired when the `hidden` property changes.
+ *
  * @customElement vaadin-grid-column-group
  * @extends HTMLElement
  */

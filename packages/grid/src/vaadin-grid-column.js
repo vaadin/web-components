@@ -15,6 +15,8 @@ import { GridColumnMixin } from './vaadin-grid-column-mixin.js';
  * See [`<vaadin-grid>`](#/elements/vaadin-grid) documentation for instructions on how
  * to configure the `<vaadin-grid-column>`.
  *
+ * @fires {CustomEvent} hidden-changed - Fired when the `hidden` property changes.
+ *
  * @customElement vaadin-grid-column
  * @extends HTMLElement
  */

@@ -4,6 +4,7 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import type { Constructor } from '@open-wc/dedupe-mixin';
+import type { GridColumnCustomEventMap } from './vaadin-grid-column-mixin.js';
 import type { GridSorterDirection } from './vaadin-grid-sorter.js';
 
 /**
@@ -11,7 +12,7 @@ import type { GridSorterDirection } from './vaadin-grid-sorter.js';
  */
 export type GridSortColumnDirectionChangedEvent = CustomEvent<{ value: GridSorterDirection }>;
 
-export interface GridSortColumnCustomEventMap {
+export interface GridSortColumnCustomEventMap extends GridColumnCustomEventMap {
   'direction-changed': GridSortColumnDirectionChangedEvent;
 }
 

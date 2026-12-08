@@ -5,7 +5,10 @@
  */
 import type { GridDefaultItem } from './vaadin-grid.js';
 import type { GridColumnGroupMixin } from './vaadin-grid-column-group-mixin.js';
+import type { GridColumnEventMap } from './vaadin-grid-column-mixin.js';
 export * from './vaadin-grid-column-group-mixin.js';
+
+export type GridColumnGroupEventMap = GridColumnEventMap;
 
 /**
  * A `<vaadin-grid-column-group>` is used to make groups of columns in `<vaadin-grid>` and
@@ -35,13 +38,26 @@ export * from './vaadin-grid-column-group-mixin.js';
  * column2.headerRenderer = (root, column) => { ... };
  * column2.renderer = (root, column, model) => { ... };
  * ```
+ *
+ * @fires {CustomEvent} hidden-changed - Fired when the `hidden` property changes.
  */
 declare class GridColumnGroup extends HTMLElement {
   hidden: boolean;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-interface GridColumnGroup<TItem = GridDefaultItem> extends GridColumnGroupMixin<TItem, GridColumnGroup<TItem>> {}
+interface GridColumnGroup<TItem = GridDefaultItem> extends GridColumnGroupMixin<TItem, GridColumnGroup<TItem>> {
+  addEventListener<K extends keyof GridColumnGroupEventMap>(
+    type: K,
+    listener: (this: GridColumnGroup<TItem>, ev: GridColumnGroupEventMap[K]) => void,
+    options?: AddEventListenerOptions | boolean,
+  ): void;
+
+  removeEventListener<K extends keyof GridColumnGroupEventMap>(
+    type: K,
+    listener: (this: GridColumnGroup<TItem>, ev: GridColumnGroupEventMap[K]) => void,
+    options?: EventListenerOptions | boolean,
+  ): void;
+}
 
 declare global {
   interface HTMLElementTagNameMap {

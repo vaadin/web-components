@@ -35,6 +35,7 @@ export * from './vaadin-grid-selection-column-mixin.js';
  *
  * __The default content can also be overridden__
  *
+ * @fires {CustomEvent} hidden-changed - Fired when the `hidden` property changes.
  * @fires {CustomEvent} select-all-changed - Fired when the `selectAll` property changes.
  */
 declare class GridSelectionColumn<TItem = GridDefaultItem> extends HTMLElement {

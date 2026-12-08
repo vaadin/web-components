@@ -21,6 +21,8 @@ import { GridFilterColumnMixin } from './vaadin-grid-filter-column-mixin.js';
  *    ...
  * ```
  *
+ * @fires {CustomEvent} hidden-changed - Fired when the `hidden` property changes.
+ *
  * @customElement vaadin-grid-filter-column
  * @extends GridColumn
  */
