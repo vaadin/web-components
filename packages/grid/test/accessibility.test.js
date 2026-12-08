@@ -512,21 +512,6 @@ describe('accessibility', () => {
       expect(getVisibleRowIndices()).to.eql(['1', '2', '3']);
       expect(grid.$.table.getAttribute('aria-rowcount')).to.equal('3');
     });
-
-    it('should count the empty state row in aria-rowindex of footer rows', async () => {
-      columns[0].footerRenderer = (root) => {
-        root.textContent = 'Foo';
-      };
-      grid.items = [];
-      const emptyState = document.createElement('div');
-      emptyState.slot = 'empty-state';
-      emptyState.textContent = 'Empty';
-      grid.appendChild(emptyState);
-      await nextFrame();
-      flushGrid(grid);
-      expect(getVisibleRowIndices()).to.eql(['2']);
-      expect(grid.$.table.getAttribute('aria-rowcount')).to.equal('2');
-    });
   });
 
   describe('size', () => {

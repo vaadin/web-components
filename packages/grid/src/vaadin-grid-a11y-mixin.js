@@ -4,7 +4,7 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import { isFooterRowVisible, isHeaderRowVisible } from './vaadin-grid-header-footer-rendering-mixin.js';
-import { findTreeToggleCell, getClosestCell, iterateChildren, iterateRowCells } from './vaadin-grid-helpers.js';
+import { findTreeToggleCell, getClosestCell, iterateRowCells } from './vaadin-grid-helpers.js';
 
 export const A11yMixin = (superClass) =>
   class A11yMixin extends superClass {
@@ -32,19 +32,13 @@ export const A11yMixin = (superClass) =>
     }
 
     /** @private */
-    __a11yGetHeaderRowCount(columnTree) {
-      return columnTree.filter((columns, level) => isHeaderRowVisible(columns, level, columnTree)).length;
+    __a11yGetHeaderRowCount(_columnTree) {
+      return _columnTree.filter((columns, level) => isHeaderRowVisible(columns, level, _columnTree)).length;
     }
 
     /** @private */
-    __a11yGetFooterRowCount(columnTree) {
-      return columnTree.filter((columns, level) => isFooterRowVisible(columns, level, columnTree)).length;
-    }
-
-    /** @private */
-    __a11yGetBodyRowCount(flatSize, emptyState) {
-      // The empty state is announced as a single row
-      return emptyState ? 1 : flatSize || 0;
+    __a11yGetFooterRowCount(_columnTree) {
+      return _columnTree.filter((columns, level) => isFooterRowVisible(columns, level, _columnTree)).length;
     }
 
     /** @private */
@@ -55,7 +49,7 @@ export const A11yMixin = (superClass) =>
 
       const headerRowsCount = this.__a11yGetHeaderRowCount(_columnTree);
       const footerRowsCount = this.__a11yGetFooterRowCount(_columnTree);
-      const bodyRowsCount = this.__a11yGetBodyRowCount(flatSize, emptyState);
+      const bodyRowsCount = emptyState ? 1 : flatSize;
       const rowsCount = bodyRowsCount + headerRowsCount + footerRowsCount;
 
       this.$.table.setAttribute('aria-rowcount', rowsCount);
@@ -73,29 +67,19 @@ export const A11yMixin = (superClass) =>
 
     /** @private */
     __a11yUpdateHeaderRows() {
-      this.__a11yUpdateRowIndices(this.$.header, 0);
+      this.$.header.querySelectorAll('tr:not([hidden])').forEach((headerRow, index) => {
+        headerRow.setAttribute('aria-rowindex', index + 1);
+      });
     }
 
     /** @private */
     __a11yUpdateFooterRows() {
-      const headerRowCount = this.__a11yGetHeaderRowCount(this._columnTree);
-      const bodyRowCount = this.__a11yGetBodyRowCount(this._flatSize, this.__emptyState);
-      this.__a11yUpdateRowIndices(this.$.footer, headerRowCount + bodyRowCount);
-    }
-
-    /**
-     * Numbers the visible rows of a header or footer section, starting after `offset`.
-     * @private
-     */
-    __a11yUpdateRowIndices(section, offset) {
-      let rowIndex = offset;
-      iterateChildren(section, (row) => {
-        if (row.hidden) {
-          row.removeAttribute('aria-rowindex');
-        } else {
-          rowIndex += 1;
-          row.setAttribute('aria-rowindex', rowIndex);
-        }
+      const bodyRowCount = this._flatSize || 0;
+      this.$.footer.querySelectorAll('tr:not([hidden])').forEach((footerRow, index) => {
+        footerRow.setAttribute(
+          'aria-rowindex',
+          this.__a11yGetHeaderRowCount(this._columnTree) + bodyRowCount + index + 1,
+        );
       });
     }
 
