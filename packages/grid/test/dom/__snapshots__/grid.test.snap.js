@@ -219,7 +219,6 @@ snapshots["vaadin-grid basic shadow default"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="4"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -450,7 +449,6 @@ snapshots["vaadin-grid basic shadow selected"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="4"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -680,7 +678,6 @@ snapshots["vaadin-grid basic shadow details opened"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="4"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -869,7 +866,6 @@ snapshots["vaadin-grid basic shadow hidden column"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="4"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -1049,7 +1045,6 @@ snapshots["vaadin-grid basic shadow hidden column selected"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="4"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -1365,7 +1360,6 @@ snapshots["vaadin-grid column groups default"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="1"
         class="header-row row"
         hidden=""
         part="row header-row  "
@@ -1388,7 +1382,7 @@ snapshots["vaadin-grid column groups default"] =
         </th>
       </tr>
       <tr
-        aria-rowindex="2"
+        aria-rowindex="1"
         class="first-header-row header-row last-header-row row"
         part="row header-row first-header-row last-header-row "
         role="row"
@@ -1554,7 +1548,6 @@ snapshots["vaadin-grid column groups default"] =
         </td>
       </tr>
       <tr
-        aria-rowindex="5"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -1757,7 +1750,6 @@ snapshots["vaadin-grid hidden column group with group header"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="1"
         class="header-row row"
         hidden=""
         part="row header-row  "
@@ -1778,7 +1770,6 @@ snapshots["vaadin-grid hidden column group with group header"] =
         </th>
       </tr>
       <tr
-        aria-rowindex="2"
         class="header-row row"
         hidden=""
         part="row header-row  "
@@ -1881,7 +1872,6 @@ snapshots["vaadin-grid hidden column group with group header"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="3"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -1902,7 +1892,6 @@ snapshots["vaadin-grid hidden column group with group header"] =
         </td>
       </tr>
       <tr
-        aria-rowindex="4"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -1948,7 +1937,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
   <table
     aria-colcount="2"
     aria-multiselectable="true"
-    aria-rowcount="4"
+    aria-rowcount="3"
     has-header=""
     id="table"
     role="treegrid"
@@ -1978,7 +1967,6 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="1"
         class="header-row row"
         hidden=""
         part="row header-row  "
@@ -1999,7 +1987,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
         </th>
       </tr>
       <tr
-        aria-rowindex="2"
+        aria-rowindex="1"
         class="first-header-row header-row last-header-row row"
         part="row header-row first-header-row last-header-row"
         role="row"
@@ -2026,7 +2014,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
       style="transform: translate(0px, 0px); height: 71px;"
     >
       <tr
-        aria-rowindex="1"
+        aria-rowindex="2"
         aria-selected="false"
         class="body-row drag-disabled-row drop-disabled-row even-row first-row row"
         drag-disabled=""
@@ -2053,7 +2041,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
         </td>
       </tr>
       <tr
-        aria-rowindex="2"
+        aria-rowindex="3"
         aria-selected="false"
         class="body-row drag-disabled-row drop-disabled-row last-row odd-row row"
         drag-disabled=""
@@ -2102,7 +2090,6 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="5"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -2123,7 +2110,6 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
         </td>
       </tr>
       <tr
-        aria-rowindex="6"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -2198,7 +2184,6 @@ snapshots["vaadin-grid hidden column group with group footer"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="1"
         class="header-row row"
         hidden=""
         part="row header-row  "
@@ -2219,7 +2204,6 @@ snapshots["vaadin-grid hidden column group with group footer"] =
         </th>
       </tr>
       <tr
-        aria-rowindex="2"
         class="header-row row"
         hidden=""
         part="row header-row  "
@@ -2322,7 +2306,6 @@ snapshots["vaadin-grid hidden column group with group footer"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="3"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -2343,7 +2326,6 @@ snapshots["vaadin-grid hidden column group with group footer"] =
         </td>
       </tr>
       <tr
-        aria-rowindex="4"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -2563,7 +2545,6 @@ snapshots["vaadin-grid column reordering reordered"] =
     style="transform: translate(0px, 0px);"
   >
     <tr
-      aria-rowindex="4"
       class="footer-row row"
       hidden=""
       part="row footer-row  "
@@ -2814,7 +2795,6 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
     style="transform: translate(0px, 0px);"
   >
     <tr
-      aria-rowindex="4"
       class="footer-row row"
       hidden=""
       part="row footer-row  "
@@ -3177,4 +3157,287 @@ snapshots["vaadin-grid column custom part names default"] =
 </table>
 `;
 /* end snapshot vaadin-grid column custom part names default */
+
+snapshots["vaadin-grid column groups with footer only on group"] = 
+`<tfoot
+  id="footer"
+  role="rowgroup"
+  style="transform: translate(0px, 0px);"
+>
+  <tr
+    aria-rowindex="4"
+    class="footer-row row"
+    hidden=""
+    part="row footer-row"
+    role="row"
+    style="--_grid-horizontal-scroll-position: 0px;"
+    tabindex="-1"
+  >
+    <td
+      class="cell first-column-cell footer-cell"
+      first-column=""
+      part="cell footer-cell first-column-cell"
+      role="gridcell"
+      style="width:100px;flex-grow:1;"
+      tabindex="-1"
+    >
+      <slot name="vaadin-grid-footer-cell-content-1-1">
+      </slot>
+    </td>
+    <td
+      class="cell footer-cell last-column-cell"
+      last-column=""
+      part="cell footer-cell last-column-cell"
+      role="gridcell"
+      style="width:100px;flex-grow:1;"
+      tabindex="-1"
+    >
+      <slot name="vaadin-grid-footer-cell-content-1-2">
+      </slot>
+    </td>
+  </tr>
+  <tr
+    aria-rowindex="4"
+    class="first-footer-row footer-row last-footer-row row"
+    part="row footer-row first-footer-row last-footer-row"
+    role="row"
+    style="--_grid-horizontal-scroll-position: 0px;"
+    tabindex="-1"
+  >
+    <td
+      aria-colspan="2"
+      class="cell first-column-cell first-footer-row-cell footer-cell last-column-cell last-footer-row-cell"
+      colspan="2"
+      first-column=""
+      last-column=""
+      part="cell footer-cell first-column-cell last-column-cell first-footer-row-cell last-footer-row-cell"
+      role="gridcell"
+      style="width:calc(100px + 100px);flex-grow:2;"
+      tabindex="0"
+    >
+      <slot name="vaadin-grid-footer-cell-content-0-0">
+      </slot>
+    </td>
+  </tr>
+</tfoot>
+`;
+/* end snapshot vaadin-grid column groups with footer only on group */
+
+snapshots["vaadin-grid hidden column group with group and column footer"] = 
+`<div
+  id="scroller"
+  style=""
+>
+  <table
+    aria-colcount="2"
+    aria-multiselectable="true"
+    aria-rowcount="3"
+    has-footer=""
+    id="table"
+    role="treegrid"
+    tabindex="0"
+  >
+    <caption
+      id="sizer"
+      part="row"
+    >
+    </caption>
+    <tbody>
+      <tr>
+        <td
+          class="body-cell cell"
+          part="cell body-cell"
+          role="gridcell"
+          style="width: 100px; flex-grow: 1;"
+        >
+          <slot name="vaadin-grid-sizer-cell-content-0">
+          </slot>
+        </td>
+      </tr>
+    </tbody>
+    <thead
+      id="header"
+      role="rowgroup"
+      style="transform: translate(0px, 0px);"
+    >
+      <tr
+        class="header-row row"
+        hidden=""
+        part="row header-row  "
+        role="row"
+        tabindex="-1"
+      >
+        <th
+          class="cell first-column-cell header-cell last-column-cell"
+          first-column=""
+          last-column=""
+          part="cell header-cell first-column-cell last-column-cell "
+          role="columnheader"
+          style="width:100px;flex-grow:1;"
+          tabindex="-1"
+        >
+          <slot name="vaadin-grid-header-cell-content-0-0">
+          </slot>
+        </th>
+      </tr>
+      <tr
+        class="header-row row"
+        hidden=""
+        part="row header-row  "
+        role="row"
+        tabindex="-1"
+      >
+        <th
+          class="cell first-column-cell header-cell last-column-cell"
+          first-column=""
+          last-column=""
+          part="cell header-cell first-column-cell last-column-cell "
+          role="columnheader"
+          style="width:100px;flex-grow:1;"
+          tabindex="-1"
+        >
+          <slot name="vaadin-grid-header-cell-content-1-0">
+          </slot>
+        </th>
+      </tr>
+    </thead>
+    <tbody
+      id="items"
+      role="rowgroup"
+      style="transform: translate(0px, 0px); height: 71px;"
+    >
+      <tr
+        aria-rowindex="1"
+        aria-selected="false"
+        class="body-row drag-disabled-row drop-disabled-row even-row first-row row"
+        drag-disabled=""
+        drop-disabled=""
+        even=""
+        first=""
+        part="row body-row first-row even-row drag-disabled-row drop-disabled-row"
+        role="row"
+        style="position: absolute; transform: translateY(0px);"
+        tabindex="-1"
+      >
+        <td
+          aria-selected="false"
+          class="body-cell cell drag-disabled-row-cell drop-disabled-row-cell even-row-cell first-column-cell first-row-cell last-column-cell"
+          first-column=""
+          last-column=""
+          part="cell body-cell first-column-cell last-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell"
+          role="gridcell"
+          style="width: 100px; flex-grow: 1;"
+          tabindex="0"
+        >
+          <slot name="vaadin-grid-body-cell-content-3-0">
+          </slot>
+        </td>
+      </tr>
+      <tr
+        aria-rowindex="2"
+        aria-selected="false"
+        class="body-row drag-disabled-row drop-disabled-row last-row odd-row row"
+        drag-disabled=""
+        drop-disabled=""
+        last=""
+        odd=""
+        part="row body-row last-row odd-row drag-disabled-row drop-disabled-row"
+        role="row"
+        style="position: absolute; transform: translateY(36px);"
+        tabindex="-1"
+      >
+        <td
+          aria-selected="false"
+          class="body-cell cell drag-disabled-row-cell drop-disabled-row-cell first-column-cell last-column-cell last-row-cell odd-row-cell"
+          first-column=""
+          last-column=""
+          part="cell body-cell first-column-cell last-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
+          role="gridcell"
+          style="width: 100px; flex-grow: 1;"
+          tabindex="-1"
+        >
+          <slot name="vaadin-grid-body-cell-content-4-0">
+          </slot>
+        </td>
+      </tr>
+    </tbody>
+    <tbody id="emptystatebody">
+      <tr id="emptystaterow">
+        <td
+          class="empty-state"
+          id="emptystatecell"
+          part="empty-state"
+          tabindex="0"
+        >
+          <slot
+            id="emptystateslot"
+            name="empty-state"
+          >
+          </slot>
+        </td>
+      </tr>
+    </tbody>
+    <tfoot
+      id="footer"
+      role="rowgroup"
+      style="transform: translate(0px, 0px);"
+    >
+      <tr
+        aria-rowindex="3"
+        class="first-footer-row footer-row last-footer-row row"
+        part="row footer-row first-footer-row last-footer-row"
+        role="row"
+        style="--_grid-horizontal-scroll-position: 0px;"
+        tabindex="-1"
+      >
+        <td
+          class="cell first-column-cell first-footer-row-cell footer-cell last-column-cell last-footer-row-cell"
+          first-column=""
+          last-column=""
+          part="cell footer-cell first-column-cell last-column-cell first-footer-row-cell last-footer-row-cell"
+          role="gridcell"
+          style="width:100px;flex-grow:1;"
+          tabindex="0"
+        >
+          <slot name="vaadin-grid-footer-cell-content-1-0">
+          </slot>
+        </td>
+      </tr>
+      <tr
+        class="footer-row row"
+        hidden=""
+        part="row footer-row  "
+        role="row"
+        tabindex="-1"
+      >
+        <td
+          class="cell first-column-cell footer-cell last-column-cell"
+          first-column=""
+          last-column=""
+          part="cell footer-cell first-column-cell last-column-cell "
+          role="gridcell"
+          style="width:100px;flex-grow:1;"
+          tabindex="-1"
+        >
+          <slot name="vaadin-grid-footer-cell-content-0-0">
+          </slot>
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+  <div
+    class="reorder-ghost"
+    part="reorder-ghost"
+  >
+  </div>
+</div>
+<slot name="tooltip">
+</slot>
+<div
+  id="focusexit"
+  tabindex="0"
+>
+</div>
+`;
+/* end snapshot vaadin-grid hidden column group with group and column footer */
 

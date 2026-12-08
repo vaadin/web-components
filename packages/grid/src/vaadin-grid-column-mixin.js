@@ -557,6 +557,8 @@ export const ColumnBaseMixin = (superClass) =>
       this.__renderCellsContent(headerRenderer, [headerCell]);
 
       this._grid?.__scheduleRenderHeaderFooter?.();
+      // Body rows' aria-rowindex depends on the number of header rows
+      this._grid?.__scheduleRenderBody?.();
     }
 
     /** @protected */
