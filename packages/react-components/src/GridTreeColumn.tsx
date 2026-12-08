@@ -59,7 +59,13 @@ function GridTreeColumn<TItem = GridDefaultItem>(
   });
 
   return (
-    <_GridTreeColumn<TItem> {...props} headerRenderer={headerRenderer} footerRenderer={footerRenderer} ref={ref}>
+    <_GridTreeColumn<TItem>
+      {...props}
+      headerRenderer={headerRenderer}
+      footerRenderer={footerRenderer}
+      label={props.label ?? (typeof header === 'string' ? header : undefined)}
+      ref={ref}
+    >
       {headerPortals}
       {footerPortals}
     </_GridTreeColumn>

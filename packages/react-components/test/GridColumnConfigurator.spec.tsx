@@ -41,6 +41,23 @@ describe('GridColumnConfigurator', () => {
     expect(getLabels(configurator)).to.eql(['Name', 'Surname']);
   });
 
+  it('should list columns by their header text', async () => {
+    await render(
+      <>
+        <GridColumnConfigurator for="grid" />
+        <Grid<Item> id="grid" items={items}>
+          <GridColumnGroup header="Person">
+            <GridColumn<Item> path="name" header="First name" />
+            <GridColumn<Item> path="surname" header="Last name" hidden />
+          </GridColumnGroup>
+        </Grid>
+      </>,
+    );
+
+    const configurator = await getConfigurator(3);
+    expect(getLabels(configurator)).to.eql(['Person', 'First name', 'Last name']);
+  });
+
   it('should list columns by their label', async () => {
     await render(
       <>

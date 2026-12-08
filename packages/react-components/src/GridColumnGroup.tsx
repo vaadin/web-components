@@ -53,7 +53,13 @@ function GridColumnGroup(
   });
 
   return (
-    <_GridColumnGroup {...props} footerRenderer={footerRenderer} headerRenderer={headerRenderer} ref={ref}>
+    <_GridColumnGroup
+      {...props}
+      footerRenderer={footerRenderer}
+      headerRenderer={headerRenderer}
+      label={props.label ?? (typeof header === 'string' ? header : undefined)}
+      ref={ref}
+    >
       {headerPortals}
       {footerPortals}
       {children}
