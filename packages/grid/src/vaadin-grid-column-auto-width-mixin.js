@@ -134,7 +134,7 @@ export const ColumnAutoWidthMixin = (superClass) =>
     }
 
     /** @private */
-    _recalculateColumnWidths() {
+    _recalculateColumnWidths(cols = this.__getAutoWidthColumns()) {
       // Flush to make sure DOM is up-to-date when measuring the column widths
       this.__virtualizer.flush();
       this.__renderHeaderFooterDebouncer?.flush();
@@ -146,9 +146,6 @@ export const ColumnAutoWidthMixin = (superClass) =>
       const fvi = this._firstVisibleIndex;
       const lvi = this._lastVisibleIndex;
       this.__viewportRowsCache = this._getRenderedRows().filter((row) => row.index >= fvi && row.index <= lvi);
-
-      // Get columns with autoWidth
-      const cols = this.__getAutoWidthColumns();
 
       // Get all ancestor groups of the columns
       const ancestorColumnGroups = new Set();
@@ -165,6 +162,7 @@ export const ColumnAutoWidthMixin = (superClass) =>
 
       cols.forEach((col) => {
         col.width = `${this.__getDistributedWidth(col)}px`;
+        col._autoSizedWidth = col.width;
       });
 
       // Clear the column-width cache to avoid a memory leak
@@ -276,6 +274,35 @@ export const ColumnAutoWidthMixin = (superClass) =>
     /** @private */
     __getAutoWidthColumns() {
       return this._getColumns().filter((col) => !col.hidden && col.autoWidth);
+    }
+
+    /**
+     * Returns whether the column still has the width that was last
+     * calculated from its content, and does not grow beyond it.
+     *
+     * @param {!GridColumn} column
+     * @return {boolean}
+     * @protected
+     */
+    _isColumnAutoSized(column) {
+      return column.flexGrow === 0 && !!column._autoSizedWidth && column.width === column._autoSizedWidth;
+    }
+
+    /**
+     * Sets the width of the column to fit its content on behalf of the
+     * user and fires the `column-resize` event.
+     *
+     * @param {!GridColumn} column
+     * @protected
+     */
+    _autoSizeColumn(column) {
+      if (!this._canResizeColumn(column) || !this.__isReadyForColumnWidthCalculation()) {
+        return;
+      }
+
+      this._recalculateColumnWidths([column]);
+      column.flexGrow = 0;
+      this.dispatchEvent(new CustomEvent('column-resize', { detail: { resizedColumn: column } }));
     }
 
     /**

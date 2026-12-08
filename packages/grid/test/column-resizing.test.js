@@ -229,6 +229,80 @@ describe('column resizing', () => {
     expect(event.defaultPrevented).to.be.false;
   });
 
+  describe('resizing on behalf of the user', () => {
+    let columns;
+
+    beforeEach(() => {
+      columns = [...grid.querySelectorAll('vaadin-grid-column')];
+    });
+
+    it('should grow the column by the given amount', async () => {
+      const width = headerCells[0].offsetWidth;
+      grid._resizeColumnBy(columns[0], 50);
+      await nextFrame();
+      expect(headerCells[0].offsetWidth).to.equal(width + 50);
+      expect(columns[0].flexGrow).to.equal(0);
+    });
+
+    it('should shrink the column by the given amount', async () => {
+      const width = headerCells[0].offsetWidth;
+      grid._resizeColumnBy(columns[0], -50);
+      await nextFrame();
+      expect(headerCells[0].offsetWidth).to.equal(width - 50);
+    });
+
+    it('should not shrink the column below the minimum width', async () => {
+      grid._resizeColumnBy(columns[0], -1000);
+      await nextFrame();
+      expect(headerCells[0].offsetWidth).to.be.above(10);
+      expect(headerCells[0].offsetWidth).to.be.below(100);
+    });
+
+    it('should fire `column-resize` event', () => {
+      const spy = sinon.spy();
+      grid.addEventListener('column-resize', spy);
+      grid._resizeColumnBy(columns[0], 50);
+      expect(spy.calledOnce).to.be.true;
+      expect(spy.firstCall.args[0].detail.resizedColumn).to.equal(columns[0]);
+    });
+
+    it('should not resize a column that is not resizable', () => {
+      const spy = sinon.spy();
+      grid.addEventListener('column-resize', spy);
+      expect(grid._canResizeColumn(columns[1])).to.be.false;
+      grid._resizeColumnBy(columns[1], 50);
+      expect(spy.called).to.be.false;
+      expect(columns[1].flexGrow).to.equal(1);
+    });
+
+    it('should not resize a hidden column', () => {
+      columns[0].hidden = true;
+      expect(grid._canResizeColumn(columns[0])).to.be.false;
+    });
+
+    it('should set the width of the column to fit its content', async () => {
+      grid._resizeColumnBy(columns[0], 100);
+      await nextFrame();
+      const spy = sinon.spy();
+      grid.addEventListener('column-resize', spy);
+
+      expect(grid._isColumnAutoSized(columns[0])).to.be.false;
+      grid._autoSizeColumn(columns[0]);
+      await nextFrame();
+
+      expect(headerCells[0].offsetWidth).to.be.below(100);
+      expect(grid._isColumnAutoSized(columns[0])).to.be.true;
+      expect(spy.calledOnce).to.be.true;
+    });
+
+    it('should not report the column as auto-sized after resizing it', async () => {
+      grid._autoSizeColumn(columns[0]);
+      await nextFrame();
+      grid._resizeColumnBy(columns[0], 50);
+      expect(grid._isColumnAutoSized(columns[0])).to.be.false;
+    });
+  });
+
   describe('multi-touch during resize', () => {
     it('should cancel resizing when second finger touches during resize', () => {
       fire('track', { state: 'start' }, { node: handle });

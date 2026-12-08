@@ -67,15 +67,7 @@ export const ColumnResizingMixin = (superClass) =>
         const columnRowCells = [...targetCell.parentElement.children];
         // Resize the target column
         if (targetCell.offsetWidth) {
-          const style = getComputedStyle(targetCell._content);
-          const minWidth =
-            10 +
-            parseInt(style.paddingLeft) +
-            parseInt(style.paddingRight) +
-            parseInt(style.borderLeftWidth) +
-            parseInt(style.borderRightWidth) +
-            parseInt(style.marginLeft) +
-            parseInt(style.marginRight);
+          const minWidth = this.__getMinColumnWidth(targetCell);
 
           let maxWidth;
 
@@ -125,5 +117,56 @@ export const ColumnResizingMixin = (superClass) =>
 
         this.__updateHorizontalScrollPosition();
       }
+    }
+
+    /** @private */
+    __getMinColumnWidth(cell) {
+      const style = getComputedStyle(cell._content);
+      return (
+        10 +
+        parseInt(style.paddingLeft) +
+        parseInt(style.paddingRight) +
+        parseInt(style.borderLeftWidth) +
+        parseInt(style.borderRightWidth) +
+        parseInt(style.marginLeft) +
+        parseInt(style.marginRight)
+      );
+    }
+
+    /**
+     * Returns whether the user is allowed to resize the column and the
+     * column is rendered, so that its width can be measured.
+     *
+     * @param {!GridColumn} column
+     * @return {boolean}
+     * @protected
+     */
+    _canResizeColumn(column) {
+      return !!column.resizable && !column.hidden && column._sizerCell?.offsetWidth > 0;
+    }
+
+    /**
+     * Changes the width of the column by the given number of pixels on
+     * behalf of the user and fires the `column-resize` event.
+     *
+     * @param {!GridColumn} column
+     * @param {number} delta
+     * @protected
+     */
+    _resizeColumnBy(column, delta) {
+      if (!this._canResizeColumn(column)) {
+        return;
+      }
+
+      const currentWidth = column._sizerCell.offsetWidth;
+      const minWidth = column._headerCell ? this.__getMinColumnWidth(column._headerCell) : 10;
+      const width = Math.max(minWidth, currentWidth + delta);
+      if (width === currentWidth && column.flexGrow === 0) {
+        return;
+      }
+
+      column.width = `${width}px`;
+      column.flexGrow = 0;
+      this.dispatchEvent(new CustomEvent('column-resize', { detail: { resizedColumn: column } }));
     }
   };
