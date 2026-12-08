@@ -255,11 +255,19 @@ const PolylitMixinImplementation = (superclass) => {
         return;
       }
 
+      // Track the notify properties for which this update, or an update
+      // nested in it, has dispatched a change event. See `__runNotifyProps`.
+      const parentNotifiedProps = this.__notifiedProps;
+      const notifiedProps = new Set();
+      this.__notifiedProps = notifiedProps;
+
       this.__isUpdatePreparing = this.isUpdatePending;
       try {
         super.performUpdate();
       } finally {
         this.__isUpdatePreparing = false;
+        this.__notifiedProps = parentNotifiedProps;
+        notifiedProps.forEach((prop) => parentNotifiedProps?.add(prop));
       }
     }
 
@@ -376,8 +384,13 @@ const PolylitMixinImplementation = (superclass) => {
 
     /** @private */
     __runNotifyProps(props, notifyProps) {
+      const notifiedProps = this.__notifiedProps;
       props.forEach((_, k) => {
-        if (notifyProps.has(k)) {
+        // Skip properties for which an update nested in this one, for example
+        // started by an observer setting a sync property, has already dispatched
+        // a change event. That event already contained the current value.
+        if (notifyProps.has(k) && !notifiedProps?.has(k)) {
+          notifiedProps?.add(k);
           this.dispatchEvent(
             new CustomEvent(`${camelToDash(k)}-changed`, {
               detail: {

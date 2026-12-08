@@ -1277,6 +1277,11 @@ describe('PolylitMixin', () => {
         setupElement(tag);
       });
 
+      it('should fire notification event once when reverting property in observer', () => {
+        element.value = 'garbage';
+        expect(valueChangedSpy).to.be.calledOnceWith('foo');
+      });
+
       it('should synchronously render sync property reverted in observer', () => {
         element.value = 'garbage';
         expect(element.shadowRoot.textContent).to.equal('foo');
