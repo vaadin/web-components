@@ -93,6 +93,7 @@ export interface GridProEventMap<TItem>
  * @fires {CustomEvent} cell-edit-started - Fired when the user starts editing a grid cell.
  * @fires {CustomEvent} column-reorder - Fired when the columns in the grid are reordered.
  * @fires {CustomEvent} column-resize - Fired when the grid column resize is finished.
+ * @fires {CustomEvent} column-visibility-change - Fired when the user shows or hides columns of the grid.
  * @fires {CustomEvent} expanded-items-changed - Fired when the `expandedItems` property changes.
  * @fires {CustomEvent} grid-dragstart - Fired when starting to drag grid rows.
  * @fires {CustomEvent} grid-dragend - Fired when the dragging of the rows ends.

@@ -151,4 +151,32 @@ export const DynamicColumnsMixin = (superClass) =>
     _isColumnElement(node) {
       return node.nodeType === Node.ELEMENT_NODE && /\bcolumn\b/u.test(node.localName);
     }
+
+    /**
+     * Shows or hides the given columns on behalf of the user and fires the
+     * `column-visibility-change` event with the columns that changed.
+     * Columns with `hidingDisabled` set are left as they are.
+     *
+     * @param {!Array<!GridColumn>} columns
+     * @param {boolean} hidden
+     * @protected
+     */
+    _setColumnsHidden(columns, hidden) {
+      const changedColumns = columns.filter((column) => !column.hidingDisabled && !!column.hidden !== hidden);
+      if (changedColumns.length === 0) {
+        return;
+      }
+
+      changedColumns.forEach((column) => {
+        column.hidden = hidden;
+      });
+
+      this.dispatchEvent(
+        new CustomEvent('column-visibility-change', {
+          detail: {
+            columns: changedColumns,
+          },
+        }),
+      );
+    }
   };

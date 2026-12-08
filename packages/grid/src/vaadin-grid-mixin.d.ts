@@ -86,6 +86,11 @@ export type GridColumnReorderEvent<TItem> = CustomEvent<{ columns: Array<GridCol
 export type GridColumnResizeEvent<TItem> = CustomEvent<{ resizedColumn: GridColumn<TItem> }>;
 
 /**
+ * Fired when the user shows or hides columns of the grid.
+ */
+export type GridColumnVisibilityChangeEvent<TItem> = CustomEvent<{ columns: Array<GridColumn<TItem>> }>;
+
+/**
  * Fired when the `dataProvider` property changes.
  */
 export type GridDataProviderChangedEvent<TItem> = CustomEvent<{ value: GridDataProvider<TItem> }>;
@@ -143,6 +148,8 @@ export interface GridCustomEventMap<TItem> {
   'column-reorder': GridColumnReorderEvent<TItem>;
 
   'column-resize': GridColumnResizeEvent<TItem>;
+
+  'column-visibility-change': GridColumnVisibilityChangeEvent<TItem>;
 
   'data-provider-changed': GridDataProviderChangedEvent<TItem>;
 

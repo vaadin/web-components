@@ -39,6 +39,7 @@ import {
   type GridCellFocusEvent,
   type GridColumnReorderEvent,
   type GridColumnResizeEvent,
+  type GridColumnVisibilityChangeEvent,
   type GridDataProvider,
   type GridDataProviderCallback,
   type GridDataProviderChangedEvent,
@@ -113,6 +114,11 @@ narrowedGrid.addEventListener('column-reorder', (event) => {
 narrowedGrid.addEventListener('column-resize', (event) => {
   assertType<GridColumnResizeEvent<TestGridItem>>(event);
   assertType<GridColumn<TestGridItem>>(event.detail.resizedColumn);
+});
+
+narrowedGrid.addEventListener('column-visibility-change', (event) => {
+  assertType<GridColumnVisibilityChangeEvent<TestGridItem>>(event);
+  assertType<Array<GridColumn<TestGridItem>>>(event.detail.columns);
 });
 
 narrowedGrid.addEventListener('loading-changed', (event) => {
