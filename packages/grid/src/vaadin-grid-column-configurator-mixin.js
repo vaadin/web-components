@@ -445,7 +445,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
           ${
             this.titleVisible
               ? html`
-                  <div slot="title" id="${this.#titleId}" role="heading" aria-level="${this.headingLevel}">
+                  <div slot="title" id="${this.#titleId}" role="heading" aria-level="${this.headingLevel ?? 3}">
                     ${i18n.title}
                   </div>
                 `

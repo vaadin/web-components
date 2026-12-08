@@ -156,6 +156,17 @@ describe('column configurator', () => {
       expect(configurator.shadowRoot.querySelector('[part="header"]').hidden).to.be.false;
     });
 
+    it('should use the default heading level when headingLevel is unset', async () => {
+      configurator.titleVisible = true;
+      configurator.headingLevel = 2;
+      await update();
+      expect(getTitle().getAttribute('aria-level')).to.equal('2');
+
+      configurator.headingLevel = null;
+      await update();
+      expect(getTitle().getAttribute('aria-level')).to.equal('3');
+    });
+
     it('should use the title from i18n', async () => {
       configurator.titleVisible = true;
       configurator.i18n = { title: 'Spalten' };
