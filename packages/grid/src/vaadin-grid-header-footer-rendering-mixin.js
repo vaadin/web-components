@@ -81,7 +81,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
     }
 
     #renderHeader(columnTree) {
-      const rows = this.#getRows(columnTree, 'header', 0);
+      const rows = this.#getRows(columnTree, 'header');
       render(rows.map(this.#headerRowTemplate), this.$.header, { host: this });
 
       this.$.table.toggleAttribute('has-header', !!this.$.header.querySelector('tr:not([hidden])'));
@@ -97,7 +97,9 @@ export const HeaderFooterRenderingMixin = (superClass) =>
       });
     }
 
-    #headerRowTemplate = ({ level, cells, isLastRow, isFirstRow, isRowVisible, rowIndex }) => {
+    #headerRowTemplate = ({ level, cells, isLastRow, isFirstRow, isRowVisible, visibleIndex }) => {
+      const rowIndex = isRowVisible ? visibleIndex + 1 : undefined;
+
       const rowParts = {
         'first-header-row': isFirstRow,
         'last-header-row': isLastRow,
@@ -165,9 +167,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
     };
 
     #renderFooter(columnTree) {
-      const rowIndexOffset =
-        this.__a11yGetHeaderRowCount(columnTree) + this.__a11yGetBodyRowCount(this._flatSize, this.__emptyState);
-      const rows = this.#getRows(columnTree, 'footer', rowIndexOffset);
+      const rows = this.#getRows(columnTree, 'footer');
       render(rows.map(this.#footerRowTemplate), this.$.footer, { host: this });
 
       this.$.table.toggleAttribute('has-footer', !!this.$.footer.querySelector('tr:not([hidden])'));
@@ -183,7 +183,15 @@ export const HeaderFooterRenderingMixin = (superClass) =>
       });
     }
 
-    #footerRowTemplate = ({ level, cells, isLastRow, isFirstRow, isRowVisible, rowIndex }) => {
+    #footerRowTemplate = ({ level, cells, isLastRow, isFirstRow, isRowVisible, visibleIndex }) => {
+      // Footer rows are numbered after the header and body rows
+      const rowIndex = isRowVisible
+        ? this.__a11yGetHeaderRowCount(this._columnTree) +
+          this.__a11yGetBodyRowCount(this._flatSize, this.__emptyState) +
+          visibleIndex +
+          1
+        : undefined;
+
       const rowParts = {
         'first-footer-row': isFirstRow,
         'last-footer-row': isLastRow,
@@ -249,7 +257,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
       `;
     };
 
-    #getRows(columnTree, section, rowIndexOffset) {
+    #getRows(columnTree, section) {
       let rows = columnTree.map((columns, level) => {
         const visibleColumns = columns.filter((column) => !column.hidden);
 
@@ -281,7 +289,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
           ...row,
           isFirstRow: row === visibleRows.at(0),
           isLastRow: row === visibleRows.at(-1),
-          rowIndex: row.isRowVisible ? rowIndexOffset + visibleRows.indexOf(row) + 1 : undefined,
+          visibleIndex: row.isRowVisible ? visibleRows.indexOf(row) : undefined,
         };
       });
     }
