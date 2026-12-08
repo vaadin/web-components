@@ -281,6 +281,23 @@ describe('column configurator', () => {
       expect(spy.firstCall.args[0].detail).to.eql({ keys: ['city'], hidden: false });
     });
 
+    it('should replace the provided items with a copy that has the new state', () => {
+      const items = configurator._items;
+      toggle(getCheckbox(configurator, 'Street'));
+      expect(items[0].children[0].hidden).to.be.false;
+      expect(configurator._items).to.eql([
+        {
+          key: 'address',
+          name: 'Address',
+          children: [
+            { key: 'street', name: 'Street', hidden: true },
+            { key: 'city', name: 'City', hidden: true },
+          ],
+        },
+        { key: 'id', name: 'Id', hidden: false, hidingDisabled: true },
+      ]);
+    });
+
     it('should not change the grid columns', () => {
       toggle(getToggleAll(configurator));
       expect(gridSpy).to.be.not.called;

@@ -67,6 +67,18 @@ function getLeafItems(item) {
 }
 
 /**
+ * Returns a copy of the items with the `hidden` flag set on the items
+ * that have one of the given keys.
+ */
+function setItemsHidden(items, keys, hidden) {
+  return items.map((item) => ({
+    ...item,
+    ...(keys.includes(item.key) && { hidden }),
+    ...(item.children && { children: setItemsHidden(item.children, keys, hidden) }),
+  }));
+}
+
+/**
  * Returns the state of a checkbox that toggles the given items. Items
  * that the user cannot hide only count when there are no other items.
  */
@@ -178,7 +190,8 @@ export const GridColumnConfiguratorMixin = (superClass) =>
          * Each item has a `key`, a `name`, the `hidden` and `hidingDisabled`
          * flags and, for a group, the `children` items.
          *
-         * Showing or hiding such items does not change any column. It fires
+         * Showing or hiding such items does not change any column. It sets
+         * this property to a copy of the items with the new state, and fires
          * the `items-visibility-change` event with the keys of the changed
          * items, for the provider of the items to apply.
          *
@@ -510,18 +523,14 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     #setItemsVisible(items, visible) {
       const hidden = !visible;
       if (this._items) {
-        const changedItems = items.filter((item) => !item.hidingDisabled && !!item.hidden !== hidden);
-        if (changedItems.length > 0) {
-          changedItems.forEach((item) => {
-            item.hidden = hidden;
-          });
+        const keys = items.filter((item) => !item.hidingDisabled && !!item.hidden !== hidden).map((item) => item.key);
+        if (keys.length > 0) {
+          // The items are replaced, so that the provider can detect the change
+          this._items = setItemsHidden(this._items, keys, hidden);
           /** @internal to not document it in CEM */
           this.dispatchEvent(
             new CustomEvent('items-visibility-change', {
-              detail: {
-                keys: changedItems.map((item) => item.key),
-                hidden,
-              },
+              detail: { keys, hidden },
             }),
           );
         }
