@@ -131,6 +131,37 @@ describe('GridColumnConfigurator', () => {
     expect(configurator.querySelector<CheckboxElement>('[slot="toggle-all"]')!.label).to.equal('All columns');
   });
 
+  it('should fire onColumnFreeze when the user freezes a column from its options', async () => {
+    const onColumnFreeze = vi.fn();
+
+    await render(
+      <>
+        <GridColumnConfigurator for="grid" columnOptionsVisible />
+        <Grid<Item> id="grid" items={items} onColumnFreeze={onColumnFreeze}>
+          <GridColumn<Item> path="name" />
+          <GridColumn<Item> path="surname" freezable />
+        </Grid>
+      </>,
+    );
+
+    const configurator = await getConfigurator(2);
+    const getOption = () =>
+      Array.from(configurator.querySelectorAll<HTMLElement>('vaadin-context-menu-item')).find(
+        (item) => item.textContent === 'Freeze to left',
+      );
+
+    // Only the freezable column has options
+    await until(() => !!configurator.querySelector('li vaadin-button'));
+    configurator.querySelector<HTMLElement>('li vaadin-button')!.click();
+    await until(() => !!getOption());
+    getOption()!.click();
+
+    await until(() => onColumnFreeze.mock.calls.length === 1);
+    const { column } = onColumnFreeze.mock.calls[0][0].detail;
+    expect(column.path).to.equal('surname');
+    expect(column.frozen).to.be.true;
+  });
+
   it('should not let the user hide a column with hidingDisabled', async () => {
     await render(
       <>

@@ -47,6 +47,10 @@ type ColumnConfig = Readonly<{
   label?: string;
   hidden?: boolean;
   hidingDisabled?: boolean;
+  width?: string | null;
+  flexGrow?: number | null;
+  frozen?: boolean;
+  frozenToEnd?: boolean;
 }>;
 
 const initialColumns: ColumnConfig[] = [
@@ -59,8 +63,12 @@ const initialColumns: ColumnConfig[] = [
 ];
 
 export default function () {
-  // The order and the visibility of the columns, as an application would store them
+  // The state of the columns that the user can change, as an application would store it
   const [columns, setColumns] = useState(initialColumns);
+
+  const updateColumn = (path: string, changes: Partial<ColumnConfig>) => {
+    setColumns((state) => state.map((column) => (column.path === path ? { ...column, ...changes } : column)));
+  };
 
   const setHidden = (path: string, hidden: boolean) => {
     setColumns((state) =>
@@ -70,19 +78,9 @@ export default function () {
     );
   };
 
-  // The grid reports the order of the visible columns, so hidden columns keep their position
-  const setVisibleOrder = (paths: string[]) => {
-    setColumns((state) => {
-      const visible = paths.flatMap((path) => state.filter((column) => column.path === path));
-      let index = 0;
-      return state.map((column) => {
-        if (column.hidden) {
-          return column;
-        }
-        index += 1;
-        return visible[index - 1] ?? column;
-      });
-    });
+  // The grid reports all columns in their new order, hidden ones included
+  const setOrder = (paths: string[]) => {
+    setColumns((state) => paths.flatMap((path) => state.filter((column) => column.path === path)));
   };
 
   return (
@@ -95,6 +93,7 @@ export default function () {
           allColumnsCheckboxVisible
           searchFieldVisible
           sortButtonVisible
+          columnOptionsVisible
         />
       </Popover>
       <Button onClick={() => setColumns((state) => [...state].reverse())}>Reverse column order</Button>
@@ -103,9 +102,15 @@ export default function () {
         id="people-grid"
         items={items}
         columnReorderingAllowed
-        onColumnReorder={({ detail }) => setVisibleOrder(detail.columns.map((column) => column.path!))}
+        onColumnReorder={({ detail }) => setOrder(detail.allColumns.map((column) => column.path!))}
+        onColumnResize={({ detail: { resizedColumn } }) =>
+          updateColumn(resizedColumn.path!, { width: resizedColumn.width, flexGrow: resizedColumn.flexGrow })
+        }
+        onColumnFreeze={({ detail: { column } }) =>
+          updateColumn(column.path!, { frozen: column.frozen, frozenToEnd: column.frozenToEnd })
+        }
       >
-        {columns.map(({ path, header, label, hidden, hidingDisabled }) => (
+        {columns.map(({ path, header, label, hidden, hidingDisabled, width, flexGrow, frozen, frozenToEnd }) => (
           <GridColumn<Person>
             key={path}
             path={path}
@@ -113,6 +118,12 @@ export default function () {
             label={label}
             hidden={!!hidden}
             hidingDisabled={hidingDisabled}
+            resizable
+            freezable
+            width={width ?? '100px'}
+            flexGrow={flexGrow ?? 1}
+            frozen={!!frozen}
+            frozenToEnd={!!frozenToEnd}
             onHiddenChanged={({ detail }) => setHidden(path, detail.value)}
           />
         ))}
@@ -125,6 +136,20 @@ export default function () {
           .filter((column) => column.hidden)
           .map((column) => column.path)
           .join(', ') || 'none'}
+      </p>
+      <p>
+        Frozen:{' '}
+        {columns
+          .filter((column) => column.frozen || column.frozenToEnd)
+          .map((column) => column.path)
+          .join(', ') || 'none'}
+      </p>
+      <p>
+        Widths:{' '}
+        {columns
+          .filter((column) => column.width)
+          .map((column) => `${column.path} ${column.width}`)
+          .join(', ') || 'default'}
       </p>
     </>
   );
