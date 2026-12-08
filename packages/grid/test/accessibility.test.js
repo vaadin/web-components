@@ -442,21 +442,6 @@ describe('accessibility', () => {
 
       expect(grid.$.table.getAttribute('aria-rowcount')).to.equal('3');
     });
-  });
-
-  describe('hidden column', () => {
-    let col;
-
-    beforeEach(() => {
-      grid = fixtureSync(`
-        <vaadin-grid>
-          <vaadin-grid-column></vaadin-grid-column>
-          <vaadin-grid-column></vaadin-grid-column>
-        </vaadin-grid>
-      `);
-      col = grid.querySelectorAll('vaadin-grid-column')[1];
-      grid.items = [{ value: 'foo' }, { value: 'bar' }];
-    });
 
     it('should not count header row of hidden column in aria-rowcount', () => {
       col.header = 'Foo';
