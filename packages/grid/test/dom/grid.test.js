@@ -3,11 +3,16 @@ import { fixtureSync, nextFrame } from '@vaadin/testing-helpers';
 import '../grid-test-styles.js';
 import '../../vaadin-grid.js';
 import '../../vaadin-grid-column-group.js';
+import { resetUniqueId } from '@vaadin/component-base/src/unique-id-utils.js';
 import { dragAndDropOver, getHeaderCellContent } from '../helpers.js';
 import { users } from '../visual/users.js';
 
 describe('vaadin-grid', () => {
   let grid;
+
+  beforeEach(() => {
+    resetUniqueId();
+  });
 
   describe('basic', () => {
     beforeEach(async () => {
