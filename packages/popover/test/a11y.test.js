@@ -791,7 +791,7 @@ describe('a11y', () => {
     });
   });
 
-  describe('slotted content', () => {
+  describe('in shadow root', () => {
     let host, lastGlobalFocusable, first, last;
 
     before(() => {
