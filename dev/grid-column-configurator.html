@@ -49,11 +49,17 @@
         <vaadin-grid-column path="email" resizable freezable></vaadin-grid-column>
         <vaadin-grid-column path="role" hidden></vaadin-grid-column>
         <vaadin-grid-column path="lastActivity" freezable></vaadin-grid-column>
+
+        <vaadin-button
+          slot="header-suffix"
+          id="column-config-button"
+          theme="icon tertiary"
+          aria-label="Configure columns"
+        >
+          <vaadin-icon icon="vaadin:cog"></vaadin-icon>
+        </vaadin-button>
       </vaadin-grid>
 
-      <vaadin-button id="column-config-button" theme="icon" aria-label="Configure columns">
-        <vaadin-icon icon="vaadin:cog"></vaadin-icon>
-      </vaadin-button>
       <vaadin-popover for="column-config-button" position="bottom-end">
         <vaadin-grid-column-configurator
           for="grid"
