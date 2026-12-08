@@ -106,6 +106,15 @@ describe('vaadin-grid', () => {
       await nextFrame();
       await expect(grid.$.footer).dom.to.equalSnapshot();
     });
+
+    it('with footer only on group', async () => {
+      grid.querySelector('vaadin-grid-column-group').footerRenderer = (root) => {
+        root.textContent = 'Footer';
+      };
+      grid.querySelector('vaadin-grid-column').footerRenderer = null;
+      await nextFrame();
+      await expect(grid.$.footer).dom.to.equalSnapshot();
+    });
   });
 
   describe('hidden column group', () => {
@@ -138,6 +147,17 @@ describe('vaadin-grid', () => {
     it('with group footer', async () => {
       grid.querySelector('vaadin-grid-column-group').footerRenderer = (root) => {
         root.textContent = 'Footer';
+      };
+      await nextFrame();
+      await expect(grid).shadowDom.to.equalSnapshot();
+    });
+
+    it('with group and column footer', async () => {
+      grid.querySelector('vaadin-grid-column').footerRenderer = (root) => {
+        root.textContent = 'Col';
+      };
+      grid.querySelector('vaadin-grid-column-group').footerRenderer = (root) => {
+        root.textContent = 'Group';
       };
       await nextFrame();
       await expect(grid).shadowDom.to.equalSnapshot();
