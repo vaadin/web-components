@@ -466,6 +466,79 @@ describe('accessibility', () => {
     });
   });
 
+  describe('row indices', () => {
+    let group, columns;
+
+    function getVisibleRowIndices() {
+      return [...grid.$.table.querySelectorAll('#header tr, #items tr, #footer tr')]
+        .filter((row) => !row.hidden)
+        .map((row) => row.getAttribute('aria-rowindex'));
+    }
+
+    beforeEach(() => {
+      grid = fixtureSync(`
+        <vaadin-grid>
+          <vaadin-grid-column-group>
+            <vaadin-grid-column></vaadin-grid-column>
+            <vaadin-grid-column></vaadin-grid-column>
+          </vaadin-grid-column-group>
+        </vaadin-grid>
+      `);
+      group = grid.querySelector('vaadin-grid-column-group');
+      columns = grid.querySelectorAll('vaadin-grid-column');
+      grid.items = [{}, {}];
+      flushGrid(grid);
+    });
+
+    it('should not include hidden header rows in aria-rowindex', () => {
+      columns[0].header = 'Foo';
+      flushGrid(grid);
+      expect(getVisibleRowIndices()).to.eql(['1', '2', '3']);
+      expect(grid.$.table.getAttribute('aria-rowcount')).to.equal('3');
+    });
+
+    it('should not include hidden footer rows in aria-rowindex', () => {
+      group.footerRenderer = (root) => {
+        root.textContent = 'Group';
+      };
+      columns[1].footerRenderer = (root) => {
+        root.textContent = 'Foo';
+      };
+      flushGrid(grid);
+      expect(getVisibleRowIndices()).to.eql(['1', '2', '3', '4']);
+
+      columns[1].hidden = true;
+      flushGrid(grid);
+      expect(getVisibleRowIndices()).to.eql(['1', '2', '3']);
+      expect(grid.$.table.getAttribute('aria-rowcount')).to.equal('3');
+    });
+
+    it('should update aria-rowindex of body rows when a header row is added', () => {
+      group.header = 'Group';
+      flushGrid(grid);
+      expect(getVisibleRowIndices()).to.eql(['1', '2', '3']);
+
+      columns[0].header = 'Foo';
+      flushGrid(grid);
+      expect(getVisibleRowIndices()).to.eql(['1', '2', '3', '4']);
+    });
+
+    it('should count the empty state row in aria-rowindex of footer rows', async () => {
+      columns[0].footerRenderer = (root) => {
+        root.textContent = 'Foo';
+      };
+      grid.items = [];
+      const emptyState = document.createElement('div');
+      emptyState.slot = 'empty-state';
+      emptyState.textContent = 'Empty';
+      grid.appendChild(emptyState);
+      await nextFrame();
+      flushGrid(grid);
+      expect(getVisibleRowIndices()).to.eql(['2']);
+      expect(grid.$.table.getAttribute('aria-rowcount')).to.equal('2');
+    });
+  });
+
   describe('size', () => {
     beforeEach(() => {
       initFixture('default');

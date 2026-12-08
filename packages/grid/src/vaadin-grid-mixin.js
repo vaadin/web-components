@@ -423,8 +423,6 @@ export const GridMixin = (superClass) =>
       });
 
       this.__updateHorizontalScrollPosition();
-      this.__a11yUpdateHeaderRows();
-      this.__a11yUpdateFooterRows();
       this.__updateHeaderAndFooter();
     }
 

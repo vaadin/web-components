@@ -91,7 +91,7 @@ export const BodyRenderingMixin = (superClass) =>
         rowId: row.__id,
         item: this.__getRowItem(row),
         model,
-        ariaRowIndex: index === undefined ? undefined : index + this.__a11yGetHeaderRowCount(this._columnTree) + 1,
+        ariaRowIndex: index === undefined ? undefined : index + this.__getHeaderRowCount(this._columnTree) + 1,
         ariaLevel: hasLevel ? model.level + 1 : undefined,
         isFirstRow: index === 0,
         isLastRow: index === this._flatSize - 1,

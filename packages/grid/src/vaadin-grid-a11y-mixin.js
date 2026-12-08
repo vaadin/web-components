@@ -3,7 +3,7 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { findTreeToggleCell, getClosestCell, iterateChildren, iterateRowCells } from './vaadin-grid-helpers.js';
+import { findTreeToggleCell, getClosestCell, iterateRowCells } from './vaadin-grid-helpers.js';
 
 export const A11yMixin = (superClass) =>
   class A11yMixin extends superClass {
@@ -31,15 +31,9 @@ export const A11yMixin = (superClass) =>
     }
 
     /** @private */
-    __a11yGetHeaderRowCount(_columnTree) {
-      return _columnTree.filter((level) =>
-        level.some((col) => !col.hidden && (col.headerRenderer || (col.path && col.header !== null) || col.header)),
-      ).length;
-    }
-
-    /** @private */
-    __a11yGetFooterRowCount(_columnTree) {
-      return _columnTree.filter((level) => level.some((col) => !col.hidden && col.footerRenderer)).length;
+    __a11yGetBodyRowCount(flatSize, emptyState) {
+      // The empty state is announced as a single row
+      return emptyState ? 1 : flatSize || 0;
     }
 
     /** @private */
@@ -48,9 +42,9 @@ export const A11yMixin = (superClass) =>
         return;
       }
 
-      const headerRowsCount = this.__a11yGetHeaderRowCount(_columnTree);
-      const footerRowsCount = this.__a11yGetFooterRowCount(_columnTree);
-      const bodyRowsCount = emptyState ? 1 : flatSize;
+      const headerRowsCount = this.__getHeaderRowCount(_columnTree);
+      const footerRowsCount = this.__getFooterRowCount(_columnTree);
+      const bodyRowsCount = this.__a11yGetBodyRowCount(flatSize, emptyState);
       const rowsCount = bodyRowsCount + headerRowsCount + footerRowsCount;
 
       this.$.table.setAttribute('aria-rowcount', rowsCount);
@@ -61,27 +55,6 @@ export const A11yMixin = (superClass) =>
       // Otherwise, use the number of body columns, if present
       const columnsCount = emptyState ? 1 : (rowsCount && bodyColumns?.length) || 0;
       this.$.table.setAttribute('aria-colcount', columnsCount);
-
-      this.__a11yUpdateHeaderRows();
-      this.__a11yUpdateFooterRows();
-    }
-
-    /** @private */
-    __a11yUpdateHeaderRows() {
-      iterateChildren(this.$.header, (headerRow, index) => {
-        headerRow.setAttribute('aria-rowindex', index + 1);
-      });
-    }
-
-    /** @private */
-    __a11yUpdateFooterRows() {
-      const bodyRowCount = this._flatSize || 0;
-      iterateChildren(this.$.footer, (footerRow, index) => {
-        footerRow.setAttribute(
-          'aria-rowindex',
-          this.__a11yGetHeaderRowCount(this._columnTree) + bodyRowCount + index + 1,
-        );
-      });
     }
 
     /**

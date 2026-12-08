@@ -219,7 +219,6 @@ snapshots["vaadin-grid basic shadow default"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="4"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -450,7 +449,6 @@ snapshots["vaadin-grid basic shadow selected"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="4"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -680,7 +678,6 @@ snapshots["vaadin-grid basic shadow details opened"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="4"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -869,7 +866,6 @@ snapshots["vaadin-grid basic shadow hidden column"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="4"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -1049,7 +1045,6 @@ snapshots["vaadin-grid basic shadow hidden column selected"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="4"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -1365,7 +1360,6 @@ snapshots["vaadin-grid column groups default"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="1"
         class="header-row row"
         hidden=""
         part="row header-row  "
@@ -1388,7 +1382,7 @@ snapshots["vaadin-grid column groups default"] =
         </th>
       </tr>
       <tr
-        aria-rowindex="2"
+        aria-rowindex="1"
         class="first-header-row header-row last-header-row row"
         part="row header-row first-header-row last-header-row "
         role="row"
@@ -1554,7 +1548,6 @@ snapshots["vaadin-grid column groups default"] =
         </td>
       </tr>
       <tr
-        aria-rowindex="5"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -1757,7 +1750,6 @@ snapshots["vaadin-grid hidden column group with group header"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="1"
         class="header-row row"
         hidden=""
         part="row header-row  "
@@ -1778,7 +1770,6 @@ snapshots["vaadin-grid hidden column group with group header"] =
         </th>
       </tr>
       <tr
-        aria-rowindex="2"
         class="header-row row"
         hidden=""
         part="row header-row  "
@@ -1881,7 +1872,6 @@ snapshots["vaadin-grid hidden column group with group header"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="3"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -1902,7 +1892,6 @@ snapshots["vaadin-grid hidden column group with group header"] =
         </td>
       </tr>
       <tr
-        aria-rowindex="4"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -1948,7 +1937,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
   <table
     aria-colcount="2"
     aria-multiselectable="true"
-    aria-rowcount="4"
+    aria-rowcount="3"
     has-header=""
     id="table"
     role="treegrid"
@@ -1978,7 +1967,6 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="1"
         class="header-row row"
         hidden=""
         part="row header-row  "
@@ -1999,7 +1987,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
         </th>
       </tr>
       <tr
-        aria-rowindex="2"
+        aria-rowindex="1"
         class="first-header-row header-row last-header-row row"
         part="row header-row first-header-row last-header-row"
         role="row"
@@ -2026,7 +2014,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
       style="transform: translate(0px, 0px); height: 71px;"
     >
       <tr
-        aria-rowindex="1"
+        aria-rowindex="2"
         aria-selected="false"
         class="body-row drag-disabled-row drop-disabled-row even-row first-row row"
         drag-disabled=""
@@ -2053,7 +2041,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
         </td>
       </tr>
       <tr
-        aria-rowindex="2"
+        aria-rowindex="3"
         aria-selected="false"
         class="body-row drag-disabled-row drop-disabled-row last-row odd-row row"
         drag-disabled=""
@@ -2102,7 +2090,6 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="5"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -2123,7 +2110,6 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
         </td>
       </tr>
       <tr
-        aria-rowindex="6"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -2198,7 +2184,6 @@ snapshots["vaadin-grid hidden column group with group footer"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="1"
         class="header-row row"
         hidden=""
         part="row header-row  "
@@ -2219,7 +2204,6 @@ snapshots["vaadin-grid hidden column group with group footer"] =
         </th>
       </tr>
       <tr
-        aria-rowindex="2"
         class="header-row row"
         hidden=""
         part="row header-row  "
@@ -2322,7 +2306,6 @@ snapshots["vaadin-grid hidden column group with group footer"] =
       style="transform: translate(0px, 0px);"
     >
       <tr
-        aria-rowindex="3"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -2343,7 +2326,6 @@ snapshots["vaadin-grid hidden column group with group footer"] =
         </td>
       </tr>
       <tr
-        aria-rowindex="4"
         class="footer-row row"
         hidden=""
         part="row footer-row  "
@@ -2563,7 +2545,6 @@ snapshots["vaadin-grid column reordering reordered"] =
     style="transform: translate(0px, 0px);"
   >
     <tr
-      aria-rowindex="4"
       class="footer-row row"
       hidden=""
       part="row footer-row  "
@@ -2814,7 +2795,6 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
     style="transform: translate(0px, 0px);"
   >
     <tr
-      aria-rowindex="4"
       class="footer-row row"
       hidden=""
       part="row footer-row  "
