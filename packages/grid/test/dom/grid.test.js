@@ -106,6 +106,15 @@ describe('vaadin-grid', () => {
       await nextFrame();
       await expect(grid.$.footer).dom.to.equalSnapshot();
     });
+
+    it('with footer and hidden column', async () => {
+      grid.querySelector('vaadin-grid-column-group').footerRenderer = (root) => {
+        root.textContent = 'Footer';
+      };
+      grid.querySelector('vaadin-grid-column').hidden = true;
+      await nextFrame();
+      await expect(grid.$.footer).dom.to.equalSnapshot();
+    });
   });
 
   describe('hidden column group', () => {

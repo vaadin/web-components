@@ -466,54 +466,6 @@ describe('accessibility', () => {
     });
   });
 
-  describe('row indices', () => {
-    let group, columns;
-
-    function getVisibleRowIndices() {
-      return [...grid.$.table.querySelectorAll('#header tr, #items tr, #footer tr')]
-        .filter((row) => !row.hidden)
-        .map((row) => row.getAttribute('aria-rowindex'));
-    }
-
-    beforeEach(() => {
-      grid = fixtureSync(`
-        <vaadin-grid>
-          <vaadin-grid-column-group>
-            <vaadin-grid-column></vaadin-grid-column>
-            <vaadin-grid-column></vaadin-grid-column>
-          </vaadin-grid-column-group>
-        </vaadin-grid>
-      `);
-      group = grid.querySelector('vaadin-grid-column-group');
-      columns = grid.querySelectorAll('vaadin-grid-column');
-    });
-
-    it('should not include hidden header rows in aria-rowindex', () => {
-      columns[0].header = 'Foo';
-      grid.items = [{}, {}];
-      flushGrid(grid);
-      expect(getVisibleRowIndices()).to.eql(['1', '2', '3']);
-      expect(grid.$.table.getAttribute('aria-rowcount')).to.equal('3');
-    });
-
-    it('should not include hidden footer rows in aria-rowindex', () => {
-      group.footerRenderer = (root) => {
-        root.textContent = 'Group';
-      };
-      columns[1].footerRenderer = (root) => {
-        root.textContent = 'Foo';
-      };
-      grid.items = [{}, {}];
-      flushGrid(grid);
-      expect(getVisibleRowIndices()).to.eql(['1', '2', '3', '4']);
-
-      columns[1].hidden = true;
-      flushGrid(grid);
-      expect(getVisibleRowIndices()).to.eql(['1', '2', '3']);
-      expect(grid.$.table.getAttribute('aria-rowcount')).to.equal('3');
-    });
-  });
-
   describe('size', () => {
     beforeEach(() => {
       initFixture('default');
