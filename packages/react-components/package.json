@@ -251,6 +251,10 @@
       "types": "./GridColumn.d.ts",
       "default": "./GridColumn.js"
     },
+    "./GridColumnConfigurator.js": {
+      "types": "./GridColumnConfigurator.d.ts",
+      "default": "./GridColumnConfigurator.js"
+    },
     "./GridColumnGroup.js": {
       "types": "./GridColumnGroup.d.ts",
       "default": "./GridColumnGroup.js"
@@ -494,6 +498,7 @@
     "./FormRow": "./FormRow.js",
     "./Grid": "./Grid.js",
     "./GridColumn": "./GridColumn.js",
+    "./GridColumnConfigurator": "./GridColumnConfigurator.js",
     "./GridColumnGroup": "./GridColumnGroup.js",
     "./GridFilter": "./GridFilter.js",
     "./GridFilterColumn": "./GridFilterColumn.js",
