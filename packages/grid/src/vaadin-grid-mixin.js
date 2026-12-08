@@ -241,6 +241,8 @@ export const GridMixin = (superClass) =>
       this.__emptyStateContentObserver = new SlotObserver(this.$.emptystateslot, ({ currentNodes }) => {
         this.$.emptystatecell._content = currentNodes[0];
         this.__hasEmptyStateContent = !!this.$.emptystatecell._content;
+        // Footer rows' aria-rowindex depends on whether the empty state row is shown
+        this.__scheduleRenderHeaderFooter();
       });
     }
 
@@ -318,6 +320,9 @@ export const GridMixin = (superClass) =>
         // Make sure the body has a tabbable element
         this._resetKeyboardNavigation();
       }
+
+      // Footer rows' aria-rowindex depends on the number of body rows
+      this.__scheduleRenderHeaderFooter();
     }
 
     /** @private */
@@ -423,8 +428,6 @@ export const GridMixin = (superClass) =>
       });
 
       this.__updateHorizontalScrollPosition();
-      this.__a11yUpdateHeaderRows();
-      this.__a11yUpdateFooterRows();
       this.__updateHeaderAndFooter();
     }
 

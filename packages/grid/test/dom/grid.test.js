@@ -67,6 +67,19 @@ describe('vaadin-grid', () => {
         await nextFrame();
         await expect(grid).shadowDom.to.equalSnapshot();
       });
+
+      it('with footer in empty state', async () => {
+        grid.querySelector('vaadin-grid-column').footerRenderer = (root) => {
+          root.textContent = 'Footer';
+        };
+        const emptyState = document.createElement('div');
+        emptyState.slot = 'empty-state';
+        emptyState.textContent = 'No items';
+        grid.appendChild(emptyState);
+        grid.items = [];
+        await nextFrame();
+        await expect(grid).shadowDom.to.equalSnapshot();
+      });
     });
   });
 
