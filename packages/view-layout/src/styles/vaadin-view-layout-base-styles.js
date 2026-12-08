@@ -69,29 +69,32 @@ export const viewLayoutStyles = css`
     display: none;
   }
 
-  /* Chrome does not support :has() inside :host(), but matches the host as the scope root.
+  /* Firefox and Safari support :has() inside :host(), but Safari does not support a leading
+     child combinator in it. Requiring the parent to be a View Layout excludes elements in nested
+     components such as Card, but not the slotted elements of a nested View Layout.
+     Chrome does not support :has() inside :host(), but matches the host as the scope root.
      Each rule stays separate so that an unsupported selector drops only its own rule. */
-  :host(:has(> [slot^='header'])) {
+  :host(:has([slot^='header']:is(vaadin-view-layout > *))) {
     --_header-display: flex;
   }
 
-  :host(:has(> [slot^='footer'])) {
+  :host(:has([slot^='footer']:is(vaadin-view-layout > *))) {
     --_footer-display: flex;
   }
 
-  :host(:has(> [slot='header-start'])) {
+  :host(:has([slot='header-start']:is(vaadin-view-layout > *))) {
     --_header-start-gap: var(--_slot-gap);
   }
 
-  :host(:has(> [slot='header-end'])) {
+  :host(:has([slot='header-end']:is(vaadin-view-layout > *))) {
     --_header-end-gap: var(--_slot-gap);
   }
 
-  :host(:has(> [slot='footer-start'])) {
+  :host(:has([slot='footer-start']:is(vaadin-view-layout > *))) {
     --_footer-start-gap: var(--_slot-gap);
   }
 
-  :host(:has(> [slot='footer-end'])) {
+  :host(:has([slot='footer-end']:is(vaadin-view-layout > *))) {
     --_footer-end-gap: var(--_slot-gap);
   }
 
