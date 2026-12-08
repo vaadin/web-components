@@ -14,10 +14,10 @@ export interface GridColumnConfiguratorI18n {
   searchFieldLabel?: string;
   sortAlphabetically?: string;
   allColumns?: string;
-  filteredColumns?: string;
-  filterResultNone?: string;
-  filterResultOne?: string;
-  filterResultMany?: string;
+  matchingColumns?: string;
+  searchResultNone?: string;
+  searchResultOne?: string;
+  searchResultMany?: string;
 }
 
 export declare function GridColumnConfiguratorMixin<T extends Constructor<HTMLElement>>(
@@ -81,10 +81,10 @@ export declare class GridColumnConfiguratorMixinClass {
    *   searchFieldLabel: 'Search columns',
    *   sortAlphabetically: 'Sort alphabetically',
    *   allColumns: 'All columns',
-   *   filteredColumns: 'All filtered columns',
-   *   filterResultNone: 'No matching columns',
-   *   filterResultOne: '1 matching column',
-   *   filterResultMany: '{count} matching columns'
+   *   matchingColumns: 'All matching columns',
+   *   searchResultNone: 'No matching columns',
+   *   searchResultOne: '1 matching column',
+   *   searchResultMany: '{count} matching columns'
    * }
    * ```
    */

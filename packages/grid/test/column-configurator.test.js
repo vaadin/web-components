@@ -181,6 +181,50 @@ describe('column configurator', () => {
     });
   });
 
+  describe('search', () => {
+    let searchField;
+
+    beforeEach(async () => {
+      configurator.searchFieldVisible = true;
+      await update();
+      searchField = configurator.querySelector('[slot="search-field"]');
+    });
+
+    it('should not render the search field by default', async () => {
+      configurator.searchFieldVisible = false;
+      await update();
+      expect(configurator.querySelector('[slot="search-field"]')).to.be.null;
+    });
+
+    it('should list the matching columns within their groups', async () => {
+      searchField.value = 'first';
+      await update();
+      expect(getLabels(configurator)).to.eql(['Name', 'First name']);
+    });
+
+    it('should not change the grid columns', async () => {
+      searchField.value = 'first';
+      await update();
+      expect(grid.querySelector('[path="email"]').hidden).to.be.false;
+    });
+
+    it('should label the all columns checkbox differently while searching', async () => {
+      expect(getToggleAll(configurator).label).to.equal('All columns');
+      searchField.value = 'first';
+      await update();
+      expect(getToggleAll(configurator).label).to.equal('All matching columns');
+    });
+
+    it('should only toggle the matching columns with the all columns checkbox', async () => {
+      searchField.value = 'mail';
+      await update();
+      toggle(getToggleAll(configurator));
+      await update();
+      expect(grid.querySelector('[path="email"]').hidden).to.be.true;
+      expect(grid.querySelector('[path="firstName"]').hidden).to.be.false;
+    });
+  });
+
   describe('visibility', () => {
     let firstName, lastName, email, spy;
 

@@ -21,10 +21,10 @@ const DEFAULT_I18N = {
   searchFieldLabel: 'Search columns',
   sortAlphabetically: 'Sort alphabetically',
   allColumns: 'All columns',
-  filteredColumns: 'All filtered columns',
-  filterResultNone: 'No matching columns',
-  filterResultOne: '1 matching column',
-  filterResultMany: '{count} matching columns',
+  matchingColumns: 'All matching columns',
+  searchResultNone: 'No matching columns',
+  searchResultOne: '1 matching column',
+  searchResultMany: '{count} matching columns',
 };
 
 // Lucide icons "search" and "arrow-down-a-z" (ISC license)
@@ -235,10 +235,10 @@ export const GridColumnConfiguratorMixin = (superClass) =>
      *   searchFieldLabel: 'Search columns',
      *   sortAlphabetically: 'Sort alphabetically',
      *   allColumns: 'All columns',
-     *   filteredColumns: 'All filtered columns',
-     *   filterResultNone: 'No matching columns',
-     *   filterResultOne: '1 matching column',
-     *   filterResultMany: '{count} matching columns'
+     *   matchingColumns: 'All matching columns',
+     *   searchResultNone: 'No matching columns',
+     *   searchResultOne: '1 matching column',
+     *   searchResultMany: '{count} matching columns'
      * }
      * ```
      * @type {GridColumnConfiguratorI18n | undefined}
@@ -464,7 +464,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
           }
           <vaadin-checkbox
             slot="toggle-all"
-            label="${filter ? i18n.filteredColumns : i18n.allColumns}"
+            label="${filter ? i18n.matchingColumns : i18n.allColumns}"
             .checked="${live(checked)}"
             .indeterminate="${live(indeterminate)}"
             ?disabled="${disabled}"
@@ -565,11 +565,11 @@ export const GridColumnConfiguratorMixin = (superClass) =>
       const count = filterItems(this.#getItems(), filter).flatMap(getLeafItems).length;
       const i18n = this.__effectiveI18n;
       if (count === 0) {
-        announce(i18n.filterResultNone);
+        announce(i18n.searchResultNone);
       } else if (count === 1) {
-        announce(i18n.filterResultOne);
+        announce(i18n.searchResultOne);
       } else {
-        announce(i18n.filterResultMany.replace('{count}', count));
+        announce(i18n.searchResultMany.replace('{count}', count));
       }
     }
 
