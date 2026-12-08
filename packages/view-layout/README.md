@@ -1,0 +1,94 @@
+# @vaadin/view-layout
+
+A scrollable layout for a view, with a sticky header and footer. View Layout aligns the left and right edges of the header, the content and the footer.
+
+> [!WARNING]
+> This component is experimental and its API may change. Enable it with the feature flag:
+>
+> ```js
+> window.Vaadin.featureFlags.viewLayoutComponent = true;
+> ```
+
+```html
+<vaadin-view-layout>
+  <vaadin-button slot="header-start" theme="tertiary icon" aria-label="Back">
+    <vaadin-icon icon="vaadin:arrow-left"></vaadin-icon>
+  </vaadin-button>
+  <h2 slot="header">Booking details</h2>
+  <vaadin-button slot="header-end">Edit</vaadin-button>
+
+  <vaadin-text-field label="Guest name"></vaadin-text-field>
+  <vaadin-text-area label="Notes"></vaadin-text-area>
+
+  <vaadin-button slot="footer-end">Cancel</vaadin-button>
+  <vaadin-button slot="footer-end" theme="primary">Save</vaadin-button>
+</vaadin-view-layout>
+```
+
+## Installation
+
+Install the component:
+
+```sh
+npm i @vaadin/view-layout
+```
+
+Once installed, import the component in your application:
+
+```js
+import '@vaadin/view-layout';
+```
+
+## Layout
+
+View Layout extends [Scroller](https://www.npmjs.com/package/@vaadin/scroller). The layout itself scrolls, and the header and the footer stay in place on top of the content.
+
+The layout fills the height of its parent. When the content is shorter than the layout, the footer stays at the bottom.
+
+### Content column
+
+The content is centered in a column. Set `--vaadin-view-layout-content-max-width` to limit its width. The layout adds a gutter on both sides of the column, and the gutters are not part of the maximum width.
+
+```css
+vaadin-view-layout {
+  --vaadin-view-layout-content-max-width: 60rem;
+}
+```
+
+### Header and footer
+
+The header and the footer have three slots each:
+
+| Slot                           | Placement                                                        |
+| ------------------------------ | ---------------------------------------------------------------- |
+| `header-start`, `footer-start` | At the start edge of the layout, separated from it by the gutter |
+| `header`, `footer`             | Aligned with the content column                                  |
+| `header-end`, `footer-end`     | At the end edge of the layout, separated from it by the gutter   |
+
+Content in the start and end slots can push the middle slot aside, so it no longer aligns with the content column. When the layout is too narrow for all the content, the slots share the space and their content truncates. The header and footer content never wraps to a new line.
+
+A header or a footer without content is hidden.
+
+Elements in the header and the footer that get keyboard focus, and elements scrolled into view with `scrollIntoView()`, stay clear of the sticky header and footer.
+
+## Styling
+
+| Custom CSS property                      | Description                                                                                                      | Default                   |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `--vaadin-view-layout-content-max-width` | The maximum width of the content column, excluding the gutters                                                   | `100%`                    |
+| `--vaadin-view-layout-gap`               | The space between the content elements                                                                           | `var(--vaadin-gap-m)`     |
+| `--vaadin-view-layout-padding-block`     | The vertical padding of the header, the content and the footer. Falls back to `--vaadin-scroller-padding-block`. | `var(--vaadin-padding-m)` |
+| `--vaadin-view-layout-padding-inline`    | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`.   | `var(--vaadin-padding-l)` |
+
+The `header`, `content` and `footer` shadow parts are available for styling.
+
+## Contributing
+
+Read the [contributing guide](https://vaadin.com/docs/latest/contributing) to learn about our development process, how to propose bugfixes and improvements, and how to test your changes to Vaadin components.
+
+## License
+
+Apache License 2.0
+
+Vaadin collects usage statistics at development time to improve this product.
+For details and to opt-out, see https://github.com/vaadin/vaadin-usage-statistics.

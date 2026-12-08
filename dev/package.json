@@ -62,6 +62,7 @@
     "@vaadin/time-picker": "25.5.0-alpha1",
     "@vaadin/tooltip": "25.5.0-alpha1",
     "@vaadin/vertical-layout": "25.5.0-alpha1",
+    "@vaadin/view-layout": "25.5.0-alpha1",
     "@vaadin/virtual-list": "25.5.0-alpha1"
   },
   "devDependencies": {

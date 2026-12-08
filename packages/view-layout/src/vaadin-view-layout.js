@@ -1,0 +1,153 @@
+/**
+ * @license
+ * Copyright (c) 2026 - 2026 Vaadin Ltd.
+ * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
+ */
+import { html } from 'lit';
+import { defineCustomElement } from '@vaadin/component-base/src/define.js';
+import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
+import { viewLayoutStyles } from './styles/vaadin-view-layout-base-styles.js';
+
+/**
+ * `<vaadin-view-layout>` is a scrollable layout for a view, with a sticky header and footer.
+ * It aligns the left and right edges of the header, the content and the footer.
+ *
+ * ```html
+ * <vaadin-view-layout>
+ *   <vaadin-button slot="header-start" theme="tertiary icon" aria-label="Back">
+ *     <vaadin-icon icon="vaadin:arrow-left"></vaadin-icon>
+ *   </vaadin-button>
+ *   <h2 slot="header">Booking details</h2>
+ *   <vaadin-button slot="header-end">Edit</vaadin-button>
+ *
+ *   <p>Content</p>
+ *
+ *   <vaadin-button slot="footer-end" theme="primary">Save</vaadin-button>
+ * </vaadin-view-layout>
+ * ```
+ *
+ * The content is centered in a column with an optional maximum width, and the layout
+ * adds a gutter on both sides of it. Elements in the `header` and `footer` slots are
+ * aligned with the content column. Elements in the start and end slots are placed at
+ * the layout edges, inside the gutter. When they need more space, they push the middle
+ * slot aside, so it no longer aligns with the content column. The header and footer
+ * content stays on one line. When the layout is too narrow, the slots share the space
+ * and their content truncates.
+ *
+ * The header and the footer stay in place when the content scrolls. A header or footer
+ * that has no content is hidden. When the content is shorter than the layout, the footer
+ * stays at the bottom of the layout.
+ *
+ * The component is experimental and its API may change. To use it, enable
+ * the following feature flag:
+ *
+ * ```js
+ * window.Vaadin.featureFlags.viewLayoutComponent = true;
+ * ```
+ *
+ * ### Styling
+ *
+ * The following shadow DOM parts are available for styling:
+ *
+ * Part name | Description
+ * ----------|-------------
+ * `header`  | The container for the header slots
+ * `content` | The container for the content
+ * `footer`  | The container for the footer slots
+ *
+ * The following state attributes are available for styling:
+ *
+ * Attribute    | Description
+ * -------------|-------------
+ * `focus-ring` | Set when the element is focused using the keyboard.
+ * `focused`    | Set when the element is focused.
+ * `overflow`   | Set to `top`, `bottom`, `start`, `end`, all of them, or none.
+ *
+ * The following custom CSS properties are available for styling:
+ *
+ * Custom CSS property                        | Description
+ * :------------------------------------------|:-------------
+ * `--vaadin-view-layout-content-max-width`   | The maximum width of the content column, excluding the gutters
+ * `--vaadin-view-layout-gap`                 | The space between the content elements
+ * `--vaadin-view-layout-padding-block`       | The vertical padding of the header, the content and the footer. Falls back to `--vaadin-scroller-padding-block`.
+ * `--vaadin-view-layout-padding-inline`      | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`.
+ *
+ * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The content of the view
+ * @slot header-start - Elements at the start edge of the header, such as a back button
+ * @slot header - Elements in the header, aligned with the content column, such as a heading
+ * @slot header-end - Elements at the end edge of the header, such as actions
+ * @slot footer-start - Elements at the start edge of the footer
+ * @slot footer - Elements in the footer, aligned with the content column
+ * @slot footer-end - Elements at the end edge of the footer, such as actions
+ *
+ * @customElement vaadin-view-layout
+ * @extends Scroller
+ */
+class ViewLayout extends Scroller {
+  static get is() {
+    return 'vaadin-view-layout';
+  }
+
+  static get experimental() {
+    return 'viewLayoutComponent';
+  }
+
+  static get styles() {
+    return [super.styles, viewLayoutStyles];
+  }
+
+  /** @type {ResizeObserver} */
+  #resizeObserver;
+
+  /** @protected */
+  render() {
+    return html`
+      <div part="header">
+        <slot name="header-start" class="start"></slot>
+        <slot name="header" class="middle"></slot>
+        <slot name="header-end" class="end"></slot>
+      </div>
+
+      <div part="content">
+        <slot></slot>
+      </div>
+
+      <div part="footer">
+        <slot name="footer-start" class="start"></slot>
+        <slot name="footer" class="middle"></slot>
+        <slot name="footer-end" class="end"></slot>
+      </div>
+    `;
+  }
+
+  /** @protected */
+  firstUpdated() {
+    super.firstUpdated();
+
+    this.#resizeObserver = new ResizeObserver((entries) => this.#onResize(entries));
+    this.#resizeObserver.observe(this.shadowRoot.querySelector('[part="header"]'));
+    this.#resizeObserver.observe(this.shadowRoot.querySelector('[part="footer"]'));
+  }
+
+  /**
+   * Store the sticky header and footer heights, which the scroll padding uses
+   * to keep focused elements from going under them.
+   * @param {ResizeObserverEntry[]} entries
+   */
+  #onResize(entries) {
+    entries.forEach(({ target, borderBoxSize }) => {
+      const size = `${borderBoxSize[0].blockSize}px`;
+      if (target.getAttribute('part') === 'header') {
+        this.style.setProperty('--_vaadin-view-layout-header-block-size', size);
+      } else {
+        this.style.setProperty('--_vaadin-view-layout-footer-block-size', size);
+      }
+    });
+  }
+}
+
+defineCustomElement(ViewLayout);
+
+export { ViewLayout };

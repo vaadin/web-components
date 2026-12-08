@@ -1,0 +1,55 @@
+{
+  "name": "@vaadin/view-layout",
+  "version": "25.5.0-alpha0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "Web component for laying out a view with a header, scrollable content and a footer",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vaadin/web-components.git",
+    "directory": "packages/view-layout"
+  },
+  "author": "Vaadin Ltd",
+  "homepage": "https://vaadin.com/components",
+  "bugs": {
+    "url": "https://github.com/vaadin/web-components/issues"
+  },
+  "main": "vaadin-view-layout.js",
+  "module": "vaadin-view-layout.js",
+  "type": "module",
+  "files": [
+    "src",
+    "vaadin-*.d.ts",
+    "vaadin-*.js",
+    "custom-elements.json",
+    "web-types.json",
+    "web-types.lit.json"
+  ],
+  "keywords": [
+    "Vaadin",
+    "vaadin-view-layout",
+    "layout",
+    "web-components",
+    "web-component"
+  ],
+  "dependencies": {
+    "@vaadin/component-base": "25.5.0-alpha0",
+    "@vaadin/scroller": "25.5.0-alpha0",
+    "@vaadin/vaadin-themable-mixin": "25.5.0-alpha0",
+    "lit": "^3.0.0"
+  },
+  "devDependencies": {
+    "@vaadin/aura": "25.5.0-alpha0",
+    "@vaadin/chai-plugins": "25.5.0-alpha0",
+    "@vaadin/test-runner-commands": "25.5.0-alpha0",
+    "@vaadin/testing-helpers": "^2.0.0",
+    "@vaadin/vaadin-lumo-styles": "25.5.0-alpha0"
+  },
+  "customElements": "custom-elements.json",
+  "web-types": [
+    "web-types.json",
+    "web-types.lit.json"
+  ]
+}

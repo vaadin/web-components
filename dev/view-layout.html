@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>View Layout</title>
+    <script type="module" src="./common.js"></script>
+    <script>
+      window.Vaadin ||= {};
+      window.Vaadin.featureFlags ||= {};
+      window.Vaadin.featureFlags.viewLayoutComponent = true;
+    </script>
+    <script type="module">
+      import '@vaadin/button';
+      import '@vaadin/checkbox';
+      import '@vaadin/icon';
+      import '@vaadin/icons';
+      import '@vaadin/select';
+      import '@vaadin/text-area';
+      import '@vaadin/text-field';
+      import '@vaadin/view-layout';
+
+      const layout = document.querySelector('vaadin-view-layout');
+
+      document.querySelector('#max-width').addEventListener('value-changed', (e) => {
+        layout.style.setProperty('--vaadin-view-layout-content-max-width', e.detail.value);
+      });
+
+      document.querySelector('#long-content').addEventListener('checked-changed', (e) => {
+        document.querySelectorAll('.long').forEach((el) => {
+          el.hidden = !e.detail.value;
+        });
+      });
+
+      document.querySelector('#long-start').addEventListener('checked-changed', (e) => {
+        document.querySelector('#start-label').hidden = !e.detail.value;
+      });
+
+      const footerElements = [...layout.querySelectorAll(':scope > [slot^="footer"]')];
+      document.querySelector('#show-footer').addEventListener('checked-changed', (e) => {
+        if (e.detail.value) {
+          layout.append(...footerElements);
+        } else {
+          footerElements.forEach((el) => el.remove());
+        }
+      });
+    </script>
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      /* The parent provides the surface, which the header and the footer match. */
+      vaadin-view-layout {
+        background: var(--vaadin-background-color);
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: var(--vaadin-gap-s) var(--vaadin-gap-l);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.25rem;
+        line-height: 1.25;
+      }
+
+      p {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <vaadin-view-layout style="--vaadin-view-layout-content-max-width: 40rem">
+      <vaadin-button slot="header-start" theme="tertiary" aria-label="Back">
+        <vaadin-icon icon="vaadin:arrow-left" slot="prefix"></vaadin-icon>
+        <span id="start-label" hidden>Back to all bookings</span>
+      </vaadin-button>
+      <h1 slot="header">Booking details</h1>
+      <vaadin-button slot="header-end" theme="tertiary">Share</vaadin-button>
+      <vaadin-button slot="header-end">Edit</vaadin-button>
+
+      <div class="controls">
+        <vaadin-select id="max-width" label="Content max-width" value="40rem"></vaadin-select>
+        <vaadin-checkbox id="long-content" label="Long content" checked></vaadin-checkbox>
+        <vaadin-checkbox id="long-start" label="Long header-start content"></vaadin-checkbox>
+        <vaadin-checkbox id="show-footer" label="Footer" checked></vaadin-checkbox>
+      </div>
+
+      <p>
+        The header, the content and the footer share the same left and right edges. The start and end slots of the
+        header and the footer sit at the layout edges, inside the gutter.
+      </p>
+
+      <vaadin-text-field label="Guest name" value="Ada Lovelace"></vaadin-text-field>
+      <vaadin-text-field label="Room" value="Sea view, 204"></vaadin-text-field>
+      <vaadin-text-area label="Notes" value="Late check-in."></vaadin-text-area>
+
+      <p class="long">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere
+        velit aliquet. Maecenas faucibus mollis interdum. Cras mattis consectetur purus sit amet fermentum. Donec
+        ullamcorper nulla non metus auctor fringilla.
+      </p>
+      <p class="long">
+        Vestibulum id ligula porta felis euismod semper. Sed posuere consectetur est at lobortis. Aenean eu leo quam.
+        Pellentesque ornare sem lacinia quam venenatis vestibulum. Nullam quis risus eget urna mollis ornare vel eu leo.
+      </p>
+      <p class="long">
+        Curabitur blandit tempus porttitor. Etiam porta sem malesuada magna mollis euismod. Morbi leo risus, porta ac
+        consectetur ac, vestibulum at eros. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut
+        fermentum massa justo sit amet risus.
+      </p>
+      <vaadin-text-field class="long" label="Billing address"></vaadin-text-field>
+      <p class="long">
+        Donec sed odio dui. Nulla vitae elit libero, a pharetra augue. Maecenas sed diam eget risus varius blandit sit
+        amet non magna. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Integer posuere erat a ante
+        venenatis dapibus posuere velit aliquet.
+      </p>
+      <p class="long">
+        Aenean lacinia bibendum nulla sed consectetur. Duis mollis, est non commodo luctus, nisi erat porttitor ligula,
+        eget lacinia odio sem nec elit. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.
+      </p>
+      <p class="long">
+        Maecenas faucibus mollis interdum. Nullam id dolor id nibh ultricies vehicula ut id elit. Etiam porta sem
+        malesuada magna mollis euismod. Sed posuere consectetur est at lobortis. Cras mattis consectetur purus sit amet
+        fermentum.
+      </p>
+      <vaadin-text-field class="long" label="Invoice reference"></vaadin-text-field>
+
+      <vaadin-button slot="footer-start" theme="tertiary error">Cancel booking</vaadin-button>
+      <span slot="footer">Last saved 2 minutes ago</span>
+      <vaadin-button slot="footer-end">Discard</vaadin-button>
+      <vaadin-button slot="footer-end" theme="primary">Save</vaadin-button>
+    </vaadin-view-layout>
+
+    <script type="module">
+      const select = document.querySelector('#max-width');
+      select.items = [
+        { label: 'None', value: '100%' },
+        { label: '30rem', value: '30rem' },
+        { label: '40rem', value: '40rem' },
+        { label: '60rem', value: '60rem' },
+      ];
+    </script>
+  </body>
+</html>
