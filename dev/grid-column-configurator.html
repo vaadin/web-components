@@ -37,7 +37,7 @@
     </style>
 
     <div class="configurator-demo">
-      <vaadin-grid>
+      <vaadin-grid id="grid">
         <vaadin-grid-column-group header="Name">
           <vaadin-grid-column path="firstName"></vaadin-grid-column>
           <vaadin-grid-column path="middleName" hidden></vaadin-grid-column>
@@ -54,11 +54,15 @@
         <vaadin-icon icon="vaadin:cog"></vaadin-icon>
       </vaadin-button>
       <vaadin-popover for="column-config-button" position="bottom-end">
-        <vaadin-grid-column-configurator></vaadin-grid-column-configurator>
+        <vaadin-grid-column-configurator for="grid"></vaadin-grid-column-configurator>
       </vaadin-popover>
 
       <aside>
-        <vaadin-grid-column-configurator search-field-visible sort-button-visible></vaadin-grid-column-configurator>
+        <vaadin-grid-column-configurator
+          for="grid"
+          search-field-visible
+          sort-button-visible
+        ></vaadin-grid-column-configurator>
       </aside>
     </div>
 
@@ -78,10 +82,6 @@
         role: roles[i % roles.length],
         lastActivity: new Date(2026, 0, 1 + i).toLocaleDateString(),
       }));
-
-      document.querySelectorAll('vaadin-grid-column-configurator').forEach((configurator) => {
-        configurator.grid = grid;
-      });
 
       // Name the popover with the configurator title, not a second "Columns"
       const popover = document.querySelector('vaadin-popover');

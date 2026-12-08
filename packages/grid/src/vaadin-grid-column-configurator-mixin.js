@@ -13,6 +13,7 @@ import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
 import { OverflowController } from '@vaadin/component-base/src/overflow-controller.js';
 import { SlotStylesMixin } from '@vaadin/component-base/src/slot-styles-mixin.js';
 import { generateUniqueId } from '@vaadin/component-base/src/unique-id-utils.js';
+import { issueWarning } from '@vaadin/component-base/src/warnings.js';
 import { gridColumnConfiguratorSlotStyles } from './styles/vaadin-grid-column-configurator-base-styles.js';
 
 const DEFAULT_I18N = {
@@ -109,10 +110,22 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     static get properties() {
       return {
         /**
-         * The grid whose columns to configure.
-         * @type {HTMLElement | null | undefined}
+         * The id of the grid to be used as `target` value.
+         * The grid should be in the DOM by the time when
+         * the attribute is set, otherwise a warning is shown.
          */
-        grid: {
+        for: {
+          type: String,
+        },
+
+        /**
+         * Reference to the grid whose columns to configure.
+         *
+         * Defaults to a grid referenced with `for` attribute, in
+         * which case it must be located in the same shadow scope.
+         * @type {HTMLElement | undefined}
+         */
+        target: {
           type: Object,
         },
 
@@ -223,6 +236,9 @@ export const GridColumnConfiguratorMixin = (superClass) =>
 
     #titleId = `vaadin-grid-column-configurator-title-${generateUniqueId()}`;
 
+    /** Set on connect, since the `for` id is looked up in the root node. */
+    #shouldSetTargetById = false;
+
     // Reactive controllers added to the grid and its columns, so that the
     // list updates when columns are added, removed, hidden or reordered.
     #gridController = {
@@ -245,6 +261,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     /** @protected */
     connectedCallback() {
       super.connectedCallback();
+      this.#shouldSetTargetById = true;
       this.requestUpdate();
     }
 
@@ -252,6 +269,16 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     disconnectedCallback() {
       super.disconnectedCallback();
       this.#syncObservers();
+    }
+
+    /** @protected */
+    willUpdate(props) {
+      super.willUpdate(props);
+
+      if (props.has('for') || this.#shouldSetTargetById) {
+        this.#shouldSetTargetById = false;
+        this.#setTargetById();
+      }
     }
 
     /** @protected */
@@ -274,8 +301,22 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     }
 
     /** @private */
+    #setTargetById() {
+      if (!this.for || !this.isConnected) {
+        return;
+      }
+
+      const target = this.getRootNode().getElementById(this.for);
+      if (target) {
+        this.target = target;
+      } else {
+        issueWarning(`No element with id="${this.for}" set via "for" property found on the page.`);
+      }
+    }
+
+    /** @private */
     #syncObservers() {
-      const grid = this.isConnected ? this.grid : null;
+      const grid = this.isConnected ? this.target : null;
       if (grid !== this.#observedGrid) {
         this.#observedGrid?.removeController?.(this.#gridController);
         grid?.addController?.(this.#gridController);
@@ -303,11 +344,11 @@ export const GridColumnConfiguratorMixin = (superClass) =>
      * without a name move up a level.
      * @private
      */
-    #getItems(parent = this.grid) {
-      if (!this.grid?._getChildColumns) {
+    #getItems(parent = this.target) {
+      if (!this.target?._getChildColumns) {
         return [];
       }
-      return this.grid
+      return this.target
         ._getChildColumns(parent)
         .sort((a, b) => (a._order || 0) - (b._order || 0))
         .flatMap((column) => {

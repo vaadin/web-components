@@ -23,11 +23,11 @@ import { GridColumnConfiguratorMixin } from './vaadin-grid-column-configurator-m
  * column, nested for column groups, and updates when the columns change.
  *
  * ```html
- * <vaadin-grid-column-configurator></vaadin-grid-column-configurator>
- * ```
- *
- * ```js
- * configurator.grid = document.querySelector('vaadin-grid');
+ * <vaadin-grid id="grid">
+ *   <vaadin-grid-column path="firstName"></vaadin-grid-column>
+ *   <vaadin-grid-column path="lastName"></vaadin-grid-column>
+ * </vaadin-grid>
+ * <vaadin-grid-column-configurator for="grid"></vaadin-grid-column-configurator>
  * ```
  *
  * ### Styling
