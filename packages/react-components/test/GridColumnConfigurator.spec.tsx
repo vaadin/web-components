@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { findByQuerySelector } from '../../../react/test/utils/findByQuerySelector.js';
 import { until } from '../../../react/test/utils/until.js';
+import type { CheckboxElement } from '../src/Checkbox.js';
 import { Grid } from '../src/Grid.js';
 import { GridColumn } from '../src/GridColumn.js';
 import { GridColumnConfigurator, type GridColumnConfiguratorElement } from '../src/GridColumnConfigurator.js';
@@ -13,7 +14,7 @@ describe('GridColumnConfigurator', () => {
   const items = [{ name: 'John', surname: 'Lennon', role: 'singer' }];
 
   function getCheckboxes(configurator: GridColumnConfiguratorElement) {
-    return [...configurator.querySelectorAll(':scope > li vaadin-checkbox')];
+    return Array.from(configurator.querySelectorAll<CheckboxElement>(':scope > li vaadin-checkbox'));
   }
 
   function getLabels(configurator: GridColumnConfiguratorElement) {
