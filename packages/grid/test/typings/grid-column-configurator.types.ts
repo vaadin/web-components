@@ -27,6 +27,8 @@ assertType<boolean>(configurator.titleVisible);
 assertType<boolean>(configurator.searchFieldVisible);
 assertType<boolean>(configurator.sortButtonVisible);
 assertType<boolean>(configurator.allColumnsCheckboxVisible);
+assertType<boolean>(configurator.columnOptionsVisible);
+assertType<number>(configurator.resizeStep);
 assertType<GridColumnConfiguratorListOrder>(configurator.listOrder);
 assertType<number>(configurator.headingLevel);
 assertType<GridColumnConfiguratorI18n | undefined>(configurator.i18n);
@@ -34,6 +36,7 @@ assertType<GridColumnConfiguratorI18n | undefined>(configurator.i18n);
 // I18n
 assertType<GridColumnConfiguratorI18n>({});
 assertType<GridColumnConfiguratorI18n>({ title: 'title', searchFieldLabel: 'searchFieldLabel' });
+assertType<GridColumnConfiguratorI18n>({ columnOptions: '{column} options', moveTowardsStart: 'Move left' });
 
 // Events
 configurator.addEventListener('list-order-changed', (event) => {

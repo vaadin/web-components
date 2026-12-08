@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { fixtureSync, nextFrame } from '@vaadin/testing-helpers';
+import { fixtureSync, nextFrame, nextRender } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import './grid-test-styles.js';
 import '../all-imports.js';
@@ -25,6 +25,27 @@ function getToggleAll(configurator) {
 
 function toggle(checkbox) {
   checkbox.querySelector('input').click();
+}
+
+function getOptionsButton(configurator, label) {
+  return getCheckbox(configurator, label).parentElement.querySelector('vaadin-button');
+}
+
+function getOptionsMenu(configurator) {
+  return configurator.querySelector(':scope > vaadin-context-menu');
+}
+
+function getOptions(configurator) {
+  return [...getOptionsMenu(configurator).querySelectorAll(':scope > [slot="overlay"] vaadin-context-menu-item')];
+}
+
+function getOption(configurator, text) {
+  return getOptions(configurator).find((option) => option.textContent === text);
+}
+
+async function openOptions(configurator, label) {
+  getOptionsButton(configurator, label).click();
+  await nextRender();
 }
 
 describe('column configurator', () => {
@@ -477,6 +498,309 @@ describe('column configurator', () => {
       configurator._items = undefined;
       await update();
       expect(getLabels(configurator)).to.eql(['Name', 'First name', 'Last name', 'Email']);
+    });
+  });
+});
+
+describe('column configurator options', () => {
+  let wrapper, grid, configurator, firstName, lastName, email;
+
+  async function update() {
+    flushGrid(grid);
+    await nextFrame();
+  }
+
+  function getOrder() {
+    return grid._getChildColumnsInOrder().map((column) => column.path);
+  }
+
+  beforeEach(async () => {
+    wrapper = fixtureSync(`
+      <div>
+        <vaadin-grid id="grid" style="width: 600px" column-reordering-allowed>
+          <vaadin-grid-column path="firstName" resizable freezable></vaadin-grid-column>
+          <vaadin-grid-column path="lastName" resizable></vaadin-grid-column>
+          <vaadin-grid-column path="email" freezable></vaadin-grid-column>
+        </vaadin-grid>
+        <vaadin-grid-column-configurator for="grid" column-options-visible></vaadin-grid-column-configurator>
+      </div>
+    `);
+    grid = wrapper.querySelector('vaadin-grid');
+    grid.items = [{ firstName: 'Jane', lastName: 'Doe', email: 'jane@example.com' }];
+    configurator = wrapper.querySelector('vaadin-grid-column-configurator');
+    [firstName, lastName, email] = grid.querySelectorAll('vaadin-grid-column');
+    await update();
+  });
+
+  describe('button', () => {
+    it('should not render the options buttons by default', async () => {
+      configurator.columnOptionsVisible = false;
+      await update();
+      expect(configurator.querySelector('li vaadin-button')).to.be.null;
+      expect(getOptionsMenu(configurator)).to.be.null;
+    });
+
+    it('should render an options button for each column', () => {
+      expect(getOptionsButton(configurator, 'First name')).to.be.ok;
+      expect(getOptionsButton(configurator, 'Last name')).to.be.ok;
+      expect(getOptionsButton(configurator, 'Email')).to.be.ok;
+    });
+
+    it('should name the button after the column', () => {
+      const button = getOptionsButton(configurator, 'First name');
+      expect(button.getAttribute('aria-label')).to.equal('First name options');
+      expect(button.getAttribute('aria-haspopup')).to.equal('menu');
+      expect(button.getAttribute('aria-expanded')).to.equal('false');
+    });
+
+    it('should use the button name from i18n', async () => {
+      configurator.i18n = { columnOptions: 'Optionen für {column}' };
+      await update();
+      expect(getOptionsButton(configurator, 'Email').getAttribute('aria-label')).to.equal('Optionen für Email');
+    });
+
+    it('should not render the button for a column without options', async () => {
+      grid.columnReorderingAllowed = false;
+      email.freezable = false;
+      await update();
+      expect(getOptionsButton(configurator, 'Email')).to.be.null;
+      expect(getOptionsButton(configurator, 'First name')).to.be.ok;
+    });
+
+    it('should not render the button when the only options are disabled', async () => {
+      grid.columnReorderingAllowed = false;
+      lastName.hidden = true;
+      await update();
+      expect(getOptionsButton(configurator, 'Last name')).to.be.null;
+    });
+
+    it('should set aria-expanded while the menu is open', async () => {
+      await openOptions(configurator, 'Email');
+      expect(getOptionsButton(configurator, 'Email').getAttribute('aria-expanded')).to.equal('true');
+      getOptionsMenu(configurator).close();
+      await nextRender();
+      expect(getOptionsButton(configurator, 'Email').getAttribute('aria-expanded')).to.equal('false');
+    });
+
+    it('should move focus between the options buttons with arrow keys', () => {
+      const first = getOptionsButton(configurator, 'First name');
+      first.focus();
+      first.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }));
+      expect(document.activeElement).to.equal(getOptionsButton(configurator, 'Last name'));
+    });
+  });
+
+  describe('menu', () => {
+    it('should list the options that the grid allows for the column', async () => {
+      await openOptions(configurator, 'First name');
+      expect(getOptions(configurator).map((option) => option.textContent)).to.eql([
+        'Move left',
+        'Move right',
+        'Grow',
+        'Shrink',
+        'Auto width',
+        'Freeze to left',
+        'Freeze to right',
+      ]);
+    });
+
+    it('should not list the resize options for a column that is not resizable', async () => {
+      await openOptions(configurator, 'Email');
+      expect(getOptions(configurator).map((option) => option.textContent)).to.eql([
+        'Move left',
+        'Move right',
+        'Freeze to left',
+        'Freeze to right',
+      ]);
+    });
+
+    it('should not list the freeze options for a column that is not freezable', async () => {
+      await openOptions(configurator, 'Last name');
+      expect(getOption(configurator, 'Freeze to left')).to.be.undefined;
+      expect(getOption(configurator, 'Grow')).to.be.ok;
+    });
+
+    it('should not list the move options when reordering is not allowed', async () => {
+      grid.columnReorderingAllowed = false;
+      await update();
+      await openOptions(configurator, 'First name');
+      expect(getOption(configurator, 'Move left')).to.be.undefined;
+    });
+
+    it('should use the option texts from i18n', async () => {
+      configurator.i18n = { grow: 'Breiter' };
+      await update();
+      await openOptions(configurator, 'First name');
+      expect(getOption(configurator, 'Breiter')).to.be.ok;
+    });
+
+    it('should disable moving the first column towards the start', async () => {
+      await openOptions(configurator, 'First name');
+      expect(getOption(configurator, 'Move left').hasAttribute('disabled')).to.be.true;
+      expect(getOption(configurator, 'Move right').hasAttribute('disabled')).to.be.false;
+    });
+  });
+
+  describe('moving', () => {
+    it('should move the column and fire column-reorder on the grid', async () => {
+      const spy = sinon.spy();
+      grid.addEventListener('column-reorder', spy);
+      await openOptions(configurator, 'First name');
+      getOption(configurator, 'Move right').click();
+      await update();
+      expect(getOrder()).to.eql(['lastName', 'firstName', 'email']);
+      expect(spy).to.be.calledOnce;
+      expect(getLabels(configurator)).to.eql(['Last name', 'First name', 'Email']);
+    });
+
+    it('should keep the menu open and update the options', async () => {
+      await openOptions(configurator, 'First name');
+      getOption(configurator, 'Move right').click();
+      await update();
+      expect(getOptionsMenu(configurator).opened).to.be.true;
+      expect(getOption(configurator, 'Move left').hasAttribute('disabled')).to.be.false;
+
+      getOption(configurator, 'Move right').click();
+      await update();
+      expect(getOrder()).to.eql(['lastName', 'email', 'firstName']);
+      expect(getOption(configurator, 'Move right').hasAttribute('disabled')).to.be.true;
+    });
+
+    it('should move a column group with its columns', async () => {
+      wrapper = fixtureSync(`
+        <div>
+          <vaadin-grid id="grouped" column-reordering-allowed>
+            <vaadin-grid-column-group header="Name">
+              <vaadin-grid-column path="firstName"></vaadin-grid-column>
+              <vaadin-grid-column path="lastName"></vaadin-grid-column>
+            </vaadin-grid-column-group>
+            <vaadin-grid-column path="email"></vaadin-grid-column>
+          </vaadin-grid>
+          <vaadin-grid-column-configurator for="grouped" column-options-visible></vaadin-grid-column-configurator>
+        </div>
+      `);
+      grid = wrapper.querySelector('vaadin-grid');
+      configurator = wrapper.querySelector('vaadin-grid-column-configurator');
+      await update();
+
+      await openOptions(configurator, 'Name');
+      getOption(configurator, 'Move right').click();
+      await update();
+      expect(getLabels(configurator)).to.eql(['Email', 'Name', 'First name', 'Last name']);
+
+      getOptionsMenu(configurator).close();
+      await openOptions(configurator, 'Last name');
+      getOption(configurator, 'Move left').click();
+      await update();
+      expect(getLabels(configurator)).to.eql(['Email', 'Name', 'Last name', 'First name']);
+    });
+  });
+
+  describe('resizing', () => {
+    it('should grow the column by the resize step and fire column-resize on the grid', async () => {
+      const spy = sinon.spy();
+      grid.addEventListener('column-resize', spy);
+      const width = firstName._sizerCell.offsetWidth;
+      await openOptions(configurator, 'First name');
+      getOption(configurator, 'Grow').click();
+      await update();
+      expect(firstName._sizerCell.offsetWidth).to.equal(width + 50);
+      expect(spy).to.be.calledOnce;
+      expect(getOptionsMenu(configurator).opened).to.be.true;
+    });
+
+    it('should shrink the column by the resize step', async () => {
+      configurator.resizeStep = 20;
+      const width = firstName._sizerCell.offsetWidth;
+      await openOptions(configurator, 'First name');
+      getOption(configurator, 'Shrink').click();
+      await update();
+      expect(firstName._sizerCell.offsetWidth).to.equal(width - 20);
+    });
+
+    it('should set the width to fit the content and disable the option', async () => {
+      await openOptions(configurator, 'First name');
+      getOption(configurator, 'Grow').click();
+      await update();
+      const width = firstName._sizerCell.offsetWidth;
+
+      getOption(configurator, 'Auto width').click();
+      await update();
+      expect(firstName._sizerCell.offsetWidth).to.be.below(width);
+      expect(getOption(configurator, 'Auto width').hasAttribute('disabled')).to.be.true;
+
+      getOption(configurator, 'Grow').click();
+      await update();
+      expect(getOption(configurator, 'Auto width').hasAttribute('disabled')).to.be.false;
+    });
+  });
+
+  describe('freezing', () => {
+    it('should freeze the column and fire column-freeze on the grid', async () => {
+      const spy = sinon.spy();
+      grid.addEventListener('column-freeze', spy);
+      await openOptions(configurator, 'Email');
+      getOption(configurator, 'Freeze to left').click();
+      await update();
+      expect(email.frozen).to.be.true;
+      expect(getOrder()).to.eql(['email', 'firstName', 'lastName']);
+      expect(spy).to.be.calledOnce;
+      expect(getOptionsMenu(configurator).opened).to.be.false;
+    });
+
+    it('should keep focus on the options button when its column moves in the list', async () => {
+      getOptionsButton(configurator, 'Email').focus();
+      await openOptions(configurator, 'Email');
+      getOption(configurator, 'Freeze to left').click();
+      await update();
+      expect(getLabels(configurator)).to.eql(['Email', 'First name', 'Last name']);
+      expect(document.activeElement).to.equal(getOptionsButton(configurator, 'Email'));
+    });
+
+    it('should offer to unfreeze a frozen column', async () => {
+      email.frozenToEnd = true;
+      await update();
+      await openOptions(configurator, 'Email');
+      expect(getOption(configurator, 'Freeze to right')).to.be.undefined;
+      expect(getOption(configurator, 'Freeze to left')).to.be.ok;
+
+      getOption(configurator, 'Unfreeze').click();
+      await update();
+      expect(email.frozenToEnd).to.be.false;
+    });
+  });
+
+  describe('provided items', () => {
+    beforeEach(async () => {
+      firstName._flowId = 'col0';
+      lastName._flowId = 'col1';
+      email._flowId = 'col2';
+      configurator._items = [
+        { key: 'col0', name: 'Given name' },
+        { key: 'col1', name: 'Family name' },
+        { key: 'col2', name: 'Email address' },
+        { key: 'other', name: 'Other' },
+      ];
+      await update();
+    });
+
+    it('should render the options button for the items that match a column', () => {
+      expect(getOptionsButton(configurator, 'Given name')).to.be.ok;
+      expect(getOptionsButton(configurator, 'Other')).to.be.null;
+    });
+
+    it('should apply the option to the matching column', async () => {
+      await openOptions(configurator, 'Email address');
+      getOption(configurator, 'Move left').click();
+      await update();
+      expect(getOrder()).to.eql(['firstName', 'email', 'lastName']);
+    });
+
+    it('should keep the order of the provided items', async () => {
+      await openOptions(configurator, 'Email address');
+      getOption(configurator, 'Move left').click();
+      await update();
+      expect(getLabels(configurator)).to.eql(['Given name', 'Family name', 'Email address', 'Other']);
     });
   });
 });

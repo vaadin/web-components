@@ -18,6 +18,15 @@ export interface GridColumnConfiguratorI18n {
   searchResultNone?: string;
   searchResultOne?: string;
   searchResultMany?: string;
+  columnOptions?: string;
+  moveTowardsStart?: string;
+  moveTowardsEnd?: string;
+  grow?: string;
+  shrink?: string;
+  autoWidth?: string;
+  freezeToStart?: string;
+  freezeToEnd?: string;
+  unfreeze?: string;
 }
 
 export declare function GridColumnConfiguratorMixin<T extends Constructor<HTMLElement>>(
@@ -71,6 +80,24 @@ export declare class GridColumnConfiguratorMixinClass {
   allColumnsCheckboxVisible: boolean;
 
   /**
+   * When true, each listed column gets a button that opens a menu
+   * with the options the user is allowed to use for the column:
+   * moving it when the grid has `columnReorderingAllowed` set,
+   * resizing it when the column is `resizable`, and freezing it when
+   * the column is `freezable`. The button is not shown for a column
+   * without such options.
+   * @attr {boolean} column-options-visible
+   */
+  columnOptionsVisible: boolean;
+
+  /**
+   * The number of pixels that the column options for growing and
+   * shrinking a column change its width.
+   * @attr {number} resize-step
+   */
+  resizeStep: number;
+
+  /**
    * The order of the column list: `actual` lists columns in the order
    * of the grid, `alphabetic` sorts them by name. The order of the
    * columns in the grid does not change.
@@ -99,7 +126,16 @@ export declare class GridColumnConfiguratorMixinClass {
    *   matchingColumns: 'All matching columns',
    *   searchResultNone: 'No matching columns',
    *   searchResultOne: '1 matching column',
-   *   searchResultMany: '{count} matching columns'
+   *   searchResultMany: '{count} matching columns',
+   *   columnOptions: '{column} options',
+   *   moveTowardsStart: 'Move left',
+   *   moveTowardsEnd: 'Move right',
+   *   grow: 'Grow',
+   *   shrink: 'Shrink',
+   *   autoWidth: 'Auto width',
+   *   freezeToStart: 'Freeze to left',
+   *   freezeToEnd: 'Freeze to right',
+   *   unfreeze: 'Unfreeze'
    * }
    * ```
    */

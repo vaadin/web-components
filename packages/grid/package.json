@@ -49,6 +49,7 @@
     "@vaadin/button": "25.5.0-alpha0",
     "@vaadin/checkbox": "25.5.0-alpha0",
     "@vaadin/component-base": "25.5.0-alpha0",
+    "@vaadin/context-menu": "25.5.0-alpha0",
     "@vaadin/icon": "25.5.0-alpha0",
     "@vaadin/lit-renderer": "25.5.0-alpha0",
     "@vaadin/text-field": "25.5.0-alpha0",

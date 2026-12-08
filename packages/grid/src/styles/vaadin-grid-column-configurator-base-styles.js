@@ -100,6 +100,21 @@ export const gridColumnConfiguratorSlotStyles = css`
     gap: var(--vaadin-grid-column-configurator-gap, var(--vaadin-gap-s));
   }
 
+  :where(vaadin-grid-column-configurator) :where(li > div) {
+    display: flex;
+    align-items: center;
+    gap: var(--vaadin-gap-s);
+  }
+
+  :where(vaadin-grid-column-configurator) :where(li > div > vaadin-checkbox) {
+    flex: 1;
+  }
+
+  :where(vaadin-grid-column-configurator) :where(li > div > vaadin-button) {
+    flex: none;
+    margin-block: calc(var(--vaadin-padding-block-container) * -1);
+  }
+
   :where(vaadin-grid-column-configurator) :where(li > ol) {
     display: flex;
     flex-direction: column;

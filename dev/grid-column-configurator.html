@@ -37,17 +37,17 @@
     </style>
 
     <div class="configurator-demo">
-      <vaadin-grid id="grid">
+      <vaadin-grid id="grid" column-reordering-allowed>
         <vaadin-grid-column-group header="Name">
-          <vaadin-grid-column path="firstName" hiding-disabled></vaadin-grid-column>
-          <vaadin-grid-column path="middleName" hidden></vaadin-grid-column>
-          <vaadin-grid-column path="lastName"></vaadin-grid-column>
+          <vaadin-grid-column path="firstName" hiding-disabled resizable freezable></vaadin-grid-column>
+          <vaadin-grid-column path="middleName" hidden resizable freezable></vaadin-grid-column>
+          <vaadin-grid-column path="lastName" resizable freezable></vaadin-grid-column>
         </vaadin-grid-column-group>
-        <vaadin-grid-column path="address"></vaadin-grid-column>
-        <vaadin-grid-column path="phone" header="Tel." label="Phone number"></vaadin-grid-column>
-        <vaadin-grid-column path="email"></vaadin-grid-column>
+        <vaadin-grid-column path="address" resizable freezable></vaadin-grid-column>
+        <vaadin-grid-column path="phone" header="Tel." label="Phone number" resizable></vaadin-grid-column>
+        <vaadin-grid-column path="email" resizable freezable></vaadin-grid-column>
         <vaadin-grid-column path="role" hidden></vaadin-grid-column>
-        <vaadin-grid-column path="lastActivity"></vaadin-grid-column>
+        <vaadin-grid-column path="lastActivity" freezable></vaadin-grid-column>
       </vaadin-grid>
 
       <vaadin-button id="column-config-button" theme="icon" aria-label="Configure columns">
@@ -68,6 +68,7 @@
           all-columns-checkbox-visible
           search-field-visible
           sort-button-visible
+          column-options-visible
         ></vaadin-grid-column-configurator>
       </aside>
     </div>

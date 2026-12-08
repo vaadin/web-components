@@ -7,6 +7,7 @@ import { html, nothing, render, svg } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { announce } from '@vaadin/a11y-base/src/announce.js';
+import { isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
 import { timeOut } from '@vaadin/component-base/src/async.js';
 import { Debouncer } from '@vaadin/component-base/src/debounce.js';
 import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
@@ -25,9 +26,18 @@ const DEFAULT_I18N = {
   searchResultNone: 'No matching columns',
   searchResultOne: '1 matching column',
   searchResultMany: '{count} matching columns',
+  columnOptions: '{column} options',
+  moveTowardsStart: 'Move left',
+  moveTowardsEnd: 'Move right',
+  grow: 'Grow',
+  shrink: 'Shrink',
+  autoWidth: 'Auto width',
+  freezeToStart: 'Freeze to left',
+  freezeToEnd: 'Freeze to right',
+  unfreeze: 'Unfreeze',
 };
 
-// Lucide icons "search" and "arrow-down-a-z" (ISC license)
+// Lucide icons "search", "arrow-down-a-z" and "ellipsis-vertical" (ISC license)
 const searchIcon = svg`
   <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="11" cy="11" r="8" />
@@ -42,6 +52,14 @@ const sortIcon = svg`
     <path d="M20 8h-5" />
     <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10" />
     <path d="M15 14h5l-5 6h5" />
+  </g>
+`;
+
+const optionsIcon = svg`
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="1" />
+    <circle cx="12" cy="5" r="1" />
+    <circle cx="12" cy="19" r="1" />
   </g>
 `;
 
@@ -185,6 +203,30 @@ export const GridColumnConfiguratorMixin = (superClass) =>
         },
 
         /**
+         * When true, each listed column gets a button that opens a menu
+         * with the options the user is allowed to use for the column:
+         * moving it when the grid has `columnReorderingAllowed` set,
+         * resizing it when the column is `resizable`, and freezing it when
+         * the column is `freezable`. The button is not shown for a column
+         * without such options.
+         * @attr {boolean} column-options-visible
+         */
+        columnOptionsVisible: {
+          type: Boolean,
+          value: false,
+        },
+
+        /**
+         * The number of pixels that the column options for growing and
+         * shrinking a column change its width.
+         * @attr {number} resize-step
+         */
+        resizeStep: {
+          type: Number,
+          value: 50,
+        },
+
+        /**
          * The order of the column list: `actual` lists columns in the order
          * of the grid, `alphabetic` sorts them by name. The order of the
          * columns in the grid does not change.
@@ -215,6 +257,9 @@ export const GridColumnConfiguratorMixin = (superClass) =>
          * this property to a copy of the items with the new state, and fires
          * the `items-visibility-change` event with the keys of the changed
          * items, for the provider of the items to apply.
+         *
+         * When `target` is set as well, an item gets the column options of
+         * the column of that grid whose `_flowId` equals the item's key.
          *
          * Used by Vaadin Flow, where the columns are managed on the server.
          * @protected
@@ -259,7 +304,16 @@ export const GridColumnConfiguratorMixin = (superClass) =>
      *   matchingColumns: 'All matching columns',
      *   searchResultNone: 'No matching columns',
      *   searchResultOne: '1 matching column',
-     *   searchResultMany: '{count} matching columns'
+     *   searchResultMany: '{count} matching columns',
+     *   columnOptions: '{column} options',
+     *   moveTowardsStart: 'Move left',
+     *   moveTowardsEnd: 'Move right',
+     *   grow: 'Grow',
+     *   shrink: 'Shrink',
+     *   autoWidth: 'Auto width',
+     *   freezeToStart: 'Freeze to left',
+     *   freezeToEnd: 'Freeze to right',
+     *   unfreeze: 'Unfreeze'
      * }
      * ```
      * @type {GridColumnConfiguratorI18n | undefined}
@@ -290,6 +344,17 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     #announceDebouncer;
 
     #titleId = `vaadin-grid-column-configurator-title-${generateUniqueId()}`;
+
+    // Runs before the listener of the menu that renders the items again
+    #optionSelectedListener = {
+      handleEvent: (event) => this.#onOptionSelected(event),
+      capture: true,
+    };
+
+    /** The column whose options menu was last opened, and its button. */
+    #optionsColumn;
+
+    #optionsButton;
 
     /** Set on connect, since the `for` id is looked up in the root node. */
     #shouldSetTargetById = false;
@@ -371,7 +436,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
 
     /** @private */
     #syncObservers() {
-      const grid = this.isConnected && !this._items ? this.target : null;
+      const grid = this.isConnected && (!this._items || this.columnOptionsVisible) ? this.target : null;
       if (grid !== this.#observedGrid) {
         this.#observedGrid?.removeController?.(this.#gridController);
         grid?.addController?.(this.#gridController);
@@ -438,6 +503,9 @@ export const GridColumnConfiguratorMixin = (superClass) =>
       const leafItems = items.flatMap(getLeafItems);
       const { checked, indeterminate, disabled } = getVisibilityState(leafItems);
 
+      const root = this.getRootNode();
+      const focused = this.contains(root.activeElement) ? root.activeElement : null;
+
       // The title is in light DOM, so that a dialog or a popover can use it
       // as its accessible name with `aria-labelledby`.
       render(
@@ -502,11 +570,37 @@ export const GridColumnConfiguratorMixin = (superClass) =>
                 `
               : nothing
           }
+          ${
+            this.columnOptionsVisible
+              ? html`
+                  <vaadin-context-menu
+                    slot="column-options"
+                    open-on="click"
+                    position="bottom-end"
+                    selector="li vaadin-button"
+                    .listenOn="${this}"
+                    @item-selected="${this.#optionSelectedListener}"
+                    @opened-changed="${this.#onOptionsOpenedChanged}"
+                  ></vaadin-context-menu>
+                `
+              : nothing
+          }
           ${this.#renderItems(items)}
         `,
         this,
         { host: this },
       );
+
+      // A list item loses focus when it is moved in the list
+      if (focused?.isConnected && root.activeElement !== focused) {
+        focused.focus({ focusVisible: isKeyboardActive() });
+      }
+
+      // The button of the opened menu moves when its column is moved
+      const menu = this.querySelector(':scope > vaadin-context-menu');
+      if (menu?.opened) {
+        menu._overlayElement._updatePosition();
+      }
     }
 
     /** @private */
@@ -519,18 +613,167 @@ export const GridColumnConfiguratorMixin = (superClass) =>
           const { checked, indeterminate, disabled } = getVisibilityState(leafItems);
           return html`
             <li>
-              <vaadin-checkbox
-                label="${item.name}"
-                .checked="${live(checked)}"
-                .indeterminate="${live(indeterminate)}"
-                ?disabled="${disabled}"
-                @change="${(event) => this.#setItemsVisible(leafItems, event.target.checked)}"
-              ></vaadin-checkbox>
+              <div>
+                <vaadin-checkbox
+                  label="${item.name}"
+                  .checked="${live(checked)}"
+                  .indeterminate="${live(indeterminate)}"
+                  ?disabled="${disabled}"
+                  @change="${(event) => this.#setItemsVisible(leafItems, event.target.checked)}"
+                ></vaadin-checkbox>
+                ${this.columnOptionsVisible ? this.#renderOptionsButton(item) : nothing}
+              </div>
               ${item.children ? this.#renderChildList(item.name, item.children) : nothing}
             </li>
           `;
         },
       );
+    }
+
+    /**
+     * Renders the button that opens the options of the column of the item,
+     * unless the user cannot use any of them.
+     * @private
+     */
+    #renderOptionsButton(item) {
+      const column = this.#getItemColumn(item);
+      if (!this.#getColumnOptions(column).some((option) => option.text && !option.disabled)) {
+        return nothing;
+      }
+      return html`
+        <vaadin-button
+          theme="tertiary icon"
+          aria-label="${this.__effectiveI18n.columnOptions.replace('{column}', item.name)}"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          @click="${(event) => this.#onOptionsButtonClick(event, column)}"
+        >
+          <vaadin-icon .svg="${optionsIcon}"></vaadin-icon>
+        </vaadin-button>
+      `;
+    }
+
+    /**
+     * Returns the column (or column group) of the grid that the item stands
+     * for. A provided item is matched with the `_flowId` of the columns.
+     * @private
+     */
+    #getItemColumn(item) {
+      if (item.column) {
+        return item.column;
+      }
+      const grid = this.target;
+      const leafColumns = getLeafItems(item)
+        .map((leafItem) => grid?._columnTree?.at(-1).find((column) => column._flowId === leafItem.key))
+        .filter(Boolean);
+      if (!item.children || leafColumns.length === 0) {
+        return leafColumns[0];
+      }
+      const containsLeafColumns = (group) => leafColumns.every((column) => group.contains(column));
+      let group = leafColumns[0].parentElement;
+      while (group !== grid && !containsLeafColumns(group)) {
+        group = group.parentElement;
+      }
+      return group === grid ? undefined : group;
+    }
+
+    /**
+     * Returns the menu items for the options that the grid allows the user
+     * to use for the column (or column group).
+     * @private
+     */
+    #getColumnOptions(column) {
+      const grid = this.target;
+      if (!column || !grid?._columnTree) {
+        return [];
+      }
+
+      // A group around a single column moves and freezes with the column
+      let movable = column;
+      while (movable.parentElement !== grid && grid._getChildColumns(movable.parentElement).length === 1) {
+        movable = movable.parentElement;
+      }
+
+      const i18n = this.__effectiveI18n;
+      const groups = [];
+      if (grid.columnReorderingAllowed) {
+        groups.push([
+          {
+            text: i18n.moveTowardsStart,
+            keepOpen: true,
+            disabled: !grid._canMoveColumn(movable, -1),
+            action: () => grid._moveColumn(movable, -1),
+          },
+          {
+            text: i18n.moveTowardsEnd,
+            keepOpen: true,
+            disabled: !grid._canMoveColumn(movable, 1),
+            action: () => grid._moveColumn(movable, 1),
+          },
+        ]);
+      }
+      if (column.resizable && grid._columnTree.at(-1).includes(column)) {
+        const disabled = !grid._canResizeColumn(column);
+        groups.push([
+          {
+            text: i18n.grow,
+            keepOpen: true,
+            disabled,
+            action: () => grid._resizeColumnBy(column, this.resizeStep),
+          },
+          {
+            text: i18n.shrink,
+            keepOpen: true,
+            disabled,
+            action: () => grid._resizeColumnBy(column, -this.resizeStep),
+          },
+          {
+            text: i18n.autoWidth,
+            keepOpen: true,
+            disabled: disabled || grid._isColumnAutoSized(column),
+            action: () => grid._autoSizeColumn(column),
+          },
+        ]);
+      }
+      if (grid._canFreezeColumn(movable)) {
+        groups.push(
+          [
+            !movable.frozen && { text: i18n.freezeToStart, action: () => grid._freezeColumn(movable, 'start') },
+            !movable.frozenToEnd && { text: i18n.freezeToEnd, action: () => grid._freezeColumn(movable, 'end') },
+            (movable.frozen || movable.frozenToEnd) && {
+              text: i18n.unfreeze,
+              action: () => grid._freezeColumn(movable, null),
+            },
+          ].filter(Boolean),
+        );
+      }
+      return groups.flatMap((group, index) => (index > 0 ? [{ component: 'hr' }, ...group] : group));
+    }
+
+    /** @private */
+    #onOptionsButtonClick(event, column) {
+      this.#optionsColumn = column;
+      this.#optionsButton = event.currentTarget;
+      // Set before the menu handles the same click
+      this.querySelector(':scope > vaadin-context-menu').items = this.#getColumnOptions(column);
+    }
+
+    /** @private */
+    #onOptionSelected(event) {
+      const menu = event.currentTarget;
+      event.detail.value.action();
+
+      // Update the items in place, so that a menu that stays open keeps
+      // the focused item
+      const options = this.#getColumnOptions(this.#optionsColumn);
+      if (options.length === menu.items.length) {
+        options.forEach((option, index) => Object.assign(menu.items[index], option));
+      }
+    }
+
+    /** @private */
+    #onOptionsOpenedChanged(event) {
+      this.#optionsButton?.setAttribute('aria-expanded', `${event.detail.value}`);
     }
 
     /**
@@ -621,19 +864,20 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     }
 
     /**
-     * Moves focus between the column checkboxes with Arrow Up / Arrow Down.
+     * Moves focus between the column checkboxes, or between the buttons of
+     * the column options, with Arrow Up / Arrow Down.
      * @private
      */
     #onKeyDown(event) {
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') {
         return;
       }
-      const checkbox = event.target.closest('vaadin-checkbox');
-      if (!checkbox || checkbox.parentElement.localName !== 'li') {
+      const control = event.target.closest('li vaadin-checkbox, li vaadin-button');
+      if (!control || !this.contains(control)) {
         return;
       }
-      const checkboxes = [...this.querySelectorAll(':scope > li vaadin-checkbox')];
-      const next = checkboxes[checkboxes.indexOf(checkbox) + (event.key === 'ArrowDown' ? 1 : -1)];
+      const controls = [...this.querySelectorAll(`:scope > li ${control.localName}`)];
+      const next = controls[controls.indexOf(control) + (event.key === 'ArrowDown' ? 1 : -1)];
       if (next) {
         event.preventDefault();
         next.focus({ focusVisible: true });

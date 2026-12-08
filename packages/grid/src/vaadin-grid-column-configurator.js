@@ -5,6 +5,7 @@
  */
 import '@vaadin/button/src/vaadin-button.js';
 import '@vaadin/checkbox/src/vaadin-checkbox.js';
+import '@vaadin/context-menu/src/vaadin-context-menu.js';
 import '@vaadin/icon/src/vaadin-icon.js';
 import '@vaadin/text-field/src/vaadin-text-field.js';
 import '@vaadin/tooltip/src/vaadin-tooltip.js';
@@ -21,6 +22,8 @@ import { GridColumnConfiguratorMixin } from './vaadin-grid-column-configurator-m
  * `<vaadin-grid-column-configurator>` is a Web Component for showing and
  * hiding the columns of a `<vaadin-grid>`. It renders a checkbox for each
  * column, nested for column groups, and updates when the columns change.
+ * With `columnOptionsVisible` set, each column also gets a menu for moving,
+ * resizing and freezing it, as far as the grid allows the user to do so.
  *
  * ```html
  * <vaadin-grid id="grid">
@@ -87,6 +90,7 @@ class GridColumnConfigurator extends GridColumnConfiguratorMixin(
       <ol part="list" role="list" aria-label="${this.__effectiveI18n.title}">
         <slot></slot>
       </ol>
+      <slot name="column-options"></slot>
     `;
   }
 }
