@@ -241,6 +241,37 @@ const PolylitMixinImplementation = (superclass) => {
     /** @protected */
     ready() {}
 
+    /**
+     * @protected
+     * @override
+     */
+    performUpdate() {
+      // A property that is set while an update is in progress, but before
+      // the `update()` call, is added to the changed properties of that
+      // update and rendered by it. Skip the forced synchronous update in
+      // that case, as it would run a nested update with the same changed
+      // properties, causing observers and notify events to run twice.
+      if (this.__isUpdatePreparing) {
+        return;
+      }
+
+      this.__isUpdatePreparing = this.isUpdatePending;
+      try {
+        super.performUpdate();
+      } finally {
+        this.__isUpdatePreparing = false;
+      }
+    }
+
+    /**
+     * @protected
+     * @override
+     */
+    update(props) {
+      this.__isUpdatePreparing = false;
+      super.update(props);
+    }
+
     /** @protected */
     willUpdate(props) {
       if (this.constructor.__computedObservers) {
