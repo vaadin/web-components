@@ -97,9 +97,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
       });
     }
 
-    #headerRowTemplate = ({ level, cells, isLastRow, isFirstRow, isRowVisible, visibleIndex }) => {
-      const rowIndex = isRowVisible ? visibleIndex + 1 : undefined;
-
+    #headerRowTemplate = ({ level, cells, isLastRow, isFirstRow, isRowVisible, ariaRowIndex }) => {
       const rowParts = {
         'first-header-row': isFirstRow,
         'last-header-row': isLastRow,
@@ -111,7 +109,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
           part="row header-row${partMap(rowParts)}"
           class="row header-row${classMap(rowParts)}"
           tabindex="-1"
-          aria-rowindex="${ifDefined(rowIndex)}"
+          aria-rowindex="${ifDefined(ariaRowIndex)}"
           ?hidden=${!isRowVisible}
         >
           ${repeat(
@@ -183,15 +181,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
       });
     }
 
-    #footerRowTemplate = ({ level, cells, isLastRow, isFirstRow, isRowVisible, visibleIndex }) => {
-      // Footer rows are numbered after the header and body rows
-      const rowIndex = isRowVisible
-        ? this.__a11yGetHeaderRowCount(this._columnTree) +
-          this.__a11yGetBodyRowCount(this._flatSize, this.__emptyState) +
-          visibleIndex +
-          1
-        : undefined;
-
+    #footerRowTemplate = ({ level, cells, isLastRow, isFirstRow, isRowVisible, ariaRowIndex }) => {
       const rowParts = {
         'first-footer-row': isFirstRow,
         'last-footer-row': isLastRow,
@@ -203,7 +193,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
           part="row footer-row${partMap(rowParts)}"
           class="row footer-row${classMap(rowParts)}"
           tabindex="-1"
-          aria-rowindex="${ifDefined(rowIndex)}"
+          aria-rowindex="${ifDefined(ariaRowIndex)}"
           ?hidden=${!isRowVisible}
         >
           ${repeat(
@@ -278,8 +268,12 @@ export const HeaderFooterRenderingMixin = (superClass) =>
         };
       });
 
+      let ariaRowIndexOffset = 0;
       if (section === 'footer') {
         rows = rows.toReversed();
+        // Footer rows are numbered after the header and body rows
+        ariaRowIndexOffset =
+          this.__a11yGetHeaderRowCount(columnTree) + this.__a11yGetBodyRowCount(this._flatSize, this.__emptyState);
       }
 
       const visibleRows = rows.filter((row) => row.isRowVisible);
@@ -289,7 +283,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
           ...row,
           isFirstRow: row === visibleRows.at(0),
           isLastRow: row === visibleRows.at(-1),
-          visibleIndex: row.isRowVisible ? visibleRows.indexOf(row) : undefined,
+          ariaRowIndex: row.isRowVisible ? ariaRowIndexOffset + visibleRows.indexOf(row) + 1 : undefined,
         };
       });
     }
