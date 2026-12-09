@@ -1,7 +1,8 @@
 import { expect } from '@vaadin/chai-plugins';
-import { resetMouse, sendMouseToElement } from '@vaadin/test-runner-commands';
-import { enter, esc, fixtureSync, focusout, nextFrame, space } from '@vaadin/testing-helpers';
+import { resetMouse, sendKeys, sendMouseToElement } from '@vaadin/test-runner-commands';
+import { enter, esc, fixtureSync, focusout, nextFrame, nextRender, space } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
+import '@vaadin/select/src/vaadin-select.js';
 import '../src/vaadin-grid-pro.js';
 import '../src/vaadin-grid-pro-edit-column.js';
 import {
@@ -331,6 +332,82 @@ describe('edit column renderer', () => {
       await sendMouseToElement({ type: 'click', element: editor.$.clearButton });
       await nextFrame();
       expect(getCellEditor(cell)).to.be.ok;
+    });
+  });
+
+  describe('custom select editor', () => {
+    let grid, column, cell;
+
+    beforeEach(async () => {
+      grid = fixtureSync(`
+        <vaadin-grid-pro>
+          <vaadin-grid-pro-edit-column path="title"></vaadin-grid-pro-edit-column>
+        </vaadin-grid-pro>
+      `);
+      column = grid.firstElementChild;
+      column.editModeRenderer = (root, _, model) => {
+        if (!root.firstChild) {
+          const select = document.createElement('vaadin-select');
+          select.items = ['mr', 'mrs', 'ms'].map((title) => ({ label: title, value: title }));
+          root.appendChild(select);
+        }
+        root.firstChild.value = model.item.title;
+      };
+      grid.items = createItems();
+      flushGrid(grid);
+      cell = getContainerCell(grid.$.items, 0, 0);
+      cell.focus();
+
+      // Start editing
+      await sendKeys({ press: 'Enter' });
+      await nextRender();
+    });
+
+    it('should save the value and stop editing on Enter on the closed select', async () => {
+      // Select "ms" with the first letter shortcut
+      await sendKeys({ press: 'm' });
+      await sendKeys({ press: 'Enter' });
+      await nextRender();
+
+      expect(getCellEditor(cell)).to.be.not.ok;
+      expect(grid.items[0].title).to.equal('ms');
+      expect(grid.shadowRoot.activeElement).to.equal(cell);
+    });
+
+    it('should only select the item on Enter in the dropdown and save on next Enter', async () => {
+      const editor = getCellEditor(cell);
+
+      // Open the dropdown, focus "ms" and select it
+      await sendKeys({ press: 'ArrowDown' });
+      await nextRender();
+      await sendKeys({ press: 'ArrowDown' });
+      await sendKeys({ press: 'Enter' });
+      await nextRender();
+
+      expect(editor.value).to.equal('ms');
+      expect(getCellEditor(cell)).to.equal(editor);
+      expect(grid.items[0].title).to.equal('mrs');
+
+      await sendKeys({ press: 'Enter' });
+      await nextRender();
+
+      expect(getCellEditor(cell)).to.be.not.ok;
+      expect(grid.items[0].title).to.equal('ms');
+    });
+
+    it('should save the value and edit the next row on Enter with enterNextRow', async () => {
+      grid.enterNextRow = true;
+
+      await sendKeys({ press: 'ArrowDown' });
+      await nextRender();
+      await sendKeys({ press: 'ArrowDown' });
+      await sendKeys({ press: 'Enter' });
+      await nextRender();
+      await sendKeys({ press: 'Enter' });
+      await nextRender();
+
+      expect(grid.items[0].title).to.equal('ms');
+      expect(getCellEditor(getContainerCell(grid.$.items, 1, 0))).to.be.ok;
     });
   });
 

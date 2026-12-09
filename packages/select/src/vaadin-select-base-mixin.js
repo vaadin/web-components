@@ -403,9 +403,10 @@ export const SelectBaseMixin = (superClass) =>
         }
       }
 
-      // Prevent handled keys from reaching app shortcuts.
-      // Readonly value button also prevents Enter and Space.
-      if (e.defaultPrevented && !this.readonly) {
+      // Prevent keys handled in the dropdown, such as Enter or Space that selects
+      // an item, from reaching app shortcuts. Keys on the value button still
+      // propagate, e.g. so that Grid Pro can save a custom select editor on Enter.
+      if (e.defaultPrevented && e.composedPath().includes(this._menuElement)) {
         e.stopPropagation();
       }
     }

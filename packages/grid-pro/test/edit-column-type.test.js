@@ -247,6 +247,15 @@ describe('edit column editor type', () => {
         expect(editor.opened).to.equal(true);
       });
 
+      it('should open the select and stay in edit mode on Enter key', async () => {
+        editor.opened = false;
+        await nextFrame();
+        enter(editor.focusElement);
+        await nextRender();
+        expect(editor.opened).to.equal(true);
+        expect(getCellEditor(cell)).to.equal(editor);
+      });
+
       it('should update value and exit edit mode when item is selected', async () => {
         grid.singleCellEdit = true;
         const item = editor._menuElement.querySelector('vaadin-select-item');
