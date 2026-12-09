@@ -386,6 +386,11 @@ describe('grid-pro custom editor', () => {
       await sendKeys({ press: 'Enter' });
       await nextRender();
 
+      const editor = cell._content.querySelector('vaadin-select');
+      expect(editor).to.be.ok;
+      expect(editor.value).to.equal('viewer');
+      expect(grid.items[0].role).to.equal('editor');
+
       await sendKeys({ press: 'Enter' });
 
       expect(cell._content.querySelector('vaadin-select')).to.be.not.ok;
