@@ -58,6 +58,39 @@ describe('side-nav-item', () => {
     });
   });
 
+  describe('icon-only', () => {
+    beforeEach(async () => {
+      element = fixtureSync(
+        `
+          <vaadin-side-nav-item mode="icon-only">
+            <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
+            <span>Inbox</span>
+            <span slot="suffix">12</span>
+          </vaadin-side-nav-item>
+        `,
+        div,
+      );
+      await nextRender();
+    });
+
+    it('basic', async () => {
+      await visualDiff(div, 'icon-only');
+    });
+
+    it('current', async () => {
+      element.setAttribute('current', '');
+      await visualDiff(div, 'icon-only-current');
+    });
+
+    it('children', async () => {
+      const child = document.createElement('vaadin-side-nav-item');
+      child.setAttribute('slot', 'children');
+      element.appendChild(child);
+      await nextRender();
+      await visualDiff(div, 'icon-only-children');
+    });
+  });
+
   ['ltr', 'rtl'].forEach((dir) => {
     describe(dir, () => {
       before(() => {

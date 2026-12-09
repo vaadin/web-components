@@ -4,7 +4,7 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import './vaadin-side-nav-item.js';
-import { html, LitElement } from 'lit';
+import { html, LitElement, nothing } from 'lit';
 import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
@@ -62,6 +62,7 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  * `collapsed`  | Set when the element is collapsed.
  * `focus-ring` | Set when the label is focused using the keyboard.
  * `focused`    | Set when the label is focused.
+ * `mode`       | Reflects the `mode` property when it is set.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -111,6 +112,17 @@ class SideNav extends SideNavChildrenMixin(
         type: Boolean,
         value: false,
         notify: true,
+        reflectToAttribute: true,
+      },
+
+      /**
+       * The display mode of the root items. When not set, the items show
+       * the prefix, the label and the suffix. Supported values:
+       * - `icon-only`: the items only show the prefix. The side nav label is
+       *   visually hidden, and only the toggle button stays visible.
+       */
+      mode: {
+        type: String,
         reflectToAttribute: true,
       },
 
@@ -216,6 +228,20 @@ class SideNav extends SideNavChildrenMixin(
     }
   }
 
+  /**
+   * @protected
+   * @override
+   */
+  updated(props) {
+    super.updated(props);
+
+    if (props.has('mode') || props.has('_items')) {
+      this._items.forEach((item) => {
+        item.mode = this.mode;
+      });
+    }
+  }
+
   /** @protected */
   render() {
     return html`
@@ -228,7 +254,11 @@ class SideNav extends SideNavChildrenMixin(
                 aria-expanded="${!this.collapsed}"
                 aria-controls="children"
               >
-                <slot name="label" @slotchange="${this._onLabelSlotChange}"></slot>
+                <slot
+                  name="label"
+                  class="${this.mode === 'icon-only' ? 'sr-only' : nothing}"
+                  @slotchange="${this._onLabelSlotChange}"
+                ></slot>
                 <span part="toggle-button" aria-hidden="true"></span>
               </button>
             `

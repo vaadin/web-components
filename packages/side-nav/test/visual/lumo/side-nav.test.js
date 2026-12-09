@@ -55,6 +55,42 @@ describe('side-nav', () => {
     });
   });
 
+  describe('icon-only', () => {
+    beforeEach(async () => {
+      element = fixtureSync(
+        `
+          <vaadin-side-nav mode="icon-only" style="width: fit-content">
+            <span slot="label">Messages</span>
+            <vaadin-side-nav-item path="/inbox">
+              <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
+              <span>Inbox</span>
+            </vaadin-side-nav-item>
+            <vaadin-side-nav-item path="/sent">
+              <vaadin-icon icon="vaadin:paperplane" slot="prefix"></vaadin-icon>
+              <span>Sent</span>
+            </vaadin-side-nav-item>
+            <vaadin-side-nav-item path="/trash">
+              <vaadin-icon icon="vaadin:trash" slot="prefix"></vaadin-icon>
+              <span>Trash</span>
+            </vaadin-side-nav-item>
+          </vaadin-side-nav>
+        `,
+        div,
+      );
+      await nextRender();
+    });
+
+    it('basic', async () => {
+      await visualDiff(div, 'icon-only');
+    });
+
+    it('collapsible', async () => {
+      element.collapsible = true;
+      await nextRender();
+      await visualDiff(div, 'icon-only-collapsible');
+    });
+  });
+
   ['ltr', 'rtl'].forEach((dir) => {
     describe(dir, () => {
       before(() => {

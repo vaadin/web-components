@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
+import { fixtureSync, nextRender, nextUpdate } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../src/vaadin-side-nav.js';
 
@@ -68,6 +68,52 @@ describe('side-nav', () => {
       label.click();
       await sideNav.updateComplete;
       expect(spy.calledOnce).to.be.true;
+    });
+  });
+
+  describe('mode', () => {
+    let items;
+
+    beforeEach(async () => {
+      sideNav = fixtureSync(`
+        <vaadin-side-nav>
+          <vaadin-side-nav-item>Item 1</vaadin-side-nav-item>
+          <vaadin-side-nav-item>
+            Item 2
+            <vaadin-side-nav-item slot="children">Child</vaadin-side-nav-item>
+          </vaadin-side-nav-item>
+        </vaadin-side-nav>
+      `);
+      await nextRender();
+      items = [...sideNav.querySelectorAll(':scope > vaadin-side-nav-item')];
+    });
+
+    describe('icon-only', () => {
+      beforeEach(async () => {
+        sideNav.mode = 'icon-only';
+        await nextUpdate(sideNav);
+      });
+
+      it('should set mode on root items', () => {
+        expect(items.every((item) => item.mode === 'icon-only')).to.be.true;
+      });
+
+      it('should not set mode on nested items', () => {
+        expect(sideNav.querySelector('[slot="children"]').mode).to.be.undefined;
+      });
+
+      it('should reset mode on root items', async () => {
+        sideNav.mode = null;
+        await nextUpdate(sideNav);
+        expect(items.every((item) => item.mode === null)).to.be.true;
+      });
+
+      it('should set mode on added root items', async () => {
+        const item = document.createElement('vaadin-side-nav-item');
+        sideNav.appendChild(item);
+        await nextRender();
+        expect(item.mode).to.equal('icon-only');
+      });
     });
   });
 

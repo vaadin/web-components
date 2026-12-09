@@ -6,7 +6,7 @@ import type { I18nMixinClass } from '@vaadin/component-base/src/i18n-mixin.js';
 import type { ThemableMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import type { NavigateEvent, SideNav, SideNavCollapsedChangedEvent, SideNavI18n } from '../../src/vaadin-side-nav';
 import type { SideNavChildrenMixinClass } from '../../src/vaadin-side-nav-children-mixin.js';
-import type { SideNavItem, SideNavItemExpandedChangedEvent } from '../../src/vaadin-side-nav-item';
+import type { SideNavItem, SideNavItemExpandedChangedEvent, SideNavMode } from '../../src/vaadin-side-nav-item';
 
 const assertType = <TExpected>(actual: TExpected) => actual;
 
@@ -15,6 +15,7 @@ const sideNav: SideNav = document.createElement('vaadin-side-nav');
 // Properties
 assertType<boolean>(sideNav.collapsed);
 assertType<boolean>(sideNav.collapsible);
+assertType<SideNavMode | null | undefined>(sideNav.mode);
 assertType<SideNavI18n | undefined>(sideNav.i18n);
 
 // Mixins
@@ -52,6 +53,7 @@ assertType<string | null | undefined>(sideNavItem.path);
 assertType<boolean>(sideNavItem.current);
 assertType<boolean>(sideNavItem.disabled);
 assertType<boolean>(sideNavItem.expanded);
+assertType<SideNavMode | null | undefined>(sideNavItem.mode);
 assertType<SideNavI18n | undefined>(sideNavItem.i18n);
 
 // Item mixins

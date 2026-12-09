@@ -9,12 +9,16 @@ import '@vaadin/icons';
 describe('side-nav', () => {
   let div, element;
 
-  beforeEach(async () => {
+  beforeEach(() => {
     div = document.createElement('div');
     div.style.padding = '10px';
-    element = fixtureSync(
-      `
-        <vaadin-side-nav>
+  });
+
+  describe('filled', () => {
+    beforeEach(async () => {
+      element = fixtureSync(
+        `
+        <vaadin-side-nav theme="filled">
           <vaadin-side-nav-item path="/inbox">
             <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
             <span>Inbox</span>
@@ -24,15 +28,47 @@ describe('side-nav', () => {
             <span>Sent</span>
           </vaadin-side-nav-item>
         </vaadin-side-nav>
-      `,
-      div,
-    );
-    await nextRender();
+        `,
+        div,
+      );
+      await nextRender();
+    });
+
+    it('basic', async () => {
+      document.querySelector('vaadin-side-nav-item').setAttribute('current', '');
+      await visualDiff(div, 'filled');
+    });
   });
 
-  it('filled', async () => {
-    element.setAttribute('theme', 'filled');
-    document.querySelector('vaadin-side-nav-item').setAttribute('current', '');
-    await visualDiff(div, 'filled');
+  describe('icon-only', () => {
+    beforeEach(async () => {
+      element = fixtureSync(
+        `
+          <vaadin-side-nav mode="icon-only" style="width: fit-content">
+            <span slot="label">Messages</span>
+            <vaadin-side-nav-item path="/inbox">
+              <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
+              <span>Inbox</span>
+            </vaadin-side-nav-item>
+            <vaadin-side-nav-item path="/sent">
+              <vaadin-icon icon="vaadin:paperplane" slot="prefix"></vaadin-icon>
+              <span>Sent</span>
+            </vaadin-side-nav-item>
+          </vaadin-side-nav>
+        `,
+        div,
+      );
+      await nextRender();
+    });
+
+    it('basic', async () => {
+      await visualDiff(div, 'icon-only');
+    });
+
+    it('collapsible', async () => {
+      element.collapsible = true;
+      await nextRender();
+      await visualDiff(div, 'icon-only-collapsible');
+    });
   });
 });
