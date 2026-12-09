@@ -39,8 +39,10 @@ export declare function GridColumnConfiguratorMixin<T extends Constructor<HTMLEl
 export declare class GridColumnConfiguratorMixinClass {
   /**
    * The id of the grid to be used as `target` value.
-   * The grid should be in the DOM by the time when
-   * the attribute is set, otherwise a warning is shown.
+   * When the grid is not in the DOM by the time the
+   * attribute is set, a warning is shown, and the grid
+   * is used once it is added. When the grid is removed
+   * from the DOM, `target` is cleared.
    */
   for: string | undefined;
 

@@ -146,8 +146,10 @@ export const GridColumnConfiguratorMixin = (superClass) =>
       return {
         /**
          * The id of the grid to be used as `target` value.
-         * The grid should be in the DOM by the time when
-         * the attribute is set, otherwise a warning is shown.
+         * When the grid is not in the DOM by the time the
+         * attribute is set, a warning is shown, and the grid
+         * is used once it is added. When the grid is removed
+         * from the DOM, `target` is cleared.
          */
         for: {
           type: String,
@@ -360,12 +362,24 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     /** Set on connect, since the `for` id is looked up in the root node. */
     #shouldSetTargetById = false;
 
+    /** The element that `target` was last set to with `for`. */
+    #forTarget;
+
+    /** Watches the DOM for the `for` element, only while it is missing. */
+    #forObserver;
+
     // Reactive controllers added to the grid and its columns, so that the
     // list updates when columns are added, removed, hidden or reordered.
     #gridController = {
       hostUpdated: () => {
         if (this.#observedGrid?._columnTree !== this.#columnTree) {
           this.requestUpdate();
+        }
+      },
+      hostDisconnected: () => {
+        if (this.#observedGrid === this.#forTarget) {
+          // A grid that is only moved is connected again by now
+          queueMicrotask(() => this.#setTargetById());
         }
       },
     };
@@ -400,6 +414,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     /** @protected */
     disconnectedCallback() {
       super.disconnectedCallback();
+      this.#forObserver?.disconnect();
       this.#syncObservers();
     }
 
@@ -407,9 +422,15 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     willUpdate(props) {
       super.willUpdate(props);
 
+      if (props.has('target') && this.target !== this.#forTarget) {
+        // A target set by the application replaces the one found with `for`
+        this.#forTarget = undefined;
+        this.#forObserver?.disconnect();
+      }
+
       if (props.has('for') || this.#shouldSetTargetById) {
         this.#shouldSetTargetById = false;
-        this.#setTargetById();
+        this.#setTargetById(true);
       }
     }
 
@@ -432,18 +453,39 @@ export const GridColumnConfiguratorMixin = (superClass) =>
       this.#renderLightDom();
     }
 
-    /** @private */
-    #setTargetById() {
+    /**
+     * Sets the element with the `for` id as the target. While there is no
+     * such element, looks for it again on each change of the DOM.
+     * @private
+     */
+    #setTargetById(warn) {
       if (!this.for || !this.isConnected) {
+        this.#forObserver?.disconnect();
         return;
       }
 
-      const target = this.getRootNode().getElementById(this.for);
+      const root = this.getRootNode();
+      const target = root.getElementById(this.for);
       if (target) {
+        this.#forObserver?.disconnect();
+        this.#forTarget = target;
         this.target = target;
-      } else {
+        return;
+      }
+
+      if (warn) {
         issueWarning(`No element with id="${this.for}" set via "for" property found on the page.`);
       }
+
+      if (this.#forTarget && !this.#forTarget.isConnected) {
+        if (this.target === this.#forTarget) {
+          this.target = undefined;
+        }
+        this.#forTarget = undefined;
+      }
+
+      this.#forObserver ||= new MutationObserver(() => this.#setTargetById());
+      this.#forObserver.observe(root, { childList: true, subtree: true, attributeFilter: ['id'] });
     }
 
     /** @private */

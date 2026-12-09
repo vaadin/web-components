@@ -131,6 +131,175 @@ describe('column configurator', () => {
       expect(console.warn).to.be.calledOnce;
       expect(configurator.target).to.equal(grid);
     });
+
+    describe('grid not in the DOM', () => {
+      const lateGrid = `
+        <vaadin-grid id="late">
+          <vaadin-grid-column path="city"></vaadin-grid-column>
+        </vaadin-grid>
+      `;
+
+      it('should set target when the grid is added after setting for', async () => {
+        configurator.for = 'late';
+        await nextFrame();
+        const other = fixtureSync(lateGrid);
+        flushGrid(other);
+        await nextFrame();
+        expect(configurator.target).to.equal(other);
+        expect(getLabels(configurator)).to.eql(['City']);
+      });
+
+      it('should set target when the grid is added inside another element', async () => {
+        configurator.for = 'late';
+        await nextFrame();
+        const other = fixtureSync(`<div>${lateGrid}</div>`).firstElementChild;
+        await nextFrame();
+        expect(configurator.target).to.equal(other);
+      });
+
+      it('should set target when the grid gets the id after setting for', async () => {
+        const other = fixtureSync('<vaadin-grid></vaadin-grid>');
+        configurator.for = 'late';
+        await nextFrame();
+        other.id = 'late';
+        await nextFrame();
+        expect(configurator.target).to.equal(other);
+      });
+
+      it('should not set target when the grid is added after clearing for', async () => {
+        configurator.for = 'late';
+        await nextFrame();
+        configurator.for = undefined;
+        await nextFrame();
+        fixtureSync(lateGrid);
+        await nextFrame();
+        expect(configurator.target).to.equal(grid);
+      });
+
+      it('should not replace a target set after setting for', async () => {
+        configurator.for = 'late';
+        await nextFrame();
+        const other = fixtureSync('<vaadin-grid></vaadin-grid>');
+        configurator.target = other;
+        await nextFrame();
+        fixtureSync(lateGrid);
+        await nextFrame();
+        expect(configurator.target).to.equal(other);
+      });
+
+      it('should clear target when the grid is removed', async () => {
+        grid.remove();
+        await nextFrame();
+        expect(configurator.target).to.be.undefined;
+        expect(getLabels(configurator)).to.be.empty;
+      });
+
+      it('should not warn when the grid is removed', async () => {
+        grid.remove();
+        await nextFrame();
+        expect(console.warn).to.be.not.called;
+      });
+
+      it('should keep target when the grid is moved', async () => {
+        wrapper.appendChild(grid);
+        await nextFrame();
+        expect(configurator.target).to.equal(grid);
+      });
+
+      it('should keep a target not set with for when it is removed', async () => {
+        const other = fixtureSync('<vaadin-grid></vaadin-grid>');
+        configurator.target = other;
+        await nextFrame();
+        other.remove();
+        await nextFrame();
+        expect(configurator.target).to.equal(other);
+      });
+
+      it('should set target to a grid added with the id of the removed grid', async () => {
+        grid.remove();
+        await nextFrame();
+        const other = fixtureSync(lateGrid);
+        other.id = 'grid';
+        flushGrid(other);
+        await nextFrame();
+        expect(configurator.target).to.equal(other);
+        expect(getLabels(configurator)).to.eql(['City']);
+      });
+
+      it('should set target when connected again after the grid is added', async () => {
+        configurator.for = 'late';
+        await nextFrame();
+        configurator.remove();
+        const other = fixtureSync(lateGrid);
+        await nextFrame();
+        expect(configurator.target).to.equal(grid);
+        wrapper.appendChild(configurator);
+        await nextFrame();
+        expect(configurator.target).to.equal(other);
+      });
+
+      describe('lookup', () => {
+        beforeEach(() => {
+          sinon.spy(document, 'getElementById');
+        });
+
+        afterEach(() => {
+          document.getElementById.restore();
+        });
+
+        it('should look for the grid on DOM changes while it is not found', async () => {
+          configurator.for = 'late';
+          await nextFrame();
+          document.getElementById.resetHistory();
+          fixtureSync('<div></div>');
+          await nextFrame();
+          expect(document.getElementById).to.be.calledWith('late');
+        });
+
+        it('should not look for the grid on DOM changes after it is found', async () => {
+          configurator.for = 'late';
+          await nextFrame();
+          fixtureSync(lateGrid);
+          await nextFrame();
+          document.getElementById.resetHistory();
+          fixtureSync('<div id="other"></div>');
+          await nextFrame();
+          expect(document.getElementById).to.be.not.called;
+        });
+
+        it('should not look for the grid on DOM changes after for is cleared', async () => {
+          configurator.for = 'late';
+          await nextFrame();
+          configurator.for = undefined;
+          await nextFrame();
+          document.getElementById.resetHistory();
+          fixtureSync('<div></div>');
+          await nextFrame();
+          expect(document.getElementById).to.be.not.called;
+        });
+
+        it('should not look for the grid on DOM changes after target is set', async () => {
+          configurator.for = 'late';
+          await nextFrame();
+          configurator.target = fixtureSync('<vaadin-grid></vaadin-grid>');
+          await nextFrame();
+          document.getElementById.resetHistory();
+          fixtureSync('<div></div>');
+          await nextFrame();
+          expect(document.getElementById).to.be.not.called;
+        });
+
+        it('should not look for the grid on DOM changes while disconnected', async () => {
+          configurator.for = 'late';
+          await nextFrame();
+          configurator.remove();
+          document.getElementById.resetHistory();
+          fixtureSync('<div></div>');
+          await nextFrame();
+          expect(document.getElementById).to.be.not.called;
+        });
+      });
+    });
   });
 
   describe('label', () => {
