@@ -470,7 +470,7 @@ class Popover extends PopoverPositionMixin(
   }
 
   static get observers() {
-    return ['__updateAriaAttributes(opened, role, target)'];
+    return ['__updateAriaAttributes(opened, role, target, __isConnected)'];
   }
 
   /**
@@ -684,15 +684,16 @@ class Popover extends PopoverPositionMixin(
   }
 
   /** @private */
-  __updateAriaAttributes(opened, role, target) {
+  __updateAriaAttributes(opened, role, target, isConnected) {
     if (this.__oldTarget) {
       const oldEffectiveTarget = this.__oldTarget.ariaTarget || this.__oldTarget;
       oldEffectiveTarget.removeAttribute('aria-haspopup');
       oldEffectiveTarget.removeAttribute('aria-expanded');
       oldEffectiveTarget.removeAttribute('aria-controls');
+      this.__oldTarget = null;
     }
 
-    if (target) {
+    if (target && isConnected) {
       const effectiveTarget = target.ariaTarget || target;
 
       const isDialog = role === 'dialog' || role === 'alertdialog';

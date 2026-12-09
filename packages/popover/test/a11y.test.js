@@ -163,6 +163,30 @@ describe('a11y', () => {
           await nextUpdate(popover);
           expect(element.hasAttribute('aria-expanded')).to.be.false;
         });
+
+        it(`should remove ARIA attributes from ${prop} when popover is removed`, () => {
+          popover.remove();
+          expect(element.hasAttribute('aria-haspopup')).to.be.false;
+          expect(element.hasAttribute('aria-expanded')).to.be.false;
+          expect(element.hasAttribute('aria-controls')).to.be.false;
+        });
+
+        it(`should not change ARIA attributes on former ${prop} when popover is removed`, async () => {
+          popover.target = null;
+          await nextUpdate(popover);
+          element.setAttribute('aria-expanded', 'true');
+          popover.remove();
+          expect(element.getAttribute('aria-expanded')).to.equal('true');
+        });
+
+        it(`should restore ARIA attributes on ${prop} when popover is added back`, () => {
+          const parent = popover.parentNode;
+          popover.remove();
+          parent.appendChild(popover);
+          expect(element.getAttribute('aria-haspopup')).to.equal('dialog');
+          expect(element.getAttribute('aria-expanded')).to.equal('false');
+          expect(element.getAttribute('aria-controls')).to.equal(popover.id);
+        });
       });
     });
   });
