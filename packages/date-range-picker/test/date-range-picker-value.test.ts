@@ -16,7 +16,6 @@ describe('value', () => {
     expect(endInput.value).to.equal(end);
   }
 
-  // Replaces the text of the input by typing, as a user would.
   async function type(input: HTMLInputElement, text: string) {
     input.focus();
     input.select();
