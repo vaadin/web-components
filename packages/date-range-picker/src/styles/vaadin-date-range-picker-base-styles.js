@@ -25,6 +25,7 @@ export const dateRangePickerStyles = css`
     align-items: center;
     align-self: stretch;
     color: var(--vaadin-input-field-placeholder-color, var(--vaadin-text-color-secondary));
+    pointer-events: none;
   }
 
   [part~='toggle-button']::before {

@@ -259,6 +259,10 @@ class DateRangePicker extends I18nMixin(
 
   #startInput;
 
+  #endInput;
+
+  #pointerDownOutsideInputs = false;
+
   #tooltipController;
 
   /** @type {Date | null} */
@@ -272,7 +276,7 @@ class DateRangePicker extends I18nMixin(
   /** @protected */
   render() {
     return html`
-      <div class="vaadin-date-range-picker-container" @click="${this.#onContainerClick}">
+      <div class="vaadin-date-range-picker-container">
         <div part="label" @click="${this.#onLabelClick}">
           <slot name="label"></slot>
           <span part="required-indicator" aria-hidden="true"></span>
@@ -283,6 +287,9 @@ class DateRangePicker extends I18nMixin(
           .readonly="${this.readonly}"
           .disabled="${this.disabled}"
           .invalid="${this.invalid}"
+          .clickFocusDisabled="${true}"
+          @pointerdown="${this.#onInputContainerPointerDown}"
+          @click="${this.#onInputContainerClick}"
         >
           <slot name="prefix" slot="prefix"></slot>
           <slot
@@ -294,7 +301,13 @@ class DateRangePicker extends I18nMixin(
             name="end-input"
             ${slotContent(this.#renderInput('end-input', this.__endText, this.endPlaceholder, this.#onEndInput))}
           ></slot>
-          <div part="field-button toggle-button" slot="suffix" aria-hidden="true"></div>
+          <div
+            part="field-button toggle-button"
+            slot="suffix"
+            aria-hidden="true"
+            @mousedown="${this.#onToggleButtonMouseDown}"
+            @click="${this.#onToggleButtonClick}"
+          ></div>
         </vaadin-input-container>
 
         <div part="helper-text">
@@ -345,6 +358,7 @@ class DateRangePicker extends I18nMixin(
     super.firstUpdated(props);
 
     this.#startInput = this.querySelector('[slot="start-input"]');
+    this.#endInput = this.querySelector('[slot="end-input"]');
 
     this.#tooltipController = new TooltipController(this);
     this.#tooltipController.setPosition('top');
@@ -462,12 +476,40 @@ class DateRangePicker extends I18nMixin(
     this.focus({ focusVisible: isKeyboardActive() });
   }
 
-  #onContainerClick(event) {
-    // A click on the input field outside of the inputs focuses the start input.
-    // Without this, the input container focuses the last input in its default slot.
-    if (event.target.part.contains('input-field')) {
+  #onInputContainerPointerDown(event) {
+    this.#pointerDownOutsideInputs = event.target === event.currentTarget;
+  }
+
+  #onInputContainerClick(event) {
+    // A text selection that starts in an input and ends outside of it also
+    // results in a click on the input container, and must not move focus.
+    if (event.target !== event.currentTarget || !this.#pointerDownOutsideInputs) {
+      return;
+    }
+
+    const input = this.#getClosestInput(event.clientX);
+    if (!isElementFocused(input)) {
+      input.focus();
+    }
+  }
+
+  #onToggleButtonMouseDown(event) {
+    // Keep focus in the focused input
+    event.preventDefault();
+  }
+
+  #onToggleButtonClick() {
+    if (!this.hasAttribute('focused')) {
       this.focus({ focusVisible: isKeyboardActive() });
     }
+  }
+
+  #getClosestInput(x) {
+    const distance = (input) => {
+      const { left, right } = input.getBoundingClientRect();
+      return Math.max(left - x, x - right, 0);
+    };
+    return distance(this.#endInput) < distance(this.#startInput) ? this.#endInput : this.#startInput;
   }
 
   /**

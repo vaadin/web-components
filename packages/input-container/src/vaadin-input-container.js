@@ -50,6 +50,16 @@ class InputContainer extends ThemableMixin(DirMixin(PolylitMixin(LumoInjectionMi
         type: Boolean,
         reflectToAttribute: true,
       },
+
+      /**
+       * Set to true to not focus the slotted elements when the container is clicked.
+       * Use it when the component that owns the container handles such clicks itself.
+       *
+       * @attr {boolean} click-focus-disabled
+       */
+      clickFocusDisabled: {
+        type: Boolean,
+      },
     };
   }
 
@@ -74,7 +84,7 @@ class InputContainer extends ThemableMixin(DirMixin(PolylitMixin(LumoInjectionMi
     });
 
     this.addEventListener('click', (event) => {
-      if (event.target === this) {
+      if (event.target === this && !this.clickFocusDisabled) {
         // The vaadin-input-container element was directly clicked,
         // focus any focusable child element from the default slot
         this.shadowRoot
