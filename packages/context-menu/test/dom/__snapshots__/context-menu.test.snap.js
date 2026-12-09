@@ -13,7 +13,6 @@ snapshots["context-menu items"] =
     >
       <vaadin-context-menu-item
         aria-haspopup="false"
-        aria-selected="false"
         class="first"
         focus-ring=""
         focused=""
@@ -26,7 +25,6 @@ snapshots["context-menu items"] =
       <vaadin-context-menu-item
         aria-expanded="false"
         aria-haspopup="true"
-        aria-selected="false"
         role="menuitem"
         tabindex="-1"
       >
@@ -35,7 +33,6 @@ snapshots["context-menu items"] =
       <vaadin-context-menu-item
         aria-disabled="true"
         aria-haspopup="false"
-        aria-selected="false"
         disabled=""
         role="menuitem"
         tabindex="-1"
@@ -80,7 +77,6 @@ snapshots["context-menu items nested"] =
     >
       <vaadin-context-menu-item
         aria-haspopup="false"
-        aria-selected="false"
         class="first"
         role="menuitem"
         tabindex="0"
@@ -90,7 +86,6 @@ snapshots["context-menu items nested"] =
       <vaadin-context-menu-item
         aria-expanded="true"
         aria-haspopup="true"
-        aria-selected="false"
         class="last"
         expanded=""
         role="menuitem"
@@ -114,7 +109,6 @@ snapshots["context-menu items nested"] =
       >
         <vaadin-context-menu-item
           aria-haspopup="false"
-          aria-selected="false"
           class="first"
           menu-item-checked=""
           role="menuitem"
@@ -125,7 +119,6 @@ snapshots["context-menu items nested"] =
         <vaadin-context-menu-item
           aria-disabled="true"
           aria-haspopup="false"
-          aria-selected="false"
           disabled=""
           role="menuitem"
           tabindex="-1"
@@ -135,7 +128,6 @@ snapshots["context-menu items nested"] =
         <hr role="separator">
         <vaadin-context-menu-item
           aria-haspopup="false"
-          aria-selected="false"
           class="last"
           role="menuitem"
           tabindex="-1"
