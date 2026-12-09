@@ -219,6 +219,12 @@ class SideNavItem extends SideNavChildrenMixin(
         reflectToAttribute: true,
         attribute: 'has-prefix',
       },
+
+      /** @private */
+      __popoverOpened: {
+        type: Boolean,
+        value: false,
+      },
     };
   }
 
@@ -305,6 +311,8 @@ class SideNavItem extends SideNavChildrenMixin(
                 position="end-top"
                 aria-labelledby="link"
                 exportparts="overlay, content: overlay-content"
+                .opened="${this.__popoverOpened}"
+                @opened-changed="${this.__onPopoverOpenedChanged}"
               >
                 <ul id="children" part="children" role="list" @click="${this.__onPopoverContentClick}">
                   <slot name="children"></slot>
@@ -405,16 +413,15 @@ class SideNavItem extends SideNavChildrenMixin(
   }
 
   /** @private */
-  get __popover() {
-    return this.shadowRoot.querySelector('vaadin-popover');
+  __onPopoverOpenedChanged(event) {
+    this.__popoverOpened = event.detail.value;
   }
 
   /** @private */
   __onFocusOut(event) {
-    const popover = this.__popover;
     const target = event.relatedTarget;
-    if (popover && target && !this.contains(target)) {
-      popover.opened = false;
+    if (target && !this.contains(target)) {
+      this.__popoverOpened = false;
     }
   }
 
@@ -422,7 +429,7 @@ class SideNavItem extends SideNavChildrenMixin(
   __onPopoverContentClick(event) {
     const link = event.composedPath().find((el) => el instanceof HTMLAnchorElement);
     if (link && link.hasAttribute('href')) {
-      this.__popover.opened = false;
+      this.__popoverOpened = false;
     }
   }
 

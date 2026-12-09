@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
+import { fixtureSync, nextRender, nextUpdate } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../src/vaadin-side-nav-item.js';
 import { location } from '../src/location.js';
@@ -554,6 +554,7 @@ describe('side-nav-item', () => {
       toggle.click();
       await nextRender();
       outside.focus();
+      await nextUpdate(item);
       expect(popover.opened).to.be.false;
     });
 
@@ -575,6 +576,7 @@ describe('side-nav-item', () => {
       // prevent navigating away from the test page
       child.$.link.addEventListener('click', (e) => e.preventDefault());
       child.$.link.click();
+      await nextUpdate(item);
       expect(popover.opened).to.be.false;
     });
 
