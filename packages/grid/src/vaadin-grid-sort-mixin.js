@@ -131,7 +131,11 @@ export const SortMixin = (superClass) =>
         (this.multiSortOnShiftClick && shiftClick)
       ) {
         if (this.multiSortPriority === 'append') {
-          this._sorters = [...restSorters, sorter];
+          if (!sorter.direction) {
+            this._sorters = restSorters;
+          } else if (!this._sorters.includes(sorter)) {
+            this._sorters = [...restSorters, sorter];
+          }
         } else {
           this._sorters = [sorter, ...restSorters];
         }
