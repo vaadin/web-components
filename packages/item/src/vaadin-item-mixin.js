@@ -31,7 +31,6 @@ export const ItemMixin = (superClass) =>
           type: Boolean,
           value: false,
           reflectToAttribute: true,
-          observer: '_selectedChanged',
           sync: true,
         },
 
@@ -98,11 +97,6 @@ export const ItemMixin = (superClass) =>
      */
     _shouldSetActive(event) {
       return !this.disabled && !(event.type === 'keydown' && event.defaultPrevented);
-    }
-
-    /** @private */
-    _selectedChanged(selected) {
-      this.setAttribute('aria-selected', selected);
     }
 
     /**

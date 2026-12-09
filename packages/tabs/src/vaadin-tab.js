@@ -80,6 +80,15 @@ class Tab extends ItemMixin(ThemableMixin(ElementMixin(PolylitMixin(LumoInjectio
     this.addController(this._tooltipController);
   }
 
+  /** @protected */
+  updated(props) {
+    super.updated(props);
+
+    if (props.has('selected')) {
+      this.setAttribute('aria-selected', this.selected);
+    }
+  }
+
   /**
    * Override an event listener from `KeyboardMixin`
    * to handle clicking anchors inside the tabs.
