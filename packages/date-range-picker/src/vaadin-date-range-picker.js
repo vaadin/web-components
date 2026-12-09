@@ -510,11 +510,10 @@ class DateRangePicker extends I18nMixin(
   }
 
   #parseDate(text) {
-    const i18n = this.__effectiveI18n;
-    if (!text || !i18n.parseDate) {
+    if (!text) {
       return null;
     }
-    const parts = i18n.parseDate(text);
+    const parts = this.__effectiveI18n.parseDate(text);
     const date = parts && parseDate(`${parts.year}-${parts.month + 1}-${parts.day}`);
     if (date && !isNaN(date.getTime())) {
       return date;
