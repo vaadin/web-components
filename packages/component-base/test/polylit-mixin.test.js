@@ -1168,6 +1168,194 @@ describe('PolylitMixin', () => {
     });
   });
 
+  describe('sync property set during update', () => {
+    let element, valueChangedSpy;
+
+    class TestElement extends PolylitMixin(LitElement) {
+      static get properties() {
+        return {
+          value: {
+            type: String,
+            value: 'foo',
+            sync: true,
+            notify: true,
+            observer: '_valueChanged',
+          },
+
+          invalid: {
+            type: Boolean,
+            sync: true,
+            notify: true,
+            reflectToAttribute: true,
+          },
+
+          label: {
+            type: String,
+            sync: true,
+            notify: true,
+          },
+        };
+      }
+
+      render() {
+        return html`${this.value}`;
+      }
+
+      _valueChanged() {}
+    }
+
+    function setupElement(tag) {
+      element = fixtureSync(`<${tag}></${tag}>`);
+      valueChangedSpy = sinon.spy();
+      element.addEventListener('value-changed', (e) => valueChangedSpy(e.detail.value));
+    }
+
+    describe('in willUpdate', () => {
+      const tag = defineCE(
+        class extends TestElement {
+          willUpdate(props) {
+            super.willUpdate(props);
+
+            if (props.has('value')) {
+              const isInvalid = this.value === 'garbage';
+              if (isInvalid) {
+                this.value = props.get('value');
+              }
+              this.invalid = isInvalid;
+            }
+          }
+        },
+      );
+
+      beforeEach(() => {
+        setupElement(tag);
+      });
+
+      it('should fire notification event once when reverting property in willUpdate', () => {
+        element.value = 'garbage';
+        expect(valueChangedSpy).to.be.calledOnceWith('foo');
+      });
+
+      it('should fire notification event once when setting another sync property in willUpdate', () => {
+        const spy = sinon.spy();
+        element.addEventListener('invalid-changed', spy);
+        element.value = 'garbage';
+        expect(spy).to.be.calledOnce;
+        expect(spy.firstCall.args[0].detail.value).to.be.true;
+      });
+
+      it('should run observer once when setting sync property in willUpdate', () => {
+        const spy = sinon.spy(element, '_valueChanged');
+        element.value = 'garbage';
+        expect(spy).to.be.calledOnce;
+      });
+
+      it('should synchronously render sync property set in willUpdate', () => {
+        element.value = 'garbage';
+        expect(element.shadowRoot.textContent).to.equal('foo');
+        expect(element.hasAttribute('invalid')).to.be.true;
+      });
+    });
+
+    describe('in observer', () => {
+      const tag = defineCE(
+        class extends TestElement {
+          _valueChanged(value, oldValue) {
+            if (value === 'garbage') {
+              this.value = oldValue;
+            }
+
+            if (value === 'bar') {
+              this.label = 'a';
+              this.label = 'b';
+            }
+          }
+        },
+      );
+
+      beforeEach(() => {
+        setupElement(tag);
+      });
+
+      it('should fire notification event once when reverting property in observer', () => {
+        element.value = 'garbage';
+        expect(valueChangedSpy).to.be.calledOnceWith('foo');
+      });
+
+      it('should synchronously render sync property reverted in observer', () => {
+        element.value = 'garbage';
+        expect(element.shadowRoot.textContent).to.equal('foo');
+      });
+
+      it('should fire notification event for each change of sync property in observer', () => {
+        const spy = sinon.spy();
+        element.addEventListener('label-changed', (e) => spy(e.detail.value));
+        element.value = 'bar';
+        expect(spy).to.be.calledTwice;
+        expect(spy.firstCall).to.be.calledWith('a');
+        expect(spy.secondCall).to.be.calledWith('b');
+      });
+    });
+
+    describe('in updated', () => {
+      const tag = defineCE(
+        class extends TestElement {
+          updated(props) {
+            super.updated(props);
+
+            if (props.has('value') && this.value === 'garbage') {
+              this.value = props.get('value');
+            }
+          }
+        },
+      );
+
+      beforeEach(() => {
+        setupElement(tag);
+      });
+
+      it('should fire notification event for each change when reverting property after super.updated()', () => {
+        element.value = 'garbage';
+        expect(valueChangedSpy).to.be.calledTwice;
+        expect(valueChangedSpy.firstCall).to.be.calledWith('garbage');
+        expect(valueChangedSpy.secondCall).to.be.calledWith('foo');
+      });
+
+      it('should synchronously render sync property reverted in updated', () => {
+        element.value = 'garbage';
+        expect(element.shadowRoot.textContent).to.equal('foo');
+      });
+    });
+
+    describe('error in willUpdate', () => {
+      const tag = defineCE(
+        class extends TestElement {
+          willUpdate(props) {
+            super.willUpdate(props);
+
+            if (props.has('value') && this.value === 'error') {
+              throw new Error('willUpdate error');
+            }
+          }
+        },
+      );
+
+      beforeEach(() => {
+        setupElement(tag);
+      });
+
+      it('should synchronously render sync property after an error in willUpdate', () => {
+        expect(() => {
+          element.value = 'error';
+        }).to.throw('willUpdate error');
+
+        element.value = 'bar';
+        expect(element.shadowRoot.textContent).to.equal('bar');
+        expect(valueChangedSpy).to.be.calledOnceWith('bar');
+      });
+    });
+  });
+
   describe('setProperties()', () => {
     let element;
 

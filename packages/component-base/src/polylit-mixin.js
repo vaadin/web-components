@@ -241,6 +241,40 @@ const PolylitMixinImplementation = (superclass) => {
     /** @protected */
     ready() {}
 
+    /**
+     * @protected
+     * @override
+     */
+    performUpdate() {
+      // Skip nested sync updates during the willUpdate phase
+      if (this.__isUpdatePreparing) {
+        return;
+      }
+
+      // Track notify events dispatched by this update and nested updates
+      const parentNotifiedProps = this.__notifiedProps;
+      const notifiedProps = new Set();
+      this.__notifiedProps = notifiedProps;
+
+      this.__isUpdatePreparing = this.isUpdatePending;
+      try {
+        super.performUpdate();
+      } finally {
+        this.__isUpdatePreparing = false;
+        this.__notifiedProps = parentNotifiedProps;
+        notifiedProps.forEach((prop) => parentNotifiedProps?.add(prop));
+      }
+    }
+
+    /**
+     * @protected
+     * @override
+     */
+    update(props) {
+      this.__isUpdatePreparing = false;
+      super.update(props);
+    }
+
     /** @protected */
     willUpdate(props) {
       if (this.constructor.__computedObservers) {
@@ -345,8 +379,11 @@ const PolylitMixinImplementation = (superclass) => {
 
     /** @private */
     __runNotifyProps(props, notifyProps) {
+      const notifiedProps = this.__notifiedProps;
       props.forEach((_, k) => {
-        if (notifyProps.has(k)) {
+        // Skip notify events already dispatched by a nested update
+        if (notifyProps.has(k) && !notifiedProps?.has(k)) {
+          notifiedProps?.add(k);
           this.dispatchEvent(
             new CustomEvent(`${camelToDash(k)}-changed`, {
               detail: {
