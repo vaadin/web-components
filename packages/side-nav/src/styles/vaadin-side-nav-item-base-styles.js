@@ -124,19 +124,19 @@ const sideNavItem = css`
   :host([mode='icon-on-top'][has-prefix]) [part='content'] {
     box-sizing: border-box;
     width: 4.5rem;
-    padding: var(--vaadin-padding-xs) 0.125rem;
+    padding: var(--vaadin-side-nav-item-padding, var(--vaadin-padding-xs) 0.125rem);
   }
 
   :host([mode='icon-on-top'][has-prefix]) [part='link'] {
     flex-direction: column;
-    gap: 0.125rem;
+    gap: var(--vaadin-side-nav-item-gap, 0.125rem);
   }
 
   :host([mode='icon-on-top'][has-prefix]) [part='label'] {
     width: 100%;
     margin-inline: 0;
     font-size: 0.8em;
-    line-height: 1.3;
+    line-height: var(--vaadin-side-nav-item-line-height, 1.3);
     text-align: center;
   }
 
