@@ -59,7 +59,7 @@ describe('keyboard', () => {
     });
 
     ['ArrowDown', 'ArrowUp', 'Enter', 'Space'].forEach((key) => {
-      it(`should not propagate ${key} keydown when opening overlay`, async () => {
+      it(`should propagate ${key} keydown when opening overlay`, async () => {
         await sendKeys({ press: 'Tab' });
 
         const spy = sinon.spy();
@@ -71,7 +71,7 @@ describe('keyboard', () => {
         document.removeEventListener('keydown', spy);
 
         expect(overlay.opened).to.be.true;
-        expect(spy).to.be.not.called;
+        expect(spy).to.be.calledOnce;
       });
     });
   });
