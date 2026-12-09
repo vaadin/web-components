@@ -49,6 +49,12 @@ describe('tab', () => {
       expect(tab.hasAttribute('selected')).to.be.true;
     });
 
+    it('should set aria-selected attribute', async () => {
+      tab.selected = true;
+      await nextUpdate(tab);
+      expect(tab.getAttribute('aria-selected')).to.equal('true');
+    });
+
     it('should set disabled property to false by default', () => {
       expect(tab.disabled).to.be.false;
     });

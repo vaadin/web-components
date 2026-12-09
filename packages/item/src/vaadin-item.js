@@ -90,6 +90,15 @@ class Item extends ItemMixin(ThemableMixin(DirMixin(PolylitMixin(LumoInjectionMi
 
     this.setAttribute('role', 'option');
   }
+
+  /** @protected */
+  updated(props) {
+    super.updated(props);
+
+    if (props.has('selected')) {
+      this.setAttribute('aria-selected', this.selected);
+    }
+  }
 }
 
 defineCustomElement(Item);

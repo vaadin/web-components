@@ -43,12 +43,6 @@ describe('ItemMixin', () => {
         await nextUpdate(item);
         expect(item.hasAttribute('selected')).to.be.true;
       });
-
-      it('should set aria-selected attribute', async () => {
-        item.selected = true;
-        await nextUpdate(item);
-        expect(item.getAttribute('aria-selected')).to.equal('true');
-      });
     });
 
     describe('disabled', () => {
