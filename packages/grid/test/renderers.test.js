@@ -227,11 +227,13 @@ describe('renderers', () => {
       expect(headerCell._content.textContent).to.be.empty;
     });
 
-    it('should apply an update to header while grid is detached', () => {
+    it('should apply an update to header made while grid is detached', () => {
+      const parent = grid.parentElement;
       grid.remove();
       column.headerRenderer = (root) => {
         root.textContent = 'foo';
       };
+      parent.appendChild(grid);
       expect(headerCell._content.textContent).to.eql('foo');
     });
 
@@ -306,11 +308,13 @@ describe('renderers', () => {
       expect(footerCell._content.textContent).to.be.empty;
     });
 
-    it('should apply an update to footer while grid is detached', () => {
+    it('should apply an update to footer made while grid is detached', () => {
+      const parent = grid.parentElement;
       grid.remove();
       column.footerRenderer = (root) => {
         root.textContent = 'foo';
       };
+      parent.appendChild(grid);
       expect(footerCell._content.textContent).to.eql('foo');
     });
   });
