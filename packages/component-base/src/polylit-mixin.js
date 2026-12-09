@@ -246,8 +246,7 @@ const PolylitMixinImplementation = (superclass) => {
      * @override
      */
     performUpdate() {
-      // A property set before `update()` is part of the running update. Skip
-      // the nested update, which would run observers and notify events twice.
+      // Skip forced sync updates during the willUpdate phase
       if (this.__isUpdatePreparing) {
         return;
       }
