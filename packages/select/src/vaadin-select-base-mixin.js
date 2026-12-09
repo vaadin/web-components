@@ -403,9 +403,8 @@ export const SelectBaseMixin = (superClass) =>
         }
       }
 
-      // Prevent keys handled in the dropdown, such as Enter or Space that selects
-      // an item, from reaching app shortcuts. Keys on the value button still
-      // propagate, e.g. so that Grid Pro can save a custom select editor on Enter.
+      // Prevent keys handled in the dropdown, such as Enter
+      // that selects an item, from reaching app shortcuts.
       if (e.defaultPrevented && e.composedPath().includes(this._menuElement)) {
         e.stopPropagation();
       }

@@ -247,7 +247,7 @@ describe('edit column editor type', () => {
         expect(editor.opened).to.equal(true);
       });
 
-      it('should open the select and stay in edit mode on Enter key', async () => {
+      it('should open the select and stay in edit mode on enter key', async () => {
         editor.opened = false;
         await nextFrame();
         enter(editor.focusElement);
