@@ -470,8 +470,9 @@ class DateRangePicker extends I18nMixin(
       this.__endText = this.#formatDate(this.#endDate);
     }
 
+    const committedValue = this.#committedValue;
     this.value = this.#formatValue();
-    const changed = this.#committedValue !== this.value;
+    const changed = committedValue !== this.value;
 
     // Validate an unchanged value only on blur, and not when the document
     // lost focus, which happens on browser tab switch.

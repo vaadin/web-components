@@ -332,6 +332,20 @@ describe('value', () => {
       expect(changeSpy).to.be.not.called;
     });
 
+    it('should fire change on Enter when a value-changed listener corrects the value', async () => {
+      picker.value = '2026-03-15/2026-03-20';
+      picker.addEventListener('value-changed', () => {
+        const [start, end] = picker.value.split('/');
+        if (end < start) {
+          picker.value = `${end}/${start}`;
+        }
+      });
+      await type(endInput, '3/10/2026');
+      await sendKeys({ press: 'Enter' });
+      expect(picker.value).to.equal('2026-03-10/2026-03-15');
+      expect(changeSpy).to.be.calledOnce;
+    });
+
     it('should fire change after the value has changed and the field is validated', async () => {
       picker.required = true;
       await nextUpdate(picker);
