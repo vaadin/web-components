@@ -19,7 +19,7 @@ export interface SideNavItemCustomEventMap {
 
 export type SideNavItemEventMap = HTMLElementEventMap & SideNavItemCustomEventMap;
 
-export type SideNavMode = 'icon-only';
+export type SideNavMode = 'icon-only' | 'icon-on-top';
 
 /**
  * A navigation item to be used within `<vaadin-side-nav>`. Represents a navigation target.
@@ -67,8 +67,8 @@ export type SideNavMode = 'icon-only';
  * `link`            | The clickable anchor used for navigation
  * `label`           | The element that wraps the item's text content
  * `toggle-button`   | The toggle button
- * `overlay`         | The popover panel with child items in `icon-only` mode
- * `overlay-content` | The popover content wrapper with child items in `icon-only` mode
+ * `overlay`         | The popover panel with child items in icon modes
+ * `overlay-content` | The popover content wrapper with child items in icon modes
  *
  * The following state attributes are available for styling:
  *
@@ -121,10 +121,15 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
    * The display mode of the item. When not set, the item shows the prefix,
    * the label and the suffix. Supported values:
    * - `icon-only`: the item only shows the prefix. The label and the suffix
-   *   are visually hidden but stay in the accessibility tree. The child items
-   *   are rendered in a popover, which a click anywhere on the item opens.
+   *   are visually hidden but stay in the accessibility tree.
+   * - `icon-on-top`: the item shows the label under the prefix, in a smaller
+   *   font. The suffix is visually hidden but stays in the accessibility tree.
    *
-   * The `icon-only` mode only applies when the item has a prefix.
+   * The `icon-only` and `icon-on-top` modes only apply when the item has
+   * a prefix.
+   *
+   * In `icon-only` and `icon-on-top` modes, the child items are rendered
+   * in a popover, which a click anywhere on the item opens.
    */
   mode: SideNavMode | null | undefined;
 

@@ -94,4 +94,50 @@ describe('side-nav-item', () => {
       await visualDiff(div, 'icon-only-popover');
     });
   });
+
+  describe('icon-on-top', () => {
+    beforeEach(async () => {
+      element = fixtureSync(
+        `
+          <vaadin-side-nav-item mode="icon-on-top">
+            <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
+            <span>Inbox</span>
+            <span slot="suffix">12</span>
+          </vaadin-side-nav-item>
+        `,
+        div,
+      );
+      await nextRender();
+    });
+
+    it('basic', async () => {
+      await visualDiff(div, 'icon-on-top');
+    });
+
+    it('current', async () => {
+      element.setAttribute('current', '');
+      await visualDiff(div, 'icon-on-top-current');
+    });
+
+    it('children', async () => {
+      const child = document.createElement('vaadin-side-nav-item');
+      child.setAttribute('slot', 'children');
+      element.appendChild(child);
+      await nextRender();
+      await visualDiff(div, 'icon-on-top-children');
+    });
+
+    it('popover', async () => {
+      element.innerHTML += `
+        <vaadin-side-nav-item slot="children">Sent</vaadin-side-nav-item>
+        <vaadin-side-nav-item slot="children">Archived</vaadin-side-nav-item>
+      `;
+      div.style.paddingInlineEnd = '200px';
+      div.style.paddingBlockEnd = '100px';
+      await nextRender();
+      element.shadowRoot.querySelector('[part="toggle-button"]').click();
+      await nextRender();
+      await visualDiff(div, 'icon-on-top-popover');
+    });
+  });
 });

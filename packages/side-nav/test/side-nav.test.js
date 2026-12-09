@@ -88,31 +88,33 @@ describe('side-nav', () => {
       items = [...sideNav.querySelectorAll(':scope > vaadin-side-nav-item')];
     });
 
-    describe('icon-only', () => {
-      beforeEach(async () => {
-        sideNav.mode = 'icon-only';
-        await nextUpdate(sideNav);
-      });
+    ['icon-only', 'icon-on-top'].forEach((mode) => {
+      describe(mode, () => {
+        beforeEach(async () => {
+          sideNav.mode = mode;
+          await nextUpdate(sideNav);
+        });
 
-      it('should set mode on root items', () => {
-        expect(items.every((item) => item.mode === 'icon-only')).to.be.true;
-      });
+        it('should set mode on root items', () => {
+          expect(items.every((item) => item.mode === mode)).to.be.true;
+        });
 
-      it('should not set mode on nested items', () => {
-        expect(sideNav.querySelector('[slot="children"]').mode).to.be.undefined;
-      });
+        it('should not set mode on nested items', () => {
+          expect(sideNav.querySelector('[slot="children"]').mode).to.be.undefined;
+        });
 
-      it('should reset mode on root items', async () => {
-        sideNav.mode = null;
-        await nextUpdate(sideNav);
-        expect(items.every((item) => item.mode === null)).to.be.true;
-      });
+        it('should reset mode on root items', async () => {
+          sideNav.mode = null;
+          await nextUpdate(sideNav);
+          expect(items.every((item) => item.mode === null)).to.be.true;
+        });
 
-      it('should set mode on added root items', async () => {
-        const item = document.createElement('vaadin-side-nav-item');
-        sideNav.appendChild(item);
-        await nextRender();
-        expect(item.mode).to.equal('icon-only');
+        it('should set mode on added root items', async () => {
+          const item = document.createElement('vaadin-side-nav-item');
+          sideNav.appendChild(item);
+          await nextRender();
+          expect(item.mode).to.equal(mode);
+        });
       });
     });
   });

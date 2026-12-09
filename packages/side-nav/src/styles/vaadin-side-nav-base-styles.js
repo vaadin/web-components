@@ -49,12 +49,12 @@ const sideNav = css`
     display: block;
   }
 
-  :host([mode='icon-only']) [part='label'] {
+  :host([mode^='icon']) [part='label'] {
     align-self: stretch;
     justify-content: center;
   }
 
-  :host([mode='icon-only']:not([collapsible])) [part='label'] {
+  :host([mode^='icon']:not([collapsible])) [part='label'] {
     display: none;
   }
 `;

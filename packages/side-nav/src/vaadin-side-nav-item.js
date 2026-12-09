@@ -64,8 +64,8 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  * `link`            | The clickable anchor used for navigation
  * `label`           | The element that wraps the item's text content
  * `toggle-button`   | The toggle button
- * `overlay`         | The popover panel with child items in `icon-only` mode
- * `overlay-content` | The popover content wrapper with child items in `icon-only` mode
+ * `overlay`         | The popover panel with child items in icon modes
+ * `overlay-content` | The popover content wrapper with child items in icon modes
  *
  * The following state attributes are available for styling:
  *
@@ -142,10 +142,15 @@ class SideNavItem extends SideNavChildrenMixin(
        * The display mode of the item. When not set, the item shows the prefix,
        * the label and the suffix. Supported values:
        * - `icon-only`: the item only shows the prefix. The label and the suffix
-       *   are visually hidden but stay in the accessibility tree. The child items
-       *   are rendered in a popover, which a click anywhere on the item opens.
+       *   are visually hidden but stay in the accessibility tree.
+       * - `icon-on-top`: the item shows the label under the prefix, in a smaller
+       *   font. The suffix is visually hidden but stays in the accessibility tree.
        *
-       * The `icon-only` mode only applies when the item has a prefix.
+       * The `icon-only` and `icon-on-top` modes only apply when the item has
+       * a prefix.
+       *
+       * In `icon-only` and `icon-on-top` modes, the child items are rendered
+       * in a popover, which a click anywhere on the item opens.
        */
       mode: {
         type: String,
@@ -409,7 +414,7 @@ class SideNavItem extends SideNavChildrenMixin(
 
   /** @private */
   get __isPopoverParent() {
-    return this.mode === 'icon-only' && this.__hasPrefix && this._items.length > 0;
+    return this.mode?.startsWith('icon') && this.__hasPrefix && this._items.length > 0;
   }
 
   /** @private */
