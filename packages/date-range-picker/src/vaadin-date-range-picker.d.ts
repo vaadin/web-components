@@ -168,6 +168,18 @@ declare class DateRangePicker extends FieldMixin(
   autofocus: boolean;
 
   /**
+   * A hint to the user of what can be entered in the start input.
+   * @attr {string} start-placeholder
+   */
+  startPlaceholder: string | null | undefined;
+
+  /**
+   * A hint to the user of what can be entered in the end input.
+   * @attr {string} end-placeholder
+   */
+  endPlaceholder: string | null | undefined;
+
+  /**
    * The object used to localize this component. To change the default
    * localization, replace this with an object that provides all properties, or
    * just the individual properties you want to change.

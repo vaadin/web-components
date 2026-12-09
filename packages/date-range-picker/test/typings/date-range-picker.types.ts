@@ -53,6 +53,8 @@ assertType<string | null | undefined>(picker.errorMessage);
 assertType<boolean>(picker.disabled);
 assertType<boolean>(picker.readonly);
 assertType<boolean>(picker.autofocus);
+assertType<string | null | undefined>(picker.startPlaceholder);
+assertType<string | null | undefined>(picker.endPlaceholder);
 
 // I18n
 assertType<DateRangePickerI18n>({});

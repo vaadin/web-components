@@ -180,6 +180,35 @@ snapshots["vaadin-date-range-picker host readonly"] =
 `;
 /* end snapshot vaadin-date-range-picker host readonly */
 
+snapshots["vaadin-date-range-picker host placeholders"] = 
+`<vaadin-date-range-picker>
+  <input
+    autocomplete="off"
+    placeholder="Start date"
+    slot="start-input"
+    type="text"
+  >
+  <input
+    autocomplete="off"
+    placeholder="End date"
+    slot="end-input"
+    type="text"
+  >
+  <label
+    id="label-vaadin-date-range-picker-0"
+    slot="label"
+  >
+  </label>
+  <div
+    hidden=""
+    id="error-message-vaadin-date-range-picker-2"
+    slot="error-message"
+  >
+  </div>
+</vaadin-date-range-picker>
+`;
+/* end snapshot vaadin-date-range-picker host placeholders */
+
 snapshots["vaadin-date-range-picker shadow default"] = 
 `<div class="vaadin-date-range-picker-container">
   <div part="label">
