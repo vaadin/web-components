@@ -322,6 +322,16 @@ describe('value', () => {
       expect(picker.value).to.equal('');
     });
 
+    it('should not commit typed text on Enter when read-only', async () => {
+      await type(startInput, '3/10/2026');
+      await type(endInput, '3/15/2026');
+      picker.readonly = true;
+      await nextUpdate(picker);
+      await sendKeys({ press: 'Enter' });
+      expect(picker.value).to.equal('');
+      expect(changeSpy).to.be.not.called;
+    });
+
     it('should fire change after the value has changed and the field is validated', async () => {
       picker.required = true;
       await nextUpdate(picker);
@@ -379,6 +389,14 @@ describe('value', () => {
       await sendKeys({ press: 'Tab' });
       expect(validatedSpy).to.be.calledOnce;
       expect(picker.invalid).to.be.false;
+    });
+
+    it('should not validate when read-only and focus leaves the field', async () => {
+      picker.readonly = true;
+      await nextUpdate(picker);
+      startInput.focus();
+      startInput.blur();
+      expect(validatedSpy).to.be.not.called;
     });
 
     it('should not validate when focus moves between the inputs', async () => {

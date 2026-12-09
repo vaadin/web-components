@@ -456,6 +456,10 @@ class DateRangePicker extends I18nMixin(
    * @param {'blur' | 'enter'} source what caused the commit
    */
   #commitInputValues(source) {
+    if (this.readonly) {
+      return;
+    }
+
     this.#startDate = this.#parseDate(this.__startText);
     this.#endDate = this.#parseDate(this.__endText);
 
