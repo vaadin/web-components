@@ -416,7 +416,7 @@ class SideNavItem extends SideNavChildrenMixin(
   __onFocusOut(event) {
     const popover = this.__popover;
     const target = event.relatedTarget;
-    if (popover && target && !this.contains(target) && !this.shadowRoot.contains(target)) {
+    if (popover && target && !this.contains(target)) {
       popover.opened = false;
     }
   }
