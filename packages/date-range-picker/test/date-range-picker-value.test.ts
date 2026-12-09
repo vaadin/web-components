@@ -81,6 +81,27 @@ describe('value', () => {
       expect(spy).to.be.not.called;
     });
 
+    it('should validate when setting the value programmatically while invalid', () => {
+      picker.required = true;
+      picker.validate();
+      expect(picker.invalid).to.be.true;
+      const spy = sinon.spy();
+      picker.addEventListener('validated', spy);
+      picker.value = '2026-03-10/2026-03-15';
+      expect(spy).to.be.calledOnce;
+      expect(picker.invalid).to.be.false;
+    });
+
+    it('should not validate when the field has an initial value and invalid', async () => {
+      const detached = document.createElement('vaadin-date-range-picker');
+      const validateSpy = sinon.spy(detached, 'validate');
+      detached.value = '2026-03-10/2026-03-15';
+      detached.invalid = true;
+      fixtureSync('<div></div>').appendChild(detached);
+      await nextRender();
+      expect(validateSpy).to.be.not.called;
+    });
+
     ['2026-03-10/2026-03-15', ''].forEach((value) => {
       it(`should fire value-changed once when setting the value programmatically: "${value}"`, () => {
         picker.value = '2026-03-01/2026-03-02';

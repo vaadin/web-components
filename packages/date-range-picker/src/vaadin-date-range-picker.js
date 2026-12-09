@@ -310,10 +310,13 @@ class DateRangePicker extends I18nMixin(
         this.value = this.#formatValue();
         this.#committedValue = this.value;
         datesChanged = true;
+
+        if (this.hasUpdated && this.invalid) {
+          this._requestValidation();
+        }
       }
     }
 
-    // The text properties are not sync, so that setting them here does not start another update.
     if (datesChanged || props.has('__effectiveI18n')) {
       this.__startText = this.#formatDate(this.#startDate);
       this.__endText = this.#formatDate(this.#endDate);
