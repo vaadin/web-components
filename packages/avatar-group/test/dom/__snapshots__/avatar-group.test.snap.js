@@ -217,7 +217,6 @@ snapshots["vaadin-avatar-group opened default"] =
     slot="overlay"
   >
     <vaadin-avatar-group-menu-item
-      aria-selected="false"
       focus-ring=""
       focused=""
       role="menuitem"
@@ -234,7 +233,6 @@ snapshots["vaadin-avatar-group opened default"] =
       Mno Pqr
     </vaadin-avatar-group-menu-item>
     <vaadin-avatar-group-menu-item
-      aria-selected="false"
       role="menuitem"
       tabindex="-1"
     >
