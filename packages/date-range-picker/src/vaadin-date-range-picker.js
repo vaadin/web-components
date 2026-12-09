@@ -5,6 +5,7 @@
  */
 import '@vaadin/input-container/src/vaadin-input-container.js';
 import { html, LitElement } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
 import { isElementFocused, isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
@@ -175,6 +176,22 @@ class DateRangePicker extends I18nMixin(
         type: Boolean,
       },
 
+      /**
+       * A hint to the user of what can be entered in the start input.
+       * @attr {string} start-placeholder
+       */
+      startPlaceholder: {
+        type: String,
+      },
+
+      /**
+       * A hint to the user of what can be entered in the end input.
+       * @attr {string} end-placeholder
+       */
+      endPlaceholder: {
+        type: String,
+      },
+
       /** @private */
       __startText: {
         type: String,
@@ -270,12 +287,12 @@ class DateRangePicker extends I18nMixin(
           <slot name="prefix" slot="prefix"></slot>
           <slot
             name="start-input"
-            ${slotContent(this.#renderInput('start-input', this.__startText, this.#onStartInput))}
+            ${slotContent(this.#renderInput('start-input', this.__startText, this.startPlaceholder, this.#onStartInput))}
           ></slot>
           <span part="separator" aria-hidden="true">–</span>
           <slot
             name="end-input"
-            ${slotContent(this.#renderInput('end-input', this.__endText, this.#onEndInput))}
+            ${slotContent(this.#renderInput('end-input', this.__endText, this.endPlaceholder, this.#onEndInput))}
           ></slot>
           <div part="field-button toggle-button" slot="suffix" aria-hidden="true"></div>
         </vaadin-input-container>
@@ -413,12 +430,13 @@ class DateRangePicker extends I18nMixin(
     this.#commitInputValues('enter');
   }
 
-  #renderInput(slot, text, onInput) {
+  #renderInput(slot, text, placeholder, onInput) {
     return html`
       <input
         type="text"
         slot="${slot}"
         autocomplete="off"
+        placeholder="${ifDefined(placeholder)}"
         .disabled="${this.disabled}"
         .readOnly="${this.readonly}"
         .value="${text}"

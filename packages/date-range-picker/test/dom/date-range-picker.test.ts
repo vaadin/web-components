@@ -49,6 +49,13 @@ describe('vaadin-date-range-picker', () => {
       await nextUpdate(picker);
       await expect(picker).dom.to.equalSnapshot();
     });
+
+    it('placeholders', async () => {
+      picker.startPlaceholder = 'Start date';
+      picker.endPlaceholder = 'End date';
+      await nextUpdate(picker);
+      await expect(picker).dom.to.equalSnapshot();
+    });
   });
 
   describe('shadow', () => {
