@@ -402,9 +402,9 @@ export const SelectBaseMixin = (superClass) =>
         }
       }
 
-      // Prevent handled keys from reaching app shortcuts.
-      // Readonly value button also prevents Enter and Space.
-      if (e.defaultPrevented && !this.readonly) {
+      // Prevent keys handled in the dropdown, such as Enter
+      // that selects an item, from reaching app shortcuts.
+      if (e.defaultPrevented && e.composedPath().includes(this._menuElement)) {
         e.stopPropagation();
       }
     }
