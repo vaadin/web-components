@@ -527,6 +527,30 @@ describe('side-nav-item', () => {
         expect(item.expanded).to.be.false;
       });
 
+      it('should open popover on toggle button mouseenter', async () => {
+        popover.hoverDelay = 0;
+        fire(toggle, 'mouseenter');
+        await nextRender();
+        expect(popover.opened).to.be.true;
+      });
+
+      it('should keep popover opened on toggle button pointer click after mouseenter', async () => {
+        popover.hoverDelay = 0;
+        fire(toggle, 'mouseenter');
+        await nextRender();
+        toggle.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true, detail: 1 }));
+        await nextRender();
+        expect(popover.opened).to.be.true;
+      });
+
+      it('should close popover on toggle button keyboard click', async () => {
+        toggle.click();
+        await nextRender();
+        toggle.click();
+        await nextRender();
+        expect(popover.opened).to.be.false;
+      });
+
       it('should open popover on toggle button click when item has path', async () => {
         item.path = '/parent';
         await nextRender();

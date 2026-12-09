@@ -19,6 +19,8 @@ import { sideNavItemStyles } from './styles/vaadin-side-nav-item-base-styles.js'
 import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
 import { SideNavItemTooltipController } from './vaadin-side-nav-item-tooltip-controller.js';
 
+const popoverTrigger = ['hover', 'click'];
+
 /**
  * A navigation item to be used within `<vaadin-side-nav>`. Represents a navigation target.
  * Not intended to be used separately.
@@ -156,8 +158,8 @@ class SideNavItem extends SideNavChildrenMixin(
        * a prefix.
        *
        * In `icon-only` and `icon-on-top` modes, the child items are rendered
-       * in a popover, which a click anywhere on the item opens. The popover
-       * shows the link to `path` above the child items.
+       * in a popover, which opens on hover or on a click anywhere on the item.
+       * The popover shows the link to `path` above the child items.
        */
       mode: {
         type: String,
@@ -332,6 +334,7 @@ class SideNavItem extends SideNavChildrenMixin(
                 position="end-top"
                 aria-labelledby="link"
                 exportparts="overlay, content: overlay-content"
+                .trigger="${popoverTrigger}"
                 .opened="${this.__popoverOpened}"
                 @opened-changed="${this.__onPopoverOpenedChanged}"
               >
@@ -451,9 +454,15 @@ class SideNavItem extends SideNavChildrenMixin(
     // Prevent the event from being handled
     // by the content click listener below
     event.stopPropagation();
-    // The popover toggles itself on the button click
     if (!this.__isPopoverParent) {
       this.__toggleExpanded();
+      return;
+    }
+    // The popover toggles itself on the button click. Keep the popover
+    // opened on hover from closing on a pointer click. This listener
+    // runs first, as the popover adds its listener after render.
+    if (this.__popoverOpened && event.detail > 0) {
+      event.stopImmediatePropagation();
     }
   }
 
