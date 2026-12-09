@@ -88,6 +88,15 @@ class SelectItem extends ItemMixin(ThemableMixin(DirMixin(PolylitMixin(LumoInjec
       </div>
     `;
   }
+
+  /** @protected */
+  updated(props) {
+    super.updated(props);
+
+    if (props.has('selected')) {
+      this.setAttribute('aria-selected', this.selected);
+    }
+  }
 }
 
 defineCustomElement(SelectItem);
