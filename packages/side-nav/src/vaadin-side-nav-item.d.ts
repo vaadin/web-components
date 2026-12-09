@@ -69,6 +69,8 @@ export type SideNavMode = 'icon-only';
  * `toggle-button`   | The toggle button
  * `overlay`         | The popover panel with child items in `icon-only` mode
  * `overlay-content` | The popover content wrapper with child items in `icon-only` mode
+ * `popover-link`    | The link to the item's path, shown above the child items in the popover
+ * `popover-label`   | The item's label, shown above the child items in the popover when there is no path
  *
  * The following state attributes are available for styling:
  *
@@ -123,6 +125,7 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
    * - `icon-only`: the item only shows the prefix. The label and the suffix
    *   are visually hidden but stay in the accessibility tree. The child items
    *   are rendered in a popover, which a click anywhere on the item opens.
+   *   The popover shows the link to `path` above the child items.
    *
    * The `icon-only` mode only applies when the item has a prefix.
    */

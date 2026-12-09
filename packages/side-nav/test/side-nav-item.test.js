@@ -587,6 +587,45 @@ describe('side-nav-item', () => {
       expect(popover.opened).to.be.true;
     });
 
+    it('should render label above child items in popover when item has no path', async () => {
+      item.prepend('Parent');
+      await nextRender();
+      const label = item.shadowRoot.querySelector('[part="popover-label"]');
+      expect(label.textContent.trim()).to.equal('Parent');
+      expect(item.shadowRoot.querySelector('[part="popover-link"]')).to.be.null;
+    });
+
+    it('should render link to path above child items in popover when item has path', async () => {
+      item.prepend('Parent');
+      item.path = '/parent';
+      await nextRender();
+      const link = item.shadowRoot.querySelector('[part="popover-link"]');
+      expect(link.getAttribute('href')).to.equal('/parent');
+      expect(link.getAttribute('aria-current')).to.equal('false');
+      expect(link.textContent.trim()).to.equal('Parent');
+      expect(item.shadowRoot.querySelector('[part="popover-label"]')).to.be.null;
+    });
+
+    it('should set aria-current on popover link when item is current', async () => {
+      item.path = '';
+      await nextRender();
+      const link = item.shadowRoot.querySelector('[part="popover-link"]');
+      expect(link.getAttribute('aria-current')).to.equal('page');
+    });
+
+    it('should close popover on popover link click', async () => {
+      item.path = '/parent';
+      await nextRender();
+      toggle.click();
+      await nextRender();
+      const link = item.shadowRoot.querySelector('[part="popover-link"]');
+      // prevent navigating away from the test page
+      link.addEventListener('click', (e) => e.preventDefault());
+      link.click();
+      await nextUpdate(item);
+      expect(popover.opened).to.be.false;
+    });
+
     it('should not render popover when item has no children', async () => {
       item.querySelectorAll('vaadin-side-nav-item').forEach((el) => el.remove());
       await nextRender();

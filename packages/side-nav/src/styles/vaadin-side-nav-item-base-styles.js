@@ -148,6 +148,47 @@ const sideNavItem = css`
     mask-size: 100%;
   }
 
+  :is([part='popover-link'], [part='popover-label']) {
+    display: block;
+    margin-bottom: var(--vaadin-side-nav-items-gap, var(--vaadin-gap-s));
+    padding: var(
+      --vaadin-side-nav-item-padding,
+      var(--vaadin-padding-block-container) var(--vaadin-padding-inline-container)
+    );
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--vaadin-side-nav-item-font-size, 1em);
+    font-weight: var(--vaadin-side-nav-item-font-weight, 500);
+    line-height: var(--vaadin-side-nav-item-line-height, inherit);
+    color: var(--vaadin-side-nav-item-text-color, var(--vaadin-text-color-secondary));
+    background: var(--vaadin-side-nav-item-background, transparent);
+    background-origin: border-box;
+    border: var(--vaadin-side-nav-item-border-width, 0) solid var(--vaadin-side-nav-item-border-color, transparent);
+    border-radius: var(--vaadin-side-nav-item-border-radius, var(--vaadin-radius-m));
+  }
+
+  [part='popover-link'] {
+    text-decoration: none;
+    cursor: var(--vaadin-clickable-cursor);
+    outline: 0;
+  }
+
+  [part='popover-link']:focus-visible {
+    outline: var(--vaadin-focus-ring-width) solid var(--vaadin-focus-ring-color);
+  }
+
+  [part='popover-link'][aria-current='page'] {
+    --vaadin-side-nav-item-background: var(--vaadin-background-container);
+    --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
+  }
+
+  @media (any-hover: hover) {
+    [part='popover-link']:not([aria-current='page']):hover {
+      --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
+    }
+  }
+
   /* Child items in the popover start a new hierarchy */
   :host([mode='icon-only'][has-prefix]) [part='children'] {
     --_level: 0;
