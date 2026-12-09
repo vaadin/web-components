@@ -134,8 +134,8 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
    * a prefix.
    *
    * In `icon-only` and `icon-on-top` modes, the child items are rendered
-   * in a popover, which a click anywhere on the item opens. The popover
-   * shows the link to `path` above the child items.
+   * in a popover, which opens on hover or on a click anywhere on the item.
+   * The popover shows the link to `path` above the child items.
    */
   mode: SideNavMode | null | undefined;
 
