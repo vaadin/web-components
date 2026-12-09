@@ -211,6 +211,14 @@ export const ContextMenuMixin = (superClass) =>
           this.closeOn = '';
         }
       }
+
+      // Items can be set on a menu opened without them (e.g. by the Flow connector)
+      // after the overlay was aligned while empty. They are rendered in this update,
+      // so align it again before the browser lays them out at the stale position.
+      // Replaced items are not rendered until `requestContentUpdate()` is called.
+      if (props.has('items') && !props.get('items') && this.opened) {
+        this.__alignOverlayPosition();
+      }
     }
 
     /**
@@ -505,6 +513,11 @@ export const ContextMenuMixin = (superClass) =>
 
       this.__pageYOffset += yDiff;
       this.__pageXOffset += xDiff;
+
+      // Move the anchor along with the page so that aligning
+      // again does not move the overlay back to where it opened
+      this.__x -= xDiff;
+      this.__y -= yDiff;
     }
 
     /** @private */
