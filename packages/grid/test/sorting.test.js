@@ -582,6 +582,16 @@ describe('sorting', () => {
         ]);
       });
 
+      it('should append sorter cleared before switching to append', () => {
+        grid.multiSortPriority = 'prepend';
+        sorters[1].direction = null;
+        grid.multiSortPriority = 'append';
+
+        sorters[1].direction = 'asc';
+        expect(sorters[0]._order).to.equal(0);
+        expect(sorters[1]._order).to.equal(1);
+      });
+
       it('should remove sorter when clearing sort direction', () => {
         sorters[1].direction = null;
 
