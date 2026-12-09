@@ -43,7 +43,7 @@ snapshots["menu-bar host default"] =
     role="menuitem"
     tabindex="0"
   >
-    <vaadin-menu-bar-item aria-selected="false">
+    <vaadin-menu-bar-item>
       <strong>
         Help
       </strong>
@@ -88,7 +88,6 @@ snapshots["menu-bar host opened"] =
       >
         <vaadin-menu-bar-item
           aria-haspopup="false"
-          aria-selected="false"
           role="menuitem"
           tabindex="0"
         >
@@ -96,7 +95,6 @@ snapshots["menu-bar host opened"] =
         </vaadin-menu-bar-item>
         <vaadin-menu-bar-item
           aria-haspopup="false"
-          aria-selected="false"
           class="generate reports"
           role="menuitem"
           tabindex="-1"
@@ -143,7 +141,7 @@ snapshots["menu-bar host opened"] =
     role="menuitem"
     tabindex="0"
   >
-    <vaadin-menu-bar-item aria-selected="false">
+    <vaadin-menu-bar-item>
       <strong>
         Help
       </strong>
@@ -233,7 +231,7 @@ snapshots["menu-bar host has-overflow"] =
     style="visibility: hidden; position: absolute;"
     tabindex="0"
   >
-    <vaadin-menu-bar-item aria-selected="false">
+    <vaadin-menu-bar-item>
       <strong>
         Help
       </strong>
@@ -305,7 +303,7 @@ snapshots["menu-bar host has-single-button"] =
     style="visibility: hidden; position: absolute;"
     tabindex="0"
   >
-    <vaadin-menu-bar-item aria-selected="false">
+    <vaadin-menu-bar-item>
       <strong>
         Help
       </strong>

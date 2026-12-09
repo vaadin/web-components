@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
+import { fixtureSync, nextRender, nextUpdate } from '@vaadin/testing-helpers';
 import '../src/vaadin-item.js';
 
 describe('vaadin-item', () => {
@@ -40,5 +40,11 @@ describe('vaadin-item', () => {
   it('should have a flex container for content part', () => {
     const content = item.shadowRoot.querySelector('[part="content"]');
     expect(getComputedStyle(content).display).to.equal('flex');
+  });
+
+  it('should set aria-selected attribute', async () => {
+    item.selected = true;
+    await nextUpdate(item);
+    expect(item.getAttribute('aria-selected')).to.equal('true');
   });
 });
