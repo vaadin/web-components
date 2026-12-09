@@ -251,8 +251,7 @@ const PolylitMixinImplementation = (superclass) => {
         return;
       }
 
-      // Track the notify properties for which this update, or an update
-      // nested in it, has dispatched a change event. See `__runNotifyProps`.
+      // Track notify events dispatched by this update and nested updates
       const parentNotifiedProps = this.__notifiedProps;
       const notifiedProps = new Set();
       this.__notifiedProps = notifiedProps;
@@ -382,9 +381,7 @@ const PolylitMixinImplementation = (superclass) => {
     __runNotifyProps(props, notifyProps) {
       const notifiedProps = this.__notifiedProps;
       props.forEach((_, k) => {
-        // Skip properties for which an update nested in this one, for example
-        // started by an observer setting a sync property, has already dispatched
-        // a change event. That event already contained the current value.
+        // Skip notify events already dispatched by a nested update
         if (notifyProps.has(k) && !notifiedProps?.has(k)) {
           notifiedProps?.add(k);
           this.dispatchEvent(
