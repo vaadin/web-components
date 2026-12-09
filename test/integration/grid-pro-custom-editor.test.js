@@ -7,6 +7,7 @@ import '@vaadin/date-picker/src/vaadin-date-picker.js';
 import '@vaadin/date-time-picker/src/vaadin-date-time-picker.js';
 import '@vaadin/grid-pro/src/vaadin-grid-pro.js';
 import '@vaadin/grid-pro/src/vaadin-grid-pro-edit-column.js';
+import '@vaadin/select/src/vaadin-select.js';
 import '@vaadin/text-field/src/vaadin-text-field.js';
 import '@vaadin/time-picker/src/vaadin-time-picker.js';
 import { untilOverlayRendered, untilOverlayScrolled } from '@vaadin/date-picker/test/helpers.js';
@@ -57,6 +58,16 @@ describe('grid-pro custom editor', () => {
           `;
         };
         break;
+      case 'role':
+        column.editModeRenderer = (root, _, model) => {
+          if (!root.firstChild) {
+            const select = document.createElement('vaadin-select');
+            select.items = ['admin', 'editor', 'viewer'].map((role) => ({ label: role, value: role }));
+            root.appendChild(select);
+          }
+          root.firstChild.value = model.item.role;
+        };
+        break;
       case 'expires':
         column.editModeRenderer = (root, _, model) => {
           if (!root.firstChild) {
@@ -75,11 +86,11 @@ describe('grid-pro custom editor', () => {
     }
 
     grid.items = [
-      { date: '1984-01-13', status: 'suspended', time: '09:00', expires: '01\t25' },
-      { date: '1977-07-12', status: 'active', time: '09:30', expires: '02\t26' },
-      { date: '1976-12-14', status: 'suspended', time: '10:00', expires: '03\t27' },
-      { date: '1972-12-04', status: 'active', time: '10:00', expires: '04\t28' },
-      { date: '1978-02-03', status: 'active', time: '10:00', expires: '05\t29' },
+      { date: '1984-01-13', status: 'suspended', time: '09:00', expires: '01\t25', role: 'editor' },
+      { date: '1977-07-12', status: 'active', time: '09:30', expires: '02\t26', role: 'admin' },
+      { date: '1976-12-14', status: 'suspended', time: '10:00', expires: '03\t27', role: 'viewer' },
+      { date: '1972-12-04', status: 'active', time: '10:00', expires: '04\t28', role: 'admin' },
+      { date: '1978-02-03', status: 'active', time: '10:00', expires: '05\t29', role: 'editor' },
     ].map((item) => {
       return { ...item, datetime: `${item.date}T${item.time}` };
     });
@@ -357,6 +368,52 @@ describe('grid-pro custom editor', () => {
       const editor = cell._content.querySelector('vaadin-date-time-picker');
       expect(editor).to.be.ok;
       expect(editor.value).to.equal('1984-01-13T00:00');
+    });
+  });
+
+  describe('select', () => {
+    beforeEach(async () => {
+      grid = createGrid('role');
+      await nextRender();
+      await editFirstCell();
+      await nextRender();
+    });
+
+    it('should apply the value selected with Enter to the cell on next Enter', async () => {
+      await sendKeys({ press: 'ArrowDown' });
+      await nextRender();
+      await sendKeys({ press: 'ArrowDown' });
+      await sendKeys({ press: 'Enter' });
+      await nextRender();
+
+      const editor = cell._content.querySelector('vaadin-select');
+      expect(editor).to.be.ok;
+      expect(editor.value).to.equal('viewer');
+      expect(grid.items[0].role).to.equal('editor');
+
+      await sendKeys({ press: 'Enter' });
+
+      expect(cell._content.querySelector('vaadin-select')).to.be.not.ok;
+      expect(cell._content.textContent).to.equal('viewer');
+      expect(cell.contains(grid.shadowRoot.activeElement)).to.be.true;
+    });
+
+    it('should apply the value selected by typing to the cell on Enter', async () => {
+      await sendKeys({ press: 'v' });
+      await sendKeys({ press: 'Enter' });
+
+      expect(cell._content.querySelector('vaadin-select')).to.be.not.ok;
+      expect(cell._content.textContent).to.equal('viewer');
+    });
+
+    it('should move to the next row on Enter when enterNextRow is set', async () => {
+      grid.enterNextRow = true;
+      await sendKeys({ press: 'v' });
+      await sendKeys({ press: 'Enter' });
+
+      expect(cell._content.textContent).to.equal('viewer');
+      const nextCell = getContainerCell(grid.$.items, 1, 0);
+      expect(nextCell._content.querySelector('vaadin-select')).to.be.ok;
     });
   });
 
