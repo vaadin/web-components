@@ -92,7 +92,7 @@ describe('side-nav', () => {
       items[0].mode = 'icon-only';
       sideNav.appendChild(document.createElement('vaadin-side-nav-item'));
       await nextRender();
-      expect(items[0].mode).to.equal('default');
+      expect(items[0].mode).to.be.undefined;
     });
 
     describe('icon-only', () => {
@@ -106,13 +106,13 @@ describe('side-nav', () => {
       });
 
       it('should not set mode on nested items', () => {
-        expect(sideNav.querySelector('[slot="children"]').mode).to.equal('default');
+        expect(sideNav.querySelector('[slot="children"]').mode).to.be.undefined;
       });
 
       it('should reset mode on root items', async () => {
-        sideNav.mode = 'default';
+        sideNav.mode = null;
         await nextUpdate(sideNav);
-        expect(items.every((item) => item.mode === 'default')).to.be.true;
+        expect(items.every((item) => item.mode === null)).to.be.true;
       });
 
       it('should set mode on added root items', async () => {

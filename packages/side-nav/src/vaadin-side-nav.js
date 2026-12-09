@@ -62,7 +62,7 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  * `collapsed`  | Set when the element is collapsed.
  * `focus-ring` | Set when the label is focused using the keyboard.
  * `focused`    | Set when the label is focused.
- * `mode`       | Set to `default` or `icon-only` depending on the mode.
+ * `mode`       | Reflects the `mode` property when it is set.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -116,14 +116,13 @@ class SideNav extends SideNavChildrenMixin(
       },
 
       /**
-       * The display mode of the root items. Supported values:
-       * - `default`: the items show the prefix, the label and the suffix.
+       * The display mode of the root items. When not set, the items show
+       * the prefix, the label and the suffix. Supported values:
        * - `icon-only`: the items only show the prefix. The side nav label is
        *   visually hidden, and only the toggle button stays visible.
        */
       mode: {
         type: String,
-        value: 'default',
         reflectToAttribute: true,
       },
 

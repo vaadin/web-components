@@ -6,7 +6,6 @@ snapshots["vaadin-side-nav-item item default"] =
   has-children=""
   has-prefix=""
   has-suffix=""
-  mode="default"
   role="listitem"
 >
   <vaadin-icon
@@ -19,14 +18,12 @@ snapshots["vaadin-side-nav-item item default"] =
     2
   </span>
   <vaadin-side-nav-item
-    mode="default"
     role="listitem"
     slot="children"
   >
     Child item 1
   </vaadin-side-nav-item>
   <vaadin-side-nav-item
-    mode="default"
     role="listitem"
     slot="children"
   >
@@ -42,7 +39,6 @@ snapshots["vaadin-side-nav-item item expanded"] =
   has-children=""
   has-prefix=""
   has-suffix=""
-  mode="default"
   role="listitem"
 >
   <vaadin-icon
@@ -55,14 +51,12 @@ snapshots["vaadin-side-nav-item item expanded"] =
     2
   </span>
   <vaadin-side-nav-item
-    mode="default"
     role="listitem"
     slot="children"
   >
     Child item 1
   </vaadin-side-nav-item>
   <vaadin-side-nav-item
-    mode="default"
     role="listitem"
     slot="children"
   >
@@ -79,7 +73,6 @@ snapshots["vaadin-side-nav-item item disabled"] =
   has-children=""
   has-prefix=""
   has-suffix=""
-  mode="default"
   role="listitem"
 >
   <vaadin-icon
@@ -94,7 +87,6 @@ snapshots["vaadin-side-nav-item item disabled"] =
   <vaadin-side-nav-item
     aria-disabled="true"
     disabled=""
-    mode="default"
     role="listitem"
     slot="children"
   >
@@ -103,7 +95,6 @@ snapshots["vaadin-side-nav-item item disabled"] =
   <vaadin-side-nav-item
     aria-disabled="true"
     disabled=""
-    mode="default"
     role="listitem"
     slot="children"
   >
@@ -120,7 +111,6 @@ snapshots["vaadin-side-nav-item item current"] =
   has-children=""
   has-prefix=""
   has-suffix=""
-  mode="default"
   role="listitem"
 >
   <vaadin-icon
@@ -133,14 +123,12 @@ snapshots["vaadin-side-nav-item item current"] =
     2
   </span>
   <vaadin-side-nav-item
-    mode="default"
     role="listitem"
     slot="children"
   >
     Child item 1
   </vaadin-side-nav-item>
   <vaadin-side-nav-item
-    mode="default"
     role="listitem"
     slot="children"
   >
@@ -155,7 +143,6 @@ snapshots["vaadin-side-nav-item item path"] =
   has-children=""
   has-prefix=""
   has-suffix=""
-  mode="default"
   role="listitem"
 >
   <vaadin-icon
@@ -168,14 +155,12 @@ snapshots["vaadin-side-nav-item item path"] =
     2
   </span>
   <vaadin-side-nav-item
-    mode="default"
     role="listitem"
     slot="children"
   >
     Child item 1
   </vaadin-side-nav-item>
   <vaadin-side-nav-item
-    mode="default"
     role="listitem"
     slot="children"
   >

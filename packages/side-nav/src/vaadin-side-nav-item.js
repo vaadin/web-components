@@ -74,7 +74,7 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  * `has-prefix`   | Set when the element has content in the prefix slot.
  * `has-suffix`   | Set when the element has content in the suffix slot.
  * `has-tooltip`  | Set when the element has a slotted tooltip.
- * `mode`         | Set to `default` or `icon-only` depending on the mode.
+ * `mode`         | Reflects the `mode` property when it is set.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -136,8 +136,8 @@ class SideNavItem extends SideNavChildrenMixin(
       },
 
       /**
-       * The display mode of the item. Supported values:
-       * - `default`: the item shows the prefix, the label and the suffix.
+       * The display mode of the item. When not set, the item shows the prefix,
+       * the label and the suffix. Supported values:
        * - `icon-only`: the item only shows the prefix. The label and the suffix
        *   are visually hidden but stay in the accessibility tree.
        *
@@ -145,7 +145,6 @@ class SideNavItem extends SideNavChildrenMixin(
        */
       mode: {
         type: String,
-        value: 'default',
         reflectToAttribute: true,
       },
 

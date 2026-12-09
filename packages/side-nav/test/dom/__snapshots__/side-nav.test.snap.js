@@ -5,7 +5,6 @@ snapshots["vaadin-side-nav host default"] =
 `<vaadin-side-nav
   aria-labelledby="side-nav-label-0"
   has-children=""
-  mode="default"
   role="navigation"
 >
   <span
@@ -14,16 +13,10 @@ snapshots["vaadin-side-nav host default"] =
   >
     Main menu
   </span>
-  <vaadin-side-nav-item
-    mode="default"
-    role="listitem"
-  >
+  <vaadin-side-nav-item role="listitem">
     Item 1
   </vaadin-side-nav-item>
-  <vaadin-side-nav-item
-    mode="default"
-    role="listitem"
-  >
+  <vaadin-side-nav-item role="listitem">
     Item 2
   </vaadin-side-nav-item>
 </vaadin-side-nav>
@@ -35,7 +28,6 @@ snapshots["vaadin-side-nav host collapsible"] =
   aria-labelledby="side-nav-label-0"
   collapsible=""
   has-children=""
-  mode="default"
   role="navigation"
 >
   <span
@@ -44,16 +36,10 @@ snapshots["vaadin-side-nav host collapsible"] =
   >
     Main menu
   </span>
-  <vaadin-side-nav-item
-    mode="default"
-    role="listitem"
-  >
+  <vaadin-side-nav-item role="listitem">
     Item 1
   </vaadin-side-nav-item>
-  <vaadin-side-nav-item
-    mode="default"
-    role="listitem"
-  >
+  <vaadin-side-nav-item role="listitem">
     Item 2
   </vaadin-side-nav-item>
 </vaadin-side-nav>
@@ -66,7 +52,6 @@ snapshots["vaadin-side-nav host collapsed"] =
   collapsed=""
   collapsible=""
   has-children=""
-  mode="default"
   role="navigation"
 >
   <span
@@ -75,16 +60,10 @@ snapshots["vaadin-side-nav host collapsed"] =
   >
     Main menu
   </span>
-  <vaadin-side-nav-item
-    mode="default"
-    role="listitem"
-  >
+  <vaadin-side-nav-item role="listitem">
     Item 1
   </vaadin-side-nav-item>
-  <vaadin-side-nav-item
-    mode="default"
-    role="listitem"
-  >
+  <vaadin-side-nav-item role="listitem">
     Item 2
   </vaadin-side-nav-item>
 </vaadin-side-nav>

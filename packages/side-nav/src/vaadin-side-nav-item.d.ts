@@ -19,7 +19,7 @@ export interface SideNavItemCustomEventMap {
 
 export type SideNavItemEventMap = HTMLElementEventMap & SideNavItemCustomEventMap;
 
-export type SideNavMode = 'default' | 'icon-only';
+export type SideNavMode = 'icon-only';
 
 /**
  * A navigation item to be used within `<vaadin-side-nav>`. Represents a navigation target.
@@ -78,7 +78,7 @@ export type SideNavMode = 'default' | 'icon-only';
  * `has-prefix`   | Set when the element has content in the prefix slot.
  * `has-suffix`   | Set when the element has content in the suffix slot.
  * `has-tooltip`  | Set when the element has a slotted tooltip.
- * `mode`         | Set to `default` or `icon-only` depending on the mode.
+ * `mode`         | Reflects the `mode` property when it is set.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -116,14 +116,14 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
   expanded: boolean;
 
   /**
-   * The display mode of the item. Supported values:
-   * - `default`: the item shows the prefix, the label and the suffix.
+   * The display mode of the item. When not set, the item shows the prefix,
+   * the label and the suffix. Supported values:
    * - `icon-only`: the item only shows the prefix. The label and the suffix
    *   are visually hidden but stay in the accessibility tree.
    *
    * The `icon-only` mode only applies when the item has a prefix.
    */
-  mode: SideNavMode;
+  mode: SideNavMode | null | undefined;
 
   /**
    * Whether to also match nested paths / routes. `false` by default.

@@ -15,7 +15,7 @@ const sideNav: SideNav = document.createElement('vaadin-side-nav');
 // Properties
 assertType<boolean>(sideNav.collapsed);
 assertType<boolean>(sideNav.collapsible);
-assertType<SideNavMode>(sideNav.mode);
+assertType<SideNavMode | null | undefined>(sideNav.mode);
 assertType<SideNavI18n | undefined>(sideNav.i18n);
 
 // Mixins
@@ -53,7 +53,7 @@ assertType<string | null | undefined>(sideNavItem.path);
 assertType<boolean>(sideNavItem.current);
 assertType<boolean>(sideNavItem.disabled);
 assertType<boolean>(sideNavItem.expanded);
-assertType<SideNavMode>(sideNavItem.mode);
+assertType<SideNavMode | null | undefined>(sideNavItem.mode);
 assertType<SideNavI18n | undefined>(sideNavItem.i18n);
 
 // Item mixins
