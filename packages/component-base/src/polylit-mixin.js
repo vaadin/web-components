@@ -246,7 +246,7 @@ const PolylitMixinImplementation = (superclass) => {
      * @override
      */
     performUpdate() {
-      // Skip forced sync updates during the willUpdate phase
+      // Skip nested sync updates during the willUpdate phase
       if (this.__isUpdatePreparing) {
         return;
       }
