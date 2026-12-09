@@ -201,12 +201,7 @@ describe('value', () => {
     beforeEach(() => {
       changeSpy = sinon.spy();
       picker.addEventListener('change', changeSpy);
-      after = document.createElement('input');
-      picker.after(after);
-    });
-
-    afterEach(() => {
-      after.remove();
+      after = fixtureSync('<input>');
     });
 
     it('should not change the value while typing', async () => {
@@ -347,19 +342,13 @@ describe('value', () => {
 
   describe('validation on commit', () => {
     let validatedSpy: sinon.SinonSpy;
-    let after: HTMLInputElement;
 
     beforeEach(async () => {
       picker.required = true;
       await nextUpdate(picker);
       validatedSpy = sinon.spy();
       picker.addEventListener('validated', validatedSpy);
-      after = document.createElement('input');
-      picker.after(after);
-    });
-
-    afterEach(() => {
-      after.remove();
+      fixtureSync('<input>');
     });
 
     it('should not validate on Enter without changes', async () => {
