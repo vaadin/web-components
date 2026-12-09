@@ -489,7 +489,7 @@ class DateRangePicker extends I18nMixin(
   }
 
   #parseValue(value) {
-    if (!value) {
+    if (!value || typeof value !== 'string') {
       return null;
     }
     const parts = value.split('/');

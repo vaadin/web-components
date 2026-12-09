@@ -129,6 +129,15 @@ describe('value', () => {
       });
     });
 
+    [20260310, new Date(2026, 2, 10)].forEach((value) => {
+      it(`should ignore a value that is not a string and keep the previous one: ${typeof value}`, () => {
+        picker.value = '2026-03-10/2026-03-15';
+        picker.value = value as unknown as string;
+        expect(picker.value).to.equal('2026-03-10/2026-03-15');
+        expectInputs('3/10/2026', '3/15/2026');
+      });
+    });
+
     it('should normalize a value with dates that are not zero-padded', () => {
       picker.value = '2026-3-1/2026-3-15';
       expect(picker.value).to.equal('2026-03-01/2026-03-15');
