@@ -227,6 +227,14 @@ describe('renderers', () => {
       expect(headerCell._content.textContent).to.be.empty;
     });
 
+    it('should apply an update to header while grid is detached', () => {
+      grid.remove();
+      column.headerRenderer = (root) => {
+        root.textContent = 'foo';
+      };
+      expect(headerCell._content.textContent).to.eql('foo');
+    });
+
     it('should apply an update to hidden column header', async () => {
       // Hide the column
       column.hidden = true;
@@ -296,6 +304,14 @@ describe('renderers', () => {
       column.footerRenderer = (_root, _column) => {};
 
       expect(footerCell._content.textContent).to.be.empty;
+    });
+
+    it('should apply an update to footer while grid is detached', () => {
+      grid.remove();
+      column.footerRenderer = (root) => {
+        root.textContent = 'foo';
+      };
+      expect(footerCell._content.textContent).to.eql('foo');
     });
   });
 

@@ -304,7 +304,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
     }
 
     #runInvalidatedRenderers(column, cell, renderer, revProperty) {
-      if (!cell?.isConnected || !renderer) {
+      if (!cell || column.hidden || !renderer) {
         return;
       }
 
