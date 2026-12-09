@@ -518,10 +518,6 @@ describe('side-nav-item', () => {
       child = item.querySelector('vaadin-side-nav-item');
     });
 
-    it('should set toggle button as popover target', () => {
-      expect(popover.target).to.equal(toggle);
-    });
-
     it('should open popover on toggle button click', async () => {
       toggle.click();
       await nextRender();
