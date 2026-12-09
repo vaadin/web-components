@@ -216,7 +216,8 @@ class SideNavItem extends SideNavChildrenMixin(
       /** @private */
       __hasPrefix: {
         type: Boolean,
-        attribute: false,
+        reflectToAttribute: true,
+        attribute: 'has-prefix',
       },
     };
   }
@@ -384,11 +385,7 @@ class SideNavItem extends SideNavChildrenMixin(
   /** @private */
   __onSlotChange(event) {
     const slot = event.target;
-    const hasContent = slot.assignedElements().length > 0;
-    this.toggleAttribute(`has-${slot.name}`, hasContent);
-    if (slot.name === 'prefix') {
-      this.__hasPrefix = hasContent;
-    }
+    this.toggleAttribute(`has-${slot.name}`, slot.assignedElements().length > 0);
   }
 
   /** @private */
