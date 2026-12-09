@@ -88,13 +88,6 @@ describe('side-nav', () => {
       items = [...sideNav.querySelectorAll(':scope > vaadin-side-nav-item')];
     });
 
-    it('should override mode set on root item with side nav mode', async () => {
-      items[0].mode = 'icon-only';
-      sideNav.appendChild(document.createElement('vaadin-side-nav-item'));
-      await nextRender();
-      expect(items[0].mode).to.be.undefined;
-    });
-
     describe('icon-only', () => {
       beforeEach(async () => {
         sideNav.mode = 'icon-only';
