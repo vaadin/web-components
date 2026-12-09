@@ -12,3 +12,7 @@ vaadin-side-nav-item::part(toggle-button)::before,
 vaadin-side-nav-item::part(toggle-button)::after {
   transition: none !important;
 }
+
+vaadin-side-nav-item::part(overlay) {
+  animation: none !important;
+}

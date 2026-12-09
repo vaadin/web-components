@@ -3,7 +3,8 @@
  * Copyright (c) 2023 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { html, LitElement } from 'lit';
+import '@vaadin/popover/src/vaadin-popover.js';
+import { html, LitElement, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
@@ -56,13 +57,15 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  *
  * The following shadow DOM parts are available for styling:
  *
- * Part name       | Description
- * ----------------|----------------
- * `content`       | The element that wraps link and toggle button
- * `children`      | The element that wraps child items
- * `link`          | The clickable anchor used for navigation
- * `label`         | The element that wraps the item's text content
- * `toggle-button` | The toggle button
+ * Part name         | Description
+ * ------------------|----------------
+ * `content`         | The element that wraps link and toggle button
+ * `children`        | The element that wraps child items
+ * `link`            | The clickable anchor used for navigation
+ * `label`           | The element that wraps the item's text content
+ * `toggle-button`   | The toggle button
+ * `overlay`         | The popover panel with child items in `icon-only` mode
+ * `overlay-content` | The popover content wrapper with child items in `icon-only` mode
  *
  * The following state attributes are available for styling:
  *
@@ -139,7 +142,8 @@ class SideNavItem extends SideNavChildrenMixin(
        * The display mode of the item. When not set, the item shows the prefix,
        * the label and the suffix. Supported values:
        * - `icon-only`: the item only shows the prefix. The label and the suffix
-       *   are visually hidden but stay in the accessibility tree.
+       *   are visually hidden but stay in the accessibility tree. The child items
+       *   are rendered in a popover, which a click anywhere on the item opens.
        *
        * The `icon-only` mode only applies when the item has a prefix.
        */
@@ -207,6 +211,19 @@ class SideNavItem extends SideNavChildrenMixin(
       /** @private */
       __tooltipText: {
         type: String,
+      },
+
+      /** @private */
+      __hasPrefix: {
+        type: Boolean,
+        reflectToAttribute: true,
+        attribute: 'has-prefix',
+      },
+
+      /** @private */
+      __popoverOpened: {
+        type: Boolean,
+        value: false,
       },
     };
   }
@@ -282,13 +299,34 @@ class SideNavItem extends SideNavChildrenMixin(
 
   /** @protected */
   render() {
+    const isPopoverParent = this.__isPopoverParent;
+    // The whole item opens the popover, so the link does not navigate
+    const noLink = this.disabled || isPopoverParent;
     return html`
+      ${
+        isPopoverParent
+          ? html`
+              <vaadin-popover
+                for="toggle"
+                position="end-top"
+                aria-labelledby="link"
+                exportparts="overlay, content: overlay-content"
+                .opened="${this.__popoverOpened}"
+                @opened-changed="${this.__onPopoverOpenedChanged}"
+              >
+                <ul id="children" part="children" role="list" @click="${this.__onPopoverContentClick}">
+                  <slot name="children"></slot>
+                </ul>
+              </vaadin-popover>
+            `
+          : nothing
+      }
       <div id="content" part="content" @click="${this._onContentClick}">
         <a
           id="link"
           ?disabled="${this.disabled}"
-          tabindex="${this.disabled || this.path == null ? '-1' : '0'}"
-          href="${ifDefined(this.disabled ? null : this.path)}"
+          tabindex="${noLink || this.path == null ? '-1' : '0'}"
+          href="${ifDefined(noLink ? null : this.path)}"
           target="${ifDefined(this.target)}"
           ?router-ignore="${this.routerIgnore}"
           part="link"
@@ -302,23 +340,30 @@ class SideNavItem extends SideNavChildrenMixin(
           <slot name="suffix" @slotchange="${this.__onSlotChange}"></slot>
         </a>
         <button
+          id="toggle"
           part="toggle-button"
           ?disabled="${this.disabled}"
           @click="${this._onButtonClick}"
-          aria-controls="children"
-          aria-expanded="${this.expanded}"
+          aria-controls="${isPopoverParent ? nothing : 'children'}"
+          aria-expanded="${isPopoverParent ? nothing : this.expanded}"
           aria-labelledby="link i18n"
         ></button>
       </div>
-      <ul
-        id="children"
-        part="children"
-        role="list"
-        ?hidden="${!this.expanded}"
-        aria-hidden="${this.expanded ? 'false' : 'true'}"
-      >
-        <slot name="children"></slot>
-      </ul>
+      ${
+        isPopoverParent
+          ? nothing
+          : html`
+              <ul
+                id="children"
+                part="children"
+                role="list"
+                ?hidden="${!this.expanded}"
+                aria-hidden="${this.expanded ? 'false' : 'true'}"
+              >
+                <slot name="children"></slot>
+              </ul>
+            `
+      }
       <div hidden id="i18n">${this.__effectiveI18n.toggle}</div>
       <slot name="tooltip"></slot>
     `;
@@ -341,6 +386,8 @@ class SideNavItem extends SideNavChildrenMixin(
       }
     });
     this.addController(this._tooltipController);
+
+    this.addEventListener('focusout', (event) => this.__onFocusOut(event));
   }
 
   /** @private */
@@ -354,7 +401,36 @@ class SideNavItem extends SideNavChildrenMixin(
     // Prevent the event from being handled
     // by the content click listener below
     event.stopPropagation();
-    this.__toggleExpanded();
+    // The popover toggles itself on the button click
+    if (!this.__isPopoverParent) {
+      this.__toggleExpanded();
+    }
+  }
+
+  /** @private */
+  get __isPopoverParent() {
+    return this.mode === 'icon-only' && this.__hasPrefix && this._items.length > 0;
+  }
+
+  /** @private */
+  __onPopoverOpenedChanged(event) {
+    this.__popoverOpened = event.detail.value;
+  }
+
+  /** @private */
+  __onFocusOut(event) {
+    const target = event.relatedTarget;
+    if (target && !this.contains(target)) {
+      this.__popoverOpened = false;
+    }
+  }
+
+  /** @private */
+  __onPopoverContentClick(event) {
+    const link = event.composedPath().find((el) => el instanceof HTMLAnchorElement);
+    if (link && link.hasAttribute('href')) {
+      this.__popoverOpened = false;
+    }
   }
 
   /** @private */

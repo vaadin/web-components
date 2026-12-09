@@ -4,6 +4,7 @@ import sinon from 'sinon';
 import '../../src/vaadin-side-nav-item.js';
 import '@vaadin/icon';
 import '@vaadin/icons';
+import { resetUniqueId } from '@vaadin/component-base/src/unique-id-utils.js';
 
 describe('vaadin-side-nav-item', () => {
   let sideNavItem, documentBaseURI;
@@ -17,6 +18,7 @@ describe('vaadin-side-nav-item', () => {
   });
 
   beforeEach(async () => {
+    resetUniqueId();
     sideNavItem = fixtureSync(
       `
         <vaadin-side-nav-item>
@@ -86,6 +88,19 @@ describe('vaadin-side-nav-item', () => {
 
     it('null path', async () => {
       sideNavItem.path = null;
+      await nextRender();
+      await expect(sideNavItem).shadowDom.to.equalSnapshot();
+    });
+
+    it('icon-only', async () => {
+      sideNavItem.mode = 'icon-only';
+      await nextRender();
+      await expect(sideNavItem).shadowDom.to.equalSnapshot();
+    });
+
+    it('icon-only path', async () => {
+      sideNavItem.mode = 'icon-only';
+      sideNavItem.path = 'path';
       await nextRender();
       await expect(sideNavItem).shadowDom.to.equalSnapshot();
     });
