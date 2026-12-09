@@ -408,8 +408,13 @@ class SideNavItem extends SideNavChildrenMixin(
   }
 
   /** @private */
+  get __popover() {
+    return this.shadowRoot.querySelector('vaadin-popover');
+  }
+
+  /** @private */
   __onFocusOut(event) {
-    const popover = this.shadowRoot.querySelector('vaadin-popover');
+    const popover = this.__popover;
     const target = event.relatedTarget;
     if (popover && target && !this.contains(target) && !this.shadowRoot.contains(target)) {
       popover.opened = false;
@@ -420,7 +425,7 @@ class SideNavItem extends SideNavChildrenMixin(
   __onPopoverContentClick(event) {
     const link = event.composedPath().find((el) => el instanceof HTMLAnchorElement);
     if (link && link.hasAttribute('href')) {
-      this.shadowRoot.querySelector('vaadin-popover').opened = false;
+      this.__popover.opened = false;
     }
   }
 
