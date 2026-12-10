@@ -33,7 +33,7 @@ const sideNavItem = css`
     contain: layout;
   }
 
-  :host([current]) :is([part='content'], [part='popover-link']) {
+  :host([current]) :is([part='content'], [part='popover-label']) {
     --vaadin-side-nav-item-background: var(--vaadin-background-container);
     --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
   }
@@ -83,7 +83,7 @@ const sideNavItem = css`
   [part='content']:not(:has([href])):has([part='toggle-button']:focus-visible),
   [part='content']:has(:not([part='toggle-button']):focus-visible),
   [part='content']:has([href]) [part='toggle-button']:focus-visible,
-  [part='popover-link']:focus-visible {
+  [part='popover-label']:focus-visible {
     outline: var(--vaadin-focus-ring-width) solid var(--vaadin-focus-ring-color);
   }
 
@@ -168,7 +168,7 @@ const sideNavItem = css`
     mask-size: 100%;
   }
 
-  :is([part='popover-link'], [part='popover-label']) {
+  [part='popover-label'] {
     display: block;
     margin-bottom: var(--vaadin-side-nav-items-gap, var(--vaadin-gap-s));
     padding: var(
@@ -188,7 +188,7 @@ const sideNavItem = css`
     border-radius: var(--vaadin-side-nav-item-border-radius, var(--vaadin-radius-m));
   }
 
-  [part='popover-link'] {
+  [part='popover-label']:any-link {
     text-decoration: none;
     cursor: var(--vaadin-clickable-cursor);
     outline: 0;

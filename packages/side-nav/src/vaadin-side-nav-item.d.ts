@@ -69,8 +69,7 @@ export type SideNavMode = 'icon-only' | 'icon-on-top';
  * `toggle-button`   | The toggle button
  * `overlay`         | The popover panel with child items in icon modes
  * `overlay-content` | The popover content wrapper with child items in icon modes
- * `popover-link`    | The link to the item's path, shown above the child items in the popover
- * `popover-label`   | The item's label, shown above the child items in the popover when there is no path
+ * `popover-label`   | The item's label, shown above the child items in the popover, links to `path` when set
  *
  * The following state attributes are available for styling:
  *

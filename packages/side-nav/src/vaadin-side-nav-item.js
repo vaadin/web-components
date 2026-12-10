@@ -66,8 +66,7 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  * `toggle-button`   | The toggle button
  * `overlay`         | The popover panel with child items in icon modes
  * `overlay-content` | The popover content wrapper with child items in icon modes
- * `popover-link`    | The link to the item's path, shown above the child items in the popover
- * `popover-label`   | The item's label, shown above the child items in the popover when there is no path
+ * `popover-label`   | The item's label, shown above the child items in the popover, links to `path` when set
  *
  * The following state attributes are available for styling:
  *
@@ -409,14 +408,10 @@ class SideNavItem extends SideNavChildrenMixin(
       return nothing;
     }
 
-    if (this.path == null) {
-      return html`<div part="popover-label">${text}</div>`;
-    }
-
     return html`
       <a
-        part="popover-link"
-        href="${this.path}"
+        part="popover-label"
+        href="${ifDefined(this.path ?? undefined)}"
         target="${ifDefined(this.target)}"
         ?router-ignore="${this.routerIgnore}"
         aria-current="${this.current ? 'page' : 'false'}"

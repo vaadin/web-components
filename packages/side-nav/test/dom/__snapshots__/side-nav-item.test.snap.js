@@ -441,9 +441,12 @@ snapshots["vaadin-side-nav-item shadow icon-only"] =
   role="dialog"
   tabindex="0"
 >
-  <div part="popover-label">
+  <a
+    aria-current="false"
+    part="popover-label"
+  >
     Item
-  </div>
+  </a>
   <ul
     id="children"
     part="children"
@@ -509,7 +512,7 @@ snapshots["vaadin-side-nav-item shadow icon-only path"] =
   <a
     aria-current="false"
     href="path"
-    part="popover-link"
+    part="popover-label"
   >
     Item
   </a>
@@ -578,7 +581,7 @@ snapshots["vaadin-side-nav-item shadow icon-only router-ignore"] =
   <a
     aria-current="false"
     href="path"
-    part="popover-link"
+    part="popover-label"
     router-ignore=""
   >
     Item

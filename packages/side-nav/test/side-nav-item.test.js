@@ -592,17 +592,16 @@ describe('side-nav-item', () => {
       it('should render label above child items in popover when item has no path', () => {
         const label = item.shadowRoot.querySelector('[part="popover-label"]');
         expect(label.textContent.trim()).to.equal('Parent');
-        expect(item.shadowRoot.querySelector('[part="popover-link"]')).to.be.null;
+        expect(label.hasAttribute('href')).to.be.false;
       });
 
       it('should render link to path above child items in popover when item has path', async () => {
         item.path = '/parent';
         await nextRender();
-        const link = item.shadowRoot.querySelector('[part="popover-link"]');
+        const link = item.shadowRoot.querySelector('[part="popover-label"]');
         expect(link.getAttribute('href')).to.equal('/parent');
         expect(link.getAttribute('aria-current')).to.equal('false');
         expect(link.textContent.trim()).to.equal('Parent');
-        expect(item.shadowRoot.querySelector('[part="popover-label"]')).to.be.null;
       });
 
       it('should render tooltip text in popover when item has no label', async () => {
@@ -616,12 +615,11 @@ describe('side-nav-item', () => {
         expect(label.textContent.trim()).to.equal('Tooltip');
       });
 
-      it('should not render label or link in popover when item has no label and no tooltip', async () => {
+      it('should not render label in popover when item has no label and no tooltip', async () => {
         item.firstChild.remove();
         item.path = '/parent';
         await nextRender();
         expect(item.shadowRoot.querySelector('[part="popover-label"]')).to.be.null;
-        expect(item.shadowRoot.querySelector('[part="popover-link"]')).to.be.null;
       });
 
       it('should update label in popover on open when label text changes in place', async () => {
@@ -635,7 +633,7 @@ describe('side-nav-item', () => {
       it('should set aria-current on popover link when item is current', async () => {
         item.path = '';
         await nextRender();
-        const link = item.shadowRoot.querySelector('[part="popover-link"]');
+        const link = item.shadowRoot.querySelector('[part="popover-label"]');
         expect(link.getAttribute('aria-current')).to.equal('page');
       });
 
@@ -644,7 +642,7 @@ describe('side-nav-item', () => {
         await nextRender();
         toggle.click();
         await nextRender();
-        const link = item.shadowRoot.querySelector('[part="popover-link"]');
+        const link = item.shadowRoot.querySelector('[part="popover-label"]');
         // prevent navigating away from the test page
         link.addEventListener('click', (e) => e.preventDefault());
         link.click();
