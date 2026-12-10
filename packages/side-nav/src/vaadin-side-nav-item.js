@@ -7,7 +7,6 @@ import '@vaadin/popover/src/vaadin-popover.js';
 import '@vaadin/tooltip/src/vaadin-tooltip.js';
 import { html, LitElement, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { createRef, ref } from 'lit/directives/ref.js';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
@@ -400,7 +399,7 @@ class SideNavItem extends SideNavChildrenMixin(
       const { node } = event.detail;
       node?.setAttribute('aria-hidden', 'true');
       // The link already has the label as its name
-      this.__hasCustomTooltip = !!node && node !== this.__labelTooltipRef.value;
+      this.__hasCustomTooltip = !!node && !this.__isLabelTooltip(node);
       this.__tooltipText = this.__hasCustomTooltip ? node.textContent.trim() : '';
     });
     this.addController(this._tooltipController);
@@ -448,9 +447,7 @@ class SideNavItem extends SideNavChildrenMixin(
   __renderLabelTooltip() {
     const isLabelHidden = this.mode === 'icon-only' && this.__hasPrefix;
     // Check the children, as `tooltip-changed` only fires after slotchange
-    const hasCustomTooltip = [...this.children].some(
-      (el) => el.slot === 'tooltip' && el !== this.__labelTooltipRef.value,
-    );
+    const hasCustomTooltip = [...this.children].some((el) => el.slot === 'tooltip' && !this.__isLabelTooltip(el));
     if (!isLabelHidden || !this.__labelText || hasCustomTooltip) {
       return nothing;
     }
@@ -461,13 +458,14 @@ class SideNavItem extends SideNavChildrenMixin(
         position="end"
         .text="${this.__labelText}"
         .shouldShow="${this.__onLabelTooltipShow}"
-        ${ref(this.__labelTooltipRef)}
       ></vaadin-tooltip>
     `;
   }
 
   /** @private */
-  __labelTooltipRef = createRef();
+  __isLabelTooltip(node) {
+    return node.shouldShow === this.__onLabelTooltipShow;
+  }
 
   /** @private */
   __onLabelTooltipShow = () => {
