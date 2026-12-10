@@ -105,8 +105,14 @@
   }
 
   [part='popover-link'] {
-    --vaadin-side-nav-item-text-color: var(--lumo-body-text-color);
+    color: var(--vaadin-side-nav-item-text-color, var(--lumo-body-text-color));
     cursor: pointer;
+  }
+
+  @media (any-hover: hover) {
+    [part='popover-link']:not([aria-current='page']):hover {
+      color: var(--lumo-header-text-color);
+    }
   }
 
   [part='popover-link'][aria-current='page'] {
