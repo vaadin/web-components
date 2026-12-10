@@ -508,6 +508,7 @@ describe('side-nav-item', () => {
       beforeEach(async () => {
         item = fixtureSync(`
           <vaadin-side-nav-item mode="${mode}">
+            Parent
             <span slot="prefix"></span>
             <vaadin-side-nav-item slot="children">Child 1</vaadin-side-nav-item>
             <vaadin-side-nav-item slot="children">Child 2</vaadin-side-nav-item>
@@ -588,16 +589,13 @@ describe('side-nav-item', () => {
         expect(popover.opened).to.be.true;
       });
 
-      it('should render label above child items in popover when item has no path', async () => {
-        item.prepend('Parent');
-        await nextRender();
+      it('should render label above child items in popover when item has no path', () => {
         const label = item.shadowRoot.querySelector('[part="popover-label"]');
         expect(label.textContent.trim()).to.equal('Parent');
         expect(item.shadowRoot.querySelector('[part="popover-link"]')).to.be.null;
       });
 
       it('should render link to path above child items in popover when item has path', async () => {
-        item.prepend('Parent');
         item.path = '/parent';
         await nextRender();
         const link = item.shadowRoot.querySelector('[part="popover-link"]');
@@ -608,8 +606,6 @@ describe('side-nav-item', () => {
       });
 
       it('should update label in popover on open when label text changes in place', async () => {
-        item.prepend('Parent');
-        await nextRender();
         item.firstChild.data = 'Updated';
         toggle.click();
         await nextRender();
