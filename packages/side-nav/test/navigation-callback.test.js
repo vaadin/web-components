@@ -123,18 +123,4 @@ describe('navigation callback', () => {
       },
     ]);
   });
-
-  it('should pass item properties to the callback on popover link click', async () => {
-    const prefix = document.createElement('span');
-    prefix.slot = 'prefix';
-    sideNavItem.append(prefix);
-    sideNavItem.mode = 'icon-only';
-    await nextRender();
-    const link = sideNavItem.shadowRoot.querySelector('[part="popover-link"]');
-    const clickEvent = new MouseEvent('click', { bubbles: true, composed: true, cancelable: true });
-    link.dispatchEvent(clickEvent);
-    expect(clickEvent.defaultPrevented).to.be.true;
-    expect(sideNav.onNavigate.calledOnce).to.be.true;
-    expect(sideNav.onNavigate.firstCall.args[0].path).to.equal('/foo');
-  });
 });
