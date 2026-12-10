@@ -66,23 +66,34 @@ class InputContainer extends ThemableMixin(DirMixin(PolylitMixin(LumoInjectionMi
   ready() {
     super.ready();
 
-    this.addEventListener('pointerdown', (event) => {
-      if (event.target === this) {
-        // Prevent direct clicks to the input container from blurring the input
-        event.preventDefault();
-      }
-    });
+    this.addEventListener('pointerdown', (event) => this._onPointerDown(event));
+    this.addEventListener('click', (event) => this._onClick(event));
+  }
 
-    this.addEventListener('click', (event) => {
-      if (event.target === this) {
-        // The vaadin-input-container element was directly clicked,
-        // focus any focusable child element from the default slot
-        this.shadowRoot
-          .querySelector('slot:not([name])')
-          .assignedNodes({ flatten: true })
-          .forEach((node) => node.focus && node.focus());
-      }
-    });
+  /**
+   * @param {PointerEvent} event
+   * @protected
+   */
+  _onPointerDown(event) {
+    if (event.target === this) {
+      // Prevent direct clicks to the input container from blurring the input
+      event.preventDefault();
+    }
+  }
+
+  /**
+   * @param {MouseEvent} event
+   * @protected
+   */
+  _onClick(event) {
+    if (event.target === this) {
+      // The vaadin-input-container element was directly clicked,
+      // focus any focusable child element from the default slot
+      this.shadowRoot
+        .querySelector('slot:not([name])')
+        .assignedNodes({ flatten: true })
+        .forEach((node) => node.focus && node.focus());
+    }
   }
 }
 

@@ -3,7 +3,7 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import '@vaadin/input-container/src/vaadin-input-container.js';
+import './vaadin-date-range-picker-container.js';
 import { html, LitElement } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
@@ -272,13 +272,13 @@ class DateRangePicker extends I18nMixin(
   /** @protected */
   render() {
     return html`
-      <div class="vaadin-date-range-picker-container" @click="${this.#onContainerClick}">
+      <div class="vaadin-date-range-picker-container">
         <div part="label" @click="${this.#onLabelClick}">
           <slot name="label"></slot>
           <span part="required-indicator" aria-hidden="true"></span>
         </div>
 
-        <vaadin-input-container
+        <vaadin-date-range-picker-container
           part="input-field"
           .readonly="${this.readonly}"
           .disabled="${this.disabled}"
@@ -294,8 +294,14 @@ class DateRangePicker extends I18nMixin(
             name="end-input"
             ${slotContent(this.#renderInput('end-input', this.__endText, this.endPlaceholder, this.#onEndInput))}
           ></slot>
-          <div part="field-button toggle-button" slot="suffix" aria-hidden="true"></div>
-        </vaadin-input-container>
+          <div
+            part="field-button toggle-button"
+            slot="suffix"
+            aria-hidden="true"
+            @mousedown="${this.#onToggleButtonMouseDown}"
+            @click="${this.#onToggleButtonClick}"
+          ></div>
+        </vaadin-date-range-picker-container>
 
         <div part="helper-text">
           <slot name="helper"></slot>
@@ -462,10 +468,13 @@ class DateRangePicker extends I18nMixin(
     this.focus({ focusVisible: isKeyboardActive() });
   }
 
-  #onContainerClick(event) {
-    // A click on the input field outside of the inputs focuses the start input.
-    // Without this, the input container focuses the last input in its default slot.
-    if (event.target.part.contains('input-field')) {
+  #onToggleButtonMouseDown(event) {
+    // Keep focus in the focused input
+    event.preventDefault();
+  }
+
+  #onToggleButtonClick() {
+    if (!this.hasAttribute('focused')) {
       this.focus({ focusVisible: isKeyboardActive() });
     }
   }

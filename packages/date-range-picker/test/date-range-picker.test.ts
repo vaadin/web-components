@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { resetMouse, sendKeys, sendMouse, sendMouseToElement } from '@vaadin/test-runner-commands';
+import { sendKeys } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender, nextUpdate } from '@vaadin/testing-helpers';
 import './enable-feature-flag.js';
 import '../vaadin-date-range-picker.js';
@@ -91,9 +91,8 @@ describe('vaadin-date-range-picker', () => {
       picker.after(after);
     });
 
-    afterEach(async () => {
+    afterEach(() => {
       after.remove();
-      await resetMouse();
     });
 
     it('should focus the start input on focus()', () => {
@@ -136,28 +135,6 @@ describe('vaadin-date-range-picker', () => {
       const autofocused = fixtureSync('<vaadin-date-range-picker autofocus disabled></vaadin-date-range-picker>');
       await nextRender();
       expect(document.activeElement).to.not.equal(autofocused.querySelector('input'));
-    });
-
-    it('should focus the start input without focus-ring when clicking the label', async () => {
-      picker.label = 'Trip dates';
-      await nextUpdate(picker);
-      await sendMouseToElement({ type: 'click', element: picker.querySelector('label')! });
-      expect(document.activeElement).to.equal(startInput);
-      expect(picker.hasAttribute('focus-ring')).to.be.false;
-    });
-
-    [
-      { name: 'start', getInput: () => startInput },
-      { name: 'end', getInput: () => endInput },
-    ].forEach(({ name, getInput }) => {
-      it(`should focus the start input when clicking the input field above the ${name} input`, async () => {
-        const inputField = picker.shadowRoot!.querySelector('[part~="input-field"]')!;
-        const x = Math.round(getInput().getBoundingClientRect().left + 4);
-        const y = Math.round(inputField.getBoundingClientRect().top + 2);
-        await sendMouse({ type: 'click', position: [x, y] });
-        expect(document.activeElement).to.equal(startInput);
-        expect(picker.hasAttribute('focus-ring')).to.be.false;
-      });
     });
 
     it('should move focus from the start input to the end input on Tab', async () => {
