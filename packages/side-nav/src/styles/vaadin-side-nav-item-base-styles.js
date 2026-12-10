@@ -179,7 +179,7 @@ const sideNavItem = css`
     text-overflow: ellipsis;
     white-space: nowrap;
     font-size: var(--vaadin-side-nav-item-font-size, 1em);
-    font-weight: var(--vaadin-side-nav-item-font-weight, 500);
+    font-weight: 600;
     line-height: var(--vaadin-side-nav-item-line-height, inherit);
     color: var(--vaadin-side-nav-item-text-color, var(--vaadin-text-color-secondary));
     background: var(--vaadin-side-nav-item-background, transparent);
