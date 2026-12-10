@@ -323,9 +323,10 @@ class SideNavItem extends SideNavChildrenMixin(
                 exportparts="overlay, content: overlay-content"
                 .opened="${this.__popoverOpened}"
                 @opened-changed="${this.__onPopoverOpenedChanged}"
+                @click="${this.__onPopoverContentClick}"
               >
                 ${this.__renderPopoverHeader()}
-                <ul id="children" part="children" role="list" @click="${this.__onPopoverContentClick}">
+                <ul id="children" part="children" role="list">
                   <slot name="children"></slot>
                 </ul>
               </vaadin-popover>
@@ -345,7 +346,7 @@ class SideNavItem extends SideNavChildrenMixin(
         >
           <slot name="prefix" @slotchange="${this.__onSlotChange}"></slot>
           <span part="label">
-            <slot @slotchange="${this.__onLabelSlotChange}"></slot>
+            <slot @slotchange="${this.__updateLabelText}"></slot>
           </span>
           <div class="sr-only">${this.__tooltipText}</div>
           <slot name="suffix" @slotchange="${this.__onSlotChange}"></slot>
@@ -414,16 +415,10 @@ class SideNavItem extends SideNavChildrenMixin(
         target="${ifDefined(this.target)}"
         ?router-ignore="${this.routerIgnore}"
         aria-current="${this.current ? 'page' : 'false'}"
-        @click="${this.__onPopoverContentClick}"
       >
         ${this.__labelText}
       </a>
     `;
-  }
-
-  /** @private */
-  __onLabelSlotChange() {
-    this.__updateLabelText();
   }
 
   /** @private */
