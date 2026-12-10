@@ -66,6 +66,7 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  * `toggle-button`   | The toggle button
  * `overlay`         | The popover panel with child items in icon modes
  * `overlay-content` | The popover content wrapper with child items in icon modes
+ * `popover-label`   | The item's label, shown above the child items in the popover, links to `path` when set
  *
  * The following state attributes are available for styling:
  *
@@ -147,7 +148,8 @@ class SideNavItem extends SideNavChildrenMixin(
        *   font. The suffix is visually hidden but stays in the accessibility tree.
        *
        * Both icon modes only apply to items with a prefix, and show the child
-       * items in a popover that opens on click.
+       * items in a popover that opens on click. The popover shows the link
+       * to `path` above the child items.
        */
       mode: {
         type: String,
@@ -226,6 +228,11 @@ class SideNavItem extends SideNavChildrenMixin(
       __popoverOpened: {
         type: Boolean,
         value: false,
+      },
+
+      /** @private */
+      __labelText: {
+        type: String,
       },
     };
   }
@@ -315,8 +322,10 @@ class SideNavItem extends SideNavChildrenMixin(
                 exportparts="overlay, content: overlay-content"
                 .opened="${this.__popoverOpened}"
                 @opened-changed="${this.__onPopoverOpenedChanged}"
+                @click="${this.__onPopoverContentClick}"
               >
-                <ul id="children" part="children" role="list" @click="${this.__onPopoverContentClick}">
+                ${this.__renderPopoverHeader()}
+                <ul id="children" part="children" role="list">
                   <slot name="children"></slot>
                 </ul>
               </vaadin-popover>
@@ -336,7 +345,7 @@ class SideNavItem extends SideNavChildrenMixin(
         >
           <slot name="prefix" @slotchange="${this.__onSlotChange}"></slot>
           <span part="label">
-            <slot></slot>
+            <slot @slotchange="${this.__updateLabelText}"></slot>
           </span>
           <div class="sr-only">${this.__tooltipText}</div>
           <slot name="suffix" @slotchange="${this.__onSlotChange}"></slot>
@@ -348,7 +357,7 @@ class SideNavItem extends SideNavChildrenMixin(
           @click="${this._onButtonClick}"
           aria-controls="${isPopoverParent ? nothing : 'children'}"
           aria-expanded="${isPopoverParent ? nothing : this.expanded}"
-          aria-labelledby="link i18n"
+          aria-labelledby="${isPopoverParent ? 'link' : 'link i18n'}"
         ></button>
       </div>
       ${
@@ -393,6 +402,36 @@ class SideNavItem extends SideNavChildrenMixin(
   }
 
   /** @private */
+  __renderPopoverHeader() {
+    const text = this.__labelText || this.__tooltipText;
+    if (!text) {
+      return nothing;
+    }
+
+    return html`
+      <a
+        part="popover-label"
+        href="${ifDefined(this.path ?? undefined)}"
+        target="${ifDefined(this.target)}"
+        ?router-ignore="${this.routerIgnore}"
+        aria-current="${this.current ? 'page' : 'false'}"
+      >
+        ${text}
+      </a>
+    `;
+  }
+
+  /** @private */
+  __updateLabelText() {
+    this.__labelText = this.shadowRoot
+      .querySelector('slot:not([name])')
+      .assignedNodes({ flatten: true })
+      .map((node) => node.textContent)
+      .join('')
+      .trim();
+  }
+
+  /** @private */
   __onSlotChange(event) {
     const slot = event.target;
     this.toggleAttribute(`has-${slot.name}`, slot.assignedElements().length > 0);
@@ -417,6 +456,10 @@ class SideNavItem extends SideNavChildrenMixin(
   /** @private */
   __onPopoverOpenedChanged(event) {
     this.__popoverOpened = event.detail.value;
+    // Text updates in place do not fire slotchange
+    if (this.__popoverOpened) {
+      this.__updateLabelText();
+    }
   }
 
   /** @private */

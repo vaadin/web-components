@@ -441,6 +441,12 @@ snapshots["vaadin-side-nav-item shadow icon-only"] =
   role="dialog"
   tabindex="0"
 >
+  <a
+    aria-current="false"
+    part="popover-label"
+  >
+    Item
+  </a>
   <ul
     id="children"
     part="children"
@@ -475,7 +481,7 @@ snapshots["vaadin-side-nav-item shadow icon-only"] =
     aria-controls="vaadin-popover-0"
     aria-expanded="false"
     aria-haspopup="dialog"
-    aria-labelledby="link i18n"
+    aria-labelledby="link"
     id="toggle"
     part="toggle-button"
   >
@@ -503,6 +509,13 @@ snapshots["vaadin-side-nav-item shadow icon-only path"] =
   role="dialog"
   tabindex="0"
 >
+  <a
+    aria-current="false"
+    href="path"
+    part="popover-label"
+  >
+    Item
+  </a>
   <ul
     id="children"
     part="children"
@@ -537,7 +550,7 @@ snapshots["vaadin-side-nav-item shadow icon-only path"] =
     aria-controls="vaadin-popover-0"
     aria-expanded="false"
     aria-haspopup="dialog"
-    aria-labelledby="link i18n"
+    aria-labelledby="link"
     id="toggle"
     part="toggle-button"
   >
@@ -553,6 +566,77 @@ snapshots["vaadin-side-nav-item shadow icon-only path"] =
 </slot>
 `;
 /* end snapshot vaadin-side-nav-item shadow icon-only path */
+
+snapshots["vaadin-side-nav-item shadow icon-only router-ignore"] = 
+`<vaadin-popover
+  aria-labelledby="link"
+  exportparts="overlay, content: overlay-content"
+  for="toggle"
+  id="vaadin-popover-0"
+  modeless=""
+  position="end-top"
+  role="dialog"
+  tabindex="0"
+>
+  <a
+    aria-current="false"
+    href="path"
+    part="popover-label"
+    router-ignore=""
+  >
+    Item
+  </a>
+  <ul
+    id="children"
+    part="children"
+    role="list"
+  >
+    <slot name="children">
+    </slot>
+  </ul>
+</vaadin-popover>
+<div
+  id="content"
+  part="content"
+>
+  <a
+    aria-current="false"
+    id="link"
+    part="link"
+    router-ignore=""
+    tabindex="-1"
+  >
+    <slot name="prefix">
+    </slot>
+    <span part="label">
+      <slot>
+      </slot>
+    </span>
+    <div class="sr-only">
+    </div>
+    <slot name="suffix">
+    </slot>
+  </a>
+  <button
+    aria-controls="vaadin-popover-0"
+    aria-expanded="false"
+    aria-haspopup="dialog"
+    aria-labelledby="link"
+    id="toggle"
+    part="toggle-button"
+  >
+  </button>
+</div>
+<div
+  hidden=""
+  id="i18n"
+>
+  Toggle child items
+</div>
+<slot name="tooltip">
+</slot>
+`;
+/* end snapshot vaadin-side-nav-item shadow icon-only router-ignore */
 
 snapshots["vaadin-side-nav-item shadow i18n"] = 
 `<div

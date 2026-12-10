@@ -16,13 +16,15 @@ vaadin-side-nav::part(label) {
   transition: color 80ms;
 }
 
-vaadin-side-nav-item::part(content) {
+vaadin-side-nav-item::part(content),
+vaadin-side-nav-item::part(popover-label) {
   --aura-surface-level: 4;
   --aura-surface-opacity: 0.5;
   transition: color 80ms;
 }
 
-vaadin-side-nav-item:not([disabled], [current])::part(content):active {
+vaadin-side-nav-item:not([disabled], [current])::part(content):active,
+vaadin-side-nav-item:not([current])::part(popover-label):any-link:active {
   --vaadin-side-nav-item-background: var(--vaadin-background-container);
 }
 
@@ -31,12 +33,14 @@ vaadin-side-nav-item:not([disabled], [current])::part(content):active {
     --vaadin-side-nav-label-color: var(--vaadin-text-color);
   }
 
-  vaadin-side-nav-item:not([disabled], [current])::part(content):hover {
+  vaadin-side-nav-item:not([disabled], [current])::part(content):hover,
+  vaadin-side-nav-item:not([current])::part(popover-label):any-link:hover {
     --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
   }
 }
 
-vaadin-side-nav-item[current]::part(content) {
+vaadin-side-nav-item[current]::part(content),
+vaadin-side-nav-item[current]::part(popover-label) {
   transition: none;
   --vaadin-side-nav-item-background: var(--aura-surface-color) padding-box;
   --vaadin-side-nav-item-text-color: var(--aura-accent-text-color);

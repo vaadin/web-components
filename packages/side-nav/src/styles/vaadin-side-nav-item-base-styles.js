@@ -33,7 +33,7 @@ const sideNavItem = css`
     contain: layout;
   }
 
-  :host([current]) [part='content'] {
+  :host([current]) :is([part='content'], [part='popover-label']) {
     --vaadin-side-nav-item-background: var(--vaadin-background-container);
     --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
   }
@@ -82,7 +82,8 @@ const sideNavItem = css`
 
   [part='content']:not(:has([href])):has([part='toggle-button']:focus-visible),
   [part='content']:has(:not([part='toggle-button']):focus-visible),
-  [part='content']:has([href]) [part='toggle-button']:focus-visible {
+  [part='content']:has([href]) [part='toggle-button']:focus-visible,
+  [part='popover-label']:focus-visible {
     outline: var(--vaadin-focus-ring-width) solid var(--vaadin-focus-ring-color);
   }
 
@@ -165,6 +166,32 @@ const sideNavItem = css`
     width: calc(var(--vaadin-icon-size, 1lh) / 2);
     height: calc(var(--vaadin-icon-size, 1lh) / 2);
     mask-size: 100%;
+  }
+
+  [part='popover-label'] {
+    display: block;
+    margin-bottom: var(--vaadin-side-nav-items-gap, var(--vaadin-gap-s));
+    padding: var(
+      --vaadin-side-nav-item-padding,
+      var(--vaadin-padding-block-container) var(--vaadin-padding-inline-container)
+    );
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--vaadin-side-nav-item-font-size, 1em);
+    font-weight: 600;
+    line-height: var(--vaadin-side-nav-item-line-height, inherit);
+    color: var(--vaadin-side-nav-item-text-color, var(--vaadin-text-color-secondary));
+    background: var(--vaadin-side-nav-item-background, transparent);
+    background-origin: border-box;
+    border: var(--vaadin-side-nav-item-border-width, 0) solid var(--vaadin-side-nav-item-border-color, transparent);
+    border-radius: var(--vaadin-side-nav-item-border-radius, var(--vaadin-radius-m));
+  }
+
+  [part='popover-label']:any-link {
+    text-decoration: none;
+    cursor: var(--vaadin-clickable-cursor);
+    outline: 0;
   }
 
   /* Child items in the popover start a new hierarchy */

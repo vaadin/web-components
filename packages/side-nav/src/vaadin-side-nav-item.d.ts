@@ -69,6 +69,7 @@ export type SideNavMode = 'icon-only' | 'icon-on-top';
  * `toggle-button`   | The toggle button
  * `overlay`         | The popover panel with child items in icon modes
  * `overlay-content` | The popover content wrapper with child items in icon modes
+ * `popover-label`   | The item's label, shown above the child items in the popover, links to `path` when set
  *
  * The following state attributes are available for styling:
  *
@@ -126,7 +127,8 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
    *   font. The suffix is visually hidden but stays in the accessibility tree.
    *
    * Both icon modes only apply to items with a prefix, and show the child
-   * items in a popover that opens on click.
+   * items in a popover that opens on click. The popover shows the link
+   * to `path` above the child items.
    */
   mode: SideNavMode | null | undefined;
 
