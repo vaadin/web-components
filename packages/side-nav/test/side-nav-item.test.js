@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { fire, fixtureSync, nextRender, nextUpdate } from '@vaadin/testing-helpers';
+import { fire, fixtureSync, nextRender, nextUpdate, tabKeyDown } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../src/vaadin-side-nav-item.js';
 import { Tooltip } from '@vaadin/tooltip/src/vaadin-tooltip.js';
@@ -719,6 +719,15 @@ describe('side-nav-item', () => {
       fire(content, 'mouseenter');
       expect(tooltip.opened).to.be.true;
       expect(tooltip.text).to.equal('Label');
+    });
+
+    it('should show the label tooltip on keyboard focus', async () => {
+      item.path = '/path';
+      await nextRender();
+      const tooltip = item.querySelector('vaadin-tooltip[slot="tooltip"]');
+      tabKeyDown(item.$.link);
+      item.$.link.focus();
+      expect(tooltip.opened).to.be.true;
     });
 
     it('should not add the label tooltip to the accessible name', () => {
