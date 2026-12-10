@@ -90,45 +90,34 @@ describe('side-nav-item', () => {
       await visualDiff(div, 'icon-only-children');
     });
 
-    it('popover', async () => {
-      element.innerHTML += `
-        <vaadin-side-nav-item slot="children">Sent</vaadin-side-nav-item>
-        <vaadin-side-nav-item slot="children">Archived</vaadin-side-nav-item>
-      `;
-      div.style.paddingInlineEnd = '200px';
-      div.style.paddingBlockEnd = '100px';
-      await nextRender();
-      element.shadowRoot.querySelector('[part="toggle-button"]').click();
-      await nextRender();
-      await visualDiff(div, 'icon-only-popover');
-    });
+    describe('popover', () => {
+      beforeEach(async () => {
+        element.innerHTML += `
+          <vaadin-side-nav-item slot="children">Sent</vaadin-side-nav-item>
+          <vaadin-side-nav-item slot="children">Archived</vaadin-side-nav-item>
+        `;
+        div.style.paddingInlineEnd = '200px';
+        div.style.paddingBlockEnd = '100px';
+        await nextRender();
+        element.shadowRoot.querySelector('[part="toggle-button"]').click();
+        await nextRender();
+      });
 
-    it('popover link', async () => {
-      element.path = '/inbox';
-      element.innerHTML += `
-        <vaadin-side-nav-item slot="children">Sent</vaadin-side-nav-item>
-        <vaadin-side-nav-item slot="children">Archived</vaadin-side-nav-item>
-      `;
-      div.style.paddingInlineEnd = '200px';
-      div.style.paddingBlockEnd = '100px';
-      await nextRender();
-      element.shadowRoot.querySelector('[part="toggle-button"]').click();
-      await nextRender();
-      await visualDiff(div, 'icon-only-popover-link');
-    });
+      it('basic', async () => {
+        await visualDiff(div, 'icon-only-popover');
+      });
 
-    it('popover current', async () => {
-      element.path = '';
-      element.innerHTML += `
-        <vaadin-side-nav-item slot="children">Sent</vaadin-side-nav-item>
-        <vaadin-side-nav-item slot="children">Archived</vaadin-side-nav-item>
-      `;
-      div.style.paddingInlineEnd = '200px';
-      div.style.paddingBlockEnd = '100px';
-      await nextRender();
-      element.shadowRoot.querySelector('[part="toggle-button"]').click();
-      await nextRender();
-      await visualDiff(div, 'icon-only-popover-current');
+      it('link', async () => {
+        element.path = '/inbox';
+        await nextRender();
+        await visualDiff(div, 'icon-only-popover-link');
+      });
+
+      it('current', async () => {
+        element.path = '';
+        await nextRender();
+        await visualDiff(div, 'icon-only-popover-current');
+      });
     });
   });
 
