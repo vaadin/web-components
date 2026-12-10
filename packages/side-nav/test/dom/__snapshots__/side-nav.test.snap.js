@@ -100,6 +100,36 @@ snapshots["vaadin-side-nav host icon-only"] =
 `;
 /* end snapshot vaadin-side-nav host icon-only */
 
+snapshots["vaadin-side-nav host icon-on-top"] = 
+`<vaadin-side-nav
+  aria-labelledby="side-nav-label-0"
+  collapsible=""
+  has-children=""
+  mode="icon-on-top"
+  role="navigation"
+>
+  <span
+    id="side-nav-label-0"
+    slot="label"
+  >
+    Main menu
+  </span>
+  <vaadin-side-nav-item
+    mode="icon-on-top"
+    role="listitem"
+  >
+    Item 1
+  </vaadin-side-nav-item>
+  <vaadin-side-nav-item
+    mode="icon-on-top"
+    role="listitem"
+  >
+    Item 2
+  </vaadin-side-nav-item>
+</vaadin-side-nav>
+`;
+/* end snapshot vaadin-side-nav host icon-on-top */
+
 snapshots["vaadin-side-nav shadow default"] = 
 `<div part="label">
   <slot name="label">
@@ -198,4 +228,33 @@ snapshots["vaadin-side-nav shadow icon-only"] =
 </ul>
 `;
 /* end snapshot vaadin-side-nav shadow icon-only */
+
+snapshots["vaadin-side-nav shadow icon-on-top"] = 
+`<button
+  aria-controls="children"
+  aria-expanded="true"
+  part="label"
+>
+  <slot
+    class="sr-only"
+    name="label"
+  >
+  </slot>
+  <span
+    aria-hidden="true"
+    part="toggle-button"
+  >
+  </span>
+</button>
+<ul
+  aria-hidden="false"
+  id="children"
+  part="children"
+  role="list"
+>
+  <slot>
+  </slot>
+</ul>
+`;
+/* end snapshot vaadin-side-nav shadow icon-on-top */
 

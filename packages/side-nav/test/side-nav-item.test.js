@@ -501,119 +501,121 @@ describe('side-nav-item', () => {
     });
   });
 
-  describe('icon-only mode', () => {
-    let popover, toggle, child;
+  ['icon-only', 'icon-on-top'].forEach((mode) => {
+    describe(`${mode} mode`, () => {
+      let popover, toggle, child;
 
-    beforeEach(async () => {
-      item = fixtureSync(`
-        <vaadin-side-nav-item mode="icon-only">
-          <span slot="prefix"></span>
-          <vaadin-side-nav-item slot="children">Child 1</vaadin-side-nav-item>
-          <vaadin-side-nav-item slot="children">Child 2</vaadin-side-nav-item>
-        </vaadin-side-nav-item>
-      `);
-      await nextRender();
-      popover = item.shadowRoot.querySelector('vaadin-popover');
-      toggle = item.shadowRoot.querySelector('button');
-      child = item.querySelector('vaadin-side-nav-item');
-    });
+      beforeEach(async () => {
+        item = fixtureSync(`
+          <vaadin-side-nav-item mode="${mode}">
+            <span slot="prefix"></span>
+            <vaadin-side-nav-item slot="children">Child 1</vaadin-side-nav-item>
+            <vaadin-side-nav-item slot="children">Child 2</vaadin-side-nav-item>
+          </vaadin-side-nav-item>
+        `);
+        await nextRender();
+        popover = item.shadowRoot.querySelector('vaadin-popover');
+        toggle = item.shadowRoot.querySelector('button');
+        child = item.querySelector('vaadin-side-nav-item');
+      });
 
-    it('should open popover on toggle button click', async () => {
-      toggle.click();
-      await nextRender();
-      expect(popover.opened).to.be.true;
-      expect(item.expanded).to.be.false;
-    });
+      it('should open popover on toggle button click', async () => {
+        toggle.click();
+        await nextRender();
+        expect(popover.opened).to.be.true;
+        expect(item.expanded).to.be.false;
+      });
 
-    it('should open popover on toggle button click when item has path', async () => {
-      item.path = '/parent';
-      await nextRender();
-      toggle.click();
-      await nextRender();
-      expect(popover.opened).to.be.true;
-    });
+      it('should open popover on toggle button click when item has path', async () => {
+        item.path = '/parent';
+        await nextRender();
+        toggle.click();
+        await nextRender();
+        expect(popover.opened).to.be.true;
+      });
 
-    it('should not set href on the link when item has path', async () => {
-      item.path = '/parent';
-      await nextRender();
-      expect(item.$.link.hasAttribute('href')).to.be.false;
-    });
+      it('should not set href on the link when item has path', async () => {
+        item.path = '/parent';
+        await nextRender();
+        expect(item.$.link.hasAttribute('href')).to.be.false;
+      });
 
-    it('should not open popover on toggle button click when disabled', async () => {
-      item.disabled = true;
-      await nextRender();
-      toggle.click();
-      await nextRender();
-      expect(popover.opened).to.be.false;
-    });
+      it('should not open popover on toggle button click when disabled', async () => {
+        item.disabled = true;
+        await nextRender();
+        toggle.click();
+        await nextRender();
+        expect(popover.opened).to.be.false;
+      });
 
-    it('should close popover when focus moves outside the item', async () => {
-      const outside = document.createElement('button');
-      item.after(outside);
-      toggle.focus();
-      toggle.click();
-      await nextRender();
-      outside.focus();
-      await nextUpdate(item);
-      expect(popover.opened).to.be.false;
-    });
+      it('should close popover when focus moves outside the item', async () => {
+        const outside = document.createElement('button');
+        item.after(outside);
+        toggle.focus();
+        toggle.click();
+        await nextRender();
+        outside.focus();
+        await nextUpdate(item);
+        expect(popover.opened).to.be.false;
+      });
 
-    it('should not close popover when focus moves to a child item', async () => {
-      toggle.focus();
-      toggle.click();
-      await nextRender();
-      child.path = '/child';
-      await nextRender();
-      child.$.link.focus();
-      expect(popover.opened).to.be.true;
-    });
+      it('should not close popover when focus moves to a child item', async () => {
+        toggle.focus();
+        toggle.click();
+        await nextRender();
+        child.path = '/child';
+        await nextRender();
+        child.$.link.focus();
+        expect(popover.opened).to.be.true;
+      });
 
-    it('should close popover on child item link click', async () => {
-      toggle.click();
-      await nextRender();
-      child.path = '/child';
-      await nextRender();
-      // prevent navigating away from the test page
-      child.$.link.addEventListener('click', (e) => e.preventDefault());
-      child.$.link.click();
-      await nextUpdate(item);
-      expect(popover.opened).to.be.false;
-    });
+      it('should close popover on child item link click', async () => {
+        toggle.click();
+        await nextRender();
+        child.path = '/child';
+        await nextRender();
+        // prevent navigating away from the test page
+        child.$.link.addEventListener('click', (e) => e.preventDefault());
+        child.$.link.click();
+        await nextUpdate(item);
+        expect(popover.opened).to.be.false;
+      });
 
-    it('should not close popover on child item without path click', async () => {
-      toggle.click();
-      await nextRender();
-      child.$.link.click();
-      expect(popover.opened).to.be.true;
-    });
+      it('should not close popover on child item without path click', async () => {
+        toggle.click();
+        await nextRender();
+        child.$.link.click();
+        expect(popover.opened).to.be.true;
+      });
 
-    it('should not render popover when item has no children', async () => {
-      item.querySelectorAll('vaadin-side-nav-item').forEach((el) => el.remove());
-      await nextRender();
-      expect(item.shadowRoot.querySelector('vaadin-popover')).to.be.null;
-    });
+      it('should not render popover when item has no children', async () => {
+        item.querySelectorAll('vaadin-side-nav-item').forEach((el) => el.remove());
+        await nextRender();
+        expect(item.shadowRoot.querySelector('vaadin-popover')).to.be.null;
+      });
 
-    it('should not render popover when item has no prefix', async () => {
-      item.querySelector('[slot="prefix"]').remove();
-      await nextRender();
-      expect(item.shadowRoot.querySelector('vaadin-popover')).to.be.null;
-    });
+      it('should not render popover when item has no prefix', async () => {
+        item.querySelector('[slot="prefix"]').remove();
+        await nextRender();
+        expect(item.shadowRoot.querySelector('vaadin-popover')).to.be.null;
+      });
 
-    it('should remove aria-haspopup from toggle button when popover is removed', async () => {
-      item.mode = null;
-      await nextRender();
-      expect(toggle.hasAttribute('aria-haspopup')).to.be.false;
-      expect(toggle.getAttribute('aria-controls')).to.equal('children');
-      expect(toggle.getAttribute('aria-expanded')).to.equal('false');
-    });
+      it('should remove aria-haspopup from toggle button when popover is removed', async () => {
+        item.mode = null;
+        await nextRender();
+        expect(toggle.hasAttribute('aria-haspopup')).to.be.false;
+        expect(toggle.getAttribute('aria-controls')).to.equal('children');
+        expect(toggle.getAttribute('aria-expanded')).to.equal('false');
+      });
 
-    it('should render children inline when mode is unset', async () => {
-      item.mode = null;
-      await nextRender();
-      expect(item.shadowRoot.querySelector('vaadin-popover')).to.be.null;
-      toggle.click();
-      await nextRender();
-      expect(item.expanded).to.be.true;
+      it('should render children inline when mode is unset', async () => {
+        item.mode = null;
+        await nextRender();
+        expect(item.shadowRoot.querySelector('vaadin-popover')).to.be.null;
+        toggle.click();
+        await nextRender();
+        expect(item.expanded).to.be.true;
+      });
     });
   });
 
