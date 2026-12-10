@@ -11,8 +11,8 @@ import { TooltipController } from '@vaadin/component-base/src/tooltip-controller
  * its own slotted tooltip.
  */
 export class SideNavItemTooltipController extends TooltipController {
-  /** @type {string | null} */
-  #label = null;
+  /** @type {string} */
+  #label = '';
 
   /** @type {HTMLElement | undefined} */
   #labelTooltip;
@@ -39,9 +39,9 @@ export class SideNavItemTooltipController extends TooltipController {
   }
 
   /**
-   * Sets the label to show in a tooltip, or `null` to show no label tooltip.
+   * Sets the label to show in a tooltip, or an empty string to show no label tooltip.
    *
-   * @param {string | null} label
+   * @param {string} label
    */
   setLabel(label) {
     this.#label = label;
@@ -73,22 +73,19 @@ export class SideNavItemTooltipController extends TooltipController {
   }
 
   #updateLabelTooltip() {
-    if (!this.#labelTooltip) {
-      this.#labelTooltip = document.createElement('vaadin-tooltip');
-      this.#labelTooltip.setAttribute('slot', 'tooltip');
-      this.#labelTooltip.setAttribute('position', 'end');
-    }
-
-    const tooltip = this.#labelTooltip;
     // Check the children, as `node` only updates on slotchange
-    const hasCustomTooltip = this.getSlotChildren().some((node) => node !== tooltip);
-    if (this.#label != null && !hasCustomTooltip) {
-      tooltip.text = this.#label;
-      if (!tooltip.isConnected) {
-        this.host.append(tooltip);
+    const hasCustomTooltip = this.getSlotChildren().some((node) => node !== this.#labelTooltip);
+    if (this.#label && !hasCustomTooltip) {
+      this.#labelTooltip ??= Object.assign(document.createElement('vaadin-tooltip'), {
+        slot: 'tooltip',
+        position: 'end',
+      });
+      this.#labelTooltip.text = this.#label;
+      if (!this.#labelTooltip.isConnected) {
+        this.host.append(this.#labelTooltip);
       }
     } else {
-      tooltip.remove();
+      this.#labelTooltip?.remove();
     }
   }
 }

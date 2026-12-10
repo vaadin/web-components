@@ -438,7 +438,7 @@ class SideNavItem extends SideNavChildrenMixin(
   /** @private */
   __updateLabelTooltip() {
     const isLabelHidden = this.mode === 'icon-only' && this.__hasPrefix;
-    this._tooltipController.setLabel(isLabelHidden ? this.__labelText : null);
+    this._tooltipController.setLabel(isLabelHidden ? this.__labelText : '');
   }
 
   /** @private */

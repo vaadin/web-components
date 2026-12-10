@@ -746,6 +746,14 @@ describe('side-nav-item', () => {
       expect(item.querySelector('vaadin-tooltip')).to.be.null;
     });
 
+    it('should not add the tooltip when the item has no label', async () => {
+      const label = [...item.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+      label.remove();
+      await nextRender();
+      expect(item.querySelector('vaadin-tooltip')).to.be.null;
+      expect(item.hasAttribute('has-tooltip')).to.be.false;
+    });
+
     describe('custom tooltip', () => {
       let custom;
 
