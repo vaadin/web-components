@@ -10,13 +10,13 @@ import { InputContainer } from '@vaadin/input-container/src/vaadin-input-contain
 /**
  * An element used internally by `<vaadin-date-range-picker>`. Not intended to be used separately.
  *
- * @customElement vaadin-date-range-picker-input-container
+ * @customElement vaadin-date-range-picker-container
  * @extends InputContainer
  * @private
  */
-class DateRangePickerInputContainer extends InputContainer {
+class DateRangePickerContainer extends InputContainer {
   static get is() {
-    return 'vaadin-date-range-picker-input-container';
+    return 'vaadin-date-range-picker-container';
   }
 
   #pointerDownOnContainer = false;
@@ -71,6 +71,6 @@ class DateRangePickerInputContainer extends InputContainer {
   }
 }
 
-defineCustomElement(DateRangePickerInputContainer);
+defineCustomElement(DateRangePickerContainer);
 
-export { DateRangePickerInputContainer };
+export { DateRangePickerContainer };

@@ -220,7 +220,7 @@ snapshots["vaadin-date-range-picker shadow default"] =
     >
     </span>
   </div>
-  <vaadin-date-range-picker-input-container part="input-field">
+  <vaadin-date-range-picker-container part="input-field">
     <slot
       name="prefix"
       slot="prefix"
@@ -242,7 +242,7 @@ snapshots["vaadin-date-range-picker shadow default"] =
       slot="suffix"
     >
     </div>
-  </vaadin-date-range-picker-input-container>
+  </vaadin-date-range-picker-container>
   <div part="helper-text">
     <slot name="helper">
     </slot>
@@ -268,7 +268,7 @@ snapshots["vaadin-date-range-picker shadow disabled"] =
     >
     </span>
   </div>
-  <vaadin-date-range-picker-input-container
+  <vaadin-date-range-picker-container
     disabled=""
     part="input-field"
   >
@@ -293,7 +293,7 @@ snapshots["vaadin-date-range-picker shadow disabled"] =
       slot="suffix"
     >
     </div>
-  </vaadin-date-range-picker-input-container>
+  </vaadin-date-range-picker-container>
   <div part="helper-text">
     <slot name="helper">
     </slot>
@@ -319,7 +319,7 @@ snapshots["vaadin-date-range-picker shadow readonly"] =
     >
     </span>
   </div>
-  <vaadin-date-range-picker-input-container
+  <vaadin-date-range-picker-container
     part="input-field"
     readonly=""
   >
@@ -344,7 +344,7 @@ snapshots["vaadin-date-range-picker shadow readonly"] =
       slot="suffix"
     >
     </div>
-  </vaadin-date-range-picker-input-container>
+  </vaadin-date-range-picker-container>
   <div part="helper-text">
     <slot name="helper">
     </slot>
@@ -370,7 +370,7 @@ snapshots["vaadin-date-range-picker shadow invalid"] =
     >
     </span>
   </div>
-  <vaadin-date-range-picker-input-container
+  <vaadin-date-range-picker-container
     invalid=""
     part="input-field"
   >
@@ -395,7 +395,7 @@ snapshots["vaadin-date-range-picker shadow invalid"] =
       slot="suffix"
     >
     </div>
-  </vaadin-date-range-picker-input-container>
+  </vaadin-date-range-picker-container>
   <div part="helper-text">
     <slot name="helper">
     </slot>

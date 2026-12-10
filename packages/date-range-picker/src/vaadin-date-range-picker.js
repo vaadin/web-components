@@ -3,7 +3,7 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import './vaadin-date-range-picker-input-container.js';
+import './vaadin-date-range-picker-container.js';
 import { html, LitElement } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
@@ -278,7 +278,7 @@ class DateRangePicker extends I18nMixin(
           <span part="required-indicator" aria-hidden="true"></span>
         </div>
 
-        <vaadin-date-range-picker-input-container
+        <vaadin-date-range-picker-container
           part="input-field"
           .readonly="${this.readonly}"
           .disabled="${this.disabled}"
@@ -301,7 +301,7 @@ class DateRangePicker extends I18nMixin(
             @mousedown="${this.#onToggleButtonMouseDown}"
             @click="${this.#onToggleButtonClick}"
           ></div>
-        </vaadin-date-range-picker-input-container>
+        </vaadin-date-range-picker-container>
 
         <div part="helper-text">
           <slot name="helper"></slot>
