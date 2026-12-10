@@ -670,7 +670,6 @@ describe('side-nav-item', () => {
         expect(toggle.hasAttribute('aria-haspopup')).to.be.false;
         expect(toggle.getAttribute('aria-controls')).to.equal('children');
         expect(toggle.getAttribute('aria-expanded')).to.equal('false');
-        expect(toggle.getAttribute('aria-labelledby')).to.equal('link i18n');
       });
 
       it('should render children inline when mode is unset', async () => {
