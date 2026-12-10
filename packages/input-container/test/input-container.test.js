@@ -69,21 +69,6 @@ describe('vaadin-input-container', () => {
     expect(focusSpy.called).to.be.true;
   });
 
-  it('should not focus the input on input container click when clickFocusDisabled is set', async () => {
-    container.clickFocusDisabled = true;
-    await nextUpdate(container);
-    const focusSpy = sinon.spy(input, 'focus');
-    container.click();
-    expect(focusSpy.called).to.be.false;
-  });
-
-  it('should cancel input container pointerdown when clickFocusDisabled is set', async () => {
-    container.clickFocusDisabled = true;
-    await nextUpdate(container);
-    const event = dispatchPointerDown(container);
-    expect(event.defaultPrevented).to.be.true;
-  });
-
   it('should not focus the input on input click', () => {
     const focusSpy = sinon.spy(input, 'focus');
     input.click();

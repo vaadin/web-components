@@ -3,7 +3,7 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import '@vaadin/input-container/src/vaadin-input-container.js';
+import './vaadin-date-range-picker-input-container.js';
 import { html, LitElement } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
@@ -259,10 +259,6 @@ class DateRangePicker extends I18nMixin(
 
   #startInput;
 
-  #endInput;
-
-  #pointerDownOutsideInputs = false;
-
   #tooltipController;
 
   /** @type {Date | null} */
@@ -282,14 +278,11 @@ class DateRangePicker extends I18nMixin(
           <span part="required-indicator" aria-hidden="true"></span>
         </div>
 
-        <vaadin-input-container
+        <vaadin-date-range-picker-input-container
           part="input-field"
           .readonly="${this.readonly}"
           .disabled="${this.disabled}"
           .invalid="${this.invalid}"
-          .clickFocusDisabled="${true}"
-          @pointerdown="${this.#onInputContainerPointerDown}"
-          @click="${this.#onInputContainerClick}"
         >
           <slot name="prefix" slot="prefix"></slot>
           <slot
@@ -308,7 +301,7 @@ class DateRangePicker extends I18nMixin(
             @mousedown="${this.#onToggleButtonMouseDown}"
             @click="${this.#onToggleButtonClick}"
           ></div>
-        </vaadin-input-container>
+        </vaadin-date-range-picker-input-container>
 
         <div part="helper-text">
           <slot name="helper"></slot>
@@ -358,7 +351,6 @@ class DateRangePicker extends I18nMixin(
     super.firstUpdated(props);
 
     this.#startInput = this.querySelector('[slot="start-input"]');
-    this.#endInput = this.querySelector('[slot="end-input"]');
 
     this.#tooltipController = new TooltipController(this);
     this.#tooltipController.setPosition('top');
@@ -476,23 +468,6 @@ class DateRangePicker extends I18nMixin(
     this.focus({ focusVisible: isKeyboardActive() });
   }
 
-  #onInputContainerPointerDown(event) {
-    this.#pointerDownOutsideInputs = event.target === event.currentTarget;
-  }
-
-  #onInputContainerClick(event) {
-    // A text selection that starts in an input and ends outside of it also
-    // results in a click on the input container, and must not move focus.
-    if (event.target !== event.currentTarget || !this.#pointerDownOutsideInputs) {
-      return;
-    }
-
-    const input = this.#getClosestInput(event.clientX);
-    if (!isElementFocused(input)) {
-      input.focus();
-    }
-  }
-
   #onToggleButtonMouseDown(event) {
     // Keep focus in the focused input
     event.preventDefault();
@@ -502,14 +477,6 @@ class DateRangePicker extends I18nMixin(
     if (!this.hasAttribute('focused')) {
       this.focus({ focusVisible: isKeyboardActive() });
     }
-  }
-
-  #getClosestInput(x) {
-    const distance = (input) => {
-      const { left, right } = input.getBoundingClientRect();
-      return Math.max(left - x, x - right, 0);
-    };
-    return distance(this.#endInput) < distance(this.#startInput) ? this.#endInput : this.#startInput;
   }
 
   /**
