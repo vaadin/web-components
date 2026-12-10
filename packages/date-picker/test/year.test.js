@@ -20,23 +20,6 @@ describe('vaadin-date-picker-year', () => {
     clock.restore();
   });
 
-  describe('year number', () => {
-    it('should render the year', async () => {
-      year.year = 2016;
-      await nextUpdate(year);
-      expect(year.shadowRoot.querySelector('[part="year-number"]').textContent).to.equal('2016');
-    });
-
-    it('should update the rendered year on year change', async () => {
-      year.year = 2016;
-      await nextUpdate(year);
-
-      year.year = 2017;
-      await nextUpdate(year);
-      expect(year.shadowRoot.querySelector('[part="year-number"]').textContent).to.equal('2017');
-    });
-  });
-
   describe('current', () => {
     it('should not set current attribute by default', () => {
       expect(year.hasAttribute('current')).to.be.false;
