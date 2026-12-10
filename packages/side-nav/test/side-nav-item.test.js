@@ -730,6 +730,17 @@ describe('side-nav-item', () => {
       expect(tooltip.opened).to.be.true;
     });
 
+    it('should not show the label tooltip on mouseenter when the popover is opened', async () => {
+      const child = document.createElement('vaadin-side-nav-item');
+      child.slot = 'children';
+      item.append(child);
+      await nextRender();
+      item.shadowRoot.querySelector('[part="toggle-button"]').click();
+      await nextRender();
+      fire(content, 'mouseenter');
+      expect(item.querySelector('vaadin-tooltip').opened).to.be.false;
+    });
+
     it('should not add the label tooltip to the accessible name', () => {
       const tooltip = item.querySelector('vaadin-tooltip[slot="tooltip"]');
       expect(tooltip.getAttribute('aria-hidden')).to.equal('true');

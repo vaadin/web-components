@@ -466,9 +466,9 @@ class SideNavItem extends SideNavChildrenMixin(
 
   /** @private */
   __onLabelTooltipShow() {
-    // Text updates in place do not fire slotchange
+    // Make sure tooltip text is up to date
     this.__updateLabelText();
-    return true;
+    return !this.__popoverOpened;
   }
 
   /** @private */
