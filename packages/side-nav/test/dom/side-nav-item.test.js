@@ -105,6 +105,14 @@ describe('vaadin-side-nav-item', () => {
       await expect(sideNavItem).shadowDom.to.equalSnapshot();
     });
 
+    it('icon-only router-ignore', async () => {
+      sideNavItem.mode = 'icon-only';
+      sideNavItem.path = 'path';
+      sideNavItem.routerIgnore = true;
+      await nextRender();
+      await expect(sideNavItem).shadowDom.to.equalSnapshot();
+    });
+
     it('i18n', async () => {
       sideNavItem.i18n = { toggle: 'Toggle children' };
       await nextRender();
