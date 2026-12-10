@@ -12,6 +12,7 @@ of steps to perform when creating a new major or minor version branch of the mon
   - [Integration tests](#integration-tests)
   - [React components](#react-components)
 - [Making a version bump](#making-a-version-bump)
+- [Releasing](#releasing)
 - [Miscellaneous](#miscellaneous)
   - [Generating icons](#generating-icons)
   - [Using a local clone of the repo](#using-a-local-clone-of-the-repo)
@@ -273,6 +274,64 @@ The script requires:
    - [Release build](https://bender.vaadin.com/admin/editBuildParams.html?id=buildType:VaadinWebComponents_ReleaseVaadinWebComponents)
    - [API docs build](https://bender.vaadin.com/admin/editBuildParams.html?id=buildType:VaadinWebComponents_PublishWebComponentsApiDocs)
 3. Update [`check-branches.js`](https://github.com/vaadin/components-team-tasks/blob/master/release-app/check-branches.js) in the release app to include the new version branch
+
+## Releasing
+
+Releases are made with the [Release](.github/workflows/release.yml) GitHub Actions workflow.
+
+### Making a release
+
+1. Open [Actions → Release](https://github.com/vaadin/web-components/actions/workflows/release.yml) and click **Run workflow**
+2. In **Use workflow from**, select the branch to release from:
+   - `main` for the version in development
+   - A version branch, e.g. `25.3`, for a maintenance release. The version must start with the branch name, e.g. `25.3.2`
+3. Enter the **Version**, e.g. `25.4.0-alpha1`, `25.4.0-beta3`, `25.4.0-rc1` or `25.4.0`
+4. Optionally, check **Dry run** to try the release without pushing or publishing anything
+5. When the workflow is done, review the draft release on the [Releases](https://github.com/vaadin/web-components/releases) page and publish it
+
+### What the workflow does
+
+1. Checks that the version is valid and that the `v<version>` tag and the npm packages don't exist yet
+2. Updates the version in `define.js` and runs `lerna version`, which creates the `chore(release): <version>` commit and the `v<version>` tag
+3. Runs `yarn release` to build the themes, the custom elements manifest, the meta packages, web-types and the React packages
+4. Pushes the release commit and the tag as `vaadin-bot`. The branch protection setting that applies the rules to admins is turned off for the push, and turned on again right after it
+5. Publishes all public packages to npm with `lerna publish from-git`:
+   - With the `next` dist-tag for alpha, beta and rc versions, and `latest` for stable versions
+   - With [npm trusted publishing](https://docs.npmjs.com/trusted-publishers), so no npm token is used. Each package is published with provenance
+6. Generates release notes with [`scripts/generateReleaseNotes.js`](scripts/generateReleaseNotes.js) and creates a draft GitHub release. Alpha, beta and rc versions are marked as prereleases
+
+A dry run does steps 1–3 and 6, but packs the packages instead of publishing them and doesn't push or create a release. Pull requests that change the workflow or the release scripts run a dry run automatically.
+
+> [!NOTE]
+> A stable maintenance release, e.g. `24.9.5` released after `25.0.0`, also gets the `latest` dist-tag. Fix it afterwards as described in [Fixing npm dist-tag](#fixing-npm-dist-tag).
+
+### If publishing fails
+
+The release commit and the tag are pushed before publishing, so running the workflow again for the same version fails. Fix the cause of the failure, then publish the remaining packages from a local clone:
+
+```sh
+git checkout v<version>
+yarn --frozen-lockfile
+yarn release
+npx lerna publish from-package --dist-tag <next|latest>
+```
+
+`lerna publish from-package` only publishes packages whose version isn't on npm yet. When run locally, it uses your own npm login. Then create the GitHub release manually.
+
+### Adding a new package
+
+npm trusted publishing can only be configured for a package that already exists on npm. When a new package is added:
+
+1. Publish the first version of the package manually
+2. On npmjs.com, open the package settings and add a trusted publisher:
+   - Publisher: GitHub Actions
+   - Organization or user: `vaadin`
+   - Repository: `web-components`
+   - Workflow filename: `release.yml`
+   - Environment: leave empty
+3. In the package settings, set **Publishing access** to _Require two-factor authentication and disallow tokens_
+
+Without a trusted publisher, publishing the package fails in the Release workflow.
 
 ## Miscellaneous
 
