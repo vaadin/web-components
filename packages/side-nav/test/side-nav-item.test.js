@@ -605,6 +605,25 @@ describe('side-nav-item', () => {
         expect(item.shadowRoot.querySelector('[part="popover-label"]')).to.be.null;
       });
 
+      it('should render tooltip text in popover when item has no label', async () => {
+        item.firstChild.remove();
+        const tooltip = document.createElement('span');
+        tooltip.slot = 'tooltip';
+        tooltip.textContent = 'Tooltip';
+        item.append(tooltip);
+        await nextRender();
+        const label = item.shadowRoot.querySelector('[part="popover-label"]');
+        expect(label.textContent.trim()).to.equal('Tooltip');
+      });
+
+      it('should not render label or link in popover when item has no label and no tooltip', async () => {
+        item.firstChild.remove();
+        item.path = '/parent';
+        await nextRender();
+        expect(item.shadowRoot.querySelector('[part="popover-label"]')).to.be.null;
+        expect(item.shadowRoot.querySelector('[part="popover-link"]')).to.be.null;
+      });
+
       it('should update label in popover on open when label text changes in place', async () => {
         item.firstChild.data = 'Updated';
         toggle.click();

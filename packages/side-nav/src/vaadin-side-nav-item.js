@@ -404,8 +404,13 @@ class SideNavItem extends SideNavChildrenMixin(
 
   /** @private */
   __renderPopoverHeader() {
+    const text = this.__labelText || this.__tooltipText;
+    if (!text) {
+      return nothing;
+    }
+
     if (this.path == null) {
-      return html`<div part="popover-label">${this.__labelText}</div>`;
+      return html`<div part="popover-label">${text}</div>`;
     }
 
     return html`
@@ -416,7 +421,7 @@ class SideNavItem extends SideNavChildrenMixin(
         ?router-ignore="${this.routerIgnore}"
         aria-current="${this.current ? 'page' : 'false'}"
       >
-        ${this.__labelText}
+        ${text}
       </a>
     `;
   }
