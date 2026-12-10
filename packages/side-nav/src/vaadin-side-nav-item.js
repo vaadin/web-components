@@ -257,6 +257,7 @@ class SideNavItem extends SideNavChildrenMixin(
     super();
 
     this.__boundUpdateCurrent = this.__updateCurrent.bind(this);
+    this.__boundOnLabelTooltipShow = this.__onLabelTooltipShow.bind(this);
   }
 
   /** @protected */
@@ -458,17 +459,17 @@ class SideNavItem extends SideNavChildrenMixin(
         .target="${this.$.content}"
         .ariaTarget="${null}"
         .text="${this.__labelText}"
-        .shouldShow="${this.__onLabelTooltipShow}"
+        .shouldShow="${this.__boundOnLabelTooltipShow}"
       ></vaadin-tooltip>
     `;
   }
 
   /** @private */
-  __onLabelTooltipShow = () => {
+  __onLabelTooltipShow() {
     // Text updates in place do not fire slotchange
     this.__updateLabelText();
     return true;
-  };
+  }
 
   /** @private */
   _onButtonClick(event) {
