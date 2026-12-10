@@ -398,9 +398,8 @@ class SideNavItem extends SideNavChildrenMixin(
     this._tooltipController.addEventListener('tooltip-changed', (event) => {
       const { node } = event.detail;
       node?.setAttribute('aria-hidden', 'true');
-      // The link already has the label as its name
-      this.__hasCustomTooltip = !!node && !this.__isLabelTooltip(node);
-      this.__tooltipText = this.__hasCustomTooltip ? node.textContent.trim() : '';
+      this.__hasCustomTooltip = !!node;
+      this.__tooltipText = node ? node.textContent.trim() : '';
     });
     this.addController(this._tooltipController);
 
@@ -446,25 +445,22 @@ class SideNavItem extends SideNavChildrenMixin(
   /** @private */
   __renderLabelTooltip() {
     const isLabelHidden = this.mode === 'icon-only' && this.__hasPrefix;
-    // Check the children, as `tooltip-changed` only fires after slotchange
-    const hasCustomTooltip = [...this.children].some((el) => el.slot === 'tooltip' && !this.__isLabelTooltip(el));
-    if (!isLabelHidden || !this.__labelText || hasCustomTooltip) {
+    if (!isLabelHidden || !this.__labelText || this.__hasCustomTooltip) {
       return nothing;
     }
 
     return html`
       <vaadin-tooltip
         slot="tooltip"
+        data-slot-ignore
+        aria-hidden="true"
         position="end"
+        .target="${this.$.content}"
+        .ariaTarget="${null}"
         .text="${this.__labelText}"
         .shouldShow="${this.__onLabelTooltipShow}"
       ></vaadin-tooltip>
     `;
-  }
-
-  /** @private */
-  __isLabelTooltip(node) {
-    return node.shouldShow === this.__onLabelTooltipShow;
   }
 
   /** @private */
