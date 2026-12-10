@@ -607,6 +607,16 @@ describe('side-nav-item', () => {
         expect(item.shadowRoot.querySelector('[part="popover-label"]')).to.be.null;
       });
 
+      it('should update label in popover on open when label text changes in place', async () => {
+        item.prepend('Parent');
+        await nextRender();
+        item.firstChild.data = 'Updated';
+        toggle.click();
+        await nextRender();
+        const label = item.shadowRoot.querySelector('[part="popover-label"]');
+        expect(label.textContent.trim()).to.equal('Updated');
+      });
+
       it('should set aria-current on popover link when item is current', async () => {
         item.path = '';
         await nextRender();

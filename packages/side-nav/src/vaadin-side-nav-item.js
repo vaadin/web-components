@@ -422,8 +422,14 @@ class SideNavItem extends SideNavChildrenMixin(
   }
 
   /** @private */
-  __onLabelSlotChange(event) {
-    this.__labelText = event.target
+  __onLabelSlotChange() {
+    this.__updateLabelText();
+  }
+
+  /** @private */
+  __updateLabelText() {
+    this.__labelText = this.shadowRoot
+      .querySelector('[part="label"] slot')
       .assignedNodes({ flatten: true })
       .map((node) => node.textContent)
       .join('')
@@ -455,6 +461,10 @@ class SideNavItem extends SideNavChildrenMixin(
   /** @private */
   __onPopoverOpenedChanged(event) {
     this.__popoverOpened = event.detail.value;
+    // Text updates in place do not fire slotchange
+    if (this.__popoverOpened) {
+      this.__updateLabelText();
+    }
   }
 
   /** @private */
