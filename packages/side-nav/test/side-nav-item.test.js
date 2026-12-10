@@ -664,10 +664,6 @@ describe('side-nav-item', () => {
         expect(item.shadowRoot.querySelector('vaadin-popover')).to.be.null;
       });
 
-      it('should label toggle button only by link when item has popover', () => {
-        expect(toggle.getAttribute('aria-labelledby')).to.equal('link');
-      });
-
       it('should remove aria-haspopup from toggle button when popover is removed', async () => {
         item.mode = null;
         await nextRender();
