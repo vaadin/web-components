@@ -124,8 +124,7 @@ class SideNav extends SideNavChildrenMixin(
        *   font. The side nav label is visually hidden, and only the toggle button
        *   stays visible.
        *
-       * In both icon modes, the child items of the root items are rendered
-       * in a popover.
+       * In both icon modes, the root items show their child items in a popover.
        */
       mode: {
         type: String,

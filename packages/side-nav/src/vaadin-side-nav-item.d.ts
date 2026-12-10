@@ -125,11 +125,8 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
    * - `icon-on-top`: the item shows the label under the prefix, in a smaller
    *   font. The suffix is visually hidden but stays in the accessibility tree.
    *
-   * The `icon-only` and `icon-on-top` modes only apply when the item has
-   * a prefix.
-   *
-   * In `icon-only` and `icon-on-top` modes, the child items are rendered
-   * in a popover, which a click anywhere on the item opens.
+   * Both icon modes only apply to items with a prefix, and show the child
+   * items in a popover that opens on click.
    */
   mode: SideNavMode | null | undefined;
 
