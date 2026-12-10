@@ -1,8 +1,15 @@
 import { expect } from '@vaadin/chai-plugins';
-import { click, fixtureSync, listenOnce, tap } from '@vaadin/testing-helpers';
+import { click, fixtureSync, listenOnce, nextRender, tap } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../src/vaadin-date-picker-overlay-content.js';
-import { getDefaultI18n, getFirstVisibleItem, monthsEqual, untilOverlayScrolled } from './helpers.js';
+import {
+  getDateCell,
+  getDefaultI18n,
+  getFirstVisibleItem,
+  getMonthCalendar,
+  monthsEqual,
+  untilOverlayScrolled,
+} from './helpers.js';
 
 async function customizeFixture({ initialPosition, monthScrollerItems, monthScrollerOffset }) {
   const overlay = fixtureSync(`<vaadin-date-picker-overlay-content></vaadin-date-picker-overlay-content>`);
@@ -59,6 +66,13 @@ describe('overlay', () => {
           expect(yearElement.hasAttribute('selected')).to.equal(isCurrent);
         });
       });
+    });
+
+    it('should select the date on tap', async () => {
+      const cell = getDateCell(getMonthCalendar(overlay, 2021, 1), 10);
+      tap(cell);
+      await nextRender();
+      expect(cell.getAttribute('part')).to.contain('selected');
     });
 
     describe('taps', () => {
@@ -133,6 +147,13 @@ describe('overlay', () => {
         overlay.addEventListener('close', spy);
         click(overlay._cancelButton);
         expect(spy.calledOnce).to.be.true;
+      });
+
+      it('should move the focused date back to the selected date on cancel click', async () => {
+        overlay.selectedDate = new Date(2021, 1, 10);
+        await overlay.focusDate(new Date(2021, 1, 20));
+        click(overlay._cancelButton);
+        expect(overlay.focusedDate).to.eql(new Date(2021, 1, 10));
       });
 
       describe('today button', () => {

@@ -5,14 +5,14 @@ import '../src/vaadin-month-calendar.js';
 import { getDateButton, getDateCell, getDateCells, getDefaultI18n, getWeekDayCells } from './helpers.js';
 
 describe('vaadin-month-calendar', () => {
-  let monthCalendar, valueChangedSpy;
+  let monthCalendar, tapSpy;
 
   beforeEach(async () => {
     monthCalendar = fixtureSync('<vaadin-month-calendar></vaadin-month-calendar>');
     monthCalendar.i18n = getDefaultI18n();
     monthCalendar.month = new Date(2016, 1, 1);
-    valueChangedSpy = sinon.spy();
-    monthCalendar.addEventListener('selected-date-changed', valueChangedSpy);
+    tapSpy = sinon.spy();
+    monthCalendar.addEventListener('date-tap', tapSpy);
     await nextRender();
   });
 
@@ -69,15 +69,7 @@ describe('vaadin-month-calendar', () => {
     expect(weekdays.length).to.equal(7);
   });
 
-  it('should fire value change on tap', () => {
-    const dateElements = getDateCells(monthCalendar);
-    tap(dateElements[10]);
-    expect(valueChangedSpy.calledOnce).to.be.true;
-  });
-
   it('should fire date-tap on tap', () => {
-    const tapSpy = sinon.spy();
-    monthCalendar.addEventListener('date-tap', tapSpy);
     const dateElements = getDateCells(monthCalendar);
     tap(dateElements[10]);
     expect(tapSpy.calledOnce).to.be.true;
@@ -85,30 +77,34 @@ describe('vaadin-month-calendar', () => {
     expect(tapSpy.calledTwice).to.be.true;
   });
 
-  it('should not fire value change on tapping an empty cell', () => {
+  it('should not fire date-tap on tapping an empty cell', () => {
     const emptyDateElement = monthCalendar.shadowRoot.querySelector('[part~="date"]:empty');
     tap(emptyDateElement);
-    expect(valueChangedSpy.called).to.be.false;
+    expect(tapSpy).to.be.not.called;
   });
 
-  it('should update value on tapping the date cell', () => {
+  it('should fire date-tap with the date on tapping the date cell', () => {
     const date10 = getDateCell(monthCalendar, 10);
     tap(date10);
-    expect(monthCalendar.selectedDate.getFullYear()).to.equal(2016);
-    expect(monthCalendar.selectedDate.getMonth()).to.equal(1);
-    expect(monthCalendar.selectedDate.getDate()).to.equal(10);
+    expect(tapSpy).to.be.calledOnce;
+    expect(tapSpy.firstCall.args[0].detail.date).to.eql(new Date(2016, 1, 10));
   });
 
-  it('should update value on tapping the date button', () => {
+  it('should fire date-tap with the date on tapping the date button', () => {
     tap(getDateButton(getDateCell(monthCalendar, 10)));
-    expect(monthCalendar.selectedDate.getFullYear()).to.equal(2016);
-    expect(monthCalendar.selectedDate.getMonth()).to.equal(1);
-    expect(monthCalendar.selectedDate.getDate()).to.equal(10);
+    expect(tapSpy).to.be.calledOnce;
+    expect(tapSpy.firstCall.args[0].detail.date).to.eql(new Date(2016, 1, 10));
+  });
+
+  it('should not select the date on tap', async () => {
+    const date10 = getDateCell(monthCalendar, 10);
+    tap(date10);
+    await nextRender();
+    expect(date10.getAttribute('part')).to.not.contain('selected');
+    expect(date10.getAttribute('aria-selected')).to.equal('false');
   });
 
   it('should not react if the tap takes more than 300ms', async () => {
-    const tapSpy = sinon.spy();
-    monthCalendar.addEventListener('date-tap', tapSpy);
     const dateButton = getDateButton(getDateCells(monthCalendar)[10]);
     monthCalendar._onMonthGridTouchStart();
     await aTimeout(350);
@@ -117,8 +113,6 @@ describe('vaadin-month-calendar', () => {
   });
 
   it('should not react if ignoreTaps is on', () => {
-    const tapSpy = sinon.spy();
-    monthCalendar.addEventListener('date-tap', tapSpy);
     monthCalendar.ignoreTaps = true;
     const dateButton = getDateButton(getDateCells(monthCalendar)[10]);
     tap(dateButton);
@@ -140,14 +134,14 @@ describe('vaadin-month-calendar', () => {
     expect(date.getFullYear()).to.equal(month.getFullYear());
   });
 
-  it('should not update value on disabled-by-max date tap', async () => {
+  it('should not fire date-tap on disabled-by-max date tap', async () => {
     monthCalendar.maxDate = new Date('2016-02-09');
     await nextRender();
     tap(getDateButton(getDateCell(monthCalendar, 10)));
-    expect(monthCalendar.selectedDate).to.be.undefined;
+    expect(tapSpy).to.be.not.called;
   });
 
-  it('should update value on disabled-by-function date tap', async () => {
+  it('should not fire date-tap on disabled-by-function date tap', async () => {
     monthCalendar.isDateDisabled = (date) => {
       if (!date) {
         return false;
@@ -156,7 +150,7 @@ describe('vaadin-month-calendar', () => {
     };
     await nextFrame();
     tap(getDateButton(getDateCell(monthCalendar, 9)));
-    expect(monthCalendar.selectedDate).to.be.undefined;
+    expect(tapSpy).to.be.not.called;
   });
 
   describe('i18n', () => {

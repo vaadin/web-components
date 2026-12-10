@@ -22,6 +22,15 @@ import {
   monthIndex,
 } from './vaadin-date-picker-helper.js';
 
+/**
+ * A mixin providing the calendar overlay content without selection state:
+ * scrollers, date navigation, focus handling and toolbar.
+ *
+ * Extension points:
+ *
+ * - `_onDatePick(date, source)`: the user picked a date.
+ * - `_cancel()`: the user clicked the Cancel button.
+ */
 export const DatePickerOverlayContentMixin = (superClass) =>
   class DatePickerOverlayContentMixin extends superClass {
     static get properties() {
@@ -29,15 +38,6 @@ export const DatePickerOverlayContentMixin = (superClass) =>
         scrollDuration: {
           type: Number,
           value: 300,
-        },
-
-        /**
-         * The value for this element.
-         */
-        selectedDate: {
-          type: Object,
-          value: null,
-          sync: true,
         },
 
         /**
@@ -174,9 +174,9 @@ export const DatePickerOverlayContentMixin = (superClass) =>
     static get observers() {
       return [
         '__updateCalendarsConfig(calendars, i18n, minDate, maxDate, showWeekNumbers, isDateDisabled, _theme, _dateMetadataController)',
-        '__updateCalendarsState(calendars, selectedDate, focusedDate, enteredDate, _ignoreTaps)',
+        '__updateCalendarsState(calendars, focusedDate, enteredDate, _ignoreTaps)',
         '__updateCancelButton(_cancelButton, i18n)',
-        '__updateYears(years, selectedDate, _theme)',
+        '__updateYears(years, _theme)',
       ];
     }
 
@@ -310,17 +310,12 @@ export const DatePickerOverlayContentMixin = (superClass) =>
               this.__onMonthCalendarKeyDown(e);
             });
 
+            scroller.addEventListener('date-tap', (e) => {
+              this._onDatePick(e.detail.date, 'tap');
+            });
+
             scroller.addEventListener('init-done', () => {
-              const calendars = [...this.querySelectorAll('vaadin-month-calendar')];
-
-              // Two-way binding for selectedDate property
-              calendars.forEach((calendar) => {
-                calendar.addEventListener('selected-date-changed', (e) => {
-                  this.selectedDate = e.detail.value;
-                });
-              });
-
-              this.calendars = calendars;
+              this.calendars = [...this.querySelectorAll('vaadin-month-calendar')];
             });
 
             this._monthScroller = scroller;
@@ -449,14 +444,13 @@ export const DatePickerOverlayContentMixin = (superClass) =>
     }
 
     /**
-     * Interaction state that changes often (focus, selection, entered date, taps).
+     * Interaction state that changes often (focus, entered date, taps).
      * @private
      */
-    __updateCalendarsState(calendars, selectedDate, focusedDate, enteredDate, ignoreTaps) {
+    __updateCalendarsState(calendars, focusedDate, enteredDate, ignoreTaps) {
       if (calendars?.length) {
         calendars.forEach((calendar) => {
           calendar.focusedDate = focusedDate;
-          calendar.selectedDate = selectedDate;
           calendar.enteredDate = enteredDate;
           calendar.ignoreTaps = ignoreTaps;
         });
@@ -464,29 +458,40 @@ export const DatePickerOverlayContentMixin = (superClass) =>
     }
 
     /** @private */
-    __updateYears(years, selectedDate, theme) {
+    __updateYears(years, theme) {
       if (years?.length) {
         years.forEach((year) => {
-          year.selectedDate = selectedDate;
-
           setOrRemoveAttribute(year, 'theme', theme);
         });
       }
     }
 
     /**
-     * Select a date and fire event indicating user interaction.
+     * Called when the user picks a date. Does nothing by default.
+     *
+     * Sources:
+     *
+     * - `tap`: click or tap on a date that can be selected.
+     * - `enter`, `space`: key press on the focused date, which is not checked
+     *   with `_dateSelectable()`.
+     * - `today`: click on the Today button while the current month is in view.
+     *
+     * @param {Date} _date
+     * @param {'tap' | 'enter' | 'space' | 'today'} _source
+     * @return {boolean} whether the date was accepted. If not, an Enter keydown
+     *   event is neither canceled nor stopped.
      * @protected
      */
-    _selectDate(dateToSelect) {
-      if (!this._dateSelectable(dateToSelect)) {
-        return false;
-      }
-      this.selectedDate = dateToSelect;
-      this.dispatchEvent(
-        new CustomEvent('date-selected', { detail: { date: dateToSelect }, bubbles: true, composed: true }),
-      );
-      return true;
+    _onDatePick(_date, _source) {
+      return false;
+    }
+
+    /**
+     * Called when the user clicks the Cancel button. Closes by default.
+     * @protected
+     */
+    _cancel() {
+      this._close();
     }
 
     /** @private */
@@ -623,10 +628,9 @@ export const DatePickerOverlayContentMixin = (superClass) =>
       const today = this._getTodayMidnight();
 
       if (Math.abs(this._monthScroller.position - this._differenceInMonths(today, this._originDate)) < 0.001) {
-        // Select today only if the month scroller is positioned approximately
+        // Pick today only if the month scroller is positioned approximately
         // at the beginning of the current month
-        this._selectDate(today);
-        this._close();
+        this._onDatePick(today, 'today');
       } else {
         this._scrollToCurrentMonth();
       }
@@ -750,30 +754,9 @@ export const DatePickerOverlayContentMixin = (superClass) =>
       return monthIndex(date1) - monthIndex(date2);
     }
 
-    /** @private */
-    _clear() {
-      this._selectDate('');
-    }
-
-    /** @private */
+    /** @protected */
     _close() {
       this.dispatchEvent(new CustomEvent('close', { bubbles: true, composed: true }));
-    }
-
-    /** @private */
-    _cancel() {
-      this.focusedDate = this.selectedDate;
-      this._close();
-    }
-
-    /** @private */
-    __toggleDate(date) {
-      if (dateEquals(date, this.selectedDate)) {
-        this._clear();
-        this.focusedDate = date;
-      } else {
-        this._selectDate(date);
-      }
     }
 
     /** @private */
@@ -798,13 +781,10 @@ export const DatePickerOverlayContentMixin = (superClass) =>
           handled = true;
           break;
         case 'Enter':
-          if (this._selectDate(this.focusedDate)) {
-            this._close();
-            handled = true;
-          }
+          handled = this._onDatePick(this.focusedDate, 'enter');
           break;
         case ' ':
-          this.__toggleDate(this.focusedDate);
+          this._onDatePick(this.focusedDate, 'space');
           handled = true;
           break;
         case 'Home':
@@ -912,7 +892,7 @@ export const DatePickerOverlayContentMixin = (superClass) =>
     }
 
     async focusDate(date, keepMonth) {
-      const dateToFocus = date || this.selectedDate || this.initialPosition || new Date();
+      const dateToFocus = date || this.initialPosition || new Date();
       this.focusedDate = dateToFocus;
       if (!keepMonth) {
         this._focusedMonthDate = dateToFocus.getDate();
@@ -1027,7 +1007,7 @@ export const DatePickerOverlayContentMixin = (superClass) =>
       return dateAllowed(date, min, max, isDateDisabled);
     }
 
-    /** @private */
+    /** @protected */
     _dateSelectable(date) {
       return dateSelectable(date, this.minDate, this.maxDate, this.isDateDisabled, this._dateMetadataController);
     }
