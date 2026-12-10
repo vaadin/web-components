@@ -33,7 +33,7 @@ const sideNavItem = css`
     contain: layout;
   }
 
-  :host([current]) [part='content'] {
+  :host([current]) :is([part='content'], [part='popover-link']) {
     --vaadin-side-nav-item-background: var(--vaadin-background-container);
     --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
   }
@@ -82,7 +82,8 @@ const sideNavItem = css`
 
   [part='content']:not(:has([href])):has([part='toggle-button']:focus-visible),
   [part='content']:has(:not([part='toggle-button']):focus-visible),
-  [part='content']:has([href]) [part='toggle-button']:focus-visible {
+  [part='content']:has([href]) [part='toggle-button']:focus-visible,
+  [part='popover-link']:focus-visible {
     outline: var(--vaadin-focus-ring-width) solid var(--vaadin-focus-ring-color);
   }
 
@@ -191,21 +192,6 @@ const sideNavItem = css`
     text-decoration: none;
     cursor: var(--vaadin-clickable-cursor);
     outline: 0;
-  }
-
-  [part='popover-link']:focus-visible {
-    outline: var(--vaadin-focus-ring-width) solid var(--vaadin-focus-ring-color);
-  }
-
-  [part='popover-link'][aria-current='page'] {
-    --vaadin-side-nav-item-background: var(--vaadin-background-container);
-    --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
-  }
-
-  @media (any-hover: hover) {
-    [part='popover-link']:not([aria-current='page']):hover {
-      --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
-    }
   }
 
   /* Child items in the popover start a new hierarchy */

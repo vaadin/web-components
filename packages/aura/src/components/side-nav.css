@@ -33,7 +33,8 @@ vaadin-side-nav-item:not([current])::part(popover-link):active {
     --vaadin-side-nav-label-color: var(--vaadin-text-color);
   }
 
-  vaadin-side-nav-item:not([disabled], [current])::part(content):hover {
+  vaadin-side-nav-item:not([disabled], [current])::part(content):hover,
+  vaadin-side-nav-item:not([current])::part(popover-link):hover {
     --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
   }
 }
