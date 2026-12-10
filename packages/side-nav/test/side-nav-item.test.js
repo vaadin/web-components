@@ -728,6 +728,14 @@ describe('side-nav-item', () => {
       expect(item.querySelector('vaadin-tooltip').text).to.equal('Other');
     });
 
+    it('should update the tooltip text on mouseenter when the label changes in place', async () => {
+      const label = [...item.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+      label.data = 'Other';
+      fire(content, 'mouseenter');
+      await nextRender();
+      expect(item.querySelector('vaadin-tooltip').text).to.equal('Other');
+    });
+
     it('should remove the tooltip when the mode is unset', async () => {
       item.mode = null;
       await nextRender();

@@ -390,7 +390,10 @@ class SideNavItem extends SideNavChildrenMixin(
   ready() {
     super.ready();
 
-    this._tooltipController = new SideNavItemTooltipController(this, this.$.content);
+    this._tooltipController = new SideNavItemTooltipController(this, this.$.content, () => {
+      // Text updates in place do not fire slotchange
+      this.__updateLabelText();
+    });
     this._tooltipController.addEventListener('tooltip-changed', () => {
       this.__tooltipText = this._tooltipController.description;
     });

@@ -17,12 +17,17 @@ export class SideNavItemTooltipController extends TooltipController {
   /** @type {HTMLElement | undefined} */
   #labelTooltip;
 
+  /** @type {() => void} */
+  #refreshLabel;
+
   /**
    * @param {HTMLElement} host
    * @param {HTMLElement} target
+   * @param {() => void} refreshLabel called before the label tooltip shows
    */
-  constructor(host, target) {
+  constructor(host, target, refreshLabel) {
     super(host);
+    this.#refreshLabel = refreshLabel;
     this.setTarget(target);
     this.setAriaTarget(null);
   }
@@ -79,6 +84,10 @@ export class SideNavItemTooltipController extends TooltipController {
       this.#labelTooltip ??= Object.assign(document.createElement('vaadin-tooltip'), {
         slot: 'tooltip',
         position: 'end',
+        shouldShow: () => {
+          this.#refreshLabel();
+          return true;
+        },
       });
       this.#labelTooltip.text = this.#label;
       if (!this.#labelTooltip.isConnected) {
