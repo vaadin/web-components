@@ -503,7 +503,7 @@ describe('side-nav-item', () => {
 
   ['icon-only', 'icon-on-top'].forEach((mode) => {
     describe(`${mode} mode`, () => {
-      let popover, toggle, child;
+      let popover, toggle, child, label;
 
       beforeEach(async () => {
         item = fixtureSync(`
@@ -518,6 +518,7 @@ describe('side-nav-item', () => {
         popover = item.shadowRoot.querySelector('vaadin-popover');
         toggle = item.shadowRoot.querySelector('button');
         child = item.querySelector('vaadin-side-nav-item');
+        label = item.shadowRoot.querySelector('[part="popover-label"]');
       });
 
       it('should open popover on toggle button click', async () => {
@@ -590,7 +591,6 @@ describe('side-nav-item', () => {
       });
 
       it('should render label above child items in popover when item has no path', () => {
-        const label = item.shadowRoot.querySelector('[part="popover-label"]');
         expect(label.textContent.trim()).to.equal('Parent');
         expect(label.hasAttribute('href')).to.be.false;
       });
@@ -598,10 +598,9 @@ describe('side-nav-item', () => {
       it('should render link to path above child items in popover when item has path', async () => {
         item.path = '/parent';
         await nextRender();
-        const link = item.shadowRoot.querySelector('[part="popover-label"]');
-        expect(link.getAttribute('href')).to.equal('/parent');
-        expect(link.getAttribute('aria-current')).to.equal('false');
-        expect(link.textContent.trim()).to.equal('Parent');
+        expect(label.getAttribute('href')).to.equal('/parent');
+        expect(label.getAttribute('aria-current')).to.equal('false');
+        expect(label.textContent.trim()).to.equal('Parent');
       });
 
       it('should render tooltip text in popover when item has no label', async () => {
@@ -611,7 +610,7 @@ describe('side-nav-item', () => {
         tooltip.textContent = 'Tooltip';
         item.append(tooltip);
         await nextRender();
-        const label = item.shadowRoot.querySelector('[part="popover-label"]');
+        label = item.shadowRoot.querySelector('[part="popover-label"]');
         expect(label.textContent.trim()).to.equal('Tooltip');
       });
 
@@ -626,15 +625,13 @@ describe('side-nav-item', () => {
         item.firstChild.data = 'Updated';
         toggle.click();
         await nextRender();
-        const label = item.shadowRoot.querySelector('[part="popover-label"]');
         expect(label.textContent.trim()).to.equal('Updated');
       });
 
       it('should set aria-current on popover link when item is current', async () => {
         item.path = '';
         await nextRender();
-        const link = item.shadowRoot.querySelector('[part="popover-label"]');
-        expect(link.getAttribute('aria-current')).to.equal('page');
+        expect(label.getAttribute('aria-current')).to.equal('page');
       });
 
       it('should close popover on popover link click', async () => {
@@ -642,10 +639,9 @@ describe('side-nav-item', () => {
         await nextRender();
         toggle.click();
         await nextRender();
-        const link = item.shadowRoot.querySelector('[part="popover-label"]');
         // prevent navigating away from the test page
-        link.addEventListener('click', (e) => e.preventDefault());
-        link.click();
+        label.addEventListener('click', (e) => e.preventDefault());
+        label.click();
         await nextUpdate(item);
         expect(popover.opened).to.be.false;
       });
