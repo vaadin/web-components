@@ -721,6 +721,13 @@ describe('side-nav-item', () => {
       expect(tooltip.text).to.equal('Label');
     });
 
+    it('should not add the label tooltip to the accessible name', () => {
+      const tooltip = item.querySelector('vaadin-tooltip[slot="tooltip"]');
+      expect(tooltip.getAttribute('aria-hidden')).to.equal('true');
+      expect(content.hasAttribute('aria-describedby')).to.be.false;
+      expect(item.shadowRoot.querySelector('.sr-only').textContent).to.equal('');
+    });
+
     it('should update the tooltip text when the label changes', async () => {
       const label = [...item.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
       label.replaceWith('Other');
