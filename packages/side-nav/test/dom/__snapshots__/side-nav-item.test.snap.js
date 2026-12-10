@@ -478,7 +478,7 @@ snapshots["vaadin-side-nav-item shadow icon-only"] =
     aria-controls="vaadin-popover-0"
     aria-expanded="false"
     aria-haspopup="dialog"
-    aria-labelledby="link i18n"
+    aria-labelledby="link"
     id="toggle"
     part="toggle-button"
   >
@@ -547,7 +547,7 @@ snapshots["vaadin-side-nav-item shadow icon-only path"] =
     aria-controls="vaadin-popover-0"
     aria-expanded="false"
     aria-haspopup="dialog"
-    aria-labelledby="link i18n"
+    aria-labelledby="link"
     id="toggle"
     part="toggle-button"
   >

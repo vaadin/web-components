@@ -358,7 +358,7 @@ class SideNavItem extends SideNavChildrenMixin(
           @click="${this._onButtonClick}"
           aria-controls="${isPopoverParent ? nothing : 'children'}"
           aria-expanded="${isPopoverParent ? nothing : this.expanded}"
-          aria-labelledby="link i18n"
+          aria-labelledby="${isPopoverParent ? 'link' : 'link i18n'}"
         ></button>
       </div>
       ${
