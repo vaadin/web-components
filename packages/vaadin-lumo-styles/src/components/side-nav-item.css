@@ -27,7 +27,8 @@
       color 140ms;
   }
 
-  [part='content']:has([href]) {
+  [part='content']:has([href]),
+  :host([mode^='icon'][has-prefix][has-children]) [part='toggle-button'] {
     cursor: pointer;
   }
 
