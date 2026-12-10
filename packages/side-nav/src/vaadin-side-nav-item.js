@@ -7,17 +7,19 @@ import '@vaadin/popover/src/vaadin-popover.js';
 import '@vaadin/tooltip/src/vaadin-tooltip.js';
 import { html, LitElement, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { createRef, ref } from 'lit/directives/ref.js';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
+import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
+import { TooltipController } from '@vaadin/component-base/src/tooltip-controller.js';
 import { matchPaths } from '@vaadin/component-base/src/url-utils.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { location } from './location.js';
 import { sideNavItemStyles } from './styles/vaadin-side-nav-item-base-styles.js';
 import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
-import { SideNavItemTooltipController } from './vaadin-side-nav-item-tooltip-controller.js';
 
 /**
  * A navigation item to be used within `<vaadin-side-nav>`. Represents a navigation target.
@@ -236,6 +238,11 @@ class SideNavItem extends SideNavChildrenMixin(
       __labelText: {
         type: String,
       },
+
+      /** @private */
+      __hasCustomTooltip: {
+        type: Boolean,
+      },
     };
   }
 
@@ -281,10 +288,6 @@ class SideNavItem extends SideNavChildrenMixin(
 
     if (props.has('path') || props.has('pathAliases') || props.has('matchNested')) {
       this.__updateCurrent();
-    }
-
-    if (props.has('mode') || props.has('__hasPrefix') || props.has('__labelText')) {
-      this.__updateLabelTooltip();
     }
 
     if (props.has('disabled') || props.has('_items')) {
@@ -382,7 +385,7 @@ class SideNavItem extends SideNavChildrenMixin(
             `
       }
       <div hidden id="i18n">${this.__effectiveI18n.toggle}</div>
-      <slot name="tooltip"></slot>
+      <slot name="tooltip" ${slotContent(this.__renderLabelTooltip())}></slot>
     `;
   }
 
@@ -390,12 +393,15 @@ class SideNavItem extends SideNavChildrenMixin(
   ready() {
     super.ready();
 
-    this._tooltipController = new SideNavItemTooltipController(this, this.$.content, () => {
-      // Text updates in place do not fire slotchange
-      this.__updateLabelText();
-    });
-    this._tooltipController.addEventListener('tooltip-changed', () => {
-      this.__tooltipText = this._tooltipController.description;
+    this._tooltipController = new TooltipController(this);
+    this._tooltipController.setTarget(this.$.content);
+    this._tooltipController.setAriaTarget(null);
+    this._tooltipController.addEventListener('tooltip-changed', (event) => {
+      const { node } = event.detail;
+      node?.setAttribute('aria-hidden', 'true');
+      // The link already has the label as its name
+      this.__hasCustomTooltip = !!node && node !== this.__labelTooltipRef.value;
+      this.__tooltipText = this.__hasCustomTooltip ? node.textContent.trim() : '';
     });
     this.addController(this._tooltipController);
 
@@ -439,10 +445,36 @@ class SideNavItem extends SideNavChildrenMixin(
   }
 
   /** @private */
-  __updateLabelTooltip() {
+  __renderLabelTooltip() {
     const isLabelHidden = this.mode === 'icon-only' && this.__hasPrefix;
-    this._tooltipController.setLabel(isLabelHidden ? this.__labelText : '');
+    // Check the children, as `tooltip-changed` only fires after slotchange
+    const hasCustomTooltip = [...this.children].some(
+      (el) => el.slot === 'tooltip' && el !== this.__labelTooltipRef.value,
+    );
+    if (!isLabelHidden || !this.__labelText || hasCustomTooltip) {
+      return nothing;
+    }
+
+    return html`
+      <vaadin-tooltip
+        slot="tooltip"
+        position="end"
+        .text="${this.__labelText}"
+        .shouldShow="${this.__onLabelTooltipShow}"
+        ${ref(this.__labelTooltipRef)}
+      ></vaadin-tooltip>
+    `;
   }
+
+  /** @private */
+  __labelTooltipRef = createRef();
+
+  /** @private */
+  __onLabelTooltipShow = () => {
+    // Text updates in place do not fire slotchange
+    this.__updateLabelText();
+    return true;
+  };
 
   /** @private */
   _onButtonClick(event) {
