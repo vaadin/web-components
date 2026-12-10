@@ -35,7 +35,6 @@ export const MonthCalendarMixin = (superClass) =>
          */
         selectedDate: {
           type: Object,
-          notify: true,
           sync: true,
         },
 
@@ -316,7 +315,6 @@ export const MonthCalendarMixin = (superClass) =>
       // A tap can land on the button or on the cell padding around it.
       const cell = e.target.closest('[part~=date]');
       if (!this.ignoreTaps && !this._notTapping && cell?.date && !cell.hasAttribute('disabled')) {
-        this.selectedDate = cell.date;
         this.dispatchEvent(new CustomEvent('date-tap', { detail: { date: cell.date }, bubbles: true, composed: true }));
       }
     }
