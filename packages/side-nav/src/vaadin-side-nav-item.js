@@ -424,7 +424,7 @@ class SideNavItem extends SideNavChildrenMixin(
   /** @private */
   __updateLabelText() {
     this.__labelText = this.shadowRoot
-      .querySelector('[part="label"] slot')
+      .querySelector('slot:not([name])')
       .assignedNodes({ flatten: true })
       .map((node) => node.textContent)
       .join('')
