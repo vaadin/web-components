@@ -58,7 +58,7 @@ class DatePickerYear extends ThemableMixin(PolylitMixin(LumoInjectionMixin(LitEl
     }
 
     if (props.has('year') || props.has('selectedDate')) {
-      this.toggleAttribute('selected', this.selectedDate && this.selectedDate.getFullYear() === this.year);
+      this.toggleAttribute('selected', !!this.selectedDate && this.selectedDate.getFullYear() === this.year);
     }
   }
 }
