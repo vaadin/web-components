@@ -15,7 +15,7 @@ import { generateUniqueId } from '@vaadin/component-base/src/unique-id-utils.js'
  */
 class TabsSlotController extends SlotController {
   // The last selection taken from the tabs, 0 being the default of `selected`.
-  // NaN once `selected` is set on the tabsheet, so that no selection equals it.
+  // Undefined once `selected` is set on the tabsheet.
   #selectedFromTabs = 0;
 
   constructor(host) {
@@ -37,7 +37,7 @@ class TabsSlotController extends SlotController {
 
   hostUpdated() {
     if (this.host.selected !== this.#selectedFromTabs) {
-      this.#selectedFromTabs = NaN;
+      this.#selectedFromTabs = undefined;
     }
   }
 
