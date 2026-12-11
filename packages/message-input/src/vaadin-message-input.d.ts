@@ -33,10 +33,19 @@ export type MessageInputEventMap = HTMLElementEventMap & MessageInputCustomEvent
  * <vaadin-message-input></vaadin-message-input>
  * ```
  *
- * ### Slots
+ * ### Customization
  *
- * When a custom button has no text content or accessible label, `aria-label` attribute
+ * You can replace the default send button by using the `button` slot.
+ * When the custom button has no text content or accessible label, `aria-label` attribute
  * is set based on the [`i18n`](#/elements/vaadin-message-input#property-i18n) property.
+ *
+ * ```html
+ * <vaadin-message-input>
+ *   <vaadin-button slot="button" theme="icon primary">
+ *     <vaadin-icon icon="vaadin:arrow-up"></vaadin-icon>
+ *   </vaadin-button>
+ * </vaadin-message-input>
+ * ```
  *
  * ### Styling
  *
