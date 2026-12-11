@@ -23,7 +23,9 @@ import { sizerCell } from './directives/sizer-cell-directive.js';
  */
 export const BodyRenderingMixin = (superClass) =>
   class BodyRenderingMixin extends superClass {
-    __bodyRenderScopes = [];
+    #bodyRenderScopes = [];
+
+    #bodyRenderDebouncer;
 
     /** @private */
     __createBodyRow() {
@@ -38,18 +40,18 @@ export const BodyRenderingMixin = (superClass) =>
 
     /** @private */
     __requestBodyRender(scopes = {}) {
-      this.__bodyRenderScopes.push(...[scopes].flat());
-      this.__bodyRenderDebouncer = Debouncer.debounce(this.__bodyRenderDebouncer, microTask, () => {
+      this.#bodyRenderScopes.push(...[scopes].flat());
+      this.#bodyRenderDebouncer = Debouncer.debounce(this.#bodyRenderDebouncer, microTask, () => {
         this.__performBodyRender();
       });
     }
 
     /** @private */
     __performBodyRender() {
-      const scopes = this.__bodyRenderScopes;
+      const scopes = this.#bodyRenderScopes;
 
-      this.__bodyRenderScopes = [];
-      this.__bodyRenderDebouncer?.cancel();
+      this.#bodyRenderScopes = [];
+      this.#bodyRenderDebouncer?.cancel();
 
       [...this.$.items.children].forEach((row) => {
         const rowScopes = scopes.filter((scope) => !scope.row || scope.row === row);
