@@ -1,6 +1,6 @@
 import { expect } from '@vaadin/chai-plugins';
 import { resetMouse, sendKeys, sendMouse, sendMouseToElement } from '@vaadin/test-runner-commands';
-import { fixtureSync, isFirefox, middleOfNode, nextRender, nextUpdate } from '@vaadin/testing-helpers';
+import { fixtureSync, middleOfNode, nextRender, nextUpdate } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../vaadin-range-slider.js';
 import type { SliderBubble } from '../src/vaadin-slider-bubble.js';
@@ -10,8 +10,7 @@ window.Vaadin ??= {};
 window.Vaadin.featureFlags ??= {};
 window.Vaadin.featureFlags.sliderComponent = true;
 
-// Pointer tests randomly fail in Firefox
-(isFirefox ? describe.skip : describe)('vaadin-range-slider - pointer', () => {
+describe('vaadin-range-slider - pointer', () => {
   let slider: RangeSlider;
   let track: HTMLElement;
   let thumbs: Element[];
