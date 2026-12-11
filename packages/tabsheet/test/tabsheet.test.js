@@ -170,6 +170,19 @@ describe('tabsheet', () => {
       expect(newTabs.selected).to.equal(2);
     });
 
+    it('should keep the selection set on the tabsheet back to the tab selected by click', async () => {
+      tabs.items[2].click();
+      await nextFrame();
+      tabsheet.selected = 1;
+      await nextFrame();
+      tabsheet.selected = 2;
+      await nextFrame();
+      tabs.replaceWith(newTabs);
+      await nextFrame();
+      expect(tabsheet.selected).to.equal(2);
+      expect(newTabs.selected).to.equal(2);
+    });
+
     it('should take the selection of the new tabs after a tab was selected by click', async () => {
       tabs.items[2].click();
       await nextFrame();
