@@ -449,7 +449,7 @@ describe('row details', () => {
       expect(bodyRows[1].children[0].getAttribute('part')).to.include('last-row-cell');
     });
 
-    it('should not invoke the body renderer', async () => {
+    it('should not invoke the body renderer when assigning a details renderer', async () => {
       const renderer = sinon.spy((root, _, { item }) => {
         root.textContent = item.name;
       });
