@@ -808,6 +808,17 @@ describe('side-nav-item', () => {
         expect(item.shadowRoot.querySelector('.sr-only').textContent).to.equal('Custom');
       });
 
+      it('should not show the custom tooltip on mouseenter when the popover is opened', async () => {
+        const child = document.createElement('vaadin-side-nav-item');
+        child.slot = 'children';
+        item.append(child);
+        await nextRender();
+        item.shadowRoot.querySelector('[part="toggle-button"]').click();
+        await nextRender();
+        fire(content, 'mouseenter');
+        expect(custom.opened).to.be.false;
+      });
+
       it('should keep the custom tooltip when the label changes', async () => {
         item.appendChild(document.createTextNode(' more'));
         await nextRender();

@@ -257,7 +257,7 @@ class SideNavItem extends SideNavChildrenMixin(
     super();
 
     this.__boundUpdateCurrent = this.__updateCurrent.bind(this);
-    this.__boundOnLabelTooltipShow = this.__onLabelTooltipShow.bind(this);
+    this.__boundShouldShowTooltip = this.__shouldShowTooltip.bind(this);
   }
 
   /** @protected */
@@ -396,6 +396,7 @@ class SideNavItem extends SideNavChildrenMixin(
     this._tooltipController = new TooltipController(this);
     this._tooltipController.setTarget(this.$.content);
     this._tooltipController.setAriaTarget(null);
+    this._tooltipController.setShouldShow(this.__boundShouldShowTooltip);
     this._tooltipController.addEventListener('tooltip-changed', (event) => {
       const { node } = event.detail;
       node?.setAttribute('aria-hidden', 'true');
@@ -459,14 +460,14 @@ class SideNavItem extends SideNavChildrenMixin(
         .target="${this.$.content}"
         .ariaTarget="${null}"
         .text="${this.__labelText}"
-        .shouldShow="${this.__boundOnLabelTooltipShow}"
+        .shouldShow="${this.__boundShouldShowTooltip}"
       ></vaadin-tooltip>
     `;
   }
 
   /** @private */
-  __onLabelTooltipShow() {
-    // Make sure tooltip text is up to date
+  __shouldShowTooltip() {
+    // Make sure label tooltip text is up to date
     this.__updateLabelText();
     return !this.__popoverOpened;
   }
