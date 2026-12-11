@@ -136,7 +136,6 @@ export type AppLayoutEventMap = AppLayoutCustomEventMap & HTMLElementEventMap;
  * @slot - Default container for the page content
  * @slot navbar - Container for the top navbar area
  * @slot drawer - Container for an application menu
- * @slot touch-optimized - Container for the bottom navbar area (only visible for mobile devices)
  * @fires {CustomEvent} drawer-opened-changed - Fired when the `drawerOpened` property changes.
  * @fires {CustomEvent} overlay-changed - Fired when the `overlay` property changes.
  * @fires {CustomEvent} primary-section-changed - Fired when the `primarySection` property changes.
