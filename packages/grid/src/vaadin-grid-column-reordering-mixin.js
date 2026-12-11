@@ -204,9 +204,9 @@ export const ColumnReorderingMixin = (superClass) =>
           this._swapColumnOrders(this._draggedColumn, levelColumnsInOrder[i + direction]);
         }
 
-        this.__renderBody();
+        this.__performBodyRender();
         this.__renderSizer();
-        this.__renderHeaderFooter();
+        this.__performHeaderFooterRender();
       }
 
       this._updateGhostPosition(e.detail.x, this._touchDevice ? e.detail.y - 50 : e.detail.y);
@@ -446,10 +446,10 @@ export const ColumnReorderingMixin = (superClass) =>
     _swapColumnOrders(column1, column2) {
       [column1._order, column2._order] = [column2._order, column1._order];
 
-      this.__scheduleRenderBody();
+      this.__requestBodyRender();
       this.__scheduleRenderSizer();
 
-      this.__scheduleRenderHeaderFooter();
+      this.__requestHeaderFooterRender();
       this._debounceUpdateFrozenColumn();
     }
 

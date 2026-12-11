@@ -259,9 +259,9 @@ export const ColumnBaseMixin = (superClass) =>
         '_textAlignChanged(textAlign)',
         '_lastFrozenChanged(_lastFrozen)',
         '_firstFrozenToEndChanged(_firstFrozenToEnd)',
-        '_onRendererOrBindingChanged(_renderer, _cells, _bodyContentHidden, path)',
-        '_onHeaderRendererOrBindingChanged(_headerRenderer, _headerCell, path, header)',
-        '_onFooterRendererOrBindingChanged(_footerRenderer, _footerCell)',
+        '_onRendererOrBindingChanged(_renderer, _bodyContentHidden, path)',
+        '_onHeaderRendererOrBindingChanged(_headerRenderer, path, header)',
+        '_onFooterRendererOrBindingChanged(_footerRenderer)',
         '_resizableChanged(resizable)',
         '_reorderStatusChanged(_reorderStatus, _headerCell, _footerCell, _cells)',
         '_hiddenChanged(hidden, _headerCell, _footerCell, _cells)',
@@ -326,17 +326,11 @@ export const ColumnBaseMixin = (superClass) =>
       return el || undefined;
     }
 
-    /** @protected */
-    _renderHeaderAndFooter() {
-      this._renderHeaderCellContent(this._headerRenderer, this._headerCell);
-      this._renderFooterCellContent(this._footerRenderer, this._footerCell);
-    }
-
     /** @private */
     _flexGrowChanged(flexGrow) {
       this.parentElement?._columnPropChanged?.('flexGrow');
 
-      this._grid?.__scheduleRenderHeaderFooter?.();
+      this._grid?.__requestHeaderFooterRender?.();
 
       this._cells?.forEach((cell) => {
         cell.style.flexGrow = flexGrow;
@@ -347,7 +341,7 @@ export const ColumnBaseMixin = (superClass) =>
     _widthChanged(width) {
       this.parentElement?._columnPropChanged?.('width');
 
-      this._grid?.__scheduleRenderHeaderFooter?.();
+      this._grid?.__requestHeaderFooterRender?.();
 
       this._cells?.forEach((cell) => {
         cell.style.width = width;
@@ -448,7 +442,7 @@ export const ColumnBaseMixin = (superClass) =>
         return;
       }
 
-      this._grid?.__scheduleRenderHeaderFooter?.();
+      this._grid?.__requestHeaderFooterRender?.();
     }
 
     /** @private */
@@ -457,9 +451,9 @@ export const ColumnBaseMixin = (superClass) =>
         return;
       }
 
-      this._grid?.__scheduleRenderHeaderFooter?.();
+      this._grid?.__requestHeaderFooterRender?.();
 
-      this._grid?.__scheduleRenderBody?.();
+      this._grid?.__requestBodyRender?.();
     }
 
     /** @private */
@@ -481,54 +475,6 @@ export const ColumnBaseMixin = (superClass) =>
       this._previousHidden = hidden;
     }
 
-    /** @protected */
-    _runRenderer(renderer, cell, model) {
-      const isVisibleBodyCell = model?.item && !cell.parentElement.hidden;
-      const shouldRender = isVisibleBodyCell || renderer === this._headerRenderer || renderer === this._footerRenderer;
-      if (!shouldRender) {
-        return;
-      }
-
-      const args = [cell._content, this];
-      if (isVisibleBodyCell) {
-        args.push(model);
-      }
-
-      renderer.apply(this, args);
-    }
-
-    /**
-     * Renders the content to the given cells using a renderer.
-     *
-     * @private
-     */
-    __renderCellsContent(renderer, cells) {
-      // Skip if the column is hidden or not attached to a grid.
-      if (this.hidden || !this._grid) {
-        return;
-      }
-
-      cells.forEach((cell) => {
-        if (!cell.parentElement) {
-          return;
-        }
-
-        const model = this._grid.__getRowModel(cell.parentElement);
-
-        if (!renderer) {
-          return;
-        }
-
-        if (cell._renderer !== renderer) {
-          this._clearCellContent(cell);
-        }
-
-        cell._renderer = renderer;
-
-        this._runRenderer(renderer, cell, model);
-      });
-    }
-
     /**
      * Clears the content of a cell.
      *
@@ -542,73 +488,34 @@ export const ColumnBaseMixin = (superClass) =>
       delete cell._content._$litPart$;
     }
 
-    /**
-     * Renders the header cell content using a renderer,
-     * and then updates the visibility of the parent row depending on
-     * whether all its children cells are empty or not.
-     *
-     * @protected
-     */
-    _renderHeaderCellContent(headerRenderer, headerCell) {
-      if (!headerCell || !headerRenderer) {
-        return;
-      }
-
-      this.__renderCellsContent(headerRenderer, [headerCell]);
-
-      this._grid?.__scheduleRenderHeaderFooter?.();
-      // Body rows' aria-rowindex depends on the number of header rows
-      this._grid?.__scheduleRenderBody?.();
-    }
-
     /** @protected */
-    _onHeaderRendererOrBindingChanged(headerRenderer, headerCell, ..._bindings) {
-      this._renderHeaderCellContent(headerRenderer, headerCell);
+    _onHeaderRendererOrBindingChanged() {
+      this._grid?.__requestHeaderFooterRender?.({ column: this, forceRenderers: true });
+      this._grid?.__performHeaderFooterRender?.();
+      // Body rows' aria-rowindex depends on the number of header rows
+      this._grid?.__requestBodyRender?.();
     }
 
     /** @private */
     __headerFooterPartNameChanged() {
-      this._grid?.__scheduleRenderHeaderFooter?.();
-    }
-
-    /**
-     * Renders the content of body cells using a renderer.
-     *
-     * @protected
-     */
-    _renderBodyCellsContent(renderer, cells) {
-      if (!cells || !renderer) {
-        return;
-      }
-
-      this.__renderCellsContent(renderer, cells);
+      this._grid?.__requestHeaderFooterRender?.();
     }
 
     /** @protected */
-    _onRendererOrBindingChanged(renderer, cells, ..._bindings) {
-      this._renderBodyCellsContent(renderer, cells);
-    }
-
-    /**
-     * Renders the footer cell content using a renderer
-     * and then updates the visibility of the parent row depending on
-     * whether all its children cells are empty or not.
-     *
-     * @protected
-     */
-    _renderFooterCellContent(footerRenderer, footerCell) {
-      if (!footerCell || !footerRenderer) {
-        return;
-      }
-
-      this.__renderCellsContent(footerRenderer, [footerCell]);
-
-      this._grid?.__scheduleRenderHeaderFooter?.();
+    _getBodyCellRenderer(_cell) {
+      return this._renderer;
     }
 
     /** @protected */
-    _onFooterRendererOrBindingChanged(footerRenderer, footerCell) {
-      this._renderFooterCellContent(footerRenderer, footerCell);
+    _onRendererOrBindingChanged() {
+      this._grid?.__requestBodyRender?.({ column: this, forceRenderers: true });
+      this._grid?.__performBodyRender?.();
+    }
+
+    /** @protected */
+    _onFooterRendererOrBindingChanged() {
+      this._grid?.__requestHeaderFooterRender?.({ column: this, forceRenderers: true });
+      this._grid?.__performHeaderFooterRender?.();
     }
 
     /** @private */
