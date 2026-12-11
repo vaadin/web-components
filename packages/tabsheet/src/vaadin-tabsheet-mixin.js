@@ -14,6 +14,9 @@ import { generateUniqueId } from '@vaadin/component-base/src/unique-id-utils.js'
  * A controller which observes the <vaadin-tabs> slotted to the tabs slot.
  */
 class TabsSlotController extends SlotController {
+  // The last selection taken from the tabs, 0 being the default of `selected`
+  #selectedFromTabs = 0;
+
   constructor(host) {
     super(host, 'tabs');
     this.__tabsItemsChangedListener = this.__tabsItemsChangedListener.bind(this);
@@ -45,7 +48,12 @@ class TabsSlotController extends SlotController {
 
   /** @private */
   __tabsSelectedChangedListener() {
-    this.host.selected = this.tabs.selected;
+    const { selected } = this.tabs;
+    // The tabs also report back a selection that the tabsheet has set on them
+    if (selected !== this.host.selected) {
+      this.#selectedFromTabs = selected;
+      this.host.selected = selected;
+    }
   }
 
   initCustomNode(tabs) {
@@ -55,6 +63,13 @@ class TabsSlotController extends SlotController {
     this.tabs = tabs;
     tabs.addEventListener('items-changed', this.__tabsItemsChangedListener);
     tabs.addEventListener('selected-changed', this.__tabsSelectedChangedListener);
+    if (this.host.selected === this.#selectedFromTabs) {
+      // The tabsheet has no selection of its own
+      this.__tabsSelectedChangedListener();
+    } else {
+      // Set before the tabs report their default selection on first render
+      tabs.selected = this.host.selected;
+    }
     this.host.stateTarget = tabs;
     this.__tabsItemsChangedListener();
   }
