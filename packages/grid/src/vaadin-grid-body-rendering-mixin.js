@@ -24,7 +24,6 @@ import { sizerCell } from './directives/sizer-cell-directive.js';
 export const BodyRenderingMixin = (superClass) =>
   class BodyRenderingMixin extends superClass {
     #bodyRenderScopes = [];
-
     #bodyRenderDebouncer;
 
     /** @private */
