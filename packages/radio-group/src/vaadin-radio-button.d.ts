@@ -58,6 +58,8 @@ export * from './vaadin-radio-button-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot input - A native `<input type="radio">` element that replaces the default one.
+ * @slot label - A `<label>` element with custom label content.
  * @fires {CustomEvent} checked-changed - Fired when the `checked` property changes.
  */
 declare class RadioButton extends RadioButtonMixin(ElementMixin(ThemableMixin(HTMLElement))) {

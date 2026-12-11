@@ -123,6 +123,9 @@ import { SliderMixin } from './vaadin-slider-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot label - A `<label>` element with custom label content.
+ * @slot helper - Custom helper content, displayed below the slider.
+ * @slot error-message - Custom error message content, displayed when the slider is invalid.
  * @fires {Event} change - Fired when the user commits a value change.
  * @fires {Event} input - Fired when the slider value changes during user interaction.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.

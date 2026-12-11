@@ -112,6 +112,11 @@ export interface SwitchEventMap extends HTMLElementEventMap, SwitchCustomEventMa
  * | `--vaadin-switch-marker-scale`                   |
  * | `--vaadin-switch-marker-width`                   |
  *
+ * @slot input - A native `<input type="checkbox">` element that replaces the default one.
+ * @slot label - A `<label>` element with custom label content.
+ * @slot helper - Custom helper content, displayed below the switch.
+ * @slot error-message - Custom error message content, displayed when the switch is invalid.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {Event} change - Fired when the switch is toggled by the user.
  * @fires {CustomEvent} checked-changed - Fired when the `checked` property changes.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
