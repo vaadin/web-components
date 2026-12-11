@@ -1,7 +1,8 @@
 import { expect } from '@vaadin/chai-plugins';
-import { fixtureSync, nextRender, nextUpdate } from '@vaadin/testing-helpers';
+import { fire, fixtureSync, nextRender, nextUpdate, tabKeyDown } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../src/vaadin-side-nav-item.js';
+import { Tooltip } from '@vaadin/tooltip/src/vaadin-tooltip.js';
 import { location } from '../src/location.js';
 
 describe('side-nav-item', () => {
@@ -690,6 +691,146 @@ describe('side-nav-item', () => {
 
     it('should not overflow outside side-nav-item', () => {
       expect(document.documentElement.scrollHeight).to.equal(document.documentElement.clientHeight);
+    });
+  });
+
+  describe('icon-only label tooltip', () => {
+    let content;
+
+    before(() => {
+      Tooltip.setDefaultFocusDelay(0);
+      Tooltip.setDefaultHoverDelay(0);
+      Tooltip.setDefaultHideDelay(0);
+    });
+
+    beforeEach(async () => {
+      item = fixtureSync(`
+        <vaadin-side-nav-item mode="icon-only">
+          <span slot="prefix">P</span>
+          Label
+        </vaadin-side-nav-item>
+      `);
+      await nextRender();
+      content = item.shadowRoot.querySelector('[part="content"]');
+    });
+
+    it('should show the label in a slotted tooltip on mouseenter', () => {
+      const tooltip = item.querySelector('vaadin-tooltip[slot="tooltip"]');
+      fire(content, 'mouseenter');
+      expect(tooltip.opened).to.be.true;
+      expect(tooltip.text).to.equal('Label');
+    });
+
+    it('should show the label tooltip on keyboard focus', async () => {
+      item.path = '/path';
+      await nextRender();
+      const tooltip = item.querySelector('vaadin-tooltip[slot="tooltip"]');
+      tabKeyDown(item.$.link);
+      item.$.link.focus();
+      expect(tooltip.opened).to.be.true;
+    });
+
+    it('should not show the label tooltip on mouseenter when the popover is opened', async () => {
+      const child = document.createElement('vaadin-side-nav-item');
+      child.slot = 'children';
+      item.append(child);
+      await nextRender();
+      item.shadowRoot.querySelector('[part="toggle-button"]').click();
+      await nextRender();
+      fire(content, 'mouseenter');
+      expect(item.querySelector('vaadin-tooltip').opened).to.be.false;
+    });
+
+    it('should not add the label tooltip to the accessible name', () => {
+      const tooltip = item.querySelector('vaadin-tooltip[slot="tooltip"]');
+      expect(tooltip.getAttribute('aria-hidden')).to.equal('true');
+      expect(content.hasAttribute('aria-describedby')).to.be.false;
+      expect(item.shadowRoot.querySelector('.sr-only').textContent).to.equal('');
+    });
+
+    it('should update the tooltip text when the label changes', async () => {
+      const label = [...item.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+      label.replaceWith('Other');
+      await nextRender();
+      expect(item.querySelector('vaadin-tooltip').text).to.equal('Other');
+    });
+
+    it('should update the tooltip text on mouseenter when the label changes in place', async () => {
+      const label = [...item.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+      label.data = 'Other';
+      fire(content, 'mouseenter');
+      await nextRender();
+      expect(item.querySelector('vaadin-tooltip').text).to.equal('Other');
+    });
+
+    it('should remove the tooltip when the mode is unset', async () => {
+      item.mode = null;
+      await nextRender();
+      expect(item.querySelector('vaadin-tooltip')).to.be.null;
+    });
+
+    it('should remove the tooltip when the mode is icon-on-top', async () => {
+      item.mode = 'icon-on-top';
+      await nextRender();
+      expect(item.querySelector('vaadin-tooltip')).to.be.null;
+    });
+
+    it('should remove the tooltip when the item has no prefix', async () => {
+      item.querySelector('[slot="prefix"]').remove();
+      await nextRender();
+      expect(item.querySelector('vaadin-tooltip')).to.be.null;
+    });
+
+    it('should not add the tooltip when the item has no label', async () => {
+      const label = [...item.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+      label.remove();
+      await nextRender();
+      expect(item.querySelector('vaadin-tooltip')).to.be.null;
+      expect(item.hasAttribute('has-tooltip')).to.be.false;
+    });
+
+    describe('custom tooltip', () => {
+      let custom;
+
+      beforeEach(async () => {
+        custom = document.createElement('vaadin-tooltip');
+        custom.slot = 'tooltip';
+        custom.text = 'Custom';
+        item.appendChild(custom);
+        await nextRender();
+      });
+
+      it('should replace the label tooltip with a custom tooltip', () => {
+        expect(item.querySelectorAll('vaadin-tooltip')).to.have.lengthOf(1);
+        fire(content, 'mouseenter');
+        expect(custom.opened).to.be.true;
+        expect(item.hasAttribute('has-tooltip')).to.be.true;
+        expect(item.shadowRoot.querySelector('.sr-only').textContent).to.equal('Custom');
+      });
+
+      it('should not show the custom tooltip on mouseenter when the popover is opened', async () => {
+        const child = document.createElement('vaadin-side-nav-item');
+        child.slot = 'children';
+        item.append(child);
+        await nextRender();
+        item.shadowRoot.querySelector('[part="toggle-button"]').click();
+        await nextRender();
+        fire(content, 'mouseenter');
+        expect(custom.opened).to.be.false;
+      });
+
+      it('should keep the custom tooltip when the label changes', async () => {
+        item.appendChild(document.createTextNode(' more'));
+        await nextRender();
+        expect(custom.isConnected).to.be.true;
+        expect(item.querySelectorAll('vaadin-tooltip')).to.have.lengthOf(1);
+      });
+
+      it('should restore the label tooltip when the custom tooltip is removed', async () => {
+        custom.remove();
+        await nextRender();
+        expect(item.querySelector('vaadin-tooltip').text).to.equal('Label');
+      });
     });
   });
 });
