@@ -94,12 +94,14 @@ export const BodyRenderingMixin = (superClass) =>
       this.__updateDragSourceParts(row, model);
 
       cells.forEach((cell) => {
-        if (!cell._column || cell._column.isConnected) {
-          const force = scopes.some(
-            (scope) => scope.forceRenderers && (!scope.column || scope.column === cell._column),
-          );
-          this.#runRenderer(cell, model, force);
+        if (cell._column && !cell._column.isConnected) {
+          return;
         }
+
+        const force = scopes.some((scope) => {
+          return scope.forceRenderers && (!scope.column || scope.column === cell._column);
+        });
+        this.#runRenderer(cell, model, force);
       });
 
       this._updateDetailsCellHeight(row);
