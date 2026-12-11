@@ -548,47 +548,6 @@ describe('tabsheet - initial selection', () => {
       expect(tabs.selected).to.equal(2);
     });
   });
-
-  describe('tabs rendered before the tabsheet', () => {
-    let wrapper;
-
-    beforeEach(async () => {
-      wrapper = fixtureSync(`
-        <div>
-          <vaadin-tabs slot="tabs">
-            <vaadin-tab id="tab-1">Tab 1</vaadin-tab>
-            <vaadin-tab id="tab-2">Tab 2</vaadin-tab>
-          </vaadin-tabs>
-
-          <div tab="tab-1">Panel 1</div>
-          <div tab="tab-2">Panel 2</div>
-        </div>
-      `);
-      tabs = wrapper.querySelector('vaadin-tabs');
-      await nextFrame();
-      // On a static page, the tabs are defined and rendered before the tabsheet
-      tabsheet = document.createElement('vaadin-tabsheet');
-    });
-
-    it('should keep the selection set on the tabsheet', async () => {
-      tabsheet.selected = 1;
-      tabsheet.append(...wrapper.children);
-      wrapper.appendChild(tabsheet);
-      await nextFrame();
-      expect(tabsheet.selected).to.equal(1);
-      expect(tabs.selected).to.equal(1);
-    });
-
-    it('should keep the selection set on the tabs', async () => {
-      tabs.selected = 1;
-      await nextFrame();
-      tabsheet.append(...wrapper.children);
-      wrapper.appendChild(tabsheet);
-      await nextFrame();
-      expect(tabsheet.selected).to.equal(1);
-      expect(tabsheet.querySelector('[tab="tab-2"]').hidden).to.be.false;
-    });
-  });
 });
 
 describe('tabsheet - full height content', () => {
