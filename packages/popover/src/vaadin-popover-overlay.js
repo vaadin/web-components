@@ -106,7 +106,7 @@ class PopoverOverlay extends PopoverOverlayMixin(
    * @protected
    */
   _shouldCloseOnOutsideClick(event) {
-    if (event.composedPath().includes(this.positionTarget)) {
+    if (event.composedPath().includes(this.owner.target)) {
       return false;
     }
     return super._shouldCloseOnOutsideClick(event);
