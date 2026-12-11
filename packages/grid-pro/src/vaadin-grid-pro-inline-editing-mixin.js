@@ -566,11 +566,13 @@ export const InlineEditingMixin = (superClass) =>
     }
 
     /**
-     * @param {!HTMLElement} row
-     * @param {{ skipRenderers?: boolean }} options
-     * @private
+     * Override method from `BodyRenderingMixin` to stop editing when the edited
+     * cell is no longer editable or its item changed, and to apply `editable-cell`
+     * part to the cells of edit columns.
+     *
+     * @override
      */
-    __updateRow(row, options) {
+    __renderBodyRow(row, options) {
       const item = this.__getRowItem(row);
       if (this.__edited) {
         const { cell, model } = this.__edited;
@@ -582,17 +584,8 @@ export const InlineEditingMixin = (superClass) =>
           this._stopEdit();
         }
       }
-      super.__updateRow(row, options);
-    }
 
-    /**
-     * Override method from `BodyRenderingMixin` to apply `editable-cell` part to the
-     * cells of edit columns.
-     *
-     * @override
-     */
-    __renderBodyRow(row) {
-      super.__renderBodyRow(row);
+      super.__renderBodyRow(row, options);
 
       iterateRowCells(row, (cell) => {
         const isEditable = !row.hasAttribute('loading') && this._isCellEditable(cell._column, row);

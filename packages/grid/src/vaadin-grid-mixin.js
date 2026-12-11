@@ -379,7 +379,7 @@ export const GridMixin = (superClass) =>
       row.index = index;
       this.__ensureRowItem(row);
       this.__ensureRowHierarchy(row);
-      this.__updateRow(row);
+      this.__renderBodyRow(row, { runRenderers: true });
     }
 
     /** @private */
@@ -411,7 +411,7 @@ export const GridMixin = (superClass) =>
       this.__renderBodyDebouncer?.cancel();
 
       iterateChildren(this.$.items, (row) => {
-        this.__updateRow(row);
+        this.__renderBodyRow(row, { runRenderers: true });
       });
 
       this.__renderHeaderFooter();
@@ -426,48 +426,6 @@ export const GridMixin = (superClass) =>
       this.__a11yUpdateHeaderRows();
       this.__a11yUpdateFooterRows();
       this.__updateHeaderAndFooter();
-    }
-
-    /**
-     * @param {!HTMLElement} row
-     * @param {{ skipRenderers?: boolean }} options
-     * @private
-     */
-    __updateRow(row, { skipRenderers = false } = {}) {
-      const item = this.__getRowItem(row);
-      if (item) {
-        // Set the item before rendering, the row template reads the row model
-        row._item = item;
-      }
-
-      this.__renderBodyRow(row);
-
-      if (!item) {
-        return;
-      }
-
-      const model = this.__getRowModel(row);
-
-      this.__a11yUpdateRowSelected(row, model.selected);
-
-      this._filterDragAndDrop(row, model);
-      this.__updateDragSourceParts(row, model);
-
-      if (!skipRenderers) {
-        iterateChildren(row, (cell) => {
-          if (cell._column && !cell._column.isConnected) {
-            return;
-          }
-          if (cell._renderer) {
-            const owner = cell._column || this;
-            cell._renderer.call(owner, cell._content, owner, model);
-          }
-        });
-      }
-
-      this._updateDetailsCellHeight(row);
-
-      this.__a11yUpdateRowExpanded(row, model.expanded);
     }
 
     /**
