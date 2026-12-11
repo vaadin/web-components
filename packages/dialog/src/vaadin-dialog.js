@@ -38,7 +38,7 @@ export { DialogOverlay } from './vaadin-dialog-overlay.js';
  * `header-content` | Slot for the header content
  * `footer`         | Slot for the footer content
  *
- * #### Renderer (deprecated)
+ * ### Renderer (deprecated)
  *
  * The content of the dialog can also be populated by using the renderer callback functions,
  * although this approach is deprecated in favor of slotted content.
