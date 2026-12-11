@@ -3199,7 +3199,7 @@ snapshots["vaadin-grid column groups with footer only on group"] =
   <tr
     aria-rowindex="4"
     class="first-footer-row footer-row last-footer-row row"
-    part="row footer-row first-footer-row last-footer-row"
+    part="row footer-row last-footer-row first-footer-row"
     role="row"
     style="--_grid-horizontal-scroll-position: 0px;"
     tabindex="-1"
@@ -3210,7 +3210,7 @@ snapshots["vaadin-grid column groups with footer only on group"] =
       colspan="2"
       first-column=""
       last-column=""
-      part="cell footer-cell first-column-cell last-column-cell first-footer-row-cell last-footer-row-cell"
+      part="cell footer-cell first-column-cell last-column-cell last-footer-row-cell first-footer-row-cell"
       role="gridcell"
       style="width:calc(100px + 100px);flex-grow:2;"
       tabindex="0"
