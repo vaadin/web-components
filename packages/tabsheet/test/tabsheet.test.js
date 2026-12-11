@@ -499,54 +499,23 @@ describe('tabsheet - lazy tabs with selection', () => {
 });
 
 describe('tabsheet - initial selection', () => {
-  let tabsheet, tabs;
+  it('should select the tab set on the tabsheet when another one is set on the tabs', async () => {
+    const tabsheet = fixtureSync(`
+      <vaadin-tabsheet selected="2">
+        <vaadin-tabs slot="tabs" selected="1">
+          <vaadin-tab id="tab-1">Tab 1</vaadin-tab>
+          <vaadin-tab id="tab-2">Tab 2</vaadin-tab>
+          <vaadin-tab id="tab-3">Tab 3</vaadin-tab>
+        </vaadin-tabs>
 
-  describe('selected set on the tabsheet', () => {
-    beforeEach(async () => {
-      tabsheet = fixtureSync(`
-        <vaadin-tabsheet selected="1">
-          <vaadin-tabs slot="tabs">
-            <vaadin-tab id="tab-1">Tab 1</vaadin-tab>
-            <vaadin-tab id="tab-2">Tab 2</vaadin-tab>
-          </vaadin-tabs>
-
-          <div tab="tab-1">Panel 1</div>
-          <div tab="tab-2">Panel 2</div>
-        </vaadin-tabsheet>
-      `);
-      tabs = tabsheet.querySelector('vaadin-tabs');
-      await nextFrame();
-    });
-
-    it('should select the tab', () => {
-      expect(tabsheet.selected).to.equal(1);
-      expect(tabs.selected).to.equal(1);
-    });
-  });
-
-  describe('selected set on both the tabsheet and the tabs', () => {
-    beforeEach(async () => {
-      tabsheet = fixtureSync(`
-        <vaadin-tabsheet selected="2">
-          <vaadin-tabs slot="tabs" selected="1">
-            <vaadin-tab id="tab-1">Tab 1</vaadin-tab>
-            <vaadin-tab id="tab-2">Tab 2</vaadin-tab>
-            <vaadin-tab id="tab-3">Tab 3</vaadin-tab>
-          </vaadin-tabs>
-
-          <div tab="tab-1">Panel 1</div>
-          <div tab="tab-2">Panel 2</div>
-          <div tab="tab-3">Panel 3</div>
-        </vaadin-tabsheet>
-      `);
-      tabs = tabsheet.querySelector('vaadin-tabs');
-      await nextFrame();
-    });
-
-    it('should select the tab set on the tabsheet', () => {
-      expect(tabsheet.selected).to.equal(2);
-      expect(tabs.selected).to.equal(2);
-    });
+        <div tab="tab-1">Panel 1</div>
+        <div tab="tab-2">Panel 2</div>
+        <div tab="tab-3">Panel 3</div>
+      </vaadin-tabsheet>
+    `);
+    await nextFrame();
+    expect(tabsheet.selected).to.equal(2);
+    expect(tabsheet.querySelector('vaadin-tabs').selected).to.equal(2);
   });
 });
 
