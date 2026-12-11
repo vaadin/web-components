@@ -26,19 +26,19 @@ import { MessageInputMixin } from './vaadin-message-input-mixin.js';
  * <vaadin-message-input></vaadin-message-input>
  * ```
  *
- * ### Slots
+ * ### Customization
  *
- * The following slots are available for adding content to the message input:
- *
- * Name       | Description
- * -----------|-------------
- * `header`   | Content displayed above the text area and controls
- * `prefix`   | Content displayed before the text area
- * `button`   | Button that submits the message, replacing the default one
- * `footer`   | Content displayed below the text area and controls
- *
- * When a custom button has no text content or accessible label, `aria-label` attribute
+ * You can replace the default send button by using the `button` slot.
+ * When the custom button has no text content or accessible label, `aria-label` attribute
  * is set based on the [`i18n`](#/elements/vaadin-message-input#property-i18n) property.
+ *
+ * ```html
+ * <vaadin-message-input>
+ *   <vaadin-button slot="button" theme="icon primary">
+ *     <vaadin-icon icon="vaadin:arrow-up"></vaadin-icon>
+ *   </vaadin-button>
+ * </vaadin-message-input>
+ * ```
  *
  * ### Styling
  *
@@ -64,6 +64,10 @@ import { MessageInputMixin } from './vaadin-message-input-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot header - Content displayed above the text area and controls
+ * @slot prefix - Content displayed before the text area
+ * @slot button - Button that submits the message, replacing the default one
+ * @slot footer - Content displayed below the text area and controls
  * @fires {CustomEvent} submit - Fired when a new message is submitted, either by clicking the "send" button, or pressing the Enter key.
  *
  * @attr {string} theme - The theme variants to apply to the component.

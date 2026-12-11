@@ -22,13 +22,6 @@ import { badgeStyles } from './styles/vaadin-badge-base-styles.js';
  * <vaadin-badge>New</vaadin-badge>
  * ```
  *
- * ### Slots
- *
- * Name     | Description
- * ---------|-------------
- * (none)   | Default slot for the badge text content
- * `icon`   | Slot for an icon to place before the text
- *
  * ### Styling
  *
  * The following shadow DOM parts are available for styling:
@@ -65,6 +58,8 @@ import { badgeStyles } from './styles/vaadin-badge-base-styles.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - Default slot for the badge text content
+ * @slot icon - Slot for an icon to place before the text
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-badge
  * @extends HTMLElement

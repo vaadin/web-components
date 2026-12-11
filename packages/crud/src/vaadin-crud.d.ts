@@ -64,16 +64,6 @@ export * from './vaadin-crud-mixin.js';
  *
  * Alternatively you can fully configure the component by using `slot` names.
  *
- * Slot name      | Description
- * ---------------|----------------
- * `grid`         | To replace the auto-generated grid with a custom one.
- * `form`         | To replace the auto-generated form.
- * `save-button`  | To replace the "Save" button.
- * `cancel-button`| To replace the "Cancel" button.
- * `delete-button`| To replace the "Delete" button.
- * `toolbar`      | To provide the toolbar content (by default, it's empty).
- * `new-button`   | To replace the "New item" button.
- *
  * #### Example:
  *
  * ```html
@@ -177,6 +167,13 @@ export * from './vaadin-crud-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot grid - To replace the auto-generated grid with a custom one.
+ * @slot form - To replace the auto-generated form.
+ * @slot save-button - To replace the "Save" button.
+ * @slot cancel-button - To replace the "Cancel" button.
+ * @slot delete-button - To replace the "Delete" button.
+ * @slot toolbar - To provide the toolbar content (by default, it's empty).
+ * @slot new-button - To replace the "New item" button.
  * @fires {CustomEvent} editor-opened-changed - Fired when the `editorOpened` property changes.
  * @fires {CustomEvent} edited-item-changed - Fired when the `editedItem` property changes.
  * @fires {CustomEvent} items-changed - Fired when the `items` property changes.

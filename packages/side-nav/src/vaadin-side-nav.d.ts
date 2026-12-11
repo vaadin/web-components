@@ -47,10 +47,6 @@ export type NavigateEvent = {
  *
  * You can configure the component by using `slot` names.
  *
- * Slot name | Description
- * ----------|-------------
- * `label`   | The label (text) inside the side nav.
- *
  * #### Example
  *
  * ```html
@@ -92,6 +88,7 @@ export type NavigateEvent = {
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot label - The label (text) inside the side nav.
  * @fires {CustomEvent} collapsed-changed - Fired when the `collapsed` property changes.
  */
 declare class SideNav extends SideNavChildrenMixin(FocusMixin(ElementMixin(ThemableMixin(HTMLElement)))) {

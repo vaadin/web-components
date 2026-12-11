@@ -33,16 +33,6 @@ import { HorizontalLayoutMixin } from './vaadin-horizontal-layout-mixin.js';
  * `theme="spacing"`  | Applies the default amount of CSS margin between items
  * `theme="wrap"`     | Items wrap to the next row when they exceed the layout width
  *
- * ### Component's slots
- *
- * The following slots are available to be set:
- *
- * Slot name          | Description
- * -------------------|---------------
- * no name            | Default slot
- * `middle`           | Slot for the content placed in the middle
- * `end`              | Slot for the content placed at the end
- *
  * ### Custom CSS Properties
  *
  * The following custom CSS properties are available for styling:
@@ -55,6 +45,9 @@ import { HorizontalLayoutMixin } from './vaadin-horizontal-layout-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - Default slot
+ * @slot middle - Slot for the content placed in the middle
+ * @slot end - Slot for the content placed at the end
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-horizontal-layout
  * @extends HTMLElement

@@ -32,10 +32,6 @@ import { DashboardSection } from './vaadin-dashboard-section.js';
  *
  * You can configure the item by using `slot` names.
  *
- * Slot name        | Description
- * -----------------|-------------
- * `header-content` | A slot for the widget header content.
- *
  * #### Example
  *
  * ```html
@@ -97,6 +93,7 @@ import { DashboardSection } from './vaadin-dashboard-section.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot header-content - A slot for the widget header content.
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-dashboard-widget
  * @extends HTMLElement

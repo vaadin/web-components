@@ -40,11 +40,6 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  *
  * You can configure the item by using `slot` names.
  *
- * Slot name | Description
- * ----------|-------------
- * `prefix`  | A slot for content before the label (e.g. an icon).
- * `suffix`  | A slot for content after the label (e.g. an icon).
- *
  * #### Example
  *
  * ```html
@@ -99,6 +94,8 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot prefix - A slot for content before the label (e.g. an icon).
+ * @slot suffix - A slot for content after the label (e.g. an icon).
  * @fires {CustomEvent} expanded-changed - Fired when the `expanded` property changes.
  *
  * @attr {string} theme - The theme variants to apply to the component.
