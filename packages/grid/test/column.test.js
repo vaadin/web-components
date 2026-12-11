@@ -59,6 +59,7 @@ describe('column', () => {
 
       it('should be bound to row cells', () => {
         column.flexGrow = 2;
+        flushGrid(grid);
 
         expect(getContainerCell(grid.$.items, 0, 0).style.flexGrow).to.eql('2');
       });
@@ -86,6 +87,7 @@ describe('column', () => {
 
       it('should be bound to row cells', () => {
         column.width = '200px';
+        flushGrid(grid);
 
         expect(getContainerCell(grid.$.items, 0, 0).style.width).to.eql('200px');
       });
