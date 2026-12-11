@@ -262,6 +262,14 @@ before(() => {
       await nextRender();
       expect(tooltipOverlay.opened).to.be.false;
     });
+
+    it(`should not open tooltip on mouseenter when ${tagName} overlay is opened`, async () => {
+      open(element);
+      await nextRender();
+
+      mouseenter(element);
+      expect(tooltipOverlay.opened).to.be.not.ok;
+    });
   });
 });
 
