@@ -66,6 +66,15 @@ describe('timers', () => {
       expect(overlay.opened).to.be.true;
     });
 
+    it('should not open the overlay after a delay when shouldShow returns false by then', async () => {
+      tooltip.shouldShow = (target) => !target.readOnly;
+      mouseenter(target);
+      target.readOnly = true;
+
+      await aTimeout(1);
+      expect(overlay.opened).to.be.not.ok;
+    });
+
     it('should open the overlay immediately on keyboard focus', () => {
       tabKeyDown(document.body);
       target.focus();
@@ -104,6 +113,16 @@ describe('timers', () => {
 
       await aTimeout(1);
       expect(overlay.opened).to.be.true;
+    });
+
+    it('should not open the overlay after a delay when shouldShow returns false by then', async () => {
+      tooltip.shouldShow = (target) => !target.readOnly;
+      tabKeyDown(document.body);
+      target.focus();
+      target.readOnly = true;
+
+      await aTimeout(1);
+      expect(overlay.opened).to.be.not.ok;
     });
 
     it('should open the overlay immediately on mouseenter', () => {
@@ -781,6 +800,13 @@ describe('timers', () => {
 
     afterEach(() => {
       resetGlobalTooltipState();
+    });
+
+    it('should open after the delay in manual mode when shouldShow returns false', async () => {
+      tooltip.shouldShow = () => false;
+      controller.open({ hover: true });
+      await aTimeout(2);
+      expect(tooltip.opened).to.be.true;
     });
 
     it('should not clear opened state on the tooltip when closing scheduled twice', async () => {
