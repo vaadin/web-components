@@ -51,7 +51,13 @@ export const BodyRenderingMixin = (superClass) =>
     }
 
     /** @private */
-    __renderBodyRow(row) {
+    __renderBodyRow(row, { runRenderers = false } = {}) {
+      const item = this.__getRowItem(row);
+      if (item) {
+        // Set the item before rendering, the row template reads the row model
+        row._item = item;
+      }
+
       const state = this.#getRowState(row);
       render(this.#bodyRowTemplate(state), row.__renderRoot, { host: this });
 
@@ -60,6 +66,33 @@ export const BodyRenderingMixin = (superClass) =>
         cell.__parentRow = row;
       });
       row.__cells = cells.filter((cell) => cell.classList.contains('body-cell'));
+
+      if (!item) {
+        return;
+      }
+
+      const model = this.__getRowModel(row);
+
+      this.__a11yUpdateRowSelected(row, model.selected);
+
+      this._filterDragAndDrop(row, model);
+      this.__updateDragSourceParts(row, model);
+
+      if (runRenderers) {
+        cells.forEach((cell) => {
+          if (cell._column && !cell._column.isConnected) {
+            return;
+          }
+          if (cell._renderer) {
+            const owner = cell._column || this;
+            cell._renderer.call(owner, cell._content, owner, model);
+          }
+        });
+      }
+
+      this._updateDetailsCellHeight(row);
+
+      this.__a11yUpdateRowExpanded(row, model.expanded);
     }
 
     /** @private */

@@ -80,7 +80,7 @@ export const RowDetailsMixin = (superClass) =>
         // and the rows with opened details to apply the new renderer.
         const hasDetailsCell = !!row.querySelector('.details-cell');
         if (hasDetailsCell !== !!rowDetailsRenderer || row.hasAttribute('details-opened')) {
-          this.__updateRow(row);
+          this.__renderBodyRow(row, { runRenderers: true });
         }
       });
     }
@@ -89,7 +89,7 @@ export const RowDetailsMixin = (superClass) =>
     _detailsOpenedItemsChanged(_detailsOpenedItems, rowDetailsRenderer) {
       this._getRenderedRows().forEach((row) => {
         if (row.hasAttribute('details-opened') !== !!(rowDetailsRenderer && this._isDetailsOpened(row._item))) {
-          this.__updateRow(row);
+          this.__renderBodyRow(row, { runRenderers: true });
         }
       });
     }

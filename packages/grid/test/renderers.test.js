@@ -90,6 +90,13 @@ describe('renderers', () => {
       };
     });
 
+    it('should not run renderers for rows without a loaded item', () => {
+      column.renderer = sinon.spy();
+      column.renderer.resetHistory();
+      grid.dataProvider = () => {};
+      expect(column.renderer.called).to.be.false;
+    });
+
     describe('row details', () => {
       beforeEach(() => {
         grid.rowDetailsRenderer = column.renderer;

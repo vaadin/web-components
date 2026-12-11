@@ -323,7 +323,7 @@ describe('data provider', () => {
 
         grid.dataProvider.resetHistory();
         const renderSpy = sinon.spy(grid, '_flatSizeChanged');
-        const updateItemSpy = sinon.spy(grid, '__updateRow');
+        const updateItemSpy = sinon.spy(grid, '__renderBodyRow');
         grid.clearCache();
 
         expect(grid.dataProvider.callCount).to.equal(2);
@@ -634,7 +634,7 @@ describe('data provider', () => {
       it('should limit row updates', async () => {
         grid.expandedItems = [{ value: '0' }, { value: '1' }, { value: '1-0' }, { value: '2' }];
         await nextFrame();
-        // There are currently two __updateRow calls for a row. The extra one (a direct update request)
+        // There are currently two __renderBodyRow calls for a row. The extra one (a direct update request)
         // is coming from _expandedItemsChanged.
         expect(firstRowRendererSpy).to.have.callCount(4);
       });
