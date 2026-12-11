@@ -152,7 +152,7 @@ describe('renderers', () => {
         expect(column.renderer.called).to.be.false;
       });
 
-      it('should not invoke body cell renderer on assign if there are open details', () => {
+      it('should not invoke body cell renderer when assigning a details renderer if there are open details', () => {
         grid.detailsOpenedItems = grid.items;
         column.renderer = sinon.spy();
         column.renderer.resetHistory();
