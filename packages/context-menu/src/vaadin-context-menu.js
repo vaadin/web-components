@@ -248,6 +248,9 @@ import { ContextMenuMixin } from './vaadin-context-menu-mixin.js';
  * - [`<vaadin-context-menu-item>`](#/elements/vaadin-context-menu-item) - an item element.
  * - [`<vaadin-context-menu-list-box>`](#/elements/vaadin-context-menu-list-box) - a list-box element.
  *
+ * @slot - The target content that opens the menu.
+ * @slot overlay - A `<vaadin-context-menu-list-box>` element with the menu items, as an alternative to the `items` property.
+ * @slot tooltip - A `<vaadin-tooltip>` element for the menu item tooltips.
  * @fires {CustomEvent} opened-changed - Fired when the `opened` property changes.
  * @fires {CustomEvent} item-selected - Fired when an item is selected when the context menu is populated using the `items` API.
  * @fires {CustomEvent} closed - Fired when the context menu is closed.

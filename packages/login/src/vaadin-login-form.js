@@ -61,6 +61,8 @@ import { LoginFormMixin } from './vaadin-login-form-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot custom-form-area - Additional form fields with a `name` attribute, submitted with the login form.
+ * @slot footer - The content below the form, such as additional information.
  * @fires {CustomEvent} disabled-changed - Fired when the `disabled` property changes.
  * @fires {CustomEvent} error-changed - Fired when the `error` property changes.
  * @fires {CustomEvent} forgot-password - Fired when user clicks on the "Forgot password" button.

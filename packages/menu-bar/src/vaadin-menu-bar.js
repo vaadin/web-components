@@ -72,6 +72,7 @@ import { MenuBarMixin } from './vaadin-menu-bar-mixin.js';
  * ---------- |-------------
  * `expanded` | Expanded parent item.
  *
+ * @slot tooltip - A `<vaadin-tooltip>` element for the menu item tooltips.
  * @fires {CustomEvent<boolean>} item-selected - Fired when a submenu item or menu bar button without children is clicked.
  *
  * @attr {string} theme - The theme variants to apply to the component.

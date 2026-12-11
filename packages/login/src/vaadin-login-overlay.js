@@ -69,6 +69,9 @@ import { LoginOverlayMixin } from './vaadin-login-overlay-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot title - Custom application title content that replaces the `title` property.
+ * @slot custom-form-area - Additional form fields with a `name` attribute, submitted with the login form.
+ * @slot footer - The content below the form, such as additional information.
  * @fires {CustomEvent} description-changed - Fired when the `description` property changes.
  * @fires {CustomEvent} disabled-changed - Fired when the `disabled` property changes.
  * @fires {CustomEvent} error-changed - Fired when the `error` property changes.
