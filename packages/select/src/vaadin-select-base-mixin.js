@@ -191,6 +191,7 @@ export const SelectBaseMixin = (superClass) =>
       this._tooltipController = new TooltipController(this);
       this._tooltipController.setPosition('top');
       this._tooltipController.setAriaTarget(this.focusElement);
+      this._tooltipController.setShouldShow((target) => !target.opened);
       this.addController(this._tooltipController);
     }
 
