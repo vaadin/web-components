@@ -114,6 +114,13 @@ import { TextAreaMixin } from './vaadin-text-area-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot label - A `<label>` element with custom label content.
+ * @slot prefix - The content before the input value, such as an icon.
+ * @slot textarea - A native `<textarea>` element that replaces the default one.
+ * @slot suffix - The content after the input value, such as an icon.
+ * @slot helper - Custom helper content, displayed below the field.
+ * @slot error-message - Custom error message content, displayed when the field is invalid.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {Event} input - Fired when the value is changed by the user: on every typing keystroke, and the value is cleared using the clear button.
  * @fires {Event} change - Fired when the user commits a value change.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
