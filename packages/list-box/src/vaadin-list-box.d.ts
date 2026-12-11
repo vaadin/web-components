@@ -61,7 +61,7 @@ export interface ListBoxEventMap extends HTMLElementEventMap, ListBoxCustomEvent
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The `<vaadin-item>` elements of the list.
- * @slot tooltip - A `<vaadin-tooltip>` element for the item tooltips.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {CustomEvent} items-changed - Fired when the `items` property changes.
  * @fires {CustomEvent} selected-changed - Fired when the `selected` property changes. Not fired in multiple selection mode.
  * @fires {CustomEvent} selected-values-changed - Fired when the `selectedValues` property changes. Not fired in single selection mode.
