@@ -519,6 +519,31 @@ describe('tabsheet - initial selection', () => {
     });
   });
 
+  describe('selected set on both the tabsheet and the tabs', () => {
+    beforeEach(async () => {
+      tabsheet = fixtureSync(`
+        <vaadin-tabsheet selected="2">
+          <vaadin-tabs slot="tabs" selected="1">
+            <vaadin-tab id="tab-1">Tab 1</vaadin-tab>
+            <vaadin-tab id="tab-2">Tab 2</vaadin-tab>
+            <vaadin-tab id="tab-3">Tab 3</vaadin-tab>
+          </vaadin-tabs>
+
+          <div tab="tab-1">Panel 1</div>
+          <div tab="tab-2">Panel 2</div>
+          <div tab="tab-3">Panel 3</div>
+        </vaadin-tabsheet>
+      `);
+      tabs = tabsheet.querySelector('vaadin-tabs');
+      await nextFrame();
+    });
+
+    it('should select the tab set on the tabsheet', () => {
+      expect(tabsheet.selected).to.equal(2);
+      expect(tabs.selected).to.equal(2);
+    });
+  });
+
   describe('tabs rendered before the tabsheet', () => {
     let wrapper;
 
