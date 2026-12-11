@@ -554,7 +554,7 @@ describe('drag and drop', () => {
       it('should indicate drop over an empty grid', () => {
         grid.dropMode = 'between';
         grid.items = [];
-        fireDragOver();
+        fireDragOver(grid.$.items);
         expect(grid.hasAttribute('dragover')).to.be.true;
       });
 
