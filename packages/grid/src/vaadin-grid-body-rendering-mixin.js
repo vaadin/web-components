@@ -177,6 +177,10 @@ export const BodyRenderingMixin = (superClass) =>
               const cellParts = {
                 'first-column-cell': isFirstCell,
                 'last-column-cell': isLastCell,
+                'frozen-cell': column.frozen,
+                'last-frozen-cell': column._lastFrozen,
+                'frozen-to-end-cell': column.frozenToEnd,
+                'first-frozen-to-end-cell': column._firstFrozenToEnd,
                 'first-row-cell': isFirstRow,
                 'last-row-cell': isLastRow,
                 'odd-row-cell': isOddRow,
@@ -202,6 +206,10 @@ export const BodyRenderingMixin = (superClass) =>
                   })}"
                   ?first-column="${isFirstCell}"
                   ?last-column="${isLastCell}"
+                  ?frozen="${column.frozen}"
+                  ?last-frozen="${column._lastFrozen}"
+                  ?frozen-to-end="${column.frozenToEnd}"
+                  ?first-frozen-to-end="${column._firstFrozenToEnd}"
                   tabindex="${column._focusButtonMode ? nothing : '-1'}"
                   aria-controls="${this.rowDetailsRenderer ? `vaadin-grid-details-cell-${rowId}` : nothing}"
                   @keydown="${this.__onCellKeyDown}"
@@ -251,19 +259,29 @@ export const BodyRenderingMixin = (superClass) =>
       return repeat(
         this._getColumnsInOrder(),
         (column) => column._id,
-        (column) => html`
-          <td
-            part="cell body-cell"
-            class="cell body-cell"
-            style="${styleMap({
-              width: column.width,
-              'flex-grow': column.flexGrow,
-            })}"
-            ${sizerCell(column)}
-          >
-            ${cellContent(this, `vaadin-grid-sizer-cell-content-${column._id}`)}
-          </td>
-        `,
+        (column) => {
+          // The frozen-to-end states are left out to keep correct scrollWidth
+          const cellParts = {
+            'frozen-cell': column.frozen,
+            'last-frozen-cell': column._lastFrozen,
+          };
+
+          return html`
+            <td
+              part="cell body-cell${partMap(cellParts)}"
+              class="cell body-cell${classMap(cellParts)}"
+              style="${styleMap({
+                width: column.width,
+                'flex-grow': column.flexGrow,
+              })}"
+              ?frozen="${column.frozen}"
+              ?last-frozen="${column._lastFrozen}"
+              ${sizerCell(column)}
+            >
+              ${cellContent(this, `vaadin-grid-sizer-cell-content-${column._id}`)}
+            </td>
+          `;
+        },
       );
     };
   };

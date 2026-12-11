@@ -253,8 +253,8 @@ export const ColumnBaseMixin = (superClass) =>
     static get observers() {
       return [
         '_widthChanged(width)',
-        '_frozenChanged(frozen, _headerCell, _footerCell, _cells)',
-        '_frozenToEndChanged(frozenToEnd, _headerCell, _footerCell, _cells)',
+        '_frozenChanged(frozen)',
+        '_frozenToEndChanged(frozenToEnd)',
         '_flexGrowChanged(flexGrow)',
         '_textAlignChanged(textAlign)',
         '_lastFrozenChanged(_lastFrozen)',
@@ -354,9 +354,9 @@ export const ColumnBaseMixin = (superClass) =>
     _frozenChanged(frozen) {
       this.parentElement?._columnPropChanged?.('frozen', frozen);
 
-      this._allCells.forEach((cell) => {
-        updateCellState(cell, 'frozen', frozen);
-      });
+      this._grid?.__scheduleRenderHeaderFooter?.();
+      this._grid?.__scheduleRenderBody?.();
+      this._grid?.__scheduleRenderSizer?.();
 
       this._grid?._frozenCellsChanged?.();
     }
@@ -365,23 +365,17 @@ export const ColumnBaseMixin = (superClass) =>
     _frozenToEndChanged(frozenToEnd) {
       this.parentElement?._columnPropChanged?.('frozenToEnd', frozenToEnd);
 
-      this._allCells.forEach((cell) => {
-        // Skip sizer cells to keep correct scrollWidth.
-        if (this._grid && cell.parentElement === this._grid.$.sizer) {
-          return;
-        }
-
-        updateCellState(cell, 'frozen-to-end', frozenToEnd);
-      });
+      this._grid?.__scheduleRenderHeaderFooter?.();
+      this._grid?.__scheduleRenderBody?.();
 
       this._grid?._frozenCellsChanged?.();
     }
 
     /** @private */
     _lastFrozenChanged(lastFrozen) {
-      this._allCells.forEach((cell) => {
-        updateCellState(cell, 'last-frozen', lastFrozen);
-      });
+      this._grid?.__scheduleRenderHeaderFooter?.();
+      this._grid?.__scheduleRenderBody?.();
+      this._grid?.__scheduleRenderSizer?.();
 
       if (this.parentElement && this.parentElement._columnPropChanged) {
         this.parentElement._lastFrozen = lastFrozen;
@@ -390,14 +384,8 @@ export const ColumnBaseMixin = (superClass) =>
 
     /** @private */
     _firstFrozenToEndChanged(firstFrozenToEnd) {
-      this._allCells.forEach((cell) => {
-        // Skip sizer cells to keep correct scrollWidth.
-        if (this._grid && cell.parentElement === this._grid.$.sizer) {
-          return;
-        }
-
-        updateCellState(cell, 'first-frozen-to-end', firstFrozenToEnd);
-      });
+      this._grid?.__scheduleRenderHeaderFooter?.();
+      this._grid?.__scheduleRenderBody?.();
 
       if (this.parentElement && this.parentElement._columnPropChanged) {
         this.parentElement._firstFrozenToEnd = firstFrozenToEnd;
