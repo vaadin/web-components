@@ -114,7 +114,6 @@ export const BodyRenderingMixin = (superClass) =>
       const isExpanded = !!model.expanded;
       const isCollapsed = !!this.__isRowExpandable(row);
       const item = this.__getRowItem(row);
-      const isLoading = this.loading || !item;
 
       // Set level for the expandable rows itself, and all the nested rows.
       const hasLevel = model.level > 0 || isExpanded || isCollapsed;
@@ -134,8 +133,8 @@ export const BodyRenderingMixin = (superClass) =>
         isSelected: !!model.selected,
         isNonselectable: this.__isItemSelectable(model.item) === false,
         isDetailsOpened: !!model.detailsOpened,
-        isDragDisabled: !this.rowsDraggable || isLoading || (!!this.dragFilter && !this.dragFilter(model)),
-        isDropDisabled: !this.dropMode || isLoading || (!!this.dropFilter && !this.dropFilter(model)),
+        isDragDisabled: !this.rowsDraggable || this.loading || !item || (!!this.dragFilter && !this.dragFilter(model)),
+        isDropDisabled: !this.dropMode || this.loading || !item || (!!this.dropFilter && !this.dropFilter(model)),
         isDragSource: !!item && this.__draggedItems.includes(item),
         cells: columns.map((column) => {
           return {
