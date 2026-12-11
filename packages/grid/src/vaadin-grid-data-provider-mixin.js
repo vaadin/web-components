@@ -299,13 +299,14 @@ export const DataProviderMixin = (superClass) =>
         const shouldLoadAllRenderedRowsAfterPageLoad = this._shouldLoadAllRenderedRowsAfterPageLoad;
         this._shouldLoadAllRenderedRowsAfterPageLoad = false;
 
-        this._getRenderedRows().forEach((row) => {
-          this.__renderBodyRow(row, { runRenderers: true });
+        this.__requestBodyRender({ forceRenderers: true });
+        this.__performBodyRender();
 
-          if (shouldLoadAllRenderedRowsAfterPageLoad) {
+        if (shouldLoadAllRenderedRowsAfterPageLoad) {
+          this._getRenderedRows().forEach((row) => {
             this.__ensureRowItem(row);
-          }
-        });
+          });
+        }
 
         this.__scrollToPendingIndexes();
         this.__dispatchPendingBodyCellFocus();

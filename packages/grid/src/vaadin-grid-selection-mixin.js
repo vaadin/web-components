@@ -54,7 +54,7 @@ export const SelectionMixin = (superClass) =>
     }
 
     static get observers() {
-      return ['__selectedItemsChanged(itemIdPath, selectedItems, isItemSelectable)'];
+      return ['__selectedItemsChanged(itemIdPath, selectedItems)', '__isItemSelectableChanged(isItemSelectable)'];
     }
 
     /**
@@ -118,14 +118,15 @@ export const SelectionMixin = (superClass) =>
 
     /** @private */
     __selectedItemsChanged() {
-      this._getRenderedRows().forEach((row) => {
-        if (
-          row.hasAttribute('selected') !== this._isSelected(row._item) ||
-          row.hasAttribute('nonselectable') !== !this.__isItemSelectable(row._item)
-        ) {
-          this.__renderBodyRow(row, { runRenderers: true });
-        }
-      });
+      this.__requestBodyRender();
+      this.__performBodyRender();
+    }
+
+    /** @private */
+    __isItemSelectableChanged() {
+      // Renderers can depend on isItemSelectable, such as the selection column
+      this.__requestBodyRender({ forceRenderers: true });
+      this.__performBodyRender();
     }
 
     /** @private */

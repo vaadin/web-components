@@ -306,7 +306,7 @@ export const GridColumnGroupMixin = (superClass) =>
 
     /** @private */
     _colSpanChanged() {
-      this._grid?.__scheduleRenderHeaderFooter?.();
+      this._grid?.__requestHeaderFooterRender?.();
     }
 
     /**
