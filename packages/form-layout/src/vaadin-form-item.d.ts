@@ -94,6 +94,9 @@ import { FormItemMixin } from './vaadin-form-item-mixin.js';
  * in Vaadin 26. Use the `--vaadin-input-field-label-*` properties instead.
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The field element.
+ * @slot label - The label of the field, displayed next to or above it.
  */
 declare class FormItem extends FormItemMixin(ThemableMixin(HTMLElement)) {}
 

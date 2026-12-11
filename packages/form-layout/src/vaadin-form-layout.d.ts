@@ -229,6 +229,8 @@ export * from './vaadin-form-layout-mixin.js';
  * Attribute | Description
  * ---|---
  * `has-labels-aside` | Set when the `labelsAside` property is enabled and there is enough space to display labels next to the fields
+ *
+ * @slot - The fields and the `<vaadin-form-item>` or `<vaadin-form-row>` elements of the layout.
  */
 declare class FormLayout extends FormLayoutMixin(ElementMixin(ThemableMixin(HTMLElement))) {}
 

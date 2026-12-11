@@ -185,6 +185,8 @@ const DEFAULT_I18N = {
  * `Page Up` / `Page Down`      | Grow / shrink by a larger step (10% of the available size)
  * `Home` / `End`               | Collapse the primary / secondary content element
  *
+ * @slot primary - The first content element, placed before the splitter.
+ * @slot secondary - The second content element, placed after the splitter.
  * @fires {Event} splitter-dragend - Fired after resizing the splitter via pointer or keyboard has ended.
  *
  * @attr {string} theme - The theme variants to apply to the component.
