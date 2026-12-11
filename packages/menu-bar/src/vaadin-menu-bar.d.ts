@@ -80,6 +80,7 @@ export interface MenuBarEventMap<TItem extends MenuBarItem = MenuBarItem>
  * ---------- |-------------
  * `expanded` | Expanded parent item.
  *
+ * @slot tooltip - A `<vaadin-tooltip>` element for the menu item tooltips.
  * @fires {CustomEvent} item-selected - Fired when a submenu item or menu bar button without children is clicked.
  */
 declare class MenuBar<TItem extends MenuBarItem = MenuBarItem> extends HTMLElement {
