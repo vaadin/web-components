@@ -38,6 +38,8 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * `--vaadin-vertical-layout-gap`     | The default CSS gap applied when using `theme="spacing"`
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The child elements of the layout.
  */
 declare class VerticalLayout extends ThemableMixin(ElementMixin(HTMLElement)) {}
 
