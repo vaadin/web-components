@@ -88,6 +88,7 @@ export type NavigateEvent = {
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The `<vaadin-side-nav-item>` elements of the navigation.
  * @slot label - The label (text) inside the side nav.
  * @fires {CustomEvent} collapsed-changed - Fired when the `collapsed` property changes.
  */

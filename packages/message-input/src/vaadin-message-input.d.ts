@@ -75,6 +75,7 @@ export type MessageInputEventMap = HTMLElementEventMap & MessageInputCustomEvent
  * @slot prefix - Content displayed before the text area
  * @slot button - Button that submits the message, replacing the default one
  * @slot footer - Content displayed below the text area and controls
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {CustomEvent} submit - Fired when a new message is submitted, either by clicking the "send" button, or pressing the Enter key.
  */
 declare class MessageInput extends MessageInputMixin(ThemableMixin(ElementMixin(HTMLElement))) {
