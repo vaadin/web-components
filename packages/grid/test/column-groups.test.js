@@ -341,8 +341,9 @@ describe('column groups', () => {
     });
 
     it('should not update header and footer rows too many times', () => {
-      // One from _updateColumnTree, another one from column observers
-      expect(grid.__performHeaderFooterRender.callCount).to.equal(2);
+      // One from _updateColumnTree, one from column observers, and one from
+      // _recalculateColumnWidths, which finds no pending render
+      expect(grid.__performHeaderFooterRender.callCount).to.equal(3);
     });
 
     it('should not update column tree too many times', () => {
