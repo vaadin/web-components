@@ -424,7 +424,7 @@
 
   /* Drag and Drop styles */
 
-  /* Draggable cell content; see _filterDragAndDrop in vaadin-grid-drag-and-drop-mixin.js. */
+  /* Draggable cell content; see cell-content-directive.js in the grid package. */
   ::slotted(vaadin-grid-cell-content[draggable-source]) {
     -webkit-user-drag: element;
     -webkit-user-select: none;
