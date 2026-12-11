@@ -16,6 +16,7 @@ export const flushGrid = (grid) => {
     grid._debouncerApplyCachedData,
     grid.__debounceUpdateFrozenColumn,
     grid.__headerFooterRenderDebouncer,
+    grid.__bodyRenderDebouncer,
   ].forEach((debouncer) => debouncer?.flush());
 
   grid.__virtualizer.flush();
