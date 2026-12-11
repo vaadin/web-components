@@ -70,12 +70,12 @@ class TabsSlotController extends SlotController {
     this.tabs = tabs;
     tabs.addEventListener('items-changed', this.__tabsItemsChangedListener);
     tabs.addEventListener('selected-changed', this.__tabsSelectedChangedListener);
-    if (this.host.selected === this.#selectedFromTabs) {
-      // The tabsheet has no selection of its own
-      this.__tabsSelectedChangedListener();
-    } else {
-      // Set before the tabs report their default selection on first render
+    const hasOwnSelection = this.host.selected !== this.#selectedFromTabs;
+    if (hasOwnSelection) {
+      // The `stateTarget` observer runs after the tabs report their selection on first render
       tabs.selected = this.host.selected;
+    } else {
+      this.__tabsSelectedChangedListener();
     }
     this.host.stateTarget = tabs;
     this.__tabsItemsChangedListener();
