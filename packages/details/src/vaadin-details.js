@@ -45,6 +45,9 @@ import { DetailsBaseMixin } from './vaadin-details-base-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The collapsible content.
+ * @slot summary - A `<vaadin-details-summary>` element with the summary text.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {CustomEvent} opened-changed - Fired when the `opened` property changes.
  *
  * @attr {string} theme - The theme variants to apply to the component.

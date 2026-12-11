@@ -51,6 +51,9 @@ export type DetailsEventMap = DetailsCustomEventMap & HTMLElementEventMap;
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The collapsible content.
+ * @slot summary - A `<vaadin-details-summary>` element with the summary text.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {CustomEvent} opened-changed - Fired when the `opened` property changes.
  */
 declare class Details extends DetailsBaseMixin(ElementMixin(ThemableMixin(HTMLElement))) {
