@@ -248,6 +248,12 @@ export interface DatePickerEventMap extends HTMLElementEventMap, DatePickerCusto
  * unparsable => parsable   | change
  * unparsable => unparsable | unparsable-change
  *
+ * @slot label - A `<label>` element with custom label content.
+ * @slot prefix - The content before the input value, such as an icon.
+ * @slot input - A native `<input>` element that replaces the default one.
+ * @slot helper - Custom helper content, displayed below the field.
+ * @slot error-message - Custom error message content, displayed when the field is invalid.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {Event} change - Fired when the user commits a value change.
  * @fires {Event} unparsable-change Fired when the user commits an unparsable value change and there is no change event.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
