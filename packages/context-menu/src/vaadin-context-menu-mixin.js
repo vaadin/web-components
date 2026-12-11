@@ -211,6 +211,11 @@ export const ContextMenuMixin = (superClass) =>
           this.closeOn = '';
         }
       }
+
+      // Items set after opening (e.g. by Flow) need aligning again, as the menu was aligned while empty
+      if (props.has('items') && !props.get('items') && this.opened) {
+        this.__alignOverlayPosition();
+      }
     }
 
     /**
@@ -505,6 +510,10 @@ export const ContextMenuMixin = (superClass) =>
 
       this.__pageYOffset += yDiff;
       this.__pageXOffset += xDiff;
+
+      // Move the anchor with the page, so aligning again keeps the overlay in place
+      this.__x -= xDiff;
+      this.__y -= yDiff;
     }
 
     /** @private */
