@@ -67,6 +67,9 @@ export const HeaderFooterRenderingMixin = (superClass) =>
     /** @private */
     __performHeaderFooterRender() {
       const scopes = this.__headerFooterRenderScopes;
+      if (scopes.length === 0) {
+        return;
+      }
 
       this.__headerFooterRenderScopes = [];
       this.__headerFooterRenderDebouncer?.cancel();
