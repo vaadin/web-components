@@ -54,25 +54,27 @@ export function isFooterRowVisible(columns, level, columnTree) {
  */
 export const HeaderFooterRenderingMixin = (superClass) =>
   class HeaderFooterRenderingMixin extends superClass {
-    __headerFooterRenderScopes = [];
+    #headerFooterRenderScopes = [];
+
+    #headerFooterRenderDebouncer;
 
     /** @private */
     __requestHeaderFooterRender(scopes = {}) {
-      this.__headerFooterRenderScopes.push(...[scopes].flat());
-      this.__headerFooterRenderDebouncer = Debouncer.debounce(this.__headerFooterRenderDebouncer, microTask, () => {
+      this.#headerFooterRenderScopes.push(...[scopes].flat());
+      this.#headerFooterRenderDebouncer = Debouncer.debounce(this.#headerFooterRenderDebouncer, microTask, () => {
         this.__performHeaderFooterRender();
       });
     }
 
     /** @private */
     __performHeaderFooterRender() {
-      const scopes = this.__headerFooterRenderScopes;
+      const scopes = this.#headerFooterRenderScopes;
       if (scopes.length === 0) {
         return;
       }
 
-      this.__headerFooterRenderScopes = [];
-      this.__headerFooterRenderDebouncer?.cancel();
+      this.#headerFooterRenderScopes = [];
+      this.#headerFooterRenderDebouncer?.cancel();
 
       const sortedColumnTree = (this._columnTree ?? []).map((columns) => {
         return columns.toSorted((a, b) => a._order - b._order);
