@@ -620,7 +620,7 @@ export const gridStyles = css`
     outline-offset: calc(var(--vaadin-grid-border-width, 1px) * -1);
   }
 
-  /* Styles applied to draggable cell content; see _filterDragAndDrop in vaadin-grid-drag-and-drop-mixin.js. */
+  /* Styles applied to draggable cell content; see cell-content-directive.js. */
   ::slotted(vaadin-grid-cell-content[draggable-source]) {
     -webkit-user-drag: element;
     -webkit-user-select: none;
