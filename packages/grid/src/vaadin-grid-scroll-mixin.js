@@ -343,9 +343,8 @@ export const ScrollMixin = (superClass) =>
       });
 
       if (changedColumns.length > 0) {
-        [...this.$.items.children].forEach((row) => {
-          this.__renderBodyRow(row);
-        });
+        this.__requestBodyRender();
+        this.__performBodyRender();
 
         changedColumns.forEach((column) => {
           column.performUpdate?.();

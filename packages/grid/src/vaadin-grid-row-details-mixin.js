@@ -69,29 +69,20 @@ export const RowDetailsMixin = (superClass) =>
     }
 
     /** @private */
-    _rowDetailsRendererChanged(rowDetailsRenderer) {
+    _rowDetailsRendererChanged() {
       if (!this._columnTree) {
         // Only update the rows if the column tree has already been initialized
         return;
       }
 
-      this._getRenderedRows().forEach((row) => {
-        // Update the rows that need the details cell added or removed,
-        // and the rows with opened details to apply the new renderer.
-        const hasDetailsCell = !!row.querySelector('.details-cell');
-        if (hasDetailsCell !== !!rowDetailsRenderer || row.hasAttribute('details-opened')) {
-          this.__renderBodyRow(row, { runRenderers: true });
-        }
-      });
+      this.__requestBodyRender();
+      this.__performBodyRender();
     }
 
     /** @private */
-    _detailsOpenedItemsChanged(_detailsOpenedItems, rowDetailsRenderer) {
-      this._getRenderedRows().forEach((row) => {
-        if (row.hasAttribute('details-opened') !== !!(rowDetailsRenderer && this._isDetailsOpened(row._item))) {
-          this.__renderBodyRow(row, { runRenderers: true });
-        }
-      });
+    _detailsOpenedItemsChanged() {
+      this.__requestBodyRender();
+      this.__performBodyRender();
     }
 
     /** @protected */

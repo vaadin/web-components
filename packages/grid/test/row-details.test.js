@@ -449,7 +449,7 @@ describe('row details', () => {
       expect(bodyRows[1].children[0].getAttribute('part')).to.include('last-row-cell');
     });
 
-    it('should invoke the body renderer once per row', async () => {
+    it('should not invoke the body renderer', async () => {
       const renderer = sinon.spy((root, _, { item }) => {
         root.textContent = item.name;
       });
@@ -458,7 +458,7 @@ describe('row details', () => {
       renderer.resetHistory();
 
       grid.rowDetailsRenderer = () => {};
-      expect(renderer).to.be.calledTwice;
+      expect(renderer).to.be.not.called;
     });
 
     it('should keep the details cell in place when scrolled horizontally', async () => {
