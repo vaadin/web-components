@@ -6,6 +6,20 @@
 import { html, noChange } from 'lit';
 import { AsyncDirective, directive } from 'lit/async-directive.js';
 import { ref } from 'lit/directives/ref.js';
+import { isChrome } from '@vaadin/component-base/src/browser-utils.js';
+import { setOrRemoveAttribute } from '@vaadin/component-base/src/dom-utils.js';
+
+// Chromium computes an empty accessible name for cells whose content
+// element has the `draggable` attribute when the accessibility tree is
+// built (https://issues.chromium.org/issues/534049472,
+// https://github.com/vaadin/web-components/issues/11726). Blink maps
+// `draggable="true"` to the `-webkit-user-drag: element` and
+// `user-select: none` styles, and the accessible-name bug is keyed to the
+// attribute, not the styles. So on Chromium, mark the draggable cell
+// content with the `draggable-source` attribute, which applies the
+// equivalent styles from the grid styles, instead of the `draggable`
+// attribute. This can be removed once the Chromium issue is fixed.
+const DRAGGABLE_ATTRIBUTE = isChrome ? 'draggable-source' : 'draggable';
 
 /**
  * A directive that manages the `<vaadin-grid-cell-content>` element for a cell.
@@ -21,8 +35,8 @@ class CellContentDirective extends AsyncDirective {
     }
   };
 
-  update(part, [grid, slotName, { textAlign, focusButton } = {}]) {
-    const deps = [grid, slotName, textAlign, focusButton];
+  update(part, [grid, slotName, { textAlign, focusButton, draggable } = {}]) {
+    const deps = [grid, slotName, textAlign, focusButton, draggable];
     if (this.#deps?.every((dep, i) => dep === deps[i]) && this.#cell._content.parentNode === grid) {
       return noChange;
     }
@@ -33,6 +47,7 @@ class CellContentDirective extends AsyncDirective {
     this.#cell._content ??= document.createElement('vaadin-grid-cell-content');
     this.#cell._content.slot = slotName;
     this.#cell._content.style.textAlign = textAlign ?? '';
+    setOrRemoveAttribute(this.#cell._content, DRAGGABLE_ATTRIBUTE, draggable);
 
     if (!grid.contains(this.#cell._content)) {
       grid.appendChild(this.#cell._content);
