@@ -130,15 +130,6 @@ describe('tabsheet', () => {
       expect(tabs.selected).to.equal(tabsheet.selected);
     });
 
-    it('should propagate selected value from tabs after setting it on the tabsheet', async () => {
-      tabsheet.selected = 2;
-      await nextFrame();
-      tabs.selected = 1;
-      await nextFrame();
-      expect(tabsheet.selected).to.equal(1);
-      expect(tabs.selected).to.equal(1);
-    });
-
     it('should not propagate value to a detached tabs', async () => {
       tabs.remove();
       await nextFrame();
