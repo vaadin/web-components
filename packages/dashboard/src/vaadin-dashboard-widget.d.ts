@@ -87,6 +87,7 @@ import { DashboardItemMixin } from './vaadin-dashboard-item-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The content of the widget.
  * @slot header-content - A slot for the widget header content.
  */
 declare class DashboardWidget extends DashboardItemMixin(ElementMixin(ThemableMixin(HTMLElement))) {

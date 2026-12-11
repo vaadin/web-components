@@ -93,6 +93,7 @@ import { DashboardSection } from './vaadin-dashboard-section.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The content of the widget.
  * @slot header-content - A slot for the widget header content.
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-dashboard-widget

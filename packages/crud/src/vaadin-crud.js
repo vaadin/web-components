@@ -176,6 +176,7 @@ import { CrudMixin } from './vaadin-crud-mixin.js';
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot grid - To replace the auto-generated grid with a custom one.
+ * @slot header - To replace the editor header.
  * @slot form - To replace the auto-generated form.
  * @slot save-button - To replace the "Save" button.
  * @slot cancel-button - To replace the "Cancel" button.

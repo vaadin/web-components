@@ -94,8 +94,11 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The label text of the item.
  * @slot prefix - A slot for content before the label (e.g. an icon).
  * @slot suffix - A slot for content after the label (e.g. an icon).
+ * @slot children - The child `<vaadin-side-nav-item>` elements.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {CustomEvent} expanded-changed - Fired when the `expanded` property changes.
  *
  * @attr {string} theme - The theme variants to apply to the component.

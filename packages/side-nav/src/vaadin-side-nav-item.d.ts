@@ -95,8 +95,11 @@ export type SideNavMode = 'icon-only' | 'icon-on-top';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The label text of the item.
  * @slot prefix - A slot for content before the label (e.g. an icon).
  * @slot suffix - A slot for content after the label (e.g. an icon).
+ * @slot children - The child `<vaadin-side-nav-item>` elements.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {CustomEvent} expanded-changed - Fired when the `expanded` property changes.
  */
 declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixin(ThemableMixin(HTMLElement)))) {
