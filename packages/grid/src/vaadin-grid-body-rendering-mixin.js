@@ -73,8 +73,6 @@ export const BodyRenderingMixin = (superClass) =>
 
       const model = this.__getRowModel(row);
 
-      this.__a11yUpdateRowSelected(row, model.selected);
-
       this._filterDragAndDrop(row, model);
       this.__updateDragSourceParts(row, model);
 
@@ -182,6 +180,7 @@ export const BodyRenderingMixin = (superClass) =>
           class="row body-row${classMap(rowParts)}"
           aria-rowindex="${ifDefined(ariaRowIndex)}"
           aria-level="${ifDefined(ariaLevel)}"
+          aria-selected="${isSelected}"
           ?first="${isFirstRow}"
           ?last="${isLastRow}"
           ?odd="${isOddRow}"
@@ -228,6 +227,7 @@ export const BodyRenderingMixin = (superClass) =>
                   ?last-column="${isLastCell}"
                   tabindex="${column._focusButtonMode ? nothing : '-1'}"
                   aria-controls="${this.rowDetailsRenderer ? `vaadin-grid-details-cell-${rowId}` : nothing}"
+                  aria-selected="${isSelected}"
                   @keydown="${this.__onCellKeyDown}"
                   @mousedown="${this.__onCellMouseDown}"
                   @mouseenter="${this.__onCellMouseEnter}"
@@ -254,6 +254,7 @@ export const BodyRenderingMixin = (superClass) =>
                     class="cell details-cell"
                     tabindex="-1"
                     frozen
+                    aria-selected="${isSelected}"
                     ?hidden="${!isDetailsOpened}"
                     ._renderer="${isDetailsOpened ? this.rowDetailsRenderer : noChange}"
                     @keydown="${this.__onCellKeyDown}"
