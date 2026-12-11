@@ -6,6 +6,7 @@ import {
   fixtureSync,
   nextFrame,
   nextRender,
+  oneEvent,
   outsideClick,
 } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
@@ -378,6 +379,25 @@ describe('items', () => {
       expect(subOverlay1.getBoundingClientRect().left).to.be.closeTo(subBRCLeft1 - scrollDistance, 1);
       expect(subOverlay2.getBoundingClientRect().left).to.be.closeTo(subBRCLeft2 - scrollDistance, 1);
     });
+
+    it('should keep the scrolled overlay position when items are set', async () => {
+      const scrollDistance = 150;
+
+      const items = rootMenu.items;
+      rootMenu.close();
+      rootMenu.items = undefined;
+      await openMenu(target);
+
+      const rootBRC = rootOverlay.getBoundingClientRect();
+
+      scrollElm.scrollTop = scrollDistance;
+      scrollElm.scrollLeft = scrollDistance;
+      await nextRender();
+
+      rootMenu.items = items;
+      expect(rootOverlay.getBoundingClientRect().top).to.be.closeTo(rootBRC.top - scrollDistance, 1);
+      expect(rootOverlay.getBoundingClientRect().left).to.be.closeTo(rootBRC.left - scrollDistance, 1);
+    });
   });
 
   describe('updating while opened', () => {
@@ -476,6 +496,65 @@ describe('items', () => {
       await nextRender();
 
       expect(getMenuItems(rootMenu)[1].hasAttribute('focused')).to.be.true;
+    });
+  });
+
+  describe('setting items while opened', () => {
+    let anchorY;
+
+    beforeEach(() => {
+      rootMenu.items = undefined;
+      rootOverlay = rootMenu._overlayElement;
+      // Close to the bottom of the viewport, the empty menu fits below
+      // the anchor, but the menu with items only fits above it
+      anchorY = document.documentElement.clientHeight - 30;
+    });
+
+    function openEmptyMenu() {
+      fire(target, rootMenu.openOn, { x: 10, y: anchorY });
+    }
+
+    function expectAlignedAboveAnchor() {
+      const overlayPart = rootOverlay.$.overlay;
+      expect(overlayPart.getBoundingClientRect().bottom).to.be.closeTo(anchorY, 1);
+      expect(overlayPart.scrollHeight).to.equal(overlayPart.clientHeight);
+    }
+
+    it('should align the overlay to items set right after opening', () => {
+      openEmptyMenu();
+      rootMenu.items = [{ text: 'foo-0' }, { text: 'foo-1' }, { text: 'foo-2' }];
+      expectAlignedAboveAnchor();
+    });
+
+    it('should align the overlay to items set after it has opened', async () => {
+      openEmptyMenu();
+      await oneEvent(rootOverlay, 'vaadin-overlay-open');
+      rootMenu.items = [{ text: 'foo-0' }, { text: 'foo-1' }, { text: 'foo-2' }];
+      expectAlignedAboveAnchor();
+    });
+  });
+
+  describe('replacing items while opened', () => {
+    let overlayPart;
+
+    beforeEach(async () => {
+      rootMenu.items = Array.from({ length: 50 }, (_, i) => ({ text: `foo-${i}` }));
+      rootOverlay = rootMenu._overlayElement;
+      overlayPart = rootOverlay.$.overlay;
+      fire(target, rootMenu.openOn, { x: 10, y: 100 });
+      await oneEvent(rootOverlay, 'vaadin-overlay-open');
+    });
+
+    it('should keep the scroll position of a long menu', async () => {
+      overlayPart.scrollTop = overlayPart.scrollHeight;
+      // Focus an item that stays visible, as hovering it would
+      getMenuItems(rootMenu).at(-10).focus();
+      const { scrollTop } = overlayPart;
+
+      rootMenu.items = [...rootMenu.items];
+      rootMenu.requestContentUpdate();
+      await nextRender();
+      expect(overlayPart.scrollTop).to.equal(scrollTop);
     });
   });
 });
