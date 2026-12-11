@@ -215,8 +215,10 @@ class TooltipStateController {
     warmUpTimeout = setTimeout(() => {
       warmUpTimeout = null;
       warmUpTooltip = null;
-      // Do not open a tooltip that was removed while waiting.
-      if (this.host.isConnected) {
+      // Do not open a tooltip that was removed while waiting,
+      // or that should not show anymore, e.g. when the target opened an overlay.
+      const tooltip = this.host;
+      if (tooltip.isConnected && (tooltip.manual || tooltip.__isShouldShow())) {
         this.__showTooltip();
       }
     }, delay);
@@ -307,6 +309,7 @@ export const TooltipMixin = (superClass) =>
         /**
          * Function used to detect whether to show the tooltip based on a condition,
          * called every time the tooltip is about to be shown on hover and focus.
+         * With a hover or focus delay, it is called again when the delay ends.
          * The function takes two parameters: `target` and `context`, which contain
          * values of the corresponding tooltip properties at the time of calling.
          * The tooltip is only shown when the function invocation returns `true`.
