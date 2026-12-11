@@ -139,6 +139,51 @@ describe('tabsheet', () => {
     });
   });
 
+  describe('replacing tabs', () => {
+    let newTabs;
+
+    beforeEach(() => {
+      newTabs = fixtureSync(`
+        <vaadin-tabs slot="tabs">
+          <vaadin-tab id="tab-1">Tab 1</vaadin-tab>
+          <vaadin-tab id="tab-2">Tab 2</vaadin-tab>
+          <vaadin-tab id="tab-3">Tab 3</vaadin-tab>
+        </vaadin-tabs>
+      `);
+    });
+
+    it('should keep the selection set on the tabsheet', async () => {
+      tabsheet.selected = 2;
+      await nextFrame();
+      tabs.replaceWith(newTabs);
+      await nextFrame();
+      expect(tabsheet.selected).to.equal(2);
+      expect(newTabs.selected).to.equal(2);
+    });
+
+    it('should keep the selection set on the tabsheet back to the tab selected by click', async () => {
+      tabs.items[2].click();
+      await nextFrame();
+      tabsheet.selected = 1;
+      await nextFrame();
+      tabsheet.selected = 2;
+      await nextFrame();
+      tabs.replaceWith(newTabs);
+      await nextFrame();
+      expect(tabsheet.selected).to.equal(2);
+      expect(newTabs.selected).to.equal(2);
+    });
+
+    it('should take the selection of the new tabs after a tab was selected by click', async () => {
+      tabs.items[2].click();
+      await nextFrame();
+      tabs.replaceWith(newTabs);
+      await nextFrame();
+      expect(tabsheet.selected).to.equal(0);
+      expect(getPanels()[0].hidden).to.be.false;
+    });
+  });
+
   describe('panels', () => {
     it('should only show the first panel by default', () => {
       expect(getPanels()[0].hidden).to.be.false;
@@ -411,6 +456,66 @@ describe('tabsheet - lazy tabs', () => {
     expect(getPanels()[0].hidden).to.be.false;
     expect(getPanels()[1].hidden).to.be.true;
     expect(getPanels()[2].hidden).to.be.true;
+  });
+});
+
+describe('tabsheet - lazy tabs with selection', () => {
+  let tabsheet, tabs;
+
+  beforeEach(async () => {
+    tabsheet = fixtureSync(`
+      <vaadin-tabsheet>
+        <div tab="tab-1">Panel 1</div>
+        <div tab="tab-2">Panel 2</div>
+        <div tab="tab-3">Panel 3</div>
+      </vaadin-tabsheet>
+    `);
+    tabs = fixtureSync(`
+      <vaadin-tabs slot="tabs">
+        <vaadin-tab id="tab-1">Tab 1</vaadin-tab>
+        <vaadin-tab id="tab-2">Tab 2</vaadin-tab>
+        <vaadin-tab id="tab-3">Tab 3</vaadin-tab>
+      </vaadin-tabs>
+    `);
+    await nextFrame();
+  });
+
+  it('should keep the selection of tabs added after the tabsheet is rendered', async () => {
+    tabs.selected = 1;
+    tabsheet.appendChild(tabs);
+    await nextFrame();
+    expect(tabsheet.selected).to.equal(1);
+    expect(tabsheet.querySelector('[tab="tab-2"]').hidden).to.be.false;
+  });
+
+  it('should keep the selection set on the tabsheet when adding tabs with another selection', async () => {
+    tabsheet.selected = 2;
+    tabs.selected = 1;
+    tabsheet.appendChild(tabs);
+    await nextFrame();
+    expect(tabsheet.selected).to.equal(2);
+    expect(tabs.selected).to.equal(2);
+  });
+});
+
+describe('tabsheet - initial selection', () => {
+  it('should select the tab set on the tabsheet when another one is set on the tabs', async () => {
+    const tabsheet = fixtureSync(`
+      <vaadin-tabsheet selected="2">
+        <vaadin-tabs slot="tabs" selected="1">
+          <vaadin-tab id="tab-1">Tab 1</vaadin-tab>
+          <vaadin-tab id="tab-2">Tab 2</vaadin-tab>
+          <vaadin-tab id="tab-3">Tab 3</vaadin-tab>
+        </vaadin-tabs>
+
+        <div tab="tab-1">Panel 1</div>
+        <div tab="tab-2">Panel 2</div>
+        <div tab="tab-3">Panel 3</div>
+      </vaadin-tabsheet>
+    `);
+    await nextFrame();
+    expect(tabsheet.selected).to.equal(2);
+    expect(tabsheet.querySelector('vaadin-tabs').selected).to.equal(2);
   });
 });
 
