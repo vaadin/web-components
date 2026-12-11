@@ -73,6 +73,11 @@ import { CustomFieldMixin } from './vaadin-custom-field-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot label - A `<label>` element with custom label content.
+ * @slot - The field elements that make up the custom field, such as `<vaadin-text-field>`.
+ * @slot helper - Custom helper content, displayed below the field.
+ * @slot error-message - Custom error message content, displayed when the field is invalid.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {Event} change - Fired when the user commits a value change for any of the internal inputs.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
  * @fires {CustomEvent} value-changed - Fired when the `value` property changes.

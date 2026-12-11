@@ -94,6 +94,11 @@ export interface CheckboxGroupEventMap extends HTMLElementEventMap, CheckboxGrou
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot label - A `<label>` element with custom label content.
+ * @slot - The `<vaadin-checkbox>` elements of the group.
+ * @slot helper - Custom helper content, displayed below the group.
+ * @slot error-message - Custom error message content, displayed when the group is invalid.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
  * @fires {CustomEvent} value-changed - Fired when the `value` property changes.
  * @fires {CustomEvent} validated - Fired whenever the field is validated.

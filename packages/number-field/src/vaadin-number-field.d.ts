@@ -153,6 +153,13 @@ export interface NumberFieldEventMap extends HTMLElementEventMap, NumberFieldCus
  * Note, there is currently no way to detect unparsable => unparsable changes because the browser
  * doesn't provide access to unparsable values of native [type=number] inputs.
  *
+ * @slot label - A `<label>` element with custom label content.
+ * @slot prefix - The content before the input value, such as an icon.
+ * @slot input - A native `<input>` element that replaces the default one.
+ * @slot suffix - The content after the input value, such as an icon.
+ * @slot helper - Custom helper content, displayed below the field.
+ * @slot error-message - Custom error message content, displayed when the field is invalid.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {Event} input - Fired when the value is changed by the user: on every typing keystroke, and the value is cleared using the clear button.
  * @fires {Event} change - Fired when the user commits a value change.
  * @fires {Event} unparsable-change - Fired when the user commits an unparsable value change and there is no change event.

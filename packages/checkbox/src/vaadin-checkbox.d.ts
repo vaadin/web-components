@@ -113,6 +113,11 @@ export interface CheckboxEventMap extends HTMLElementEventMap, CheckboxCustomEve
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot input - A native `<input type="checkbox">` element that replaces the default one.
+ * @slot label - A `<label>` element with custom label content.
+ * @slot helper - Custom helper content, displayed below the checkbox.
+ * @slot error-message - Custom error message content, displayed when the checkbox is invalid.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {Event} change - Fired when the checkbox is checked or unchecked by the user.
  * @fires {CustomEvent} checked-changed - Fired when the `checked` property changes.
  * @fires {CustomEvent} indeterminate-changed - Fired when the `indeterminate` property changes.

@@ -144,6 +144,12 @@ export interface DateTimePickerEventMap extends DateTimePickerCustomEventMap, HT
  * parsable => incomplete   | change
  * unparsable => incomplete | unparsable-change
  *
+ * @slot label - A `<label>` element with custom label content.
+ * @slot date-picker - A `<vaadin-date-picker>` element that replaces the default date picker.
+ * @slot time-picker - A `<vaadin-time-picker>` element that replaces the default time picker.
+ * @slot helper - Custom helper content, displayed below the field.
+ * @slot error-message - Custom error message content, displayed when the field is invalid.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {Event} change - Fired when the user commits a value change.
  * @fires {Event} unparsable-change - Fired when the user commits an unparsable or incomplete value change and there is no change event.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.

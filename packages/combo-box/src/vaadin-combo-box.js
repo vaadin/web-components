@@ -188,6 +188,12 @@ import { ComboBoxMixin } from './vaadin-combo-box-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot label - A `<label>` element with custom label content.
+ * @slot prefix - The content before the input value, such as an icon.
+ * @slot input - A native `<input>` element that replaces the default one.
+ * @slot helper - Custom helper content, displayed below the field.
+ * @slot error-message - Custom error message content, displayed when the field is invalid.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {Event} change - Fired when the user commits a value change.
  * @fires {CustomEvent} custom-value-set - Fired when the user sets a custom value.
  * @fires {CustomEvent} filter-changed - Fired when the `filter` property changes.

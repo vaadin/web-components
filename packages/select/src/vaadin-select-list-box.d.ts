@@ -28,6 +28,8 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * `items`           | The items container
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The `<vaadin-select-item>` elements of the list.
  */
 declare class SelectListBox extends ListMixin(DirMixin(ThemableMixin(HTMLElement))) {}
 
