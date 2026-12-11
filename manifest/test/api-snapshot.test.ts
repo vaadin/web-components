@@ -196,6 +196,13 @@ describe('snapshotWebTypes', () => {
     );
   });
 
+  test('should add slot lines with the default slot as (default)', () => {
+    const snapshot = snapshotWebTypes([
+      { contributions: { html: { elements: [{ name: 'vaadin-x', slots: [{ name: 'prefix' }, { name: '' }] }] } } },
+    ] as WebTypes[]);
+    assert.equal(snapshot, 'vaadin-x\n  slot (default)\n  slot prefix\n');
+  });
+
   test('should add part and cssprop lines from css', () => {
     const snapshot = snapshotWebTypes([
       {

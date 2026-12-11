@@ -132,6 +132,10 @@ function itemLines<T extends Item>(
   );
 }
 
+/** The slots with the default slot, which has an empty name, named `(default)`. */
+const namedSlots = <T extends Item>(slots?: T[]): T[] | undefined =>
+  slots?.map((slot) => ({ ...slot, name: slot.name || '(default)' }));
+
 /** The `default=` flag of an item with a default value, false otherwise. */
 const defaultFlag = (item: Item): Flag => item.default !== undefined && `default=${oneLine(item.default)}`;
 
@@ -171,10 +175,7 @@ export function snapshotManifest(manifest: Package): string {
         'event',
         typeDetail,
       ),
-      ...itemLines(
-        decl.slots?.map((slot) => ({ ...slot, name: slot.name || '(default)' })),
-        'slot',
-      ),
+      ...itemLines(namedSlots(decl.slots), 'slot'),
       ...itemLines(decl.cssParts, 'part'),
       ...itemLines(decl.cssStates, 'state'),
       ...itemLines(
@@ -209,6 +210,7 @@ export function snapshotWebTypes(files: WebTypes[]): string {
         ...itemLines(element.attributes, 'attribute', unionDetail, (attr) => [defaultFlag(attr)]),
         ...itemLines(element.js?.properties, 'property', unionDetail, (prop) => [defaultFlag(prop)]),
         ...itemLines(element.js?.events, 'event'),
+        ...itemLines(namedSlots(element.slots), 'slot'),
         ...itemLines(element.css?.parts, 'part'),
         ...itemLines(element.css?.properties, 'cssprop'),
       ],

@@ -64,6 +64,21 @@ function getPublicWritableProperties(elementDeclaration: ElementDeclaration): Cu
   );
 }
 
+/**
+ * Maps slots, CSS parts or custom CSS properties of a manifest element to web-types
+ * items sorted by name, without a description when the item has none.
+ */
+function createStylingItems(
+  packageJson: PackageJson,
+  items: Array<{ name: string; description?: string; deprecated?: boolean | string }> = [],
+): WebTypesItem[] {
+  return [...items].sort(byItemName).map((item) => ({
+    name: item.name,
+    ...(item.description ? { description: transformDescription(packageJson, item.description) } : {}),
+    ...deprecation(item),
+  }));
+}
+
 function createPlainElementDefinition(
   packageJson: PackageJson,
   elementDeclaration: ElementDeclaration,
@@ -102,11 +117,14 @@ function createPlainElementDefinition(
     ...deprecation(event),
   }));
 
+  const slots = createStylingItems(packageJson, elementDeclaration.slots);
+
   return {
     name: elementDeclaration.tagName!,
     description: transformDescription(packageJson, elementDeclaration.description || ''),
     ...deprecation(elementDeclaration),
     attributes,
+    ...(slots.length ? { slots } : {}),
     js: {
       properties,
       events,
