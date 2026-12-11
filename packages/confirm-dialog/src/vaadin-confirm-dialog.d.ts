@@ -57,8 +57,8 @@ export * from './vaadin-confirm-dialog-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
- * @slot header - Slot for header element
  * @slot - The message content of the dialog.
+ * @slot header - Slot for header element
  * @slot cancel-button - Slot for "Cancel" button
  * @slot confirm-button - Slot for "Confirm" button
  * @slot reject-button - Slot for "Reject" button
