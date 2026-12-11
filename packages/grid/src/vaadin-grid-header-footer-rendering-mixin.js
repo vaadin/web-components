@@ -55,7 +55,6 @@ export function isFooterRowVisible(columns, level, columnTree) {
 export const HeaderFooterRenderingMixin = (superClass) =>
   class HeaderFooterRenderingMixin extends superClass {
     #headerFooterRenderScopes = [];
-
     #headerFooterRenderDebouncer;
 
     /** @private */
