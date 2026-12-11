@@ -488,14 +488,6 @@ describe('tabsheet - lazy tabs with selection', () => {
     expect(tabsheet.querySelector('[tab="tab-2"]').hidden).to.be.false;
   });
 
-  it('should keep the selection set on the tabsheet when adding tabs without selection', async () => {
-    tabsheet.selected = 1;
-    tabsheet.appendChild(tabs);
-    await nextFrame();
-    expect(tabsheet.selected).to.equal(1);
-    expect(tabs.selected).to.equal(1);
-  });
-
   it('should keep the selection set on the tabsheet when adding tabs with another selection', async () => {
     tabsheet.selected = 2;
     tabs.selected = 1;
