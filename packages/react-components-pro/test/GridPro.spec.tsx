@@ -54,6 +54,44 @@ describe('GridPro', () => {
   }
 
   describe('GridProEditColumn', () => {
+    describe('label', () => {
+      it('should set a string header as the label', async () => {
+        await render(
+          <GridPro<Item> items={items}>
+            <GridProEditColumn<Item> path="name" header="Name" />
+            <GridProEditColumn<Item> path="surname" />
+          </GridPro>,
+        );
+
+        await findByQuerySelector('vaadin-grid-pro-edit-column');
+        const [nameColumn, surnameColumn] = document.querySelectorAll('vaadin-grid-pro-edit-column');
+        expect(nameColumn.label).to.equal('Name');
+        expect(surnameColumn.label).to.be.undefined;
+      });
+
+      it('should prefer the label over a string header', async () => {
+        await render(
+          <GridPro<Item> items={items}>
+            <GridProEditColumn<Item> path="name" header="Name" label="First name" />
+          </GridPro>,
+        );
+
+        const column = await findByQuerySelector('vaadin-grid-pro-edit-column');
+        expect(column.label).to.equal('First name');
+      });
+
+      it('should not set a header component as the label', async () => {
+        await render(
+          <GridPro<Item> items={items}>
+            <GridProEditColumn<Item> path="name" header={<b>Name</b>} />
+          </GridPro>,
+        );
+
+        const column = await findByQuerySelector('vaadin-grid-pro-edit-column');
+        expect(column.label).to.be.undefined;
+      });
+    });
+
     it('should consider custom renderer content with column auto-width', async () => {
       function GridProWithAutoWidthColumns() {
         const [gridItems, setGridItems] = useState<Item[] | undefined>();

@@ -9,6 +9,11 @@
 import { BreadcrumbsItem, type BreadcrumbsItemProps } from '../../src/BreadcrumbsItem.js';
 import { Button, type ButtonProps } from '../../src/Button.js';
 import { Grid, type GridProps } from '../../src/Grid.js';
+import type {
+  GridColumnConfiguratorListOrder,
+  GridColumnConfiguratorListOrderChangedEvent,
+  GridColumnConfiguratorProps,
+} from '../../src/GridColumnConfigurator.js';
 import { Switch, type SwitchProps } from '../../src/Switch.js';
 import {
   TextField,
@@ -56,3 +61,14 @@ const gridProps: GridProps<Item> = {
 };
 assertType<GridProps<Item>>(gridProps);
 assertType<React.ReactElement | null>(Grid<Item>({ items: [{ name: 'a' }] }));
+
+// Notify events of a non-generic element
+const gridColumnConfiguratorProps: GridColumnConfiguratorProps = {
+  for: 'grid',
+  listOrder: 'alphabetic',
+  onListOrderChanged(event) {
+    assertType<GridColumnConfiguratorListOrderChangedEvent>(event);
+    assertType<GridColumnConfiguratorListOrder>(event.detail.value);
+  },
+};
+assertType<GridColumnConfiguratorProps>(gridColumnConfiguratorProps);
