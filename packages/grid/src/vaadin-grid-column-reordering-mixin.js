@@ -205,7 +205,7 @@ export const ColumnReorderingMixin = (superClass) =>
         }
 
         this.__performBodyRender();
-        this.__renderSizer();
+        this.__performSizerRender();
         this.__performHeaderFooterRender();
       }
 
@@ -447,7 +447,7 @@ export const ColumnReorderingMixin = (superClass) =>
       [column1._order, column2._order] = [column2._order, column1._order];
 
       this.__requestBodyRender();
-      this.__scheduleRenderSizer();
+      this.__requestSizerRender();
 
       this.__requestHeaderFooterRender();
       this._debounceUpdateFrozenColumn();

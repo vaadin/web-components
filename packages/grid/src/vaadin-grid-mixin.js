@@ -417,7 +417,9 @@ export const GridMixin = (superClass) =>
 
       this.__requestHeaderFooterRender({ forceRenderers: true });
       this.__performHeaderFooterRender();
-      this.__renderSizer();
+
+      this.__requestSizerRender();
+      this.__performSizerRender();
 
       this._columnTree.at(-1).forEach((column) => {
         column._cells = [...(column._cells ?? [])];
