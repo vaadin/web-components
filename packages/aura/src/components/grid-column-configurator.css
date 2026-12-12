@@ -1,0 +1,9 @@
+:is(vaadin-grid-column-configurator)::part(title) {
+  font-size: var(--aura-font-size-l);
+  line-height: var(--aura-line-height-l);
+}
+
+/* The collapsed search field shows as an icon, without the input field surface */
+:is(vaadin-grid-column-configurator):not([search-expanded]) > [slot='search-field']::part(input-field) {
+  box-shadow: none;
+}
