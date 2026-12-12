@@ -7,7 +7,8 @@ import { html, nothing, render } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { announce } from '@vaadin/a11y-base/src/announce.js';
-import { isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
+import { isElementFocused, isElementHidden, isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
+import { KeyboardDirectionMixin } from '@vaadin/a11y-base/src/keyboard-direction-mixin.js';
 import { timeOut } from '@vaadin/component-base/src/async.js';
 import { Debouncer } from '@vaadin/component-base/src/debounce.js';
 import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
@@ -148,10 +149,11 @@ function sortItems(items) {
 /**
  * @polymerMixin
  * @mixes I18nMixin
+ * @mixes KeyboardDirectionMixin
  * @mixes SlotStylesMixin
  */
 export const GridColumnConfiguratorMixin = (superClass) =>
-  class GridColumnConfiguratorMixinClass extends SlotStylesMixin(I18nMixin(superClass)) {
+  class GridColumnConfiguratorMixinClass extends SlotStylesMixin(I18nMixin(KeyboardDirectionMixin(superClass))) {
     static get properties() {
       return {
         /**
@@ -354,14 +356,27 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     };
 
     /**
+     * Override getter from `KeyboardDirectionMixin` to check if the input
+     * of a column checkbox has focus.
+     *
+     * @return {Element | undefined}
+     * @protected
+     * @override
+     */
+    get focused() {
+      return this._getItems().find((checkbox) => isElementFocused(checkbox.focusElement));
+    }
+
+    /**
      * Moves focus to the checkbox of the first listed column that the user
      * can show and hide.
      *
      * @param {FocusOptions=} options
      */
     focus(options) {
-      const checkboxes = [...this.querySelectorAll(':scope > li vaadin-checkbox')];
-      checkboxes.find((checkbox) => !checkbox.disabled)?.focus(options);
+      this._getItems()
+        .find((checkbox) => !checkbox.disabled)
+        ?.focus(options);
     }
 
     /** @protected */
@@ -428,6 +443,49 @@ export const GridColumnConfiguratorMixin = (superClass) =>
 
       this.#syncObservers();
       this.#renderLightDom();
+    }
+
+    /**
+     * Override method inherited from `KeyboardDirectionMixin` to use the
+     * checkboxes of the listed columns, in list order, as items. Every
+     * checkbox stays in the Tab order: the arrow keys are an addition.
+     *
+     * @return {Element[]}
+     * @protected
+     * @override
+     */
+    _getItems() {
+      return [...this.querySelectorAll(':scope > li vaadin-checkbox')];
+    }
+
+    /**
+     * Override an event listener from `KeyboardMixin` to only handle
+     * the events of the column checkboxes, and not the ones of the search
+     * field, the sort button or the footer content.
+     *
+     * @param {!KeyboardEvent} event
+     * @protected
+     * @override
+     */
+    _onKeyDown(event) {
+      if (!this._getItems().some((checkbox) => checkbox.focusElement === event.target)) {
+        return;
+      }
+      super._onKeyDown(event);
+    }
+
+    /**
+     * Override method inherited from `KeyboardDirectionMixin` to scroll
+     * the focused checkbox into view in the list.
+     *
+     * @param {Element} item
+     * @param {FocusOptions=} options
+     * @protected
+     * @override
+     */
+    _focusItem(item, options) {
+      super._focusItem(item, options);
+      item?.scrollIntoView({ block: 'nearest' });
     }
 
     /**
@@ -626,6 +684,8 @@ export const GridColumnConfiguratorMixin = (superClass) =>
 
       const root = this.getRootNode();
       const focused = this.contains(root.activeElement) ? root.activeElement : null;
+      const focusedCheckbox = this.focused;
+      const focusedIndex = this._getItems().indexOf(focusedCheckbox);
 
       // The title is in light DOM, so that a dialog or a popover can use it
       // as its accessible name with `aria-labelledby`.
@@ -697,9 +757,29 @@ export const GridColumnConfiguratorMixin = (superClass) =>
         { host: this },
       );
 
-      // A list item loses focus when it is moved in the list
-      if (focused?.isConnected && root.activeElement !== focused) {
+      if (focusedCheckbox && (!focusedCheckbox.isConnected || focusedCheckbox.disabled)) {
+        this.#focusItemAt(focusedIndex);
+      } else if (focused?.isConnected && root.activeElement !== focused) {
+        // A list item loses focus when it is moved in the list
         focused.focus({ focusVisible: isKeyboardActive() });
+      }
+    }
+
+    /**
+     * Moves focus to the checkbox that takes the place of a focused checkbox
+     * that was removed from the list or disabled, so that focus is not lost.
+     * @private
+     */
+    #focusItemAt(index) {
+      const items = this._getItems();
+      const idx = this._getAvailableIndex(
+        items,
+        Math.min(index, items.length - 1),
+        1,
+        (item) => !isElementHidden(item),
+      );
+      if (idx >= 0) {
+        this._focus(idx, { focusVisible: isKeyboardActive() });
       }
     }
 
