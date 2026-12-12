@@ -1,0 +1,730 @@
+/**
+ * @license
+ * Copyright (c) 2026 - 2026 Vaadin Ltd.
+ * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
+ */
+import { html, nothing, render, svg } from 'lit';
+import { live } from 'lit/directives/live.js';
+import { repeat } from 'lit/directives/repeat.js';
+import { announce } from '@vaadin/a11y-base/src/announce.js';
+import { isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
+import { timeOut } from '@vaadin/component-base/src/async.js';
+import { Debouncer } from '@vaadin/component-base/src/debounce.js';
+import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
+import { OverflowController } from '@vaadin/component-base/src/overflow-controller.js';
+import { SlotStylesMixin } from '@vaadin/component-base/src/slot-styles-mixin.js';
+import { generateUniqueId } from '@vaadin/component-base/src/unique-id-utils.js';
+import { issueWarning } from '@vaadin/component-base/src/warnings.js';
+import { GridColumnGroup } from '@vaadin/grid/src/vaadin-grid-column-group.js';
+import { gridColumnConfiguratorSlotStyles } from './styles/vaadin-grid-column-configurator-base-styles.js';
+
+const DEFAULT_I18N = {
+  title: 'Columns',
+  searchFieldLabel: 'Search columns',
+  sortAlphabetically: 'Sort alphabetically',
+  allColumns: 'All columns',
+  matchingColumns: 'All matching columns',
+  searchResultNone: 'No matching columns',
+  searchResultOne: '1 matching column',
+  searchResultMany: '{count} matching columns',
+};
+
+// Lucide icons "search" and "arrow-down-a-z" (ISC license)
+const searchIcon = svg`
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="8" />
+    <path d="m21 21-4.34-4.34" />
+  </g>
+`;
+
+const sortIcon = svg`
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m3 16 4 4 4-4" />
+    <path d="M7 20V4" />
+    <path d="M20 8h-5" />
+    <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10" />
+    <path d="M15 14h5l-5 6h5" />
+  </g>
+`;
+
+/**
+ * Returns the name of an entry of the column list from the columns that it
+ * stands for, ordered from the outermost to the innermost: the label closest
+ * to the innermost column, or else the header text closest to it, or else
+ * the header that the grid generates from the path of the innermost column.
+ * Content rendered with a header renderer is not taken into account.
+ */
+function getEntryName(columns) {
+  const closestFirst = [...columns].reverse();
+  const named = closestFirst.find((column) => column.label) || closestFirst.find((column) => column.header);
+  if (named) {
+    return named.label || named.header;
+  }
+  const [column] = closestFirst;
+  return column.path && column._generateHeader ? column._generateHeader(column.path) : '';
+}
+
+/**
+ * Returns whether the column is a selection column, such as
+ * `<vaadin-grid-selection-column>` or the selection column of Vaadin Flow.
+ * It is not a data column, so it is not listed.
+ */
+function isSelectionColumn(column) {
+  return !!column._hasVaadinGridSelectionColumnBaseMixin;
+}
+
+function hasUnnamedItem(item) {
+  return !item.name || (item.children || []).some(hasUnnamedItem);
+}
+
+function getLeafItems(item) {
+  return item.children ? item.children.flatMap(getLeafItems) : [item];
+}
+
+/**
+ * Returns the state of a checkbox that toggles the given leaf items. Items
+ * that the user cannot hide only count when there are no other items.
+ */
+function getVisibilityState(items) {
+  const toggleableItems = items.filter((item) => !item.hidingDisabled);
+  const stateItems = toggleableItems.length > 0 ? toggleableItems : items;
+  const visibleCount = stateItems.filter((item) => !item.hidden).length;
+  return {
+    checked: stateItems.length > 0 && visibleCount === stateItems.length,
+    indeterminate: visibleCount > 0 && visibleCount < stateItems.length,
+    disabled: toggleableItems.length === 0,
+  };
+}
+
+/**
+ * Keeps items whose name contains the filter, and groups that contain such
+ * items. A group whose own name matches keeps all of its children.
+ */
+function filterItems(items, filter) {
+  if (!filter) {
+    return items;
+  }
+  return items.flatMap((item) => {
+    if (item.name.toLowerCase().includes(filter)) {
+      return [item];
+    }
+    const children = item.children ? filterItems(item.children, filter) : [];
+    return children.length ? [{ ...item, children }] : [];
+  });
+}
+
+function sortItems(items) {
+  return [...items]
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((item) => (item.children ? { ...item, children: sortItems(item.children) } : item));
+}
+
+/**
+ * @polymerMixin
+ * @mixes I18nMixin
+ * @mixes SlotStylesMixin
+ */
+export const GridColumnConfiguratorMixin = (superClass) =>
+  class GridColumnConfiguratorMixinClass extends SlotStylesMixin(I18nMixin(superClass)) {
+    static get properties() {
+      return {
+        /**
+         * The id of the grid to be used as `target` value.
+         * When the grid is not in the DOM by the time the
+         * attribute is set, a warning is shown, and the grid
+         * is used once it is added. When the grid is removed
+         * from the DOM, `target` is cleared.
+         */
+        for: {
+          type: String,
+        },
+
+        /**
+         * Reference to the grid whose columns to configure.
+         *
+         * Defaults to a grid referenced with `for` attribute, in
+         * which case it must be located in the same shadow scope.
+         * @type {HTMLElement | undefined}
+         */
+        target: {
+          type: Object,
+        },
+
+        /**
+         * When true, the title is not shown. The text of the title is set
+         * with the `title` property of `i18n`.
+         * @attr {boolean} title-hidden
+         */
+        titleHidden: {
+          type: Boolean,
+          value: false,
+        },
+
+        /**
+         * When true, the checkbox that shows or hides all columns at once
+         * is not shown. While the list is searched, the checkbox applies
+         * to the matching columns only.
+         * @attr {boolean} all-columns-checkbox-hidden
+         */
+        allColumnsCheckboxHidden: {
+          type: Boolean,
+          value: false,
+        },
+
+        /**
+         * When true, a field to search the list of columns is shown.
+         * @attr {boolean} search-field-visible
+         */
+        searchFieldVisible: {
+          type: Boolean,
+          value: false,
+        },
+
+        /**
+         * When true, a button to sort the list of columns alphabetically is shown.
+         * @attr {boolean} sort-button-visible
+         */
+        sortButtonVisible: {
+          type: Boolean,
+          value: false,
+        },
+
+        /**
+         * The order of the column list: `actual` lists columns in the order
+         * of the grid, `alphabetic` sorts them by name, within their group.
+         * The order of the columns in the grid does not change.
+         * @attr {actual|alphabetic} list-order
+         */
+        listOrder: {
+          type: String,
+          value: 'actual',
+          notify: true,
+        },
+
+        /**
+         * The `aria-level` of the title heading.
+         * @attr {number} heading-level
+         */
+        headingLevel: {
+          type: Number,
+          value: 3,
+        },
+
+        /** @private */
+        __filterText: {
+          type: String,
+          value: '',
+          attribute: false,
+        },
+
+        /** @private */
+        __filterFocused: {
+          type: Boolean,
+          value: false,
+          attribute: false,
+        },
+      };
+    }
+
+    static get defaultI18n() {
+      return DEFAULT_I18N;
+    }
+
+    /**
+     * The object used to localize this component. To change the default
+     * localization, set this to an object that provides all properties, or
+     * just the individual properties you want to change.
+     *
+     * The object has the following JSON structure and default values:
+     * ```js
+     * {
+     *   title: 'Columns',
+     *   searchFieldLabel: 'Search columns',
+     *   sortAlphabetically: 'Sort alphabetically',
+     *   allColumns: 'All columns',
+     *   matchingColumns: 'All matching columns',
+     *   searchResultNone: 'No matching columns',
+     *   searchResultOne: '1 matching column',
+     *   searchResultMany: '{count} matching columns'
+     * }
+     * ```
+     *
+     * `searchResultNone`, `searchResultOne` and `searchResultMany` are
+     * announced to screen readers after the user searches the list.
+     * `{count}` is replaced with the number of matching columns.
+     * @type {GridColumnConfiguratorI18n | undefined}
+     */
+    get i18n() {
+      return super.i18n;
+    }
+
+    set i18n(value) {
+      super.i18n = value;
+    }
+
+    /** @protected */
+    get slotStyles() {
+      return [`${gridColumnConfiguratorSlotStyles}`.replaceAll('vaadin-grid-column-configurator', this.localName)];
+    }
+
+    /** @type {HTMLElement | null | undefined} */
+    #observedGrid;
+
+    /** @type {Set<HTMLElement>} */
+    #observedColumns = new Set();
+
+    /** @type {Array<Array<HTMLElement>> | undefined} */
+    #columnTree;
+
+    /** @type {Debouncer | undefined} */
+    #announceDebouncer;
+
+    #titleId = `vaadin-grid-column-configurator-title-${generateUniqueId()}`;
+
+    /** Set on connect, since the `for` id is looked up in the root node. */
+    #shouldSetTargetById = false;
+
+    /** The element that `target` was last set to with `for`. */
+    #forTarget;
+
+    /** Watches the DOM for the `for` element, only while it is missing. */
+    #forObserver;
+
+    // Reactive controllers added to the grid and its columns, so that the
+    // list updates when columns are added, removed, hidden or reordered.
+    #gridController = {
+      hostUpdated: () => {
+        if (this.#observedGrid?._columnTree !== this.#columnTree) {
+          this.requestUpdate();
+        }
+      },
+      hostDisconnected: () => {
+        if (this.#observedGrid === this.#forTarget) {
+          // A grid that is only moved is connected again by now
+          queueMicrotask(() => this.#setTargetById());
+        }
+      },
+    };
+
+    #columnController = {
+      hostUpdated: () => this.requestUpdate(),
+    };
+
+    /**
+     * Moves focus to the checkbox of the first listed column that the user
+     * can show and hide.
+     *
+     * @param {FocusOptions=} options
+     */
+    focus(options) {
+      const checkboxes = [...this.querySelectorAll(':scope > li vaadin-checkbox')];
+      checkboxes.find((checkbox) => !checkbox.disabled)?.focus(options);
+    }
+
+    /** @protected */
+    connectedCallback() {
+      super.connectedCallback();
+      this.#shouldSetTargetById = true;
+      this.requestUpdate();
+    }
+
+    /** @protected */
+    disconnectedCallback() {
+      super.disconnectedCallback();
+      this.#forObserver?.disconnect();
+      // The result of a search is not announced once the list is gone
+      this.#announceDebouncer?.cancel();
+      this.#syncObservers();
+    }
+
+    /** @protected */
+    willUpdate(props) {
+      super.willUpdate(props);
+
+      if (props.has('target') && this.target !== this.#forTarget) {
+        // A target set by the application replaces the one found with `for`
+        this.#forTarget = undefined;
+        this.#forObserver?.disconnect();
+      }
+
+      // When connected again, a target set by the application is kept
+      const lookUpOnConnect = this.#shouldSetTargetById && (this.#forTarget || !this.target);
+      this.#shouldSetTargetById = false;
+      if (props.has('for') || lookUpOnConnect) {
+        this.#setTargetById(true);
+      }
+
+      if (props.has('__filterFocused') || props.has('__filterText')) {
+        this.#keepWidthWhileSearching();
+      }
+    }
+
+    /** @protected */
+    firstUpdated() {
+      super.firstUpdated();
+      this.addController(new OverflowController(this, this.shadowRoot.querySelector('[part~="list"]')));
+    }
+
+    /** @protected */
+    updated(props) {
+      super.updated(props);
+
+      if (['searchFieldVisible', 'titleHidden', '__filterFocused', '__filterText'].some((prop) => props.has(prop))) {
+        this.toggleAttribute(
+          'search-expanded',
+          this.searchFieldVisible && (this.titleHidden || this.__filterFocused || this.__filterText !== ''),
+        );
+      }
+
+      this.#syncObservers();
+      this.#renderLightDom();
+    }
+
+    /**
+     * Keeps the width that the component has when the user starts to search,
+     * until the search field is empty and loses focus. Otherwise the width
+     * changes while the user searches: the search field replaces the title,
+     * the list leaves out the columns that don't match, and the checkbox for
+     * all columns gets another label.
+     * @private
+     */
+    #keepWidthWhileSearching() {
+      const header = this.shadowRoot?.querySelector('[part~="header"]');
+      if (!header) {
+        return;
+      }
+      const searching = this.__filterFocused || this.__filterText !== '';
+      if (!searching) {
+        header.style.minWidth = '';
+      } else if (!header.style.minWidth) {
+        // Measured before the update, while the search has not changed the layout yet
+        header.style.minWidth = `${header.getBoundingClientRect().width}px`;
+      }
+    }
+
+    /**
+     * Sets the element with the `for` id as the target. While there is no
+     * such element, looks for it again on each change of the DOM.
+     * @private
+     */
+    #setTargetById(warn) {
+      if (!this.for || !this.isConnected) {
+        this.#forObserver?.disconnect();
+        return;
+      }
+
+      const root = this.getRootNode();
+      const target = root.getElementById(this.for);
+      if (target) {
+        this.#forObserver?.disconnect();
+        this.#forTarget = target;
+        this.target = target;
+        return;
+      }
+
+      if (warn) {
+        issueWarning(`No element with id="${this.for}" set via "for" property found on the page.`);
+      }
+
+      if (this.#forTarget && !this.#forTarget.isConnected) {
+        if (this.target === this.#forTarget) {
+          this.target = undefined;
+        }
+        this.#forTarget = undefined;
+      }
+
+      this.#forObserver ||= new MutationObserver(() => this.#setTargetById());
+      this.#forObserver.observe(root, { childList: true, subtree: true, attributeFilter: ['id'] });
+    }
+
+    /** @private */
+    #syncObservers() {
+      const grid = this.isConnected ? this.target : null;
+      if (grid !== this.#observedGrid) {
+        this.#observedGrid?.removeController?.(this.#gridController);
+        grid?.addController?.(this.#gridController);
+        this.#observedGrid = grid;
+      }
+
+      const columns = new Set(grid?._columnTree?.flat());
+      this.#observedColumns.forEach((column) => {
+        if (!columns.has(column)) {
+          column.removeController(this.#columnController);
+        }
+      });
+      columns.forEach((column) => {
+        if (!this.#observedColumns.has(column)) {
+          column.addController(this.#columnController);
+        }
+      });
+      this.#observedColumns = columns;
+      this.#columnTree = grid?._columnTree;
+    }
+
+    /**
+     * Returns the entries of the column list, the single source that the
+     * list, the checkbox states and the visibility changes are based on.
+     *
+     * Each item has a `key`, a `name`, the `children` items for a group,
+     * and for a column the `hidden` and `hidingDisabled` flags. Items read
+     * from the grid also have the `column` they stand for.
+     * @private
+     */
+    #getItems() {
+      const items = this.#getColumnItems(this.target);
+      if (items.some(hasUnnamedItem)) {
+        issueWarning(
+          `<${this.localName}> lists a column or column group that has no name. ` +
+            'Set the "label" property of the column or column group to name it.',
+        );
+      }
+      return items;
+    }
+
+    /**
+     * Returns the entries for the child columns of the grid or column group,
+     * in the current column order. A column group without columns is left
+     * out, and a column group with one entry is merged into that entry.
+     * @private
+     */
+    #getColumnItems(parent) {
+      if (!this.target?._getChildColumnsInOrder) {
+        return [];
+      }
+      return this.target
+        ._getChildColumnsInOrder(parent)
+        .filter((column) => !isSelectionColumn(column))
+        .map((column) => this.#getColumnItem(column))
+        .filter(Boolean);
+    }
+
+    /** @private */
+    #getColumnItem(column) {
+      if (column instanceof GridColumnGroup) {
+        const children = this.#getColumnItems(column);
+        if (children.length === 0) {
+          return null;
+        }
+        if (children.length === 1) {
+          return this.#createItem(children[0], [column, ...children[0].columns]);
+        }
+        return this.#createItem({ key: column, column, children }, [column]);
+      }
+      const { hidden, hidingDisabled } = column;
+      return this.#createItem({ key: column, column, hidden, hidingDisabled }, [column]);
+    }
+
+    /**
+     * Returns a copy of the item named after the given columns, which are
+     * the columns and column groups that the item stands for.
+     * @private
+     */
+    #createItem(item, columns) {
+      return { ...item, columns, name: getEntryName(columns) };
+    }
+
+    /** @private */
+    #renderLightDom() {
+      const i18n = this.__effectiveI18n;
+      const filter = this.searchFieldVisible ? this.__filterText.trim().toLowerCase() : '';
+      const alphabetic = this.listOrder === 'alphabetic';
+
+      let items = filterItems(this.#getItems(), filter);
+      if (alphabetic) {
+        items = sortItems(items);
+      }
+
+      const leafItems = items.flatMap(getLeafItems);
+      const { checked, indeterminate, disabled } = getVisibilityState(leafItems);
+
+      const root = this.getRootNode();
+      const focused = this.contains(root.activeElement) ? root.activeElement : null;
+
+      // The title is in light DOM, so that a dialog or a popover can use it
+      // as its accessible name with `aria-labelledby`.
+      render(
+        html`
+          ${
+            this.titleHidden
+              ? nothing
+              : html`
+                  <div slot="title" id="${this.#titleId}" role="heading" aria-level="${this.headingLevel ?? 3}">
+                    ${i18n.title}
+                  </div>
+                `
+          }
+          ${
+            this.searchFieldVisible
+              ? html`
+                  <vaadin-text-field
+                    slot="search-field"
+                    .value="${live(this.__filterText)}"
+                    placeholder="${i18n.searchFieldLabel}"
+                    accessible-name="${i18n.searchFieldLabel}"
+                    clear-button-visible
+                    @value-changed="${this.#onFilterValueChanged}"
+                    @focusin="${this.#onFilterFocusIn}"
+                    @focusout="${this.#onFilterFocusOut}"
+                  >
+                    <vaadin-icon slot="prefix" .svg="${searchIcon}"></vaadin-icon>
+                  </vaadin-text-field>
+                `
+              : nothing
+          }
+          ${
+            this.sortButtonVisible
+              ? html`
+                  <vaadin-button
+                    slot="sort-button"
+                    theme="tertiary icon"
+                    aria-pressed="${alphabetic}"
+                    @click="${this.#onSortButtonClick}"
+                  >
+                    <vaadin-icon .svg="${sortIcon}"></vaadin-icon>
+                    <vaadin-tooltip
+                      slot="tooltip"
+                      text="${i18n.sortAlphabetically}"
+                      .ariaLinkMode="${'aria-labelledby'}"
+                    ></vaadin-tooltip>
+                  </vaadin-button>
+                `
+              : nothing
+          }
+          ${
+            this.allColumnsCheckboxHidden
+              ? nothing
+              : html`
+                  <vaadin-checkbox
+                    slot="toggle-all"
+                    label="${filter ? i18n.matchingColumns : i18n.allColumns}"
+                    .checked="${live(checked)}"
+                    .indeterminate="${live(indeterminate)}"
+                    ?disabled="${disabled}"
+                    @change="${(event) => this.#setItemsVisible(leafItems, event.target.checked)}"
+                  ></vaadin-checkbox>
+                `
+          }
+          ${this.#renderItems(items)}
+        `,
+        this,
+        { host: this },
+      );
+
+      // A list item loses focus when it is moved in the list
+      if (focused?.isConnected && root.activeElement !== focused) {
+        focused.focus({ focusVisible: isKeyboardActive() });
+      }
+    }
+
+    /** @private */
+    #renderItems(items) {
+      return repeat(
+        items,
+        (item) => item.key,
+        (item) => {
+          const leafItems = getLeafItems(item);
+          const { checked, indeterminate, disabled } = getVisibilityState(leafItems);
+          return html`
+            <li>
+              <vaadin-checkbox
+                label="${item.name}"
+                .checked="${live(checked)}"
+                .indeterminate="${live(indeterminate)}"
+                ?disabled="${disabled}"
+                @change="${(event) => this.#setItemsVisible(leafItems, event.target.checked)}"
+              ></vaadin-checkbox>
+              ${item.children ? this.#renderChildList(item.name, item.children) : nothing}
+            </li>
+          `;
+        },
+      );
+    }
+
+    /**
+     * Renders the columns of a group as a nested list. The list sets an
+     * explicit role, since WebKit drops it for lists without markers.
+     * @private
+     */
+    #renderChildList(name, items) {
+      return html`
+        <ol role="list" aria-label="${name}">
+          ${this.#renderItems(items)}
+        </ol>
+      `;
+    }
+
+    /**
+     * Shows or hides the given leaf items, leaving out the items that the
+     * user cannot hide and the items that are already in that state.
+     * @private
+     */
+    #setItemsVisible(items, visible) {
+      const hidden = !visible;
+      const changes = items
+        .filter((item) => !item.hidingDisabled && !!item.hidden !== hidden)
+        .map((item) => ({ item, hidden }));
+      this.#applyVisibilityChanges(changes);
+      // Restore the checkbox state in case nothing was changed
+      this.requestUpdate();
+    }
+
+    /**
+     * Applies a list of visibility changes, each one an `item` with the new
+     * `hidden` state. The columns are changed through the grid, with one call
+     * for all columns that get the same state, so that the grid updates once
+     * and fires one `column-visibility-change` event.
+     * @private
+     */
+    #applyVisibilityChanges(changes) {
+      [true, false].forEach((hidden) => {
+        const columns = changes.filter((change) => change.hidden === hidden).map((change) => change.item.column);
+        if (columns.length > 0) {
+          this.target._setColumnsHidden(columns, hidden);
+        }
+      });
+    }
+
+    /** @private */
+    #onFilterValueChanged(event) {
+      this.__filterText = event.detail.value;
+      this.#announceDebouncer = Debouncer.debounce(this.#announceDebouncer, timeOut.after(500), () =>
+        this.#announceFilterResult(),
+      );
+    }
+
+    /**
+     * Announces the number of columns that match the filter, since the
+     * list update is not announced otherwise.
+     * @private
+     */
+    #announceFilterResult() {
+      const filter = this.__filterText.trim().toLowerCase();
+      if (!filter || !this.__filterFocused) {
+        return;
+      }
+      const count = filterItems(this.#getItems(), filter).flatMap(getLeafItems).length;
+      const i18n = this.__effectiveI18n;
+      if (count === 0) {
+        announce(i18n.searchResultNone);
+      } else if (count === 1) {
+        announce(i18n.searchResultOne);
+      } else {
+        announce(i18n.searchResultMany.replace('{count}', count));
+      }
+    }
+
+    /** @private */
+    #onFilterFocusIn() {
+      this.__filterFocused = true;
+    }
+
+    /** @private */
+    #onFilterFocusOut() {
+      this.__filterFocused = false;
+    }
+
+    /** @private */
+    #onSortButtonClick() {
+      this.listOrder = this.listOrder === 'alphabetic' ? 'actual' : 'alphabetic';
+    }
+  };

@@ -45,6 +45,11 @@ export declare class GridSelectionColumnBaseMixinClass<TItem> {
   protected _shiftKeyDown: boolean;
 
   /**
+   * Used for mixin detection because `instanceof` does not work with mixins.
+   */
+  protected _hasVaadinGridSelectionColumnBaseMixin: boolean;
+
+  /**
    * Override to handle the user selecting all items.
    */
   protected _selectAll(): void;

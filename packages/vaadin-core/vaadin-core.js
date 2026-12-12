@@ -41,6 +41,7 @@ import '@vaadin/grid/vaadin-grid-sort-column.js';
 import '@vaadin/grid/vaadin-grid-sorter.js';
 import '@vaadin/grid/vaadin-grid-tree-column.js';
 import '@vaadin/grid/vaadin-grid-tree-toggle.js';
+import '@vaadin/grid-column-configurator';
 import '@vaadin/horizontal-layout';
 import '@vaadin/icon';
 import '@vaadin/icon/vaadin-iconset.js';
