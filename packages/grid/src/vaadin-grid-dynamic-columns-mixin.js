@@ -37,6 +37,36 @@ export const DynamicColumnsMixin = (superClass) =>
           type: Object,
           sync: true,
         },
+
+        /**
+         * The list of columns for a column configurator that targets the
+         * grid, provided by Vaadin Flow, where the columns are managed on
+         * the server. When set, a configurator lists these entries instead
+         * of the columns of the grid. Showing or hiding columns in the
+         * configurator then changes no column: the configurator fires the
+         * internal `column-configurator-visibility-change` event on the
+         * grid, with `detail.changes` as an array of `{ key, hidden }`
+         * objects for the column entries that changed, and the list is
+         * expected to be set again with the resulting state.
+         *
+         * The value is an object with the following properties:
+         * - `revision`: a number that changes with every new value, so that
+         *   a new value replaces the state that the configurator displays
+         *   after a user change, even when the entries are unchanged.
+         * - `items`: the entries in list order. A column entry has `key`,
+         *   the `_flowId` of the column, `name`, and the `hidden` and
+         *   `hidingDisabled` flags. A column group entry has `key`, unique
+         *   among the entries and only used to tell them apart, `name`,
+         *   and the `children` entries. Names are shown as given.
+         *
+         * Internal API for the Vaadin Flow integration.
+         * @type {{ revision: number, items: !Array<!Object> } | undefined}
+         * @protected
+         */
+        _columnConfiguratorItems: {
+          type: Object,
+          attribute: false,
+        },
       };
     }
 
