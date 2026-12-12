@@ -6,10 +6,13 @@ import '../all-imports.js';
 import {
   flushGrid,
   getBodyCellContent,
+  getCellContent,
   getContainerCell,
   getContainerCellContent,
   getHeaderCellContent,
   getPhysicalItems,
+  getRowCells,
+  getRows,
   infiniteDataProvider,
 } from './helpers.js';
 
@@ -658,5 +661,75 @@ describe('column - simple grid', () => {
     flushGrid(grid);
     expect(group.hidden).to.be.true;
     expect(spy).to.be.calledOnce;
+  });
+});
+
+describe('column - many columns hidden at once', () => {
+  let grid, columns;
+
+  beforeEach(async () => {
+    grid = fixtureSync('<vaadin-grid></vaadin-grid>');
+    for (let i = 0; i < 20; i++) {
+      const column = document.createElement('vaadin-grid-column');
+      column.header = `Header ${i}`;
+      column.renderer = (root, _column, model) => {
+        root.textContent = `${i}-${model.item.name}`;
+      };
+      grid.appendChild(column);
+    }
+    grid.items = [{ name: 'a' }, { name: 'b' }];
+    columns = [...grid.querySelectorAll('vaadin-grid-column')];
+    flushGrid(grid);
+    await nextFrame();
+  });
+
+  function setHidden(cols, hidden) {
+    cols.forEach((column) => {
+      column.hidden = hidden;
+    });
+    flushGrid(grid);
+  }
+
+  function getRowTexts(row) {
+    return getRowCells(row).map((cell) => getCellContent(cell).textContent);
+  }
+
+  function getHeaderTexts() {
+    return getRowTexts(getRows(grid.$.header).at(-1));
+  }
+
+  function getBodyTexts(index) {
+    return getRowTexts(getRows(grid.$.items).find((row) => row.index === index));
+  }
+
+  it('should render the remaining columns after many columns are hidden', () => {
+    setHidden(
+      columns.filter((_column, i) => i % 2 === 1),
+      true,
+    );
+    expect(getHeaderTexts()).to.eql(columns.map((_column, i) => `Header ${i}`).filter((_text, i) => i % 2 === 0));
+    expect(getBodyTexts(1)).to.eql(columns.map((_column, i) => `${i}-b`).filter((_text, i) => i % 2 === 0));
+  });
+
+  it('should remove the cell content of hidden columns from the grid', () => {
+    setHidden(columns.slice(5), true);
+    const contents = grid.querySelectorAll('vaadin-grid-cell-content');
+    // Header, footer, sizer and two body cells for each of the 5 visible columns
+    expect(contents).to.have.lengthOf(5 * 5);
+  });
+
+  it('should render all columns again after many columns are hidden and shown', () => {
+    setHidden(columns, true);
+    setHidden(columns, false);
+    expect(getHeaderTexts()).to.eql(columns.map((_column, i) => `Header ${i}`));
+    expect(getBodyTexts(0)).to.eql(columns.map((_column, i) => `${i}-a`));
+    expect(getBodyTexts(1)).to.eql(columns.map((_column, i) => `${i}-b`));
+  });
+
+  it('should move the focusable body cell to a visible column after many columns are hidden', () => {
+    getRowCells(getRows(grid.$.items)[0])[0].focus();
+    setHidden(columns.slice(0, 10), true);
+    const focusableCell = grid.$.items.querySelector('[tabindex="0"]');
+    expect(getCellContent(focusableCell).textContent).to.equal('10-a');
   });
 });
