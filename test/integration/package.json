@@ -9,6 +9,7 @@
     "@vaadin/a11y-base": "25.5.0-alpha1",
     "@vaadin/accordion": "25.5.0-alpha1",
     "@vaadin/app-layout": "25.5.0-alpha1",
+    "@vaadin/aura": "25.5.0-alpha1",
     "@vaadin/badge": "25.5.0-alpha1",
     "@vaadin/button": "25.5.0-alpha1",
     "@vaadin/chai-plugins": "25.5.0-alpha1",
@@ -26,6 +27,7 @@
     "@vaadin/email-field": "25.5.0-alpha1",
     "@vaadin/form-layout": "25.5.0-alpha1",
     "@vaadin/grid": "25.5.0-alpha1",
+    "@vaadin/grid-column-configurator": "25.5.0-alpha1",
     "@vaadin/grid-pro": "25.5.0-alpha1",
     "@vaadin/icon": "25.5.0-alpha1",
     "@vaadin/integer-field": "25.5.0-alpha1",
@@ -52,6 +54,7 @@
     "@vaadin/text-field": "25.5.0-alpha1",
     "@vaadin/time-picker": "25.5.0-alpha1",
     "@vaadin/tooltip": "25.5.0-alpha1",
+    "@vaadin/vaadin-lumo-styles": "25.5.0-alpha1",
     "@vaadin/vaadin-themable-mixin": "25.5.0-alpha1",
     "sinon": "^22.0.0"
   }
