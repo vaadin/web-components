@@ -23,7 +23,7 @@ import { sizerCell } from './directives/sizer-cell-directive.js';
  */
 export const BodyRenderingMixin = (superClass) =>
   class BodyRenderingMixin extends superClass {
-    #bodyRenderScopes = [];
+    #bodyRenderRequests = [];
     #bodyRenderDebouncer;
 
     /** @private */
@@ -39,7 +39,7 @@ export const BodyRenderingMixin = (superClass) =>
 
     /** @private */
     __requestBodyRender(scopes = {}) {
-      this.#bodyRenderScopes.push(...[scopes].flat());
+      this.#bodyRenderRequests.push(...[scopes].flat());
       this.#bodyRenderDebouncer = Debouncer.debounce(this.#bodyRenderDebouncer, microTask, () => {
         this.__performBodyRender();
       });
@@ -47,9 +47,9 @@ export const BodyRenderingMixin = (superClass) =>
 
     /** @private */
     __performBodyRender() {
-      const scopes = this.#bodyRenderScopes;
+      const scopes = this.#bodyRenderRequests;
 
-      this.#bodyRenderScopes = [];
+      this.#bodyRenderRequests = [];
       this.#bodyRenderDebouncer?.cancel();
 
       [...this.$.items.children].forEach((row) => {
@@ -61,8 +61,8 @@ export const BodyRenderingMixin = (superClass) =>
     }
 
     /** @private */
-    __renderBodyRow(row, scopes = {}) {
-      scopes = [scopes].flat();
+    __renderBodyRow(row, scope = {}) {
+      const scopes = [scope].flat();
 
       // Hidden rows are not in use, the virtualizer renders them again when it reuses them
       if (row.hidden) {
