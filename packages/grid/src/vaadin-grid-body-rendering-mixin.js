@@ -25,6 +25,7 @@ export const BodyRenderingMixin = (superClass) =>
   class BodyRenderingMixin extends superClass {
     #bodyRenderRequests = [];
     #bodyRenderDebouncer;
+    #sizerRenderDebouncer;
 
     /** @private */
     __createBodyRow() {
@@ -129,15 +130,19 @@ export const BodyRenderingMixin = (superClass) =>
     }
 
     /** @private */
-    __scheduleRenderSizer() {
-      this.__renderSizerDebouncer = Debouncer.debounce(this.__renderSizerDebouncer, microTask, () => {
-        this.__renderSizer();
+    __requestSizerRender() {
+      this.#sizerRenderDebouncer = Debouncer.debounce(this.#sizerRenderDebouncer, microTask, () => {
+        this.__performSizerRender();
       });
     }
 
     /** @private */
-    __renderSizer() {
-      this.__renderSizerDebouncer?.cancel();
+    __performSizerRender() {
+      if (!this.#sizerRenderDebouncer?.isActive()) {
+        return;
+      }
+
+      this.#sizerRenderDebouncer.cancel();
 
       render(this.#sizerRowTemplate(), this.$.sizer, { host: this });
     }
