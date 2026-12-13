@@ -184,7 +184,7 @@ export const DragAndDropMixin = (superClass) =>
             .filter((row) => !this.dragFilter || this.dragFilter(this.__getRowModel(row)));
         }
 
-        this.__draggedItems = rows.map((row) => row._item);
+        const draggedItems = rows.map((row) => row._item);
 
         // Set the default transfer data
         e.dataTransfer.setData('text', this.__formatDefaultTransferData(rows));
@@ -197,12 +197,17 @@ export const DragAndDropMixin = (superClass) =>
           updateBooleanRowStates(row, { dragstart: false });
           this.style.setProperty('--_grid-drag-start-x', '');
           this.style.setProperty('--_grid-drag-start-y', '');
-          this.requestContentUpdate();
+          // Mark the dragged rows only after the browser has taken the drag image,
+          // so that drag source styles don't show in the image
+          if (this.hasAttribute('dragging-rows')) {
+            this.__draggedItems = draggedItems;
+            this.requestContentUpdate();
+          }
         });
 
         const event = new CustomEvent('grid-dragstart', {
           detail: {
-            draggedItems: [...this.__draggedItems],
+            draggedItems: [...draggedItems],
             setDragData: (type, data) => e.dataTransfer.setData(type, data),
             setDraggedItemsCount: (count) => row.setAttribute('dragstart', count),
           },
