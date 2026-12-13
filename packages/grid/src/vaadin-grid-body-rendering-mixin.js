@@ -23,7 +23,7 @@ import { sizerCell } from './directives/sizer-cell-directive.js';
  */
 export const BodyRenderingMixin = (superClass) =>
   class BodyRenderingMixin extends superClass {
-    #bodyRenderRequests = [];
+    #bodyRenderScopes = [];
     #bodyRenderDebouncer;
     #sizerRenderDebouncer;
 
@@ -40,7 +40,7 @@ export const BodyRenderingMixin = (superClass) =>
 
     /** @private */
     __requestBodyRender(scopes = {}) {
-      this.#bodyRenderRequests.push(...[scopes].flat());
+      this.#bodyRenderScopes.push(...[scopes].flat());
       this.#bodyRenderDebouncer = Debouncer.debounce(this.#bodyRenderDebouncer, microTask, () => {
         this.__performBodyRender();
       });
@@ -48,9 +48,9 @@ export const BodyRenderingMixin = (superClass) =>
 
     /** @private */
     __performBodyRender() {
-      const scopes = this.#bodyRenderRequests;
+      const scopes = this.#bodyRenderScopes;
 
-      this.#bodyRenderRequests = [];
+      this.#bodyRenderScopes = [];
       this.#bodyRenderDebouncer?.cancel();
 
       [...this.$.items.children].forEach((row) => {
@@ -62,8 +62,8 @@ export const BodyRenderingMixin = (superClass) =>
     }
 
     /** @private */
-    __renderBodyRow(row, scope = {}) {
-      const scopes = [scope].flat();
+    __renderBodyRow(row, scopes = {}) {
+      scopes = [scopes].flat();
 
       // Hidden rows are not in use, the virtualizer renders them again when it reuses them
       if (row.hidden) {
@@ -76,8 +76,8 @@ export const BodyRenderingMixin = (superClass) =>
         row._item = item;
       }
 
-      const state = this.#getRowState(row, scopes);
-      render(this.#bodyRowTemplate(state), row.__renderRoot, { host: this });
+      const state = this.#getRowState(row);
+      render(this.#bodyRowTemplate(state, scopes), row.__renderRoot, { host: this });
 
       const cells = [...row.children];
       cells.forEach((cell) => {
@@ -95,12 +95,13 @@ export const BodyRenderingMixin = (superClass) =>
       this.__updateDragSourceParts(row, model);
 
       cells.forEach((cell) => {
-        if (cell._column && !cell._column.isConnected) {
+        const column = cell._column;
+        if (column && !column.isConnected) {
           return;
         }
 
         const force = scopes.some((scope) => {
-          return scope.forceRenderers && (!scope.column || scope.column === cell._column);
+          return scope.forceRenderers && (!scope.column || scope.column === column);
         });
         this.#runRenderer(cell, model, force);
       });
@@ -147,7 +148,7 @@ export const BodyRenderingMixin = (superClass) =>
       render(this.#sizerRowTemplate(), this.$.sizer, { host: this });
     }
 
-    #getRowState(row, scopes) {
+    #getRowState(row) {
       const columns = this._columnTree.at(-1).toSorted((a, b) => a._order - b._order);
       const visibleColumns = columns.filter((column) => !column.hidden);
       const { index } = row;
@@ -176,7 +177,6 @@ export const BodyRenderingMixin = (superClass) =>
         cells: columns.map((column) => {
           return {
             column,
-            isSkipped: !scopes.some((scope) => !scope.column || scope.column === column),
             isFirstCell: column === visibleColumns.at(0),
             isLastCell: column === visibleColumns.at(-1),
           };
@@ -184,23 +184,26 @@ export const BodyRenderingMixin = (superClass) =>
       };
     }
 
-    #bodyRowTemplate = ({
-      rowId,
-      item,
-      model,
-      ariaRowIndex,
-      ariaLevel,
-      isFirstRow,
-      isLastRow,
-      isOddRow,
-      isEvenRow,
-      isExpanded,
-      isCollapsed,
-      isSelected,
-      isNonselectable,
-      isDetailsOpened,
-      cells,
-    } = {}) => {
+    #bodyRowTemplate = (
+      {
+        rowId,
+        item,
+        model,
+        ariaRowIndex,
+        ariaLevel,
+        isFirstRow,
+        isLastRow,
+        isOddRow,
+        isEvenRow,
+        isExpanded,
+        isCollapsed,
+        isSelected,
+        isNonselectable,
+        isDetailsOpened,
+        cells,
+      } = {},
+      scopes = [],
+    ) => {
       const rowParts = {
         'first-row': isFirstRow,
         'last-row': isLastRow,
@@ -237,8 +240,8 @@ export const BodyRenderingMixin = (superClass) =>
           ${repeat(
             cells ?? [],
             ({ column }) => column._id,
-            ({ column, isSkipped, isFirstCell, isLastCell }) => {
-              if (isSkipped) {
+            ({ column, isFirstCell, isLastCell }) => {
+              if (!scopes.some((scope) => !scope.column || scope.column === column)) {
                 return noChange;
               }
 
