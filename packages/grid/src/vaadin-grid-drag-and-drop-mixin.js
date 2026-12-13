@@ -109,7 +109,7 @@ export const DragAndDropMixin = (superClass) =>
     }
 
     static get observers() {
-      return ['_dragDropAccessChanged(rowsDraggable, dropMode, dragFilter, dropFilter, loading)'];
+      return ['_dragDropAccessChanged(rowsDraggable, dropMode, dragFilter, dropFilter)', '__loadingChanged(loading)'];
     }
 
     constructor() {
@@ -452,6 +452,12 @@ export const DragAndDropMixin = (superClass) =>
     /** @private */
     _dragDropAccessChanged() {
       this.filterDragAndDrop();
+    }
+
+    /** @private */
+    __loadingChanged() {
+      // Rows are disabled for drag and drop while the grid is loading
+      this.__scheduleRenderBody();
     }
 
     /**
