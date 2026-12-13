@@ -572,7 +572,7 @@ export const InlineEditingMixin = (superClass) =>
      *
      * @override
      */
-    __renderBodyRow(row, scope) {
+    __renderBodyRow(row, scopes) {
       const item = this.__getRowItem(row);
       if (this.__edited) {
         const { cell, model } = this.__edited;
@@ -585,7 +585,7 @@ export const InlineEditingMixin = (superClass) =>
         }
       }
 
-      super.__renderBodyRow(row, scope);
+      super.__renderBodyRow(row, scopes);
 
       iterateRowCells(row, (cell) => {
         const isEditable = !row.hasAttribute('loading') && this._isCellEditable(cell._column, row);
