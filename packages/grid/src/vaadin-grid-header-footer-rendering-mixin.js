@@ -50,6 +50,15 @@ export function isFooterRowVisible(columns, level, columnTree) {
 }
 
 /**
+ * Limits a header and footer render to a column. A scope without
+ * `column` renders all header and footer cells.
+ *
+ * @typedef {Object} GridHeaderFooterRenderScope
+ * @property {GridColumn} [column]
+ * @property {boolean} [forceRenderers] Run the renderers even if they did not change
+ */
+
+/**
  * A mixin providing rendering of header and footer rows based on the column tree.
  */
 export const HeaderFooterRenderingMixin = (superClass) =>
@@ -57,7 +66,10 @@ export const HeaderFooterRenderingMixin = (superClass) =>
     #headerFooterRenderScopes = [];
     #headerFooterRenderDebouncer;
 
-    /** @private */
+    /**
+     * @param {GridHeaderFooterRenderScope | GridHeaderFooterRenderScope[]} [scopes]
+     * @private
+     */
     __requestHeaderFooterRender(scopes = {}) {
       this.#headerFooterRenderScopes.push(...[scopes].flat());
       this.#headerFooterRenderDebouncer = Debouncer.debounce(this.#headerFooterRenderDebouncer, microTask, () => {

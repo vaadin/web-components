@@ -19,6 +19,16 @@ import { detailsCell } from './directives/details-cell-directive.js';
 import { sizerCell } from './directives/sizer-cell-directive.js';
 
 /**
+ * Limits a body render to a row, a column or a cell. A scope without
+ * `row` and `column` renders all body cells.
+ *
+ * @typedef {Object} GridBodyRenderScope
+ * @property {HTMLElement} [row]
+ * @property {GridColumn} [column]
+ * @property {boolean} [forceRenderers] Run the renderers even if their dependencies did not change
+ */
+
+/**
  * A mixin providing rendering of body rows.
  */
 export const BodyRenderingMixin = (superClass) =>
@@ -38,7 +48,10 @@ export const BodyRenderingMixin = (superClass) =>
       return row;
     }
 
-    /** @private */
+    /**
+     * @param {GridBodyRenderScope | GridBodyRenderScope[]} [scopes]
+     * @private
+     */
     __requestBodyRender(scopes = {}) {
       this.#bodyRenderScopes.push(...[scopes].flat());
       this.#bodyRenderDebouncer = Debouncer.debounce(this.#bodyRenderDebouncer, microTask, () => {
@@ -61,7 +74,11 @@ export const BodyRenderingMixin = (superClass) =>
       });
     }
 
-    /** @private */
+    /**
+     * @param {!HTMLElement} row
+     * @param {GridBodyRenderScope | GridBodyRenderScope[]} [scopes]
+     * @private
+     */
     __renderBodyRow(row, scopes = {}) {
       scopes = [scopes].flat();
 
