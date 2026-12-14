@@ -366,7 +366,7 @@ class DateRangePicker extends I18nMixin(
           .readonly="${this.readonly}"
           .disabled="${this.disabled}"
           .invalid="${this.invalid}"
-          .inputFocusDisabled="${this.__fullscreen}"
+          .noFocusOnClick="${this.__fullscreen}"
           @click="${this.#onInputFieldClick}"
         >
           <slot name="prefix" slot="prefix"></slot>

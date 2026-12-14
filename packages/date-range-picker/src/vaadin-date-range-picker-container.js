@@ -22,9 +22,9 @@ class DateRangePickerContainer extends InputContainer {
   static get properties() {
     return {
       /**
-       * Set true to not focus an input on click.
+       * Set to true to not focus the closest input on a click on the container.
        */
-      inputFocusDisabled: {
+      noFocusOnClick: {
         type: Boolean,
         value: false,
         attribute: false,
@@ -59,7 +59,7 @@ class DateRangePickerContainer extends InputContainer {
   _onClick(event) {
     // A text selection that starts in an input and ends outside of it also
     // results in a click on the container, and must not move focus.
-    if (this.inputFocusDisabled || event.target !== this || !this.#pointerDownOnContainer) {
+    if (this.noFocusOnClick || event.target !== this || !this.#pointerDownOnContainer) {
       return;
     }
 
