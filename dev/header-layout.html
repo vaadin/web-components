@@ -66,6 +66,25 @@
         font-size: 1rem;
         font-weight: 600;
       }
+
+      .view-layout-header-shrink {
+        --_progress: var(--vaadin-view-layout-header-progress, 0);
+
+        [slot='title'],
+        [slot='prefix'] {
+          scale: calc(1 - var(--_progress) * 0.2);
+          transform-origin: 0;
+        }
+
+        [slot='subtitle'] {
+          font-size: var(--vaadin-header-layout-subtitle-font-size, inherit);
+          line-height: var(--vaadin-header-layout-subtitle-line-height, inherit);
+          max-block-size: calc((1 - var(--_progress)) * 1lh);
+          opacity: calc(1 - var(--_progress));
+          overflow: clip;
+          display: block;
+        }
+      }
     </style>
   </head>
   <body>

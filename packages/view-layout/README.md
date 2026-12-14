@@ -216,23 +216,6 @@ The title and the subtitle get the text styles of the layout, and lose their mar
 
 When the layout is narrower than 30rem, the suffix moves below the other content.
 
-### In a View Layout
-
-A Header Layout in the header of a View Layout can shrink as content scrolls under the header. The `view-layout-header-shrink` class makes the title smaller and hides the subtitle:
-
-```html
-<vaadin-view-layout>
-  <vaadin-header-layout slot="header" class="view-layout-header-shrink">
-    <h1 slot="title">Ada Lovelace</h1>
-    <span slot="subtitle">Guest since 2024</span>
-  </vaadin-header-layout>
-  …
-</vaadin-view-layout>
-```
-
-The View Layout turns off scroll anchoring while it has a shrinking header, because the header size changes the content position as you scroll.
-
-Another option is a large Header Layout in the content, and a compact title in the header that appears with the [`view-layout-header-reveal`](#header-and-footer) class.
 
 ### Styling Header Layout
 

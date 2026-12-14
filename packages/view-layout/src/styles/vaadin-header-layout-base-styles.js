@@ -102,22 +102,4 @@ export const headerLayoutStyles = css`
       padding-block-start: var(--vaadin-gap-s);
     }
   }
-
-  /* In the View Layout header, the title gets smaller and the subtitle collapses as
-     content scrolls under the header. */
-  :host(.view-layout-header-shrink) {
-    --_progress: var(--vaadin-view-layout-header-progress, 0);
-    --_title-font-size: calc(
-      var(--_full-title-font-size) + (var(--_compact-title-font-size) - var(--_full-title-font-size)) * var(--_progress)
-    );
-  }
-
-  /* The slot uses the subtitle text size, so that 1lh is the height of a subtitle line. */
-  :host(.view-layout-header-shrink) slot[name='subtitle'] {
-    font-size: var(--vaadin-header-layout-subtitle-font-size, inherit);
-    line-height: var(--vaadin-header-layout-subtitle-line-height, inherit);
-    max-block-size: calc((1 - var(--_progress)) * 1lh);
-    opacity: calc(1 - var(--_progress));
-    overflow: clip;
-  }
 `;

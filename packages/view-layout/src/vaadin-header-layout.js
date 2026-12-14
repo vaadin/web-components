@@ -42,9 +42,6 @@ const SLOT_STATE_ATTRIBUTES = {
  *
  * When the layout is narrower than 30rem, the suffix moves below the other content.
  *
- * In the header of `<vaadin-view-layout>`, the `view-layout-header-shrink` class makes the
- * title smaller and hides the subtitle as content scrolls under the header.
- *
  * This component is experimental. Enable it with the `viewLayoutComponent` feature flag:
  *
  * ```js
