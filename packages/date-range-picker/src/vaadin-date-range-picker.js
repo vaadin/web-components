@@ -523,7 +523,7 @@ class DateRangePicker extends I18nMixin(
       return;
     }
 
-    if (this.#shouldKeepInputsBlurred()) {
+    if (!this.#canFocusInputs()) {
       this.open();
       return;
     }
@@ -838,17 +838,17 @@ class DateRangePicker extends I18nMixin(
   }
 
   #focusActiveInput() {
-    if (!this.#shouldKeepInputsBlurred() && !isElementFocused(this.#activeInput)) {
+    if (this.#canFocusInputs() && !isElementFocused(this.#activeInput)) {
       this.#activeInput.focus({ focusVisible: isKeyboardActive() });
     }
   }
 
   /**
-   * In fullscreen, an input only holds focus when it is reached with the keyboard.
-   * This keeps the virtual keyboard closed, which would cover the overlay.
+   * In fullscreen, an input only gets focus when the user works with the keyboard.
+   * Focus from a pointer would open the virtual keyboard, which covers the overlay.
    */
-  #shouldKeepInputsBlurred() {
-    return this.__fullscreen && !isKeyboardActive();
+  #canFocusInputs() {
+    return !this.__fullscreen || isKeyboardActive();
   }
 
   #isFromOverlayContent(event) {
