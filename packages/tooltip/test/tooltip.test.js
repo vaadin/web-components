@@ -1,4 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
+import { resetMouse, sendMouseToElement } from '@vaadin/test-runner-commands';
 import {
   aTimeout,
   escKeyDown,
@@ -424,6 +425,13 @@ describe('vaadin-tooltip', () => {
       expect(overlay.opened).to.be.false;
     });
 
+    it('should open a closed overlay on mouseenter from outside the target if already hovering on target', () => {
+      mouseenter(target);
+      mousedown(target);
+      mouseenter(target, document.body);
+      expect(overlay.opened).to.be.true;
+    });
+
     it('should not close overlay on moving focus within the target element', () => {
       const input = document.createElement('input');
       target.appendChild(input);
@@ -468,18 +476,30 @@ describe('vaadin-tooltip', () => {
       expect(overlay.opened).to.be.false;
     });
 
-    it('should close overlay when another overlay opens', async () => {
-      tabKeyDown(target);
-      target.focus();
-      await nextUpdate(tooltip);
+    describe('another overlay', () => {
+      let otherOverlay;
 
-      expect(overlay.opened).to.be.true;
+      beforeEach(() => {
+        otherOverlay = fixtureSync('<mock-overlay></mock-overlay>');
+      });
 
-      const otherOverlay = fixtureSync('<mock-overlay></mock-overlay>');
-      otherOverlay.opened = true;
-      await nextRender();
+      afterEach(() => {
+        // Restore body pointer-events set by the modal overlay.
+        otherOverlay.opened = false;
+      });
 
-      expect(overlay.opened).to.be.false;
+      it('should close overlay when another overlay opens', async () => {
+        tabKeyDown(target);
+        target.focus();
+        await nextUpdate(tooltip);
+
+        expect(overlay.opened).to.be.true;
+
+        otherOverlay.opened = true;
+        await nextRender();
+
+        expect(overlay.opened).to.be.false;
+      });
     });
 
     it('should reflect opened attribute', async () => {
@@ -492,6 +512,99 @@ describe('vaadin-tooltip', () => {
       await nextUpdate(tooltip);
       expect(tooltip.hasAttribute('opened')).to.be.false;
       expect(overlay.opened).to.be.false;
+    });
+
+    it('should open on mouseenter after being reattached while hovered', async () => {
+      mouseenter(target);
+
+      const parent = tooltip.parentElement;
+      tooltip.remove();
+      parent.appendChild(tooltip);
+
+      mouseenter(target);
+      await nextUpdate(tooltip);
+      expect(overlay.opened).to.be.true;
+    });
+
+    it('should open on mouseenter of a new target set while hovered', async () => {
+      mouseenter(target);
+
+      const newTarget = fixtureSync('<div></div>');
+      tooltip.target = newTarget;
+      await nextUpdate(tooltip);
+      escKeyDown(document.body);
+
+      mouseenter(newTarget);
+      await nextUpdate(tooltip);
+      expect(overlay.opened).to.be.true;
+    });
+
+    it('should close on mouseleave after being reattached with stale keyboard focus', async () => {
+      // Firefox and WebKit fire no focusout when a focused element is moved.
+      tabKeyDown(target);
+      focusin(target);
+
+      const parent = tooltip.parentElement;
+      tooltip.remove();
+      parent.appendChild(tooltip);
+
+      mouseenter(target);
+      mouseleave(target);
+      await nextUpdate(tooltip);
+      expect(overlay.opened).to.be.false;
+    });
+
+    describe('target moved', () => {
+      let card, col1, col2;
+
+      beforeEach(async () => {
+        const container = fixtureSync(`
+          <div>
+            <div id="col1" style="padding: 20px;">
+              <div id="card" style="width: 100px; height: 40px;">Card</div>
+            </div>
+            <div id="col2" style="padding: 20px; margin-top: 40px;"></div>
+          </div>
+        `);
+        card = container.querySelector('#card');
+        col1 = container.querySelector('#col1');
+        col2 = container.querySelector('#col2');
+        tooltip.target = card;
+        await nextRender();
+      });
+
+      afterEach(async () => {
+        await resetMouse();
+      });
+
+      it('should open on next hover after the target is moved from under the pointer', async () => {
+        await sendMouseToElement({ type: 'move', element: card });
+        await nextUpdate(tooltip);
+        await sendMouseToElement({ type: 'click', element: card });
+        await nextUpdate(tooltip);
+        // Move the target later, as after a server round trip.
+        await aTimeout(50);
+        col2.append(card);
+        await nextFrame();
+
+        await sendMouseToElement({ type: 'move', element: col1 });
+        await sendMouseToElement({ type: 'move', element: card });
+        await nextUpdate(tooltip);
+        expect(overlay.opened).to.be.true;
+      });
+
+      it('should not open when the target is moved from under the pointer on click', async () => {
+        const button = document.createElement('button');
+        button.textContent = 'Move';
+        card.appendChild(button);
+        button.addEventListener('click', () => col2.append(card));
+        tooltip.hideDelay = 500;
+
+        await sendMouseToElement({ type: 'move', element: card });
+        await sendMouseToElement({ type: 'click', element: button });
+        await nextFrame();
+        expect(overlay.opened).to.be.false;
+      });
     });
   });
 
