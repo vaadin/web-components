@@ -159,11 +159,12 @@ export const BodyRenderingMixin = (superClass) =>
 
     /** @private */
     __performSizerRender() {
-      if (!this.#sizerRenderDebouncer?.isActive()) {
+      if (!this.#sizerRenderDebouncer) {
         return;
       }
 
       this.#sizerRenderDebouncer.cancel();
+      this.#sizerRenderDebouncer = undefined;
 
       render(this.#sizerRowTemplate(), this.$.sizer, { host: this });
     }
