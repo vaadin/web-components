@@ -1,0 +1,11 @@
+/* The layout shows the surface or the app background behind it. When content scrolls
+   under the header and the footer, they turn into a frosted surface. */
+vaadin-view-layout {
+  --_background: var(--vaadin-view-layout-background, transparent);
+  --_bar-background: color-mix(
+    in srgb,
+    var(--vaadin-view-layout-background, var(--aura-surface-color-solid)) 80%,
+    transparent
+  );
+  --_bar-blur: 20px;
+}

@@ -67,6 +67,11 @@ const SLOT_STATE_ATTRIBUTES = {
  * that has no content is hidden. When the content is shorter than the layout, the footer
  * stays at the bottom of the layout.
  *
+ * When content scrolls under the header or the footer, it gets a semi-transparent
+ * background, a backdrop blur and a border. The change follows the scroll position
+ * over the first and the last 48 pixels of scrolling. Without support for scroll-driven
+ * animations, and with reduced motion, the change is instant.
+ *
  * The component is experimental and its API may change. To use it, enable
  * the following feature flag:
  *
@@ -102,6 +107,7 @@ const SLOT_STATE_ATTRIBUTES = {
  *
  * Custom CSS property                        | Description
  * :------------------------------------------|:-------------
+ * `--vaadin-view-layout-background`          | The background of the layout. The header and the footer use it at 80% opacity when content scrolls under them.
  * `--vaadin-view-layout-content-max-width`   | The maximum width of the content column, excluding the gutters. Must be a length.
  * `--vaadin-view-layout-gap`                 | The space between the content elements
  * `--vaadin-view-layout-padding-block`       | The vertical padding of the header, the content and the footer. Falls back to `--vaadin-scroller-padding-block`.
@@ -114,6 +120,14 @@ const SLOT_STATE_ATTRIBUTES = {
  * :------------------------------------------|:-------------
  * `--vaadin-view-layout-content-inset`       | The distance from the layout edge to the content column
  * `--vaadin-view-layout-gutter`              | The width of the gutter
+ *
+ * The following read-only custom CSS properties are available to all elements in the
+ * layout, for example to change the header content when content scrolls under it:
+ *
+ * Custom CSS property                        | Description
+ * :------------------------------------------|:-------------
+ * `--vaadin-view-layout-header-progress`     | From 0 to 1 as content scrolls under the header
+ * `--vaadin-view-layout-footer-progress`     | From 0 to 1 as content scrolls under the footer
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
@@ -151,6 +165,7 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
 
     // A full-width first content element, such as a hero image, sits flush under the header.
     // A fill element, the only content element, gets the full height of the content area.
+    // Its own content scrolls under the header and the footer, so their progress is 1.
     return [
       ...super.slotStyles,
       `
@@ -160,6 +175,12 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
 
         ${tag}:has(> [data-view-layout-fill]${content})::part(content) {
           grid-template-rows: 1fr;
+        }
+
+        ${tag}:has(> [data-view-layout-fill]${content}) {
+          animation: none;
+          --vaadin-view-layout-header-progress: 1;
+          --vaadin-view-layout-footer-progress: 1;
         }
       `,
     ];

@@ -15,6 +15,11 @@ import { registerCSSProperty } from '@vaadin/component-base/src/css-utils.js';
   },
 );
 
+// Registered so that the scroll-driven animations interpolate the values.
+['--vaadin-view-layout-header-progress', '--vaadin-view-layout-footer-progress'].forEach((name) => {
+  registerCSSProperty({ name, syntax: '<number>', inherits: true, initialValue: '0' });
+});
+
 export const viewLayoutStyles = css`
   :host {
     /* The View Layout properties fall back to the Scroller padding properties. */
@@ -30,12 +35,22 @@ export const viewLayoutStyles = css`
     --_slot-gap: var(--vaadin-gap-s);
     --_focus-ring-width: var(--vaadin-focus-ring-width);
     --_focus-ring-color: var(--vaadin-focus-ring-color);
+    --_background: var(--vaadin-view-layout-background, var(--vaadin-background-color));
+    /* The header and the footer background when content scrolls under them. */
+    --_bar-background: color-mix(
+      in srgb,
+      var(--vaadin-view-layout-background, var(--vaadin-background-color)) 80%,
+      transparent
+    );
+    --_bar-border-color: var(--vaadin-border-color-secondary);
+    --_bar-blur: 8px;
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     height: 100%;
     padding: 0;
+    background: var(--_background);
     /* Keep focused and scrolled-to elements clear of the sticky header and footer. */
     scroll-padding-block: calc(var(--_vaadin-view-layout-header-block-size, 0px) + var(--_padding-block))
       calc(var(--_vaadin-view-layout-footer-block-size, 0px) + var(--_padding-block));
@@ -61,6 +76,52 @@ export const viewLayoutStyles = css`
       inset 0 calc(var(--_focus-ring-width) * -1) 0 0 var(--_focus-ring-color);
   }
 
+  /* The progress properties go from 0 to 1 over the first 48px of scrolling (header), and
+     from 1 to 0 over the last 48px (footer). Without scroll-driven animations, and with
+     reduced motion, they switch instantly based on the overflow attribute. Animated values
+     override the attribute-based values. */
+  :host([overflow~='top']) {
+    --vaadin-view-layout-header-progress: 1;
+  }
+
+  :host([overflow~='bottom']) {
+    --vaadin-view-layout-footer-progress: 1;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      :host {
+        animation:
+          vaadin-view-layout-header-progress linear both,
+          vaadin-view-layout-footer-progress linear both;
+        animation-timeline: scroll(self block);
+        animation-range:
+          0px 48px,
+          calc(100% - 48px) 100%;
+      }
+    }
+  }
+
+  @keyframes vaadin-view-layout-header-progress {
+    from {
+      --vaadin-view-layout-header-progress: 0;
+    }
+
+    to {
+      --vaadin-view-layout-header-progress: 1;
+    }
+  }
+
+  @keyframes vaadin-view-layout-footer-progress {
+    from {
+      --vaadin-view-layout-footer-progress: 1;
+    }
+
+    to {
+      --vaadin-view-layout-footer-progress: 0;
+    }
+  }
+
   /* The header and the footer replace the Scroller overflow indicators. */
   :host::before,
   :host::after {
@@ -75,17 +136,24 @@ export const viewLayoutStyles = css`
     align-items: center;
     min-inline-size: 0;
     padding-block: var(--_padding-block);
-    background: var(--vaadin-background-color);
+    background: color-mix(in srgb, var(--_bar-background) calc(var(--_progress) * 100%), transparent);
+    -webkit-backdrop-filter: blur(calc(var(--_progress) * var(--_bar-blur)));
+    backdrop-filter: blur(calc(var(--_progress) * var(--_bar-blur)));
   }
 
   [part~='header'] {
+    --_progress: var(--vaadin-view-layout-header-progress);
     grid-row: 1;
     inset-block-start: 0;
+    border-block-end: 1px solid color-mix(in srgb, var(--_bar-border-color) calc(var(--_progress) * 100%), transparent);
   }
 
   [part~='footer'] {
+    --_progress: var(--vaadin-view-layout-footer-progress);
     grid-row: 3;
     inset-block-end: 0;
+    border-block-start: 1px solid
+      color-mix(in srgb, var(--_bar-border-color) calc(var(--_progress) * 100%), transparent);
   }
 
   [part~='header'] > slot,

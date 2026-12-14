@@ -120,16 +120,32 @@ Content in the start and end slots can push the middle slot aside, so it no long
 
 A header or a footer without content is hidden.
 
+When content scrolls under the header or the footer, it gets a semi-transparent background, a backdrop blur and a border. The change follows the scroll position over the first and the last 48 pixels of scrolling. Without support for scroll-driven animations, and with reduced motion, the change is instant. With a [fill element](#filling-the-height), the header and the footer always have this style.
+
+Elements in the layout can follow the same change with two read-only properties, which go from 0 to 1:
+
+| Custom CSS property                    | Description                      |
+| -------------------------------------- | -------------------------------- |
+| `--vaadin-view-layout-header-progress` | Content scrolls under the header |
+| `--vaadin-view-layout-footer-progress` | Content scrolls under the footer |
+
+```css
+h2[slot='header'] {
+  opacity: var(--vaadin-view-layout-header-progress);
+}
+```
+
 Elements in the header and the footer that get keyboard focus, and elements scrolled into view with `scrollIntoView()`, stay clear of the sticky header and footer.
 
 ## Styling
 
-| Custom CSS property                      | Description                                                                                                      | Default                   |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `--vaadin-view-layout-content-max-width` | The maximum width of the content column, excluding the gutters. Must be a length.                                | No limit                  |
-| `--vaadin-view-layout-gap`               | The space between the content elements                                                                           | `var(--vaadin-gap-m)`     |
-| `--vaadin-view-layout-padding-block`     | The vertical padding of the header, the content and the footer. Falls back to `--vaadin-scroller-padding-block`. | `var(--vaadin-padding-m)` |
-| `--vaadin-view-layout-padding-inline`    | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`.   | `var(--vaadin-padding-l)` |
+| Custom CSS property                      | Description                                                                                                      | Default                          |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| `--vaadin-view-layout-background`        | The background of the layout. The header and the footer use it at 80% opacity when content scrolls under them.   | `var(--vaadin-background-color)` |
+| `--vaadin-view-layout-content-max-width` | The maximum width of the content column, excluding the gutters. Must be a length.                                | No limit                         |
+| `--vaadin-view-layout-gap`               | The space between the content elements                                                                           | `var(--vaadin-gap-m)`            |
+| `--vaadin-view-layout-padding-block`     | The vertical padding of the header, the content and the footer. Falls back to `--vaadin-scroller-padding-block`. | `var(--vaadin-padding-m)`        |
+| `--vaadin-view-layout-padding-inline`    | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`.   | `var(--vaadin-padding-l)`        |
 
 The `header`, `content` and `footer` shadow parts are available for styling.
 
