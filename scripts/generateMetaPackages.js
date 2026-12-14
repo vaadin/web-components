@@ -107,18 +107,31 @@ function createEntryPoint(imports) {
 }
 
 /**
+ * Returns the range prefix that `lerna version` gave the workspace packages:
+ * `~` for a stable release, none for a prerelease.
  * @param {object} packageJson the committed `package.json`
- * @param {string[]} dependencies workspace packages, pinned to the repository version
+ * @return {string}
+ */
+function getRangePrefix(packageJson) {
+  const [, range = ''] =
+    Object.entries(packageJson.dependencies ?? {}).find(([name]) => !EXTERNAL_DEPENDENCIES.has(name)) ?? [];
+  return /^[~^]?/u.exec(range)[0];
+}
+
+/**
+ * @param {object} packageJson the committed `package.json`
+ * @param {string[]} dependencies workspace packages, set to the repository version
  * @return {string}
  */
 function createPackageJson(packageJson, dependencies) {
   const external = Object.entries(packageJson.dependencies ?? {}).filter(([name]) => EXTERNAL_DEPENDENCIES.has(name));
-  const pinned = dependencies.map((name) => [name, version]);
+  const prefix = getRangePrefix(packageJson);
+  const workspace = dependencies.map((name) => [name, `${prefix}${version}`]);
 
   const generated = {
     ...packageJson,
     version,
-    dependencies: Object.fromEntries([...external, ...pinned].sort(([a], [b]) => byName(a, b))),
+    dependencies: Object.fromEntries([...external, ...workspace].sort(([a], [b]) => byName(a, b))),
   };
 
   return `${JSON.stringify(generated, null, 2)}\n`;
