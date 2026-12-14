@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>View Layout: Fill</title>
+    <script type="module" src="./common.js"></script>
+    <script>
+      window.Vaadin ||= {};
+      window.Vaadin.featureFlags ||= {};
+      window.Vaadin.featureFlags.viewLayoutComponent = true;
+    </script>
+    <script type="module">
+      import '@vaadin/button';
+      import '@vaadin/checkbox';
+      import '@vaadin/grid';
+      import '@vaadin/icon';
+      import '@vaadin/icons';
+      import '@vaadin/text-field';
+      import '@vaadin/view-layout';
+
+      const layout = document.querySelector('vaadin-view-layout');
+      const grid = layout.querySelector('vaadin-grid');
+
+      const statuses = ['Confirmed', 'Checked in', 'Pending', 'Cancelled'];
+      const guests = [
+        'Ada Lovelace',
+        'Alan Turing',
+        'Grace Hopper',
+        'Linus Torvalds',
+        'Margaret Hamilton',
+        'Tim Berners-Lee',
+      ];
+      grid.items = Array.from({ length: 100 }, (_, i) => ({
+        guest: guests[i % guests.length],
+        room: 200 + i,
+        nights: (i % 4) + 1,
+        status: statuses[i % statuses.length],
+      }));
+
+      document.querySelector('#fill').addEventListener('checked-changed', (e) => {
+        grid.toggleAttribute('data-view-layout-fill', e.detail.value);
+      });
+    </script>
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      /* The parent provides the surface, which the header and the footer match. */
+      vaadin-view-layout {
+        background: var(--vaadin-background-color);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.25rem;
+        line-height: 1.25;
+      }
+
+      /* Keeps the grid usable when the layout is short. */
+      vaadin-grid {
+        min-height: 10rem;
+      }
+    </style>
+  </head>
+  <body>
+    <vaadin-view-layout>
+      <h1 slot="header-start">Bookings</h1>
+      <vaadin-text-field slot="header-end" placeholder="Search" clear-button-visible>
+        <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
+      </vaadin-text-field>
+      <vaadin-button slot="header-end" theme="primary">New booking</vaadin-button>
+
+      <vaadin-grid data-view-layout-span="full" data-view-layout-fill>
+        <vaadin-grid-column path="guest" header="Guest"></vaadin-grid-column>
+        <vaadin-grid-column path="room" header="Room"></vaadin-grid-column>
+        <vaadin-grid-column path="nights" header="Nights"></vaadin-grid-column>
+        <vaadin-grid-column path="status" header="Status"></vaadin-grid-column>
+      </vaadin-grid>
+
+      <vaadin-checkbox slot="footer-start" id="fill" label="Fill" checked></vaadin-checkbox>
+      <span slot="footer">100 bookings</span>
+      <vaadin-button slot="footer-end">Export</vaadin-button>
+    </vaadin-view-layout>
+  </body>
+</html>

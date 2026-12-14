@@ -180,6 +180,13 @@ export const viewLayoutStyles = css`
     grid-column: content;
   }
 
+  /* Size containment keeps the content height of the fill element out of the
+     content area height, so the element stretches to the height of the layout. */
+  slot:not([name])::slotted([data-view-layout-fill]) {
+    block-size: auto;
+    contain: size;
+  }
+
   slot:not([name])::slotted([data-view-layout-span='gutter']) {
     grid-column: gutter;
   }

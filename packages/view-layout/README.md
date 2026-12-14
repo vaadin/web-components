@@ -92,6 +92,20 @@ Content elements can use two read-only properties, for example to align their ow
 }
 ```
 
+### Filling the height
+
+When the only content element has the `data-view-layout-fill` attribute, it fills the height between the header and the footer, and the layout itself doesn't scroll. Use it for an element that scrolls its own content, such as a grid. Place other elements, such as a search field, in the header or the footer:
+
+```html
+<vaadin-view-layout>
+  <h2 slot="header-start">Bookings</h2>
+  <vaadin-text-field slot="header-end" placeholder="Search"></vaadin-text-field>
+  <vaadin-grid data-view-layout-fill>…</vaadin-grid>
+</vaadin-view-layout>
+```
+
+The layout sets the height of the fill element. When the layout is too short, the `min-height` of the fill element applies, and the layout scrolls.
+
 ### Header and footer
 
 The header and the footer have three slots each:

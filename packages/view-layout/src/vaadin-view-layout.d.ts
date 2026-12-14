@@ -45,6 +45,11 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  * and last column. Spanning horizontal `<vaadin-tabs>` keep their tabs and scroll
  * buttons inside the content column.
  *
+ * When the only content element has the `data-view-layout-fill` attribute, it fills the
+ * height between the header and the footer, and the layout itself doesn't scroll. Use it
+ * for an element that scrolls its own content, such as `<vaadin-grid>`. The layout sets
+ * its height. When the layout is too short, its `min-height` applies.
+ *
  * The header and the footer stay in place when the content scrolls. A header or footer
  * that has no content is hidden. When the content is shorter than the layout, the footer
  * stays at the bottom of the layout.

@@ -58,6 +58,11 @@ const SLOT_STATE_ATTRIBUTES = {
  * and last column. Spanning horizontal `<vaadin-tabs>` keep their tabs and scroll
  * buttons inside the content column.
  *
+ * When the only content element has the `data-view-layout-fill` attribute, it fills the
+ * height between the header and the footer, and the layout itself doesn't scroll. Use it
+ * for an element that scrolls its own content, such as `<vaadin-grid>`. The layout sets
+ * its height. When the layout is too short, its `min-height` applies.
+ *
  * The header and the footer stay in place when the content scrolls. A header or footer
  * that has no content is hidden. When the content is shorter than the layout, the footer
  * stays at the bottom of the layout.
@@ -145,11 +150,16 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
     const content = ":is(:not([slot]), [slot=''])";
 
     // A full-width first content element, such as a hero image, sits flush under the header.
+    // A fill element, the only content element, gets the full height of the content area.
     return [
       ...super.slotStyles,
       `
         ${tag}:has(> [data-view-layout-span='full']${content}:not(${content} ~ *))::part(content) {
           padding-block-start: 0;
+        }
+
+        ${tag}:has(> [data-view-layout-fill]${content})::part(content) {
+          grid-template-rows: 1fr;
         }
       `,
     ];
