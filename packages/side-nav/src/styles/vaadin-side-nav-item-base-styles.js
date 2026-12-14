@@ -213,21 +213,26 @@ const sideNavItem = css`
 
   :host([mode^='icon'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
     inset-block-start: -0.375rem;
-    min-width: 1rem;
-    height: 1rem;
-    --vaadin-badge-font-size: 0.625rem;
-    --vaadin-badge-padding: 0 0.25rem;
+    scale: 0.75;
+    transform-origin: top right;
   }
 
   :host([mode='icon-only'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
     inset-inline-end: -0.625rem;
   }
 
+  /* Scale towards the inline side the badge is anchored to */
+  :host([mode='icon-only'][has-prefix][dir='rtl']) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']),
+  :host([mode='icon-on-top'][has-prefix]:not([dir='rtl']))
+    slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
+    transform-origin: top left;
+  }
+
   :host([mode^='icon'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge:not([theme~='number-only'])) {
-    width: 0.5rem;
+    width: round(0.5em, 0.125rem);
     min-width: 0;
-    height: 0.5rem;
-    padding: 0.5rem 0 0;
+    height: round(0.5em, 0.125rem);
+    padding: round(0.5em, 0.125rem) 0 0;
     overflow: hidden;
     border-radius: 50%;
     --vaadin-badge-background: currentColor;
