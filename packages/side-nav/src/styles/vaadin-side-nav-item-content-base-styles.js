@@ -31,7 +31,8 @@ export const sideNavItemContentStyles = css`
     contain: layout;
   }
 
-  :host([current]) [part='content'] {
+  :host([current]) [part='content'],
+  :host([mode^='icon'][has-prefix][has-current-child]) [part='content'] {
     --vaadin-side-nav-item-background: var(--vaadin-background-container);
     --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
   }
