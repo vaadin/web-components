@@ -559,8 +559,7 @@ class DateRangePicker extends I18nMixin(
 
   /**
    * Override method from `FocusMixin` to keep the focused state while focus
-   * moves between the inputs and the overlay content, which are all part of
-   * the field, and while the overlay is opened and focus goes nowhere.
+   * moves between the inputs and the overlay content.
    *
    * @param {FocusEvent} event
    * @return {boolean}
@@ -568,12 +567,7 @@ class DateRangePicker extends I18nMixin(
    * @override
    */
   _shouldRemoveFocus(event) {
-    const { relatedTarget } = event;
-    if (this.contains(relatedTarget)) {
-      return false;
-    }
-
-    return !this.opened || (relatedTarget !== null && relatedTarget !== document.body);
+    return !this.contains(event.relatedTarget);
   }
 
   /**
