@@ -174,7 +174,8 @@ export const sideNavItemContentStyles = css`
       border: 1px solid Canvas !important;
     }
 
-    :host([current]) [part='content'] {
+    :host([current]) [part='content'],
+    :host([mode^='icon'][has-prefix][has-current-child]) [part='content'] {
       color: Highlight !important;
       border-color: Highlight !important;
     }
