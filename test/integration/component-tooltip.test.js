@@ -73,7 +73,11 @@ before(() => {
     ariaTargetSelector: 'input',
     applyShouldNotShowCondition: (datePicker) => datePicker.click(),
   },
-  { tagName: DateRangePicker.is, position: 'top' },
+  {
+    tagName: DateRangePicker.is,
+    position: 'top',
+    applyShouldNotShowCondition: (dateRangePicker) => dateRangePicker.click(),
+  },
   {
     tagName: DateTimePicker.is,
     position: 'top',
@@ -215,6 +219,10 @@ before(() => {
   {
     tagName: DatePicker.is,
     open: (datePicker) => datePicker.open(),
+  },
+  {
+    tagName: DateRangePicker.is,
+    open: (dateRangePicker) => dateRangePicker.open(),
   },
   // DateTimePicker -> DatePicker
   {

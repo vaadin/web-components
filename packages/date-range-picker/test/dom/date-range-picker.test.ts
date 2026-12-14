@@ -4,6 +4,7 @@ import '../enable-feature-flag.js';
 import '../../src/vaadin-date-range-picker.js';
 import { resetUniqueId } from '@vaadin/component-base/src/unique-id-utils.js';
 import type { DateRangePicker } from '../../src/vaadin-date-range-picker.js';
+import { getOverlay, open } from '../helpers.js';
 
 describe('vaadin-date-range-picker', () => {
   let picker: DateRangePicker;
@@ -55,6 +56,26 @@ describe('vaadin-date-range-picker', () => {
       picker.endPlaceholder = 'End date';
       await nextUpdate(picker);
       await expect(picker).dom.to.equalSnapshot();
+    });
+
+    describe('opened', () => {
+      const SNAPSHOT_CONFIG = {
+        // Some inline CSS styles related to the overlay's position
+        // may slightly change depending on the environment, so ignore them.
+        ignoreAttributes: ['style'],
+      };
+
+      beforeEach(async () => {
+        await open(picker);
+      });
+
+      it('default', async () => {
+        await expect(picker).dom.to.equalSnapshot(SNAPSHOT_CONFIG);
+      });
+
+      it('overlay', async () => {
+        await expect(getOverlay(picker)).dom.to.equalSnapshot(SNAPSHOT_CONFIG);
+      });
     });
   });
 
