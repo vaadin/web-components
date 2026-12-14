@@ -495,7 +495,6 @@ export const TooltipMixin = (superClass) =>
 
       this.__targetVisibilityObserver.unobserve(target);
 
-      // No mouseleave or focusout can be received for this target anymore.
       this.__hoverInside = false;
       this.__focusInside = false;
     }
