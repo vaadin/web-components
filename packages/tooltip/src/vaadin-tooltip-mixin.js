@@ -494,6 +494,10 @@ export const TooltipMixin = (superClass) =>
       target.removeEventListener('mousedown', this.__onMouseDown);
 
       this.__targetVisibilityObserver.unobserve(target);
+
+      // No mouseleave or focusout can be received for this target anymore.
+      this.__hoverInside = false;
+      this.__focusInside = false;
     }
 
     /** @private */
@@ -568,8 +572,13 @@ export const TooltipMixin = (superClass) =>
     }
 
     /** @private */
-    __onMouseEnter() {
+    __onMouseEnter(event) {
       if (this.manual) {
+        return;
+      }
+
+      // Chromium fires mouseenter on a target moved away from under the pointer.
+      if (event.isTrusted && !this.target.matches(':hover')) {
         return;
       }
 
@@ -582,7 +591,10 @@ export const TooltipMixin = (superClass) =>
         return;
       }
 
-      if (this.__hoverInside) {
+      // A target moved from under the pointer gets no mouseleave,
+      // so entering from outside the target resets the hover state.
+      const { relatedTarget } = event;
+      if (this.__hoverInside && (!relatedTarget || this.target.contains(relatedTarget))) {
         // Already hovering inside the element, do nothing.
         return;
       }
