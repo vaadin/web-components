@@ -33,10 +33,11 @@ Install the component:
 npm i @vaadin/view-layout
 ```
 
-Once installed, import the component in your application:
+Once installed, import the components in your application:
 
 ```js
 import '@vaadin/view-layout';
+import '@vaadin/view-layout/vaadin-header-layout.js';
 ```
 
 ## Layout
@@ -182,6 +183,72 @@ The delay counts all the elements in the layout, so header and footer elements b
 The `header`, `content` and `footer` shadow parts are available for styling.
 
 The `has-header-start`, `has-header`, `has-header-end`, `has-footer-start`, `has-footer` and `has-footer-end` attributes are set on the layout when the corresponding slot has content.
+
+## Header Layout
+
+The package also includes Header Layout, which lays out the header of a view or a section: a title, a subtitle and other content, with elements before and after them. It's experimental too, and uses the same feature flag.
+
+```html
+<vaadin-header-layout>
+  <vaadin-avatar slot="prefix" name="Ada Lovelace"></vaadin-avatar>
+  <h1 slot="title">Ada Lovelace</h1>
+  <span slot="subtitle">Guest since 2024</span>
+  <vaadin-button slot="suffix">Edit</vaadin-button>
+</vaadin-header-layout>
+```
+
+| Slot       | Placement                                      |
+| ---------- | ---------------------------------------------- |
+| `prefix`   | Before the title, such as an avatar or an icon |
+| `title`    | The title, such as a heading                   |
+| (default)  | Other content, below the title                 |
+| `subtitle` | Below the other content                        |
+| `suffix`   | After the title, such as actions               |
+
+The title and the subtitle get the text styles of the layout, and lose their margins. To place other content above the title, such as breadcrumbs, put the title in the default slot with the `header-layout-title` class:
+
+```html
+<vaadin-header-layout>
+  <nav>Rooms / Floor 2</nav>
+  <h1 class="header-layout-title">Sea view room</h1>
+</vaadin-header-layout>
+```
+
+When the layout is narrower than 30rem, the suffix moves below the other content.
+
+### In a View Layout
+
+A Header Layout in the header of a View Layout can shrink as content scrolls under the header. The `view-layout-header-shrink` class makes the title smaller and hides the subtitle:
+
+```html
+<vaadin-view-layout>
+  <vaadin-header-layout slot="header" class="view-layout-header-shrink">
+    <h1 slot="title">Ada Lovelace</h1>
+    <span slot="subtitle">Guest since 2024</span>
+  </vaadin-header-layout>
+  …
+</vaadin-view-layout>
+```
+
+The View Layout turns off scroll anchoring while it has a shrinking header, because the header size changes the content position as you scroll.
+
+Another option is a large Header Layout in the content, and a compact title in the header that appears with the [`view-layout-header-reveal`](#header-and-footer) class.
+
+### Styling Header Layout
+
+| Custom CSS property                           | Description                                              |
+| --------------------------------------------- | -------------------------------------------------------- |
+| `--vaadin-header-layout-gap`                  | The space between the prefix, the content and the suffix |
+| `--vaadin-header-layout-subtitle-color`       | The text color of the subtitle                           |
+| `--vaadin-header-layout-subtitle-font-size`   | The font size of the subtitle                            |
+| `--vaadin-header-layout-subtitle-font-weight` | The font weight of the subtitle                          |
+| `--vaadin-header-layout-subtitle-line-height` | The line height of the subtitle                          |
+| `--vaadin-header-layout-title-color`          | The text color of the title                              |
+| `--vaadin-header-layout-title-font-size`      | The font size of the title                               |
+| `--vaadin-header-layout-title-font-weight`    | The font weight of the title                             |
+| `--vaadin-header-layout-title-line-height`    | The line height of the title                             |
+
+The `has-prefix` and `has-suffix` attributes are set on the layout when the corresponding slot has content.
 
 ## Contributing
 

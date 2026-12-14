@@ -195,6 +195,12 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
           --vaadin-view-layout-header-progress: 1;
           --vaadin-view-layout-footer-progress: 1;
         }
+
+        /* A shrinking header changes the content position while scrolling. Scroll anchoring
+           would compensate by changing the scroll position, which changes the progress again. */
+        ${tag}:has(> [slot^='header'].view-layout-header-shrink) {
+          overflow-anchor: none;
+        }
       `,
       // The content elements, and the elements with the enter class inside them, fade and
       // slide in when the layout has an enter duration. The animation is declared only then,

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Header Layout</title>
+    <script type="module" src="./common.js"></script>
+    <script>
+      window.Vaadin ||= {};
+      window.Vaadin.featureFlags ||= {};
+      window.Vaadin.featureFlags.viewLayoutComponent = true;
+    </script>
+    <script type="module">
+      import '@vaadin/avatar';
+      import '@vaadin/button';
+      import '@vaadin/card';
+      import '@vaadin/icon';
+      import '@vaadin/icons';
+      import '@vaadin/view-layout';
+      import '@vaadin/view-layout/vaadin-header-layout.js';
+
+      const paragraph = document.querySelector('template#paragraphs');
+      document.querySelectorAll('vaadin-view-layout').forEach((layout) => {
+        layout
+          .querySelector('.paragraphs')
+          .replaceWith(paragraph.content.cloneNode(true), paragraph.content.cloneNode(true));
+      });
+    </script>
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: minmax(0, 1fr);
+      }
+
+      vaadin-view-layout {
+        --vaadin-view-layout-content-max-width: 36rem;
+      }
+
+      vaadin-view-layout + vaadin-view-layout {
+        border-inline-start: 1px solid var(--vaadin-border-color-secondary);
+      }
+
+      p {
+        margin: 0;
+      }
+
+      nav {
+        display: flex;
+        gap: var(--vaadin-gap-s);
+        color: var(--vaadin-text-color-secondary);
+      }
+
+      nav a {
+        color: inherit;
+      }
+
+      .compact-title {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- A Header Layout in the header that shrinks as content scrolls under it. -->
+    <vaadin-view-layout>
+      <vaadin-button slot="header-start" theme="tertiary" aria-label="Back">
+        <vaadin-icon icon="vaadin:arrow-left" slot="prefix"></vaadin-icon>
+      </vaadin-button>
+      <vaadin-header-layout slot="header" class="view-layout-header-shrink">
+        <vaadin-avatar slot="prefix" name="Ada Lovelace"></vaadin-avatar>
+        <h1 slot="title">Ada Lovelace</h1>
+        <span slot="subtitle">Guest since 2024 · 12 bookings</span>
+        <vaadin-button slot="suffix">Edit</vaadin-button>
+      </vaadin-header-layout>
+
+      <div class="paragraphs"></div>
+    </vaadin-view-layout>
+
+    <!-- A large Header Layout in the content, and a compact title that the header reveals. -->
+    <vaadin-view-layout>
+      <vaadin-button slot="header-start" theme="tertiary" aria-label="Back">
+        <vaadin-icon icon="vaadin:arrow-left" slot="prefix"></vaadin-icon>
+      </vaadin-button>
+      <h2 slot="header" class="compact-title view-layout-header-reveal">Sea view room</h2>
+      <vaadin-button slot="header-end" theme="primary" class="view-layout-header-reveal">Book</vaadin-button>
+
+      <vaadin-header-layout>
+        <nav>
+          <a href="#">Rooms</a>
+          <span>/</span>
+          <a href="#">Floor 2</a>
+        </nav>
+        <h1 class="header-layout-title">Sea view room</h1>
+        <span slot="subtitle">Room 204 · Sleeps 2 · Balcony</span>
+        <vaadin-button slot="suffix">Edit</vaadin-button>
+        <vaadin-button slot="suffix" theme="primary">Book</vaadin-button>
+      </vaadin-header-layout>
+
+      <div class="paragraphs"></div>
+    </vaadin-view-layout>
+
+    <template id="paragraphs">
+      <vaadin-card theme="outlined">
+        <div slot="title">Next stay</div>
+        <div slot="subtitle">May 12 – May 15</div>
+        Three nights in a sea view room with breakfast.
+      </vaadin-card>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere
+        velit aliquet. Maecenas faucibus mollis interdum. Cras mattis consectetur purus sit amet fermentum.
+      </p>
+      <p>
+        Vestibulum id ligula porta felis euismod semper. Sed posuere consectetur est at lobortis. Aenean eu leo quam.
+        Pellentesque ornare sem lacinia quam venenatis vestibulum. Nullam quis risus eget urna mollis ornare vel eu leo.
+      </p>
+      <p>
+        Curabitur blandit tempus porttitor. Etiam porta sem malesuada magna mollis euismod. Morbi leo risus, porta ac
+        consectetur ac, vestibulum at eros. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.
+      </p>
+      <p>
+        Donec sed odio dui. Nulla vitae elit libero, a pharetra augue. Maecenas sed diam eget risus varius blandit sit
+        amet non magna. Cras justo odio, dapibus ac facilisis in, egestas eget quam.
+      </p>
+      <p>
+        Aenean lacinia bibendum nulla sed consectetur. Duis mollis, est non commodo luctus, nisi erat porttitor ligula,
+        eget lacinia odio sem nec elit. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.
+      </p>
+      <p>
+        Maecenas faucibus mollis interdum. Nullam id dolor id nibh ultricies vehicula ut id elit. Etiam porta sem
+        malesuada magna mollis euismod. Sed posuere consectetur est at lobortis.
+      </p>
+      <p>
+        Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Donec ullamcorper nulla non metus auctor
+        fringilla. Cras mattis consectetur purus sit amet fermentum. Nullam quis risus eget urna mollis ornare.
+      </p>
+      <p>
+        Etiam porta sem malesuada magna mollis euismod. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor
+        auctor. Praesent commodo cursus magna, vel scelerisque nisl consectetur et.
+      </p>
+    </template>
+  </body>
+</html>

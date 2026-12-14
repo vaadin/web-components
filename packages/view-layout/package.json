@@ -4,7 +4,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "description": "Web component for laying out a view with a header, scrollable content and a footer",
+  "description": "Web components for laying out a view with a header, scrollable content and a footer, and for laying out a header",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -30,6 +30,7 @@
   "keywords": [
     "Vaadin",
     "vaadin-view-layout",
+    "vaadin-header-layout",
     "layout",
     "web-components",
     "web-component"

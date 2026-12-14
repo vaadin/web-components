@@ -1,0 +1,4 @@
+vaadin-header-layout {
+  --_default-title-font-size: round(var(--aura-font-size-xl) * 1.25, 0.0625rem);
+  --_compact-title-font-size: var(--aura-font-size-l);
+}
