@@ -147,6 +147,28 @@ Add the `view-layout-header-reveal` class to a header element to show it only wh
 
 Elements in the header and the footer that get keyboard focus, and elements scrolled into view with `scrollIntoView()`, stay clear of the sticky header and footer.
 
+### Entry animation
+
+Set `--vaadin-view-layout-enter-duration` to make the content elements fade and slide in when the layout appears. Each element starts a little later than the previous one, in browsers that support `sibling-index()`. Elements inside the content elements can join the animation with the `view-layout-enter` class. The header and the footer don't animate.
+
+```html
+<vaadin-view-layout style="--vaadin-view-layout-enter-duration: 400ms">
+  <h1>Bookings</h1>
+  <div>
+    <vaadin-text-field class="view-layout-enter" label="Guest"></vaadin-text-field>
+    <vaadin-text-field class="view-layout-enter" label="Room"></vaadin-text-field>
+  </div>
+</vaadin-view-layout>
+```
+
+| Custom CSS property                    | Description                                                   | Default     |
+| -------------------------------------- | ------------------------------------------------------------- | ----------- |
+| `--vaadin-view-layout-enter-duration`  | The duration of the animation. It runs only when this is set. | None        |
+| `--vaadin-view-layout-enter-stagger`   | The delay between sibling elements                            | `50ms`      |
+| `--vaadin-view-layout-enter-translate` | The `translate` value that the elements slide in from         | `0 -0.5rem` |
+
+The delay counts all the elements in the layout, so header and footer elements before the content delay the first content element. The animation replaces the own animation of the element. It runs once, when the element appears, and not at all with reduced motion.
+
 ## Styling
 
 | Custom CSS property                      | Description                                                                                                      | Default                          |

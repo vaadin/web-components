@@ -20,6 +20,14 @@ import { registerCSSProperty } from '@vaadin/component-base/src/css-utils.js';
   registerCSSProperty({ name, syntax: '<number>', inherits: true, initialValue: '0' });
 });
 
+// Registered so that a style query can tell whether the entry animation is enabled.
+registerCSSProperty({
+  name: '--vaadin-view-layout-enter-duration',
+  syntax: '<time>',
+  inherits: true,
+  initialValue: '0s',
+});
+
 export const viewLayoutStyles = css`
   :host {
     /* The View Layout properties fall back to the Scroller padding properties. */

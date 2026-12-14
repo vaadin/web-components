@@ -77,6 +77,11 @@ const SLOT_STATE_ATTRIBUTES = {
  * in the content. The element fades in with the header background, and it's hidden
  * before that. Without support for scroll-driven animations, it's always visible.
  *
+ * Set `--vaadin-view-layout-enter-duration` to make the content elements fade and slide
+ * in when the layout appears. Elements inside them can join the animation with the
+ * `view-layout-enter` class. The animation replaces the own animation of the element,
+ * and it doesn't run with reduced motion.
+ *
  * The component is experimental and its API may change. To use it, enable
  * the following feature flag:
  *
@@ -114,6 +119,9 @@ const SLOT_STATE_ATTRIBUTES = {
  * :------------------------------------------|:-------------
  * `--vaadin-view-layout-background`          | The background of the layout. The header and the footer use it at 80% opacity when content scrolls under them.
  * `--vaadin-view-layout-content-max-width`   | The maximum width of the content column, excluding the gutters. Must be a length.
+ * `--vaadin-view-layout-enter-duration`      | The duration of the entry animation of the content elements. The animation runs only when this is set.
+ * `--vaadin-view-layout-enter-stagger`       | The delay between the entry animations of sibling elements
+ * `--vaadin-view-layout-enter-translate`     | The `translate` value that the content elements slide in from
  * `--vaadin-view-layout-gap`                 | The space between the content elements
  * `--vaadin-view-layout-padding-block`       | The vertical padding of the header, the content and the footer. Falls back to `--vaadin-scroller-padding-block`.
  * `--vaadin-view-layout-padding-inline`      | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`.
@@ -186,6 +194,33 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
           animation: none;
           --vaadin-view-layout-header-progress: 1;
           --vaadin-view-layout-footer-progress: 1;
+        }
+      `,
+      // The content elements, and the elements with the enter class inside them, fade and
+      // slide in when the layout has an enter duration. The animation is declared only then,
+      // so that it doesn't replace the own animations of the elements otherwise.
+      `
+        @keyframes vaadin-view-layout-enter {
+          from {
+            opacity: 0;
+            translate: var(--vaadin-view-layout-enter-translate, 0 -0.5rem);
+          }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          @container not style(--vaadin-view-layout-enter-duration: 0s) {
+            ${tag} > ${content},
+            ${tag} > ${content} .view-layout-enter {
+              animation: vaadin-view-layout-enter var(--vaadin-view-layout-enter-duration) ease-out backwards;
+            }
+
+            @supports (animation-delay: calc(sibling-index() * 1ms)) {
+              ${tag} > ${content},
+              ${tag} > ${content} .view-layout-enter {
+                animation-delay: calc((sibling-index() - 1) * var(--vaadin-view-layout-enter-stagger, 50ms));
+              }
+            }
+          }
         }
       `,
     ];

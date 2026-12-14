@@ -141,7 +141,9 @@
     </style>
   </head>
   <body>
-    <vaadin-view-layout style="--vaadin-view-layout-content-max-width: 40rem">
+    <vaadin-view-layout
+      style="--vaadin-view-layout-content-max-width: 40rem; --vaadin-view-layout-enter-duration: 400ms"
+    >
       <vaadin-button slot="header-start" theme="tertiary" aria-label="Back">
         <vaadin-icon icon="vaadin:arrow-left" slot="prefix"></vaadin-icon>
         <span id="start-label" hidden>Back to all bookings</span>
@@ -164,14 +166,14 @@
       </vaadin-tabs>
 
       <div class="controls">
-        <vaadin-select id="max-width" label="Content max-width" value="40rem"></vaadin-select>
-        <vaadin-checkbox id="long-content" label="Long content" checked></vaadin-checkbox>
-        <vaadin-checkbox id="long-start" label="Long header-start content"></vaadin-checkbox>
-        <vaadin-checkbox id="reveal-title" label="Reveal header title"></vaadin-checkbox>
-        <vaadin-checkbox id="show-footer" label="Footer" checked></vaadin-checkbox>
-        <vaadin-checkbox id="show-hero" label="Hero" checked></vaadin-checkbox>
-        <vaadin-select id="tabs-span" label="Tabs span" value="full"></vaadin-select>
-        <vaadin-select id="grid-span" label="Grid span" value="full"></vaadin-select>
+        <vaadin-select class="view-layout-enter" id="max-width" label="Content max-width" value="40rem"></vaadin-select>
+        <vaadin-checkbox class="view-layout-enter" id="long-content" label="Long content" checked></vaadin-checkbox>
+        <vaadin-checkbox class="view-layout-enter" id="long-start" label="Long header-start content"></vaadin-checkbox>
+        <vaadin-checkbox class="view-layout-enter" id="reveal-title" label="Reveal header title"></vaadin-checkbox>
+        <vaadin-checkbox class="view-layout-enter" id="show-footer" label="Footer" checked></vaadin-checkbox>
+        <vaadin-checkbox class="view-layout-enter" id="show-hero" label="Hero" checked></vaadin-checkbox>
+        <vaadin-select class="view-layout-enter" id="tabs-span" label="Tabs span" value="full"></vaadin-select>
+        <vaadin-select class="view-layout-enter" id="grid-span" label="Grid span" value="full"></vaadin-select>
       </div>
 
       <p>
