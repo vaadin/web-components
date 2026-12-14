@@ -221,6 +221,21 @@ export const viewLayoutStyles = css`
     overflow-clip-margin: calc(var(--vaadin-focus-ring-width, 2px) + 2px);
   }
 
+  /* Header content with the reveal class fades in as content scrolls under the header.
+     It's hidden at 0, so that it can't be focused or clicked. Without scroll-driven
+     animations, it's always visible. */
+  @supports (animation-timeline: scroll()) {
+    [part~='header'] ::slotted(.view-layout-header-reveal) {
+      opacity: var(--vaadin-view-layout-header-progress);
+    }
+
+    @container style(--vaadin-view-layout-header-progress: 0) {
+      [part~='header'] ::slotted(.view-layout-header-reveal) {
+        visibility: hidden;
+      }
+    }
+  }
+
   [part~='content'] {
     display: grid;
     grid-row: 2;

@@ -59,6 +59,11 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  * over the first and the last 48 pixels of scrolling. Without support for scroll-driven
  * animations, and with reduced motion, the change is instant.
  *
+ * Add the `view-layout-header-reveal` class to a header element to show it only when
+ * content scrolls under the header, for example a compact title for a large heading
+ * in the content. The element fades in with the header background, and it's hidden
+ * before that. Without support for scroll-driven animations, it's always visible.
+ *
  * The component is experimental and its API may change. To use it, enable
  * the following feature flag:
  *

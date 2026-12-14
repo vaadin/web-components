@@ -39,6 +39,10 @@
         });
       });
 
+      document.querySelector('#reveal-title').addEventListener('checked-changed', (e) => {
+        layout.querySelector('h1[slot="header"]').classList.toggle('view-layout-header-reveal', e.detail.value);
+      });
+
       document.querySelector('#long-start').addEventListener('checked-changed', (e) => {
         document.querySelector('#start-label').hidden = !e.detail.value;
       });
@@ -163,6 +167,7 @@
         <vaadin-select id="max-width" label="Content max-width" value="40rem"></vaadin-select>
         <vaadin-checkbox id="long-content" label="Long content" checked></vaadin-checkbox>
         <vaadin-checkbox id="long-start" label="Long header-start content"></vaadin-checkbox>
+        <vaadin-checkbox id="reveal-title" label="Reveal header title"></vaadin-checkbox>
         <vaadin-checkbox id="show-footer" label="Footer" checked></vaadin-checkbox>
         <vaadin-checkbox id="show-hero" label="Hero" checked></vaadin-checkbox>
         <vaadin-select id="tabs-span" label="Tabs span" value="full"></vaadin-select>

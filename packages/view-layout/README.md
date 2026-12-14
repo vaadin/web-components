@@ -130,9 +130,19 @@ Elements in the layout can follow the same change with two read-only properties,
 | `--vaadin-view-layout-footer-progress` | Content scrolls under the footer |
 
 ```css
-h2[slot='header'] {
-  opacity: var(--vaadin-view-layout-header-progress);
+.logo[slot='header-start'] {
+  scale: calc(1 - 0.2 * var(--vaadin-view-layout-header-progress));
 }
+```
+
+Add the `view-layout-header-reveal` class to a header element to show it only when content scrolls under the header, for example a compact title for a large heading in the content. The element fades in with the header background, and it's hidden before that, so it can't be focused or clicked. Without support for scroll-driven animations, it's always visible.
+
+```html
+<vaadin-view-layout>
+  <h2 slot="header" class="view-layout-header-reveal">Sea view room</h2>
+  <h1>Sea view room</h1>
+  …
+</vaadin-view-layout>
 ```
 
 Elements in the header and the footer that get keyboard focus, and elements scrolled into view with `scrollIntoView()`, stay clear of the sticky header and footer.
