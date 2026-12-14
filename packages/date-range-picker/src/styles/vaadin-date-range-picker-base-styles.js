@@ -11,7 +11,6 @@ export const dateRangePickerStyles = css`
     width: 20em;
   }
 
-  /* The opened overlay makes the rest of the page inert, but the field stays usable */
   :host([opened]) {
     pointer-events: auto;
   }

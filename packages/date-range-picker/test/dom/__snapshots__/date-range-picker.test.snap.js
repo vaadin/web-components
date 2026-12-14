@@ -457,6 +457,7 @@ snapshots["vaadin-date-range-picker host opened default"] =
 snapshots["vaadin-date-range-picker host opened overlay"] = 
 `<vaadin-date-range-picker-overlay
   exportparts="backdrop, overlay, content"
+  id="overlay"
   no-vertical-overlap=""
   opened=""
   popover="manual"
@@ -498,6 +499,7 @@ snapshots["vaadin-date-range-picker shadow default"] =
     </slot>
     <div
       aria-hidden="true"
+      id="toggleButton"
       part="field-button toggle-button"
       slot="suffix"
     >
@@ -516,6 +518,7 @@ snapshots["vaadin-date-range-picker shadow default"] =
 </div>
 <vaadin-date-range-picker-overlay
   exportparts="backdrop, overlay, content"
+  id="overlay"
   no-vertical-overlap=""
   popover="manual"
 >
@@ -557,6 +560,7 @@ snapshots["vaadin-date-range-picker shadow disabled"] =
     </slot>
     <div
       aria-hidden="true"
+      id="toggleButton"
       part="field-button toggle-button"
       slot="suffix"
     >
@@ -575,6 +579,7 @@ snapshots["vaadin-date-range-picker shadow disabled"] =
 </div>
 <vaadin-date-range-picker-overlay
   exportparts="backdrop, overlay, content"
+  id="overlay"
   no-vertical-overlap=""
   popover="manual"
 >
@@ -616,6 +621,7 @@ snapshots["vaadin-date-range-picker shadow readonly"] =
     </slot>
     <div
       aria-hidden="true"
+      id="toggleButton"
       part="field-button toggle-button"
       slot="suffix"
     >
@@ -634,6 +640,7 @@ snapshots["vaadin-date-range-picker shadow readonly"] =
 </div>
 <vaadin-date-range-picker-overlay
   exportparts="backdrop, overlay, content"
+  id="overlay"
   no-vertical-overlap=""
   popover="manual"
 >
@@ -675,6 +682,7 @@ snapshots["vaadin-date-range-picker shadow invalid"] =
     </slot>
     <div
       aria-hidden="true"
+      id="toggleButton"
       part="field-button toggle-button"
       slot="suffix"
     >
@@ -693,6 +701,7 @@ snapshots["vaadin-date-range-picker shadow invalid"] =
 </div>
 <vaadin-date-range-picker-overlay
   exportparts="backdrop, overlay, content"
+  id="overlay"
   no-vertical-overlap=""
   popover="manual"
 >

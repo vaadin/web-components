@@ -332,8 +332,6 @@ class DateRangePicker extends I18nMixin(
    */
   #activeInput;
 
-  #overlay;
-
   #overlayContentRendered = false;
 
   #focusOverlayOnOpen = false;
@@ -380,6 +378,7 @@ class DateRangePicker extends I18nMixin(
             ${slotContent(this.#renderInput('end-input', this.__endText, this.endPlaceholder, this.#onEndInput))}
           ></slot>
           <div
+            id="toggleButton"
             part="field-button toggle-button"
             slot="suffix"
             aria-hidden="true"
@@ -399,6 +398,7 @@ class DateRangePicker extends I18nMixin(
       </div>
 
       <vaadin-date-range-picker-overlay
+        id="overlay"
         exportparts="backdrop, overlay, content"
         no-vertical-overlap
         .owner="${this}"
@@ -457,8 +457,7 @@ class DateRangePicker extends I18nMixin(
     this.#endInput = this.querySelector('[slot="end-input"]');
     this.#activeInput = this.#startInput;
 
-    this.#overlay = this.shadowRoot.querySelector('vaadin-date-range-picker-overlay');
-    this.#overlay.positionTarget = this.shadowRoot.querySelector('[part~="input-field"]');
+    this.$.overlay.positionTarget = this.shadowRoot.querySelector('[part~="input-field"]');
 
     this.#tooltipController = new TooltipController(this);
     this.#tooltipController.setPosition('top');
@@ -506,7 +505,7 @@ class DateRangePicker extends I18nMixin(
    */
   close() {
     if (this.opened) {
-      this.#overlay?.close();
+      this.$?.overlay.close();
     }
   }
 
@@ -605,8 +604,7 @@ class DateRangePicker extends I18nMixin(
       return;
     }
 
-    // In fullscreen, the inputs do not accept typing. They cannot be
-    // read-only for that, because a read-only input is never required.
+    // In fullscreen, the inputs do not accept typing
     if (this.__fullscreen && event.key !== 'Tab' && event.key !== 'Escape') {
       event.preventDefault();
     }
@@ -760,14 +758,12 @@ class DateRangePicker extends I18nMixin(
   }
 
   #onInputFieldClick(event) {
-    const toggleButton = this.shadowRoot.querySelector('[part~="toggle-button"]');
-    if (event.composedPath().includes(toggleButton)) {
+    if (event.composedPath().includes(this.$.toggleButton)) {
       if (this.opened) {
         this.close();
         return;
       }
 
-      // The toggle button cannot be focused, so the click focuses the field
       if (!this.hasAttribute('focused')) {
         this.focus({ focusVisible: isKeyboardActive() });
       }
