@@ -319,6 +319,14 @@ describe('reordering simple grid', () => {
       expectVisualOrder(grid, [2, 1]);
     });
 
+    it('should render sizer cells in the new order after swapping column orders', async () => {
+      const columns = [...grid.querySelectorAll('vaadin-grid-column')];
+      grid._swapColumnOrders(columns[0], columns[1]);
+      await Promise.resolve();
+      const sizerColumns = [...grid.$.sizer.children].map((cell) => cell._column);
+      expect(sizerColumns).to.eql([columns[1], columns[0], columns[2], columns[3]]);
+    });
+
     it('should use the visual order for cells of newly created rows', () => {
       dragAndDropOver(headerContent[0], headerContent[1]);
       const initialRowCount = getPhysicalItems(grid).length;
