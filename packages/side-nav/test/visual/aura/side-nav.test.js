@@ -46,6 +46,17 @@ describe('side-nav', () => {
       await nextRender();
       await visualDiff(div, 'filled-disabled');
     });
+
+    it('icon-only has-current-child', async () => {
+      element.mode = 'icon-only';
+      element.style.width = 'fit-content';
+      const child = document.createElement('vaadin-side-nav-item');
+      child.setAttribute('slot', 'children');
+      child.path = '';
+      element.querySelector('vaadin-side-nav-item').appendChild(child);
+      await nextRender();
+      await visualDiff(div, 'filled-icon-only-has-current-child');
+    });
   });
 
   it('custom prefix', async () => {
