@@ -270,6 +270,13 @@ describe('multi selection column', () => {
     expect(firstBodyCheckbox.checked).to.be.false;
   });
 
+  it('should check the body checkbox when items and selected items are set together', async () => {
+    grid.items = ['foo', 'bar', 'baz', 'qux'];
+    grid.selectedItems = ['foo'];
+    await nextRender();
+    expect(firstBodyCheckbox.checked).to.be.true;
+  });
+
   it('should set aria-label on the checkbox input element using row index', async () => {
     await nextRender();
     expect(firstBodyCheckbox.inputElement.getAttribute('aria-label')).to.eql('Select Row 1');

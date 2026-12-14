@@ -53,6 +53,22 @@ describe('row details', () => {
     expect(spy.callCount).to.be.below(5);
   });
 
+  it('should render the details cell when details are opened right after setting items', async () => {
+    grid = fixtureSync(`
+      <vaadin-grid>
+        <vaadin-grid-column></vaadin-grid-column>
+      </vaadin-grid>
+    `);
+    grid.rowDetailsRenderer = simpleDetailsRenderer;
+    grid.querySelector('vaadin-grid-column').renderer = indexRenderer;
+    await nextFrame();
+
+    grid.items = ['foo', 'bar'];
+    grid.openItemDetails('foo');
+    await nextFrame();
+    expect(getBodyCellContent(grid, 0, 1).textContent).to.equal('0-details');
+  });
+
   describe('simple', () => {
     beforeEach(async () => {
       grid = fixtureSync(`
