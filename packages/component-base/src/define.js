@@ -13,7 +13,7 @@ function dashToCamelCase(dash) {
 
 const experimentalMap = {};
 
-export function defineCustomElement(CustomElement, version = '25.4.0-rc2') {
+export function defineCustomElement(CustomElement, version = '25.4.0') {
   Object.defineProperty(CustomElement, 'version', {
     get() {
       return version;
