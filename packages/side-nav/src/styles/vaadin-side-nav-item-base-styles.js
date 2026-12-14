@@ -209,6 +209,21 @@ const sideNavItem = css`
     position: absolute;
     inset-block-start: -0.125rem;
     inset-inline-end: -0.125rem;
+  }
+
+  :host([mode^='icon'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
+    inset-block-start: -0.375rem;
+    min-width: 1rem;
+    height: 1rem;
+    --vaadin-badge-font-size: 0.625rem;
+    --vaadin-badge-padding: 0 0.25rem;
+  }
+
+  :host([mode='icon-only'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
+    inset-inline-end: -0.625rem;
+  }
+
+  :host([mode^='icon'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge:not([theme~='number-only'])) {
     width: 0.5rem;
     min-width: 0;
     height: 0.5rem;

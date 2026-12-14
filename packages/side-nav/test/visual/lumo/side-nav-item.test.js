@@ -110,7 +110,7 @@ describe('side-nav-item', () => {
     it('badge', async () => {
       const badge = document.createElement('vaadin-badge');
       badge.setAttribute('slot', 'suffix');
-      badge.setAttribute('theme', 'number-only');
+      badge.setAttribute('theme', 'number-only filled');
       badge.number = 12;
       badge.textContent = 'new items';
       element.querySelector('[slot="suffix"]').replaceWith(badge);
@@ -207,7 +207,7 @@ describe('side-nav-item', () => {
     it('badge', async () => {
       const badge = document.createElement('vaadin-badge');
       badge.setAttribute('slot', 'suffix');
-      badge.setAttribute('theme', 'number-only');
+      badge.setAttribute('theme', 'number-only filled');
       badge.number = 12;
       badge.textContent = 'new items';
       element.querySelector('[slot="suffix"]').replaceWith(badge);

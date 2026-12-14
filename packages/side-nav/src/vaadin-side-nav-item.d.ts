@@ -124,10 +124,12 @@ declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixi
    * - `icon-only`: the item only shows the prefix. The label and the suffix
    *   are visually hidden but stay in the accessibility tree. The label shows
    *   as a tooltip on hover and keyboard focus. A `vaadin-badge` in the suffix
-   *   shows as a dot on the prefix.
+   *   shows on the prefix: its number with the `number-only` theme variant,
+   *   a dot otherwise.
    * - `icon-on-top`: the item shows the label under the prefix, in a smaller
    *   font. The suffix is visually hidden but stays in the accessibility tree.
-   *   A `vaadin-badge` in the suffix shows as a dot next to the prefix.
+   *   A `vaadin-badge` in the suffix shows next to the prefix: its number with
+   *   the `number-only` theme variant, a dot otherwise.
    *
    * Both icon modes only apply to items with a prefix, and show the child
    * items in a popover that opens on click. The popover shows the link
