@@ -177,6 +177,11 @@ describe('overlay', () => {
       expect(() => detached.close()).to.not.throw();
     });
 
+    it('should not throw on close() when not connected and opened is set', () => {
+      detached.opened = true;
+      expect(() => detached.close()).to.not.throw();
+    });
+
     it('should show the overlay when opened is set before attaching', async () => {
       detached.opened = true;
       document.body.appendChild(detached);
@@ -198,6 +203,12 @@ describe('overlay', () => {
 
     it('should open on toggle button click', async () => {
       await sendMouseToElement({ type: 'click', element: getToggleButton() });
+      expect(picker.opened).to.be.true;
+    });
+
+    it('should open on click on the frame of the input field', async () => {
+      const { left, top } = picker.shadowRoot!.querySelector('[part~="input-field"]')!.getBoundingClientRect();
+      await sendMouse({ type: 'click', position: [Math.round(left + 2), Math.round(top + 2)] });
       expect(picker.opened).to.be.true;
     });
 
@@ -440,6 +451,13 @@ describe('overlay', () => {
       await sendMouseToElement({ type: 'click', element: startInput });
       await untilOverlayRendered(picker);
       await sendMouseToElement({ type: 'click', element: endInput });
+      expect(document.activeElement).to.equal(endInput);
+    });
+
+    it('should keep focus in the end input on label click while opened', async () => {
+      await sendMouseToElement({ type: 'click', element: endInput });
+      await untilOverlayRendered(picker);
+      await sendMouseToElement({ type: 'click', element: picker.querySelector('label')! });
       expect(document.activeElement).to.equal(endInput);
     });
 

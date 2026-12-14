@@ -506,7 +506,7 @@ class DateRangePicker extends I18nMixin(
    */
   close() {
     if (this.opened) {
-      this.#overlay.close();
+      this.#overlay?.close();
     }
   }
 
@@ -754,7 +754,9 @@ class DateRangePicker extends I18nMixin(
   }
 
   #onLabelClick() {
-    this.focus({ focusVisible: isKeyboardActive() });
+    if (!this.hasAttribute('focused')) {
+      this.focus({ focusVisible: isKeyboardActive() });
+    }
     this.open();
   }
 
