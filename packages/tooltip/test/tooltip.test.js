@@ -425,6 +425,13 @@ describe('vaadin-tooltip', () => {
       expect(overlay.opened).to.be.false;
     });
 
+    it('should open a closed overlay on mouseenter from outside the target if already hovering on target', () => {
+      mouseenter(target);
+      mousedown(target);
+      mouseenter(target, document.body);
+      expect(overlay.opened).to.be.true;
+    });
+
     it('should not close overlay on moving focus within the target element', () => {
       const input = document.createElement('input');
       target.appendChild(input);
