@@ -196,6 +196,11 @@ describe('overlay', () => {
       expect(picker.opened).to.be.true;
     });
 
+    it('should open on toggle button click', async () => {
+      await sendMouseToElement({ type: 'click', element: getToggleButton() });
+      expect(picker.opened).to.be.true;
+    });
+
     it('should open on label click', async () => {
       await sendMouseToElement({ type: 'click', element: picker.querySelector('label')! });
       expect(picker.opened).to.be.true;
@@ -220,11 +225,6 @@ describe('overlay', () => {
       await nextUpdate(picker);
       await sendMouseToElement({ type: 'click', element: picker.querySelector('[slot="error-message"]')! });
       expect(picker.opened).to.be.false;
-    });
-
-    it('should open on toggle button click', async () => {
-      await sendMouseToElement({ type: 'click', element: getToggleButton() });
-      expect(picker.opened).to.be.true;
     });
 
     it('should not open on click when read-only', async () => {
@@ -423,6 +423,13 @@ describe('overlay', () => {
       expect(document.activeElement).to.equal(startInput);
     });
 
+    it('should focus the start input when opened after the field lost focus', async () => {
+      endInput.focus();
+      after.focus();
+      await open(picker);
+      expect(document.activeElement).to.equal(startInput);
+    });
+
     it('should keep focus in the end input when opened from it', async () => {
       await sendMouseToElement({ type: 'click', element: endInput });
       await untilOverlayRendered(picker);
@@ -465,13 +472,6 @@ describe('overlay', () => {
       await untilOverlayRendered(picker);
       picker.close();
       expect(document.activeElement).to.equal(endInput);
-    });
-
-    it('should focus the start input when opened after the field lost focus', async () => {
-      endInput.focus();
-      after.focus();
-      await open(picker);
-      expect(document.activeElement).to.equal(startInput);
     });
 
     it('should not move focus to the field when closed after focus moved elsewhere', async () => {

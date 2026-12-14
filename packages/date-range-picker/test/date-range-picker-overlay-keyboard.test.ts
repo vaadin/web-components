@@ -17,11 +17,6 @@ describe('overlay keyboard', () => {
     return getOverlayContent(picker)!.querySelector<HTMLElement>(`[slot="${slot}"]`)!;
   }
 
-  async function pressKey(key: string) {
-    await sendKeys({ press: key });
-    await untilOverlayRendered(picker);
-  }
-
   beforeEach(async () => {
     wrapper = fixtureSync(`
       <div>
@@ -50,7 +45,8 @@ describe('overlay keyboard', () => {
 
       it(`should focus today in the calendar when opened with ${key}`, async () => {
         startInput.focus();
-        await pressKey(key);
+        await sendKeys({ press: key });
+        await untilOverlayRendered(picker);
         expect(isSameDay(getFocusedDate(), new Date())).to.be.true;
       });
 
@@ -58,7 +54,8 @@ describe('overlay keyboard', () => {
         startInput.focus();
         await sendKeys({ type: '1' });
         await untilOverlayRendered(picker);
-        await pressKey(key);
+        await sendKeys({ press: key });
+        await untilOverlayRendered(picker);
         expect(isSameDay(getFocusedDate(), new Date())).to.be.true;
       });
     });
@@ -85,17 +82,21 @@ describe('overlay keyboard', () => {
 
     it('should focus today again when reopened after navigating in the calendar', async () => {
       startInput.focus();
-      await pressKey('ArrowDown');
-      await pressKey('ArrowDown');
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
       await sendKeys({ press: 'Escape' });
-      await pressKey('ArrowDown');
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
       expect(isSameDay(getFocusedDate(), new Date())).to.be.true;
     });
 
     it('should not move the caret of the input on ArrowUp', async () => {
       startInput.focus();
       await sendKeys({ type: '12' });
-      await pressKey('Escape');
+      await sendKeys({ press: 'Escape' });
+      await untilOverlayRendered(picker);
       await sendKeys({ press: 'ArrowUp' });
       expect(startInput.selectionStart).to.equal(2);
     });
@@ -115,8 +116,14 @@ describe('overlay keyboard', () => {
 
     it('should move focus from the end input to the calendar on Tab', async () => {
       await sendKeys({ press: 'Tab' });
-      await pressKey('Tab');
+      await sendKeys({ press: 'Tab' });
+      await untilOverlayRendered(picker);
       expect(isSameDay(getFocusedDate(), new Date())).to.be.true;
+    });
+
+    it('should move focus from the start input to the Cancel button on Shift+Tab', async () => {
+      await sendKeys({ press: 'Shift+Tab' });
+      expect(document.activeElement).to.equal(getButton('cancel-button'));
     });
 
     it('should move focus from the Cancel button to the start input on Tab', async () => {
@@ -132,13 +139,9 @@ describe('overlay keyboard', () => {
       expect(startInput.selectionEnd).to.equal(1);
     });
 
-    it('should move focus from the start input to the Cancel button on Shift+Tab', async () => {
-      await sendKeys({ press: 'Shift+Tab' });
-      expect(document.activeElement).to.equal(getButton('cancel-button'));
-    });
-
     it('should move focus from the calendar to the end input on Shift+Tab', async () => {
-      await pressKey('ArrowDown');
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
       await sendKeys({ press: 'Shift+Tab' });
       expect(document.activeElement).to.equal(endInput);
     });
@@ -151,7 +154,8 @@ describe('overlay keyboard', () => {
 
     it('should stay opened while focus moves through the field', async () => {
       await sendKeys({ press: 'Tab' });
-      await pressKey('Tab');
+      await sendKeys({ press: 'Tab' });
+      await untilOverlayRendered(picker);
       await sendKeys({ press: 'Tab' });
       await sendKeys({ press: 'Tab' });
       await sendKeys({ press: 'Tab' });
@@ -185,7 +189,8 @@ describe('overlay keyboard', () => {
 
     it('should close on Escape in the calendar and return focus to the input', async () => {
       endInput.focus();
-      await pressKey('ArrowDown');
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
       await sendKeys({ press: 'Escape' });
       expect(picker.opened).to.be.false;
       expect(document.activeElement).to.equal(endInput);
@@ -193,7 +198,8 @@ describe('overlay keyboard', () => {
 
     it('should close on Escape on the Cancel button and return focus to the input', async () => {
       startInput.focus();
-      await pressKey('ArrowDown');
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
       await sendKeys({ press: 'Tab' });
       await sendKeys({ press: 'Tab' });
       await sendKeys({ press: 'Escape' });
@@ -203,7 +209,8 @@ describe('overlay keyboard', () => {
 
     it('should not propagate the Escape keydown event that closes the overlay', async () => {
       startInput.focus();
-      await pressKey('ArrowDown');
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
       keydownSpy.resetHistory();
       await sendKeys({ press: 'Escape' });
       expect(keydownSpy).to.be.not.called;
@@ -254,7 +261,8 @@ describe('overlay keyboard', () => {
     });
 
     it('should not commit typed text on Enter on the Cancel button', async () => {
-      await pressKey('Tab');
+      await sendKeys({ press: 'Tab' });
+      await untilOverlayRendered(picker);
       await sendKeys({ press: 'Tab' });
       await sendKeys({ press: 'Tab' });
       await sendKeys({ press: 'Enter' });
@@ -263,7 +271,8 @@ describe('overlay keyboard', () => {
     });
 
     it('should not commit typed text on Enter in the calendar', async () => {
-      await pressKey('Tab');
+      await sendKeys({ press: 'Tab' });
+      await untilOverlayRendered(picker);
       await sendKeys({ press: 'Enter' });
       expect(changeSpy).to.be.not.called;
     });
