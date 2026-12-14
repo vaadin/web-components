@@ -62,6 +62,9 @@ export const BodyRenderingMixin = (superClass) =>
     /** @private */
     __performBodyRender() {
       const scopes = this.#bodyRenderScopes;
+      if (scopes.length === 0) {
+        return;
+      }
 
       this.#bodyRenderScopes = [];
       this.#bodyRenderDebouncer?.cancel();
