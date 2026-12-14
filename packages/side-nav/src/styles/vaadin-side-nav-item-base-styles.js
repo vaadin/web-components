@@ -209,17 +209,14 @@ const sideNavItem = css`
     position: absolute;
     inset-block-start: -0.125rem;
     inset-inline-end: -0.125rem;
-    box-sizing: border-box;
     width: 0.5rem;
     min-width: 0;
     height: 0.5rem;
-    margin: 0;
     padding: 0.5rem 0 0;
     overflow: hidden;
-    border: 0;
     border-radius: 50%;
-    background: currentColor;
     --vaadin-badge-background: currentColor;
+    --vaadin-badge-border-width: 0px;
   }
 
   :host([mode='icon-on-top'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge) {

@@ -107,6 +107,16 @@ describe('side-nav-item', () => {
       await visualDiff(div, 'icon-only-badge');
     });
 
+    it('badge dot', async () => {
+      const badge = document.createElement('vaadin-badge');
+      badge.setAttribute('slot', 'suffix');
+      badge.setAttribute('theme', 'dot');
+      badge.textContent = 'new items';
+      element.querySelector('[slot="suffix"]').replaceWith(badge);
+      await nextRender();
+      await visualDiff(div, 'icon-only-badge-dot');
+    });
+
     describe('popover', () => {
       beforeEach(async () => {
         element.innerHTML += `
