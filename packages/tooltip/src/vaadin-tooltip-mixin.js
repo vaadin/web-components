@@ -569,7 +569,7 @@ export const TooltipMixin = (superClass) =>
     }
 
     /** @private */
-    __onMouseEnter() {
+    __onMouseEnter(event) {
       if (this.manual) {
         return;
       }
@@ -583,7 +583,12 @@ export const TooltipMixin = (superClass) =>
         return;
       }
 
-      if (this.__hoverInside) {
+      const enteredFromOutside =
+        event.relatedTarget &&
+        !this.target.contains(event.relatedTarget) &&
+        !this._overlayElement.contains(event.relatedTarget);
+
+      if (this.__hoverInside && !enteredFromOutside) {
         // Already hovering inside the element, do nothing.
         return;
       }

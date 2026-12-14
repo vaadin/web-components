@@ -1,4 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
+import { resetMouse, sendMouseToElement } from '@vaadin/test-runner-commands';
 import {
   aTimeout,
   escKeyDown,
@@ -531,6 +532,44 @@ describe('vaadin-tooltip', () => {
       mouseleave(target);
       await nextUpdate(tooltip);
       expect(overlay.opened).to.be.false;
+    });
+
+    it('should open on mouseenter after target is moved to another container while hovered', async () => {
+      try {
+        const container = fixtureSync(`
+          <div style="pointer-events: auto;">
+            <div id="col1" style="padding: 20px;">
+              <div id="card" style="width: 100px; height: 40px;">Card</div>
+            </div>
+            <div id="col2" style="padding: 20px; margin-top: 40px;"></div>
+          </div>
+        `);
+        const card = container.querySelector('#card');
+        const col2 = container.querySelector('#col2');
+        tooltip.target = card;
+        await nextRender();
+
+        await sendMouseToElement({ type: 'move', element: card });
+        await nextUpdate(tooltip);
+        expect(overlay.opened).to.be.true;
+
+        await sendMouseToElement({ type: 'click', element: card });
+        await nextUpdate(tooltip);
+        expect(overlay.opened).to.be.false;
+
+        // Move the target asynchronously while the tooltip stays attached.
+        await aTimeout(50);
+        col2.append(card);
+        await nextFrame();
+
+        // Moving the pointer from the old position passes outside the moved target.
+        await sendMouseToElement({ type: 'move', element: container.querySelector('#col1') });
+        await sendMouseToElement({ type: 'move', element: card });
+        await nextUpdate(tooltip);
+        expect(overlay.opened).to.be.true;
+      } finally {
+        await resetMouse();
+      }
     });
   });
 
