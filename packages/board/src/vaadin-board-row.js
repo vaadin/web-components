@@ -47,6 +47,7 @@ import { BoardRowMixin } from './vaadin-board-row-mixin.js';
  * `--vaadin-board-width-small` | Determines the width where mode changes from `small` to `medium` | `600px`
  * `--vaadin-board-width-medium` | Determines the width where mode changes from `medium` to `large` | `960px`
  *
+ * @slot - The child elements of the row.
  * @customElement vaadin-board-row
  * @extends HTMLElement
  * @deprecated `<vaadin-board-row>` is deprecated and will be removed in Vaadin 26.

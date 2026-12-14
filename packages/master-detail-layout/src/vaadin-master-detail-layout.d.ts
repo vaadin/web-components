@@ -19,7 +19,7 @@ export interface MasterDetailLayoutEventMap extends HTMLElementEventMap, MasterD
  * (or primary) area and a detail (or secondary) area that is displayed next to, or
  * overlaid on top of, the master area, depending on configuration and viewport size.
  *
- * ### Slots
+ * ### Content areas
  *
  * The component has two main content areas: the master area (default slot)
  * and the detail area (`detail` slot). When the detail doesn't fit next to
@@ -79,6 +79,9 @@ export interface MasterDetailLayoutEventMap extends HTMLElementEventMap, MasterD
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The master content.
+ * @slot detail - The detail content, displayed next to the master or as an overlay on top of it.
+ * @slot detail-placeholder - The content shown in the detail area when there is no detail. It is hidden when the detail area does not fit next to the master.
  * @fires {CustomEvent} backdrop-click - Fired when the user clicks the backdrop in the overlay mode.
  * @fires {CustomEvent} detail-escape-press - Fired when the user presses Escape in the detail area.
  */

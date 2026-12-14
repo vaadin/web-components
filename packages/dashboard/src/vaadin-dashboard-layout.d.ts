@@ -46,6 +46,8 @@ import { DashboardLayoutMixin } from './vaadin-dashboard-layout-mixin.js';
  * `dense-layout` | Set when the dashboard is in dense mode.
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The `<vaadin-dashboard-widget>` and `<vaadin-dashboard-section>` elements of the layout.
  */
 declare class DashboardLayout extends DashboardLayoutMixin(ElementMixin(ThemableMixin(HTMLElement))) {}
 

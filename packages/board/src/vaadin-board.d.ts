@@ -29,6 +29,7 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
  * </vaadin-board>
  * ```
  *
+ * @slot - The `<vaadin-board-row>` elements of the board.
  * @deprecated `<vaadin-board>` is deprecated and will be removed in Vaadin 26.
  * Consider using `<vaadin-dashboard>` or `<vaadin-dashboard-layout>` as an alternative.
  */

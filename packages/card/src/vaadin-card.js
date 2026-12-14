@@ -62,6 +62,14 @@ import { TitleController } from './title-controller.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The main content of the card.
+ * @slot media - The media content, such as an image.
+ * @slot header-prefix - The content before the title and subtitle, such as an avatar.
+ * @slot header - Custom header content that replaces the title and subtitle.
+ * @slot title - The card title, used as the accessible name of the card.
+ * @slot subtitle - The card subtitle.
+ * @slot header-suffix - The content after the title and subtitle, such as a badge.
+ * @slot footer - The footer content, such as buttons.
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-card
  * @extends HTMLElement

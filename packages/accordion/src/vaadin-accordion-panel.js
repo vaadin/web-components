@@ -35,6 +35,9 @@ import { AccordionPanelMixin } from './vaadin-accordion-panel-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The content of the panel.
+ * @slot summary - A `<vaadin-accordion-heading>` element with the panel summary.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {CustomEvent} opened-changed - Fired when the `opened` property changes.
  *
  * @attr {string} theme - The theme variants to apply to the component.

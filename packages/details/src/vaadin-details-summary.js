@@ -51,6 +51,7 @@ import { detailsSummary } from './styles/vaadin-details-summary-base-styles.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The summary text.
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-details-summary
  * @extends HTMLElement

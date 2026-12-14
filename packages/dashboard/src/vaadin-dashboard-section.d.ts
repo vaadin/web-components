@@ -58,6 +58,8 @@ import { DashboardItemMixin } from './vaadin-dashboard-item-mixin.js';
  * `last-child`   | Set when the element is the last child of the parent.
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The `<vaadin-dashboard-widget>` elements of the section.
  */
 declare class DashboardSection extends DashboardItemMixin(ElementMixin(ThemableMixin(HTMLElement))) {
   /**

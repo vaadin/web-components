@@ -51,6 +51,7 @@ import { DashboardLayoutMixin } from './vaadin-dashboard-layout-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The `<vaadin-dashboard-widget>` and `<vaadin-dashboard-section>` elements of the layout.
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-dashboard-layout
  * @extends HTMLElement

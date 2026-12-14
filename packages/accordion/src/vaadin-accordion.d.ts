@@ -61,6 +61,7 @@ export type AccordionEventMap = AccordionCustomEventMap & HTMLElementEventMap;
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The `<vaadin-accordion-panel>` elements of the accordion.
  * @fires {CustomEvent} items-changed - Fired when the `items` property changes.
  * @fires {CustomEvent} opened-changed - Fired when the `opened` property changes.
  */

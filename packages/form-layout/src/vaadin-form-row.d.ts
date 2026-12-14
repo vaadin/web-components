@@ -12,6 +12,8 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * Each `<vaadin-form-row>` always starts on a new row. Fields that exceed
  * the available columns wrap to a new row, which then remains reserved
  * exclusively for the fields of that `<vaadin-form-row>` element.
+ *
+ * @slot - The fields of the row.
  */
 declare class FormRow extends ThemableMixin(HTMLElement) {}
 

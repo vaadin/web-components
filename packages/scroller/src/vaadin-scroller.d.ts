@@ -48,6 +48,8 @@ import { ScrollerMixin } from './vaadin-scroller-mixin.js';
  * `--vaadin-scroller-padding-inline`             |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The scrollable content.
  */
 declare class Scroller extends ScrollerMixin(ThemableMixin(ElementMixin(HTMLElement))) {}
 

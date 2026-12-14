@@ -100,6 +100,8 @@ import { FormItemMixin } from './vaadin-form-item-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The field element.
+ * @slot label - The label of the field, displayed next to or above it.
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-form-item
  * @extends HTMLElement

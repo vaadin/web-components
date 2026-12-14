@@ -45,6 +45,8 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * | `--vaadin-details-summary-text-color`    |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The summary text.
  */
 declare class DetailsSummary extends ButtonMixin(DirMixin(ThemableMixin(HTMLElement))) {
   /**

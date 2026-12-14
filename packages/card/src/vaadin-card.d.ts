@@ -54,6 +54,15 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * | `--vaadin-card-title-line-height`    |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The main content of the card.
+ * @slot media - The media content, such as an image.
+ * @slot header-prefix - The content before the title and subtitle, such as an avatar.
+ * @slot header - Custom header content that replaces the title and subtitle.
+ * @slot title - The card title, used as the accessible name of the card.
+ * @slot subtitle - The card subtitle.
+ * @slot header-suffix - The content after the title and subtitle, such as a badge.
+ * @slot footer - The footer content, such as buttons.
  */
 declare class Card extends ElementMixin(ThemableMixin(HTMLElement)) {
   /**

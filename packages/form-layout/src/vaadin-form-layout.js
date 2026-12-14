@@ -232,6 +232,7 @@ import { FormLayoutMixin } from './vaadin-form-layout-mixin.js';
  * ---|---
  * `has-labels-aside` | Set when the `labelsAside` property is enabled and there is enough space to display labels next to the fields
  *
+ * @slot - The fields and the `<vaadin-form-item>` or `<vaadin-form-row>` elements of the layout.
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-form-layout
  * @extends HTMLElement

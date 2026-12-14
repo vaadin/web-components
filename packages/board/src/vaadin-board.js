@@ -34,6 +34,7 @@ import { BoardRow } from './vaadin-board-row.js';
  * </vaadin-board>
  * ```
  *
+ * @slot - The `<vaadin-board-row>` elements of the board.
  * @customElement vaadin-board
  * @extends HTMLElement
  * @deprecated `<vaadin-board>` is deprecated and will be removed in Vaadin 26.
