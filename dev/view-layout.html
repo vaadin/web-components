@@ -63,7 +63,7 @@
           if (e.detail.value === 'none') {
             el.removeAttribute('data-view-layout-span');
           } else {
-            el.setAttribute('data-view-layout-span', e.detail.value);
+            el.setAttribute('data-view-layout-span', e.detail.value === 'full' ? '' : e.detail.value);
           }
         });
       });
@@ -152,9 +152,9 @@
       <vaadin-button slot="header-end" theme="tertiary">Share</vaadin-button>
       <vaadin-button slot="header-end">Edit</vaadin-button>
 
-      <div class="hero" data-view-layout-span="full">Sea view room, 204</div>
+      <div class="hero" data-view-layout-span>Sea view room, 204</div>
 
-      <vaadin-tabs data-view-layout-span="full">
+      <vaadin-tabs data-view-layout-span>
         <vaadin-tab>Overview</vaadin-tab>
         <vaadin-tab>Guests</vaadin-tab>
         <vaadin-tab>Room</vaadin-tab>
@@ -188,12 +188,12 @@
         edges.
       </vaadin-card>
 
-      <div class="callout" data-view-layout-span="full">
+      <div class="callout" data-view-layout-span>
         This block spans the full layout width, without inline borders or rounded corners. Its padding uses
         <code>--vaadin-view-layout-content-inset</code>, so its text stays aligned with the content column.
       </div>
 
-      <vaadin-grid data-view-layout-span="full" all-rows-visible>
+      <vaadin-grid data-view-layout-span all-rows-visible>
         <vaadin-grid-column path="guest" header="Guest"></vaadin-grid-column>
         <vaadin-grid-column path="room" header="Room"></vaadin-grid-column>
         <vaadin-grid-column path="nights" header="Nights"></vaadin-grid-column>

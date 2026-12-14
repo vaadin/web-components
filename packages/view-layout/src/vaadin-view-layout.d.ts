@@ -34,7 +34,7 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  * A direct content element can span wider than the content column with the
  * `data-view-layout-span` attribute:
  *
- * - `data-view-layout-span="full"` spans the full layout width. The element loses its
+ * - `data-view-layout-span` without a value spans the full layout width. The element loses its
  *   inline borders and rounded corners, so it sits flush against the layout edges.
  *   As the first content element, it also sits flush under the header.
  * - `data-view-layout-span="gutter"` spans the content column and the gutters on both

@@ -12,6 +12,7 @@
     </script>
     <script type="module">
       import '@vaadin/avatar';
+      import '@vaadin/breadcrumbs';
       import '@vaadin/button';
       import '@vaadin/card';
       import '@vaadin/icon';
@@ -49,16 +50,6 @@
 
       p {
         margin: 0;
-      }
-
-      nav {
-        display: flex;
-        gap: var(--vaadin-gap-s);
-        color: var(--vaadin-text-color-secondary);
-      }
-
-      nav a {
-        color: inherit;
       }
 
       .compact-title {
@@ -112,11 +103,10 @@
       <vaadin-button slot="header-end" theme="primary" class="view-layout-header-reveal">Book</vaadin-button>
 
       <vaadin-header-layout>
-        <nav>
-          <a href="#">Rooms</a>
-          <span>/</span>
-          <a href="#">Floor 2</a>
-        </nav>
+        <vaadin-breadcrumbs>
+          <vaadin-breadcrumbs-item path="#">Rooms</vaadin-breadcrumbs-item>
+          <vaadin-breadcrumbs-item path="#">Floor 2</vaadin-breadcrumbs-item>
+        </vaadin-breadcrumbs>
         <h1 class="header-layout-title">Sea view room</h1>
         <span slot="subtitle">Room 204 · Sleeps 2 · Balcony</span>
         <vaadin-button slot="suffix">Edit</vaadin-button>

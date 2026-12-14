@@ -262,24 +262,34 @@ export const viewLayoutStyles = css`
     grid-column: gutter;
   }
 
-  slot:not([name])::slotted([data-view-layout-span='full']) {
+  slot:not([name])::slotted([data-view-layout-span='']) {
     grid-column: full;
   }
 
   /* A span that reaches the layout edges sits flush against them. The important
      declarations override the styles of the element and of its theme. */
-  slot:not([name])::slotted([data-view-layout-span='full']) {
+  slot:not([name])::slotted([data-view-layout-span='']) {
     border-inline-width: 0 !important;
     border-radius: 0 !important;
   }
 
-  /* A spanning Grid uses the gutter as the outer padding of its first and last column. */
+  /* A spanning Grid uses the gutter as the outer padding of its first and last column.
+     A gutter span keeps its inline borders when it doesn't reach the layout edges, so
+     the padding leaves them out to keep the cell content aligned with the content column. */
   slot:not([name])::slotted(:is(vaadin-grid, vaadin-grid-pro)[data-view-layout-span]) {
     --_vaadin-grid-edge-padding-inline: var(--vaadin-view-layout-gutter);
   }
 
+  @container not style(--_vaadin-view-layout-outer-inset: 0px) {
+    slot:not([name])::slotted(
+        :is(vaadin-grid, vaadin-grid-pro)[data-view-layout-span='gutter']:not([theme~='no-border'])
+      ) {
+      --_vaadin-grid-edge-padding-inline: calc(var(--vaadin-view-layout-gutter) - var(--vaadin-grid-border-width, 1px));
+    }
+  }
+
   /* Spanning horizontal Tabs keep the tabs and the scroll buttons inside the content column. */
-  slot:not([name])::slotted(vaadin-tabs[data-view-layout-span='full']:not([orientation='vertical'])) {
+  slot:not([name])::slotted(vaadin-tabs[data-view-layout-span='']:not([orientation='vertical'])) {
     --_vaadin-tabs-inset-inline: var(--vaadin-view-layout-content-inset);
   }
 

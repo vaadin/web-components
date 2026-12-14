@@ -35,7 +35,9 @@ const SLOT_STATE_ATTRIBUTES = {
  *
  * ```html
  * <vaadin-header-layout>
- *   <nav>Bookings / 204</nav>
+ *   <vaadin-breadcrumbs>
+ *     <vaadin-breadcrumbs-item path="/bookings">Bookings</vaadin-breadcrumbs-item>
+ *   </vaadin-breadcrumbs>
  *   <h1 class="header-layout-title">Sea view room</h1>
  * </vaadin-header-layout>
  * ```

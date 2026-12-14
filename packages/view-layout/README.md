@@ -60,12 +60,12 @@ vaadin-view-layout {
 
 A direct content element can span wider than the content column with the `data-view-layout-span` attribute:
 
-| Value    | Span                                                   | Inline borders and rounded corners                |
-| -------- | ------------------------------------------------------ | ------------------------------------------------- |
-| `full`   | The full layout width                                  | Removed                                           |
-| `gutter` | The content column and the gutters on both sides of it | Removed when the element reaches the layout edges |
+| Value      | Span                                                   | Inline borders and rounded corners                |
+| ---------- | ------------------------------------------------------ | ------------------------------------------------- |
+| (no value) | The full layout width                                  | Removed                                           |
+| `gutter`   | The content column and the gutters on both sides of it | Removed when the element reaches the layout edges |
 
-A `full` span as the first content element, such as a hero image, also sits flush under the header.
+A full-width span as the first content element, such as a hero image, also sits flush under the header.
 
 Some components adjust to a span:
 
@@ -75,7 +75,7 @@ Some components adjust to a span:
 ```html
 <vaadin-view-layout>
   <h2 slot="header">Booking details</h2>
-  <img data-view-layout-span="full" src="room.jpg" alt="" />
+  <img data-view-layout-span src="room.jpg" alt="" />
   <vaadin-card data-view-layout-span="gutter">…</vaadin-card>
 </vaadin-view-layout>
 ```
@@ -209,13 +209,15 @@ The title and the subtitle get the text styles of the layout, and lose their mar
 
 ```html
 <vaadin-header-layout>
-  <nav>Rooms / Floor 2</nav>
+  <vaadin-breadcrumbs>
+    <vaadin-breadcrumbs-item path="/rooms">Rooms</vaadin-breadcrumbs-item>
+    <vaadin-breadcrumbs-item path="/rooms/floor-2">Floor 2</vaadin-breadcrumbs-item>
+  </vaadin-breadcrumbs>
   <h1 class="header-layout-title">Sea view room</h1>
 </vaadin-header-layout>
 ```
 
 When the layout is narrower than 30rem, the suffix moves below the other content.
-
 
 ### Styling Header Layout
 

@@ -47,7 +47,7 @@ const SLOT_STATE_ATTRIBUTES = {
  * A direct content element can span wider than the content column with the
  * `data-view-layout-span` attribute:
  *
- * - `data-view-layout-span="full"` spans the full layout width. The element loses its
+ * - `data-view-layout-span` without a value spans the full layout width. The element loses its
  *   inline borders and rounded corners, so it sits flush against the layout edges.
  *   As the first content element, it also sits flush under the header.
  * - `data-view-layout-span="gutter"` spans the content column and the gutters on both
@@ -182,7 +182,7 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
     return [
       ...super.slotStyles,
       `
-        ${tag}:has(> [data-view-layout-span='full']${content}:not(${content} ~ *))::part(content) {
+        ${tag}:has(> [data-view-layout-span='']${content}:not(${content} ~ *))::part(content) {
           padding-block-start: 0;
         }
 
@@ -194,6 +194,15 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
           animation: none;
           --vaadin-view-layout-header-progress: 1;
           --vaadin-view-layout-footer-progress: 1;
+        }
+
+        /* Without overflow-clip-margin (Safari), clipping would cut off the focus rings of
+           nested elements, so only header and footer elements without child elements clip
+           and truncate their text. */
+        @supports not (overflow-clip-margin: 0px) {
+          :where(${tag} > :is([slot^='header'], [slot^='footer']):has(*)) {
+            overflow: visible;
+          }
         }
       `,
       // The content elements, and the elements with the enter class inside them, fade and
