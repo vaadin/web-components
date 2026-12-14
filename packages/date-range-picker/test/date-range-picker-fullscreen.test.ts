@@ -100,6 +100,23 @@ describe('fullscreen', () => {
       });
     });
 
+    it('should not focus the input on mousedown', async () => {
+      await sendMouseToElement({ type: 'move', element: startInput });
+      await sendMouse({ type: 'down' });
+      expect(document.activeElement).to.not.equal(startInput);
+      expect(picker.hasAttribute('focused')).to.be.false;
+    });
+
+    it('should not focus an input on input field click', async () => {
+      const focusSpy = sinon.spy();
+      startInput.addEventListener('focus', focusSpy);
+      endInput.addEventListener('focus', focusSpy);
+      const { left, top } = picker.shadowRoot!.querySelector('[part~="input-field"]')!.getBoundingClientRect();
+      await sendMouse({ type: 'click', position: [Math.round(left + 2), Math.round(top + 2)] });
+      expect(focusSpy).to.be.not.called;
+      expect(picker.opened).to.be.true;
+    });
+
     it('should not validate when opened with a click on the input', async () => {
       await sendMouseToElement({ type: 'click', element: startInput });
       await untilOverlayRendered(picker);

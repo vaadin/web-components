@@ -338,8 +338,6 @@ class DateRangePicker extends I18nMixin(
 
   #focusOverlayOnOpen = false;
 
-  #ignoreFocusOut = false;
-
   #keepFocusRing = false;
 
   #showOthers = null;
@@ -374,6 +372,7 @@ class DateRangePicker extends I18nMixin(
           .readonly="${this.readonly}"
           .disabled="${this.disabled}"
           .invalid="${this.invalid}"
+          .inputFocusDisabled="${this.__fullscreen}"
         >
           <slot name="prefix" slot="prefix"></slot>
           <slot
@@ -574,10 +573,6 @@ class DateRangePicker extends I18nMixin(
    * @override
    */
   _shouldRemoveFocus(event) {
-    if (this.#ignoreFocusOut) {
-      return false;
-    }
-
     const { relatedTarget } = event;
     if (this.contains(relatedTarget)) {
       return false;
@@ -708,6 +703,7 @@ class DateRangePicker extends I18nMixin(
         aria-haspopup="dialog"
         aria-expanded="${this.opened ? 'true' : 'false'}"
         @focus="${this.#onInputFocus}"
+        @mousedown="${this.#onInputMouseDown}"
         @input="${onInput}"
         @change="${this.#onInputChange}"
       />
@@ -748,12 +744,13 @@ class DateRangePicker extends I18nMixin(
 
   #onInputFocus(event) {
     this.#activeInput = event.target;
+  }
 
-    if (this.#shouldKeepInputsBlurred()) {
-      // The field does not lose focus, so do not commit or validate
-      this.#ignoreFocusOut = true;
-      event.target.blur();
-      this.#ignoreFocusOut = false;
+  #onInputMouseDown(event) {
+    // In fullscreen, a click opens the overlay without focusing the input
+    if (this.__fullscreen) {
+      event.preventDefault();
+      this.#activeInput = event.target;
     }
   }
 
