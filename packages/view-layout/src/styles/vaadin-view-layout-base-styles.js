@@ -64,26 +64,6 @@ export const viewLayoutStyles = css`
       calc(var(--_vaadin-view-layout-footer-block-size, 0px) + var(--_padding-block));
   }
 
-  :host([focus-ring]) {
-    outline: var(--_focus-ring-width) solid var(--_focus-ring-color);
-    outline-offset: calc(var(--_focus-ring-width) * -1);
-  }
-
-  /* The sticky header and footer cover the focus ring, so they draw their part of it. */
-  :host([focus-ring]) [part~='header'] {
-    box-shadow:
-      inset var(--_focus-ring-width) 0 0 0 var(--_focus-ring-color),
-      inset calc(var(--_focus-ring-width) * -1) 0 0 0 var(--_focus-ring-color),
-      inset 0 var(--_focus-ring-width) 0 0 var(--_focus-ring-color);
-  }
-
-  :host([focus-ring]) [part~='footer'] {
-    box-shadow:
-      inset var(--_focus-ring-width) 0 0 0 var(--_focus-ring-color),
-      inset calc(var(--_focus-ring-width) * -1) 0 0 0 var(--_focus-ring-color),
-      inset 0 calc(var(--_focus-ring-width) * -1) 0 0 var(--_focus-ring-color);
-  }
-
   /* The progress properties go from 0 to 1 over the first 48px of scrolling (header), and
      from 1 to 0 over the last 48px (footer). Without scroll-driven animations, and with
      reduced motion, they switch instantly based on the overflow attribute. Animated values
