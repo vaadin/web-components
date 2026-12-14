@@ -76,7 +76,7 @@ before(() => {
   {
     tagName: DateRangePicker.is,
     position: 'top',
-    applyShouldNotShowCondition: (dateRangePicker) => dateRangePicker.click(),
+    applyShouldNotShowCondition: (dateRangePicker) => dateRangePicker.querySelector('input').click(),
   },
   {
     tagName: DateTimePicker.is,

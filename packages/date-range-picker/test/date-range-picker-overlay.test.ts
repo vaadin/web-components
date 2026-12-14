@@ -201,9 +201,25 @@ describe('overlay', () => {
       expect(picker.opened).to.be.true;
     });
 
-    it('should open on helper text click', async () => {
-      await sendMouseToElement({ type: 'click', element: picker.querySelector('[slot="helper"]')! });
+    it('should open on required indicator click', async () => {
+      picker.required = true;
+      await nextUpdate(picker);
+      const indicator = picker.shadowRoot!.querySelector('[part~="required-indicator"]')!;
+      await sendMouseToElement({ type: 'click', element: indicator });
       expect(picker.opened).to.be.true;
+    });
+
+    it('should not open on helper text click', async () => {
+      await sendMouseToElement({ type: 'click', element: picker.querySelector('[slot="helper"]')! });
+      expect(picker.opened).to.be.false;
+    });
+
+    it('should not open on error message click', async () => {
+      picker.errorMessage = 'Enter both dates';
+      picker.invalid = true;
+      await nextUpdate(picker);
+      await sendMouseToElement({ type: 'click', element: picker.querySelector('[slot="error-message"]')! });
+      expect(picker.opened).to.be.false;
     });
 
     it('should open on toggle button click', async () => {

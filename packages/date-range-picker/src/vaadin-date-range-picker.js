@@ -352,12 +352,6 @@ class DateRangePicker extends I18nMixin(
 
   #committedValue = '';
 
-  constructor() {
-    super();
-
-    this.addEventListener('click', (event) => this.#onClick(event));
-  }
-
   /** @protected */
   render() {
     return html`
@@ -373,6 +367,7 @@ class DateRangePicker extends I18nMixin(
           .disabled="${this.disabled}"
           .invalid="${this.invalid}"
           .inputFocusDisabled="${this.__fullscreen}"
+          @click="${this.#onInputFieldClick}"
         >
           <slot name="prefix" slot="prefix"></slot>
           <slot
@@ -760,6 +755,7 @@ class DateRangePicker extends I18nMixin(
 
   #onLabelClick() {
     this.focus({ focusVisible: isKeyboardActive() });
+    this.open();
   }
 
   #onToggleButtonMouseDown(event) {
@@ -767,14 +763,9 @@ class DateRangePicker extends I18nMixin(
     event.preventDefault();
   }
 
-  #onClick(event) {
-    const path = event.composedPath();
-    if (path.includes(this.#overlay)) {
-      return;
-    }
-
+  #onInputFieldClick(event) {
     const toggleButton = this.shadowRoot.querySelector('[part~="toggle-button"]');
-    if (path.includes(toggleButton)) {
+    if (event.composedPath().includes(toggleButton)) {
       if (this.opened) {
         this.close();
         return;
@@ -814,9 +805,9 @@ class DateRangePicker extends I18nMixin(
   }
 
   #onOverlayClose(event) {
-    // Do not close on a click in the field, such as on the label
-    const path = event.detail.sourceEvent?.composedPath();
-    if (path?.includes(this) && !path.includes(this.#overlay)) {
+    // Do not close on a click on the label, which opens the overlay
+    const label = this.shadowRoot.querySelector('[part~="label"]');
+    if (event.detail.sourceEvent?.composedPath().includes(label)) {
       event.preventDefault();
     }
   }
