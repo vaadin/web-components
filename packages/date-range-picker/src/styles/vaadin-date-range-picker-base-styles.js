@@ -19,11 +19,6 @@ export const dateRangePickerStyles = css`
     direction: ltr;
   }
 
-  :host([dir='rtl']) [part~='input-field'] ::slotted(input)::placeholder {
-    direction: rtl;
-    text-align: left;
-  }
-
   [part~='separator'] {
     display: flex;
     align-items: center;
