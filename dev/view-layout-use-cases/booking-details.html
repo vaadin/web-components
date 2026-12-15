@@ -31,6 +31,10 @@
         /* The header height changes as you scroll, which would make the browser adjust
            the scroll position to keep the content in place. */
         overflow-anchor: none;
+
+        &::part(content) {
+          min-height: calc(100% + var(--_vaadin-view-layout-header-block-size));
+        }
       }
 
       .shrinking-header {
@@ -48,6 +52,7 @@
           max-block-size: calc((1 - var(--_progress)) * var(--_max-block-size, 1lh));
           opacity: calc(1 - var(--_progress));
           overflow: clip;
+          margin-block-start: calc(var(--_progress) * var(--vaadin-gap-m) * -1);
         }
 
         [slot='subtitle'],
@@ -63,7 +68,7 @@
         /* The details, and the space above them. */
         > :not([slot]) {
           --_max-block-size: 4rem;
-          margin-block-start: calc(var(--_progress) * var(--vaadin-gap-m) * -1);
+          margin-block-end: calc(var(--_progress) * var(--vaadin-gap-m) * -1);
         }
       }
     </style>
@@ -137,8 +142,10 @@
             divider.hidden = inHeader;
             if (inHeader) {
               header.slot = 'header';
+              header.removeAttribute('data-view-layout-span');
             } else {
               header.removeAttribute('slot');
+              header.dataset.viewLayoutSpan = 'content';
               divider.before(header);
             }
           },
@@ -152,7 +159,6 @@
         <vaadin-icon icon="vaadin:arrow-left"></vaadin-icon>
       </vaadin-button>
       <h2 slot="header" class="view-layout-title view-layout-header-reveal">BK-2041</h2>
-      <vaadin-button slot="header-end" theme="primary" class="view-layout-header-reveal">Check in</vaadin-button>
 
       <vaadin-header-layout id="booking-header" data-view-layout-span="content">
         <span slot="overline" class="overline">Booking for Ada Lovelace · Created May 2, 2027</span>
@@ -185,6 +191,8 @@
         </dl>
       </vaadin-header-layout>
 
+      <vaadin-button slot="header-end" theme="primary" class="view-layout-header-reveal">Check in</vaadin-button>
+
       <hr id="booking-header-divider" />
       <vaadin-header-layout>
         <h2 slot="title" theme="xsmall">Guest</h2>
@@ -200,7 +208,7 @@
       <hr />
       <vaadin-header-layout>
         <h2 slot="title" theme="xsmall">Stay</h2>
-        <vaadin-button slot="suffix" theme="tertiary">Change room</vaadin-button>
+        <vaadin-button slot="suffix" theme="small">Change room</vaadin-button>
       </vaadin-header-layout>
       <vaadin-form-layout auto-responsive auto-rows max-columns="2">
         <vaadin-date-picker label="Arrival" value="2027-05-12"></vaadin-date-picker>
@@ -213,7 +221,7 @@
       <vaadin-header-layout>
         <h2 slot="title" theme="xsmall">Charges</h2>
         <span slot="subtitle">€420 due at check-in</span>
-        <vaadin-button slot="suffix" theme="tertiary">Add charge</vaadin-button>
+        <vaadin-button slot="suffix" theme="small">Add charge</vaadin-button>
       </vaadin-header-layout>
       <vaadin-grid id="charges" all-rows-visible>
         <vaadin-grid-column path="item"></vaadin-grid-column>
