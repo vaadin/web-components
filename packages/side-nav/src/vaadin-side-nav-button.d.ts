@@ -79,7 +79,8 @@ declare class SideNavButton extends SideNavItemTooltipMixin(DisabledMixin(Elemen
    *   smaller font. The suffix is visually hidden but stays in the
    *   accessibility tree.
    *
-   * Both icon modes only apply to buttons with a prefix.
+   * In both icon modes, a `<vaadin-badge>` in the suffix slot stays visible
+   * and moves next to the prefix. Both modes only apply to buttons with a prefix.
    */
   mode: SideNavMode | null | undefined;
 }
