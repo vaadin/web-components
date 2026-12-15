@@ -4,7 +4,6 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import '@vaadin/popover/src/vaadin-popover.js';
-import '@vaadin/tooltip/src/vaadin-tooltip.js';
 import { html, LitElement, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
@@ -12,13 +11,13 @@ import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
-import { TooltipController } from '@vaadin/component-base/src/tooltip-controller.js';
 import { matchPaths } from '@vaadin/component-base/src/url-utils.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { location } from './location.js';
 import { sideNavItemStyles } from './styles/vaadin-side-nav-item-base-styles.js';
 import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
+import { SideNavItemTooltipMixin } from './vaadin-side-nav-item-tooltip-mixin.js';
 
 /**
  * A navigation item to be used within `<vaadin-side-nav>`. Represents a navigation target.
@@ -106,7 +105,7 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  * @extends HTMLElement
  */
 class SideNavItem extends SideNavChildrenMixin(
-  DisabledMixin(ElementMixin(ThemableMixin(PolylitMixin(LumoInjectionMixin(LitElement))))),
+  SideNavItemTooltipMixin(DisabledMixin(ElementMixin(ThemableMixin(PolylitMixin(LumoInjectionMixin(LitElement)))))),
 ) {
   static get is() {
     return 'vaadin-side-nav-item';
@@ -216,31 +215,9 @@ class SideNavItem extends SideNavChildrenMixin(
       },
 
       /** @private */
-      __tooltipText: {
-        type: String,
-      },
-
-      /** @private */
-      __hasPrefix: {
-        type: Boolean,
-        reflectToAttribute: true,
-        attribute: 'has-prefix',
-      },
-
-      /** @private */
       __popoverOpened: {
         type: Boolean,
         value: false,
-      },
-
-      /** @private */
-      __labelText: {
-        type: String,
-      },
-
-      /** @private */
-      __hasCustomTooltip: {
-        type: Boolean,
       },
     };
   }
@@ -257,7 +234,6 @@ class SideNavItem extends SideNavChildrenMixin(
     super();
 
     this.__boundUpdateCurrent = this.__updateCurrent.bind(this);
-    this.__boundShouldShowTooltip = this.__shouldShowTooltip.bind(this);
   }
 
   /** @protected */
@@ -393,18 +369,6 @@ class SideNavItem extends SideNavChildrenMixin(
   ready() {
     super.ready();
 
-    this._tooltipController = new TooltipController(this);
-    this._tooltipController.setTarget(this.$.content);
-    this._tooltipController.setAriaTarget(null);
-    this._tooltipController.setShouldShow(this.__boundShouldShowTooltip);
-    this._tooltipController.addEventListener('tooltip-changed', (event) => {
-      const { node } = event.detail;
-      node?.setAttribute('aria-hidden', 'true');
-      this.__hasCustomTooltip = !!node;
-      this.__tooltipText = node ? node.textContent.trim() : '';
-    });
-    this.addController(this._tooltipController);
-
     this.addEventListener('focusout', (event) => this.__onFocusOut(event));
   }
 
@@ -428,47 +392,12 @@ class SideNavItem extends SideNavChildrenMixin(
     `;
   }
 
-  /** @private */
-  __updateLabelText() {
-    this.__labelText = this.shadowRoot
-      .querySelector('slot:not([name])')
-      .assignedNodes({ flatten: true })
-      .map((node) => node.textContent)
-      .join('')
-      .trim();
-  }
-
-  /** @private */
-  __onSlotChange(event) {
-    const slot = event.target;
-    this.toggleAttribute(`has-${slot.name}`, slot.assignedElements().length > 0);
-  }
-
-  /** @private */
-  __renderLabelTooltip() {
-    const isLabelHidden = this.mode === 'icon-only' && this.__hasPrefix;
-    if (!isLabelHidden || !this.__labelText || this.__hasCustomTooltip) {
-      return nothing;
-    }
-
-    return html`
-      <vaadin-tooltip
-        slot="tooltip"
-        data-slot-ignore
-        aria-hidden="true"
-        position="end"
-        .target="${this.$.content}"
-        .ariaTarget="${null}"
-        .text="${this.__labelText}"
-        .shouldShow="${this.__boundShouldShowTooltip}"
-      ></vaadin-tooltip>
-    `;
-  }
-
-  /** @private */
-  __shouldShowTooltip() {
-    // Make sure label tooltip text is up to date
-    this.__updateLabelText();
+  /**
+   * @return {boolean}
+   * @protected
+   * @override
+   */
+  _shouldShowTooltip() {
     return !this.__popoverOpened;
   }
 

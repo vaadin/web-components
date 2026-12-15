@@ -7,6 +7,7 @@ import type { ThemableMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-th
 import type { NavigateEvent, SideNav, SideNavCollapsedChangedEvent, SideNavI18n } from '../../src/vaadin-side-nav';
 import type { SideNavChildrenMixinClass } from '../../src/vaadin-side-nav-children-mixin.js';
 import type { SideNavItem, SideNavItemExpandedChangedEvent, SideNavMode } from '../../src/vaadin-side-nav-item';
+import type { SideNavItemTooltipMixinClass } from '../../src/vaadin-side-nav-item-tooltip-mixin.js';
 
 const assertType = <TExpected>(actual: TExpected) => actual;
 
@@ -61,6 +62,7 @@ assertType<DisabledMixinClass>(sideNavItem);
 assertType<ElementMixinClass>(sideNavItem);
 assertType<ThemableMixinClass>(sideNavItem);
 assertType<SideNavChildrenMixinClass>(sideNavItem);
+assertType<SideNavItemTooltipMixinClass>(sideNavItem);
 
 // Item Events
 sideNavItem.addEventListener('expanded-changed', (event) => {

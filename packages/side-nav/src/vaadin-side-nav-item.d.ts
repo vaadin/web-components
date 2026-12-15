@@ -7,6 +7,7 @@ import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
+import { SideNavItemTooltipMixin } from './vaadin-side-nav-item-tooltip-mixin.js';
 
 /**
  * Fired when the `expanded` property changes.
@@ -102,7 +103,9 @@ export type SideNavMode = 'icon-only' | 'icon-on-top';
  * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {CustomEvent} expanded-changed - Fired when the `expanded` property changes.
  */
-declare class SideNavItem extends SideNavChildrenMixin(DisabledMixin(ElementMixin(ThemableMixin(HTMLElement)))) {
+declare class SideNavItem extends SideNavChildrenMixin(
+  SideNavItemTooltipMixin(DisabledMixin(ElementMixin(ThemableMixin(HTMLElement)))),
+) {
   /**
    * The path to navigate to
    */
