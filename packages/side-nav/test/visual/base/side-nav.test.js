@@ -52,6 +52,26 @@ describe('side-nav', () => {
     });
   });
 
+  it('custom prefix', async () => {
+    element = fixtureSync(
+      `
+      <vaadin-side-nav>
+        <vaadin-side-nav-item path="/inbox">
+          <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
+          <span>Inbox</span>
+        </vaadin-side-nav-item>
+        <vaadin-side-nav-item path="/sent">
+          <span slot="prefix" style="display: block; width: 1em; height: 1em; border: 2px solid; border-radius: 50%"></span>
+          <span>Sent</span>
+        </vaadin-side-nav-item>
+      </vaadin-side-nav>
+      `,
+      div,
+    );
+    await nextRender();
+    await visualDiff(div, 'custom-prefix');
+  });
+
   describe('icon-only', () => {
     beforeEach(async () => {
       element = fixtureSync(

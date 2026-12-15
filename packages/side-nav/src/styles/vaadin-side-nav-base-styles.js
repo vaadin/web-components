@@ -62,20 +62,17 @@ const sideNav = css`
 export const sideNavStyles = [sharedStyles, screenReaderOnly, sideNav];
 
 export const sideNavSlotStyles = css`
-  :where(vaadin-side-nav:has(> vaadin-side-nav-item > vaadin-icon[slot='prefix']))::part(children),
-  :where(vaadin-side-nav-item:has(> vaadin-side-nav-item[slot='children'] > vaadin-icon[slot='prefix']))::part(
+  :where(vaadin-side-nav:has(> [has-prefix]), vaadin-side-nav-item:has(> [slot='children'][has-prefix]))::part(
     children
   ) {
     --_icon-indent: calc(var(--_icon-indent-2, 0) + 1);
   }
 
-  :where(vaadin-side-nav-item:has(> vaadin-icon[slot='prefix']))::part(content) {
+  :where(vaadin-side-nav-item[has-prefix])::part(content) {
     --_icon-indent: calc(var(--_icon-indent-2) - 1);
   }
 
-  :where(
-    vaadin-side-nav-item:has(> vaadin-icon[slot='prefix']):has(> vaadin-side-nav-item > vaadin-icon[slot='prefix'])
-  )::part(children) {
+  :where(vaadin-side-nav-item[has-prefix]:has(> [slot='children'][has-prefix]))::part(children) {
     --_level: var(--_level-2, 0);
   }
 
