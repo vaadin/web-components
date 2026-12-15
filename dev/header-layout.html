@@ -68,7 +68,7 @@
     </style>
   </head>
   <body>
-    <p>Drag the bottom-right corner of a box to resize it. Below 30rem, the suffix moves below the title.</p>
+    <p>Drag the corner of a box to resize it. The suffix wraps when the title would be under 12rem.</p>
 
     <section class="section">
       <h2 class="heading">Title, subtitle and actions</h2>
@@ -176,8 +176,8 @@
     <section class="section">
       <h2 class="heading">Sizes</h2>
       <div class="box stack">
-        <vaadin-header-layout theme="large">
-          <h1 slot="title">Large</h1>
+        <vaadin-header-layout>
+          <h1 slot="title" theme="large">Large</h1>
           <span slot="subtitle">Prominent page headers, such as a profile</span>
           <vaadin-button slot="suffix">Action</vaadin-button>
         </vaadin-header-layout>
@@ -186,8 +186,8 @@
           <span slot="subtitle">Page headers</span>
           <vaadin-button slot="suffix">Action</vaadin-button>
         </vaadin-header-layout>
-        <vaadin-header-layout theme="small">
-          <h2 slot="title">Small</h2>
+        <vaadin-header-layout>
+          <h2 slot="title" theme="small">Small</h2>
           <span slot="subtitle">Section headers</span>
           <vaadin-button slot="suffix">Action</vaadin-button>
         </vaadin-header-layout>
@@ -197,8 +197,8 @@
     <section class="section">
       <h2 class="heading">Section header with a menu</h2>
       <div class="box">
-        <vaadin-header-layout theme="small">
-          <h2 slot="title">Integrations and connected apps</h2>
+        <vaadin-header-layout>
+          <h2 slot="title" theme="small">Integrations and connected apps</h2>
           <span slot="subtitle">Connect the tools your staff use every day.</span>
           <vaadin-button slot="suffix">Request integration</vaadin-button>
           <vaadin-button slot="suffix" theme="tertiary icon" aria-label="More actions">

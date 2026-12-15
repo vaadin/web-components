@@ -45,10 +45,18 @@ const SLOT_STATE_ATTRIBUTES = {
  * </vaadin-header-layout>
  * ```
  *
- * The heading level of the title doesn't affect its size. Use the `small` theme variant
- * for section headers, and the `large` variant for prominent page headers.
+ * The heading level of the title doesn't affect its size. Set the `small` theme variant
+ * on the title for section headers, and the `large` variant for prominent page headers:
  *
- * When the layout is narrower than 30rem, the suffix moves below the title and the subtitle.
+ * ```html
+ * <vaadin-header-layout>
+ *   <h2 slot="title" theme="small">Upcoming stays</h2>
+ *   <vaadin-button slot="suffix">Add booking</vaadin-button>
+ * </vaadin-header-layout>
+ * ```
+ *
+ * The suffix moves below the title and the subtitle when the layout doesn't have room for
+ * the prefix, the suffix and the minimum width of the title.
  *
  * This component is experimental. Enable it with the `viewLayoutComponent` feature flag:
  *
@@ -80,6 +88,7 @@ const SLOT_STATE_ATTRIBUTES = {
  * `--vaadin-header-layout-title-font-size`       | The font size of the title
  * `--vaadin-header-layout-title-font-weight`     | The font weight of the title
  * `--vaadin-header-layout-title-line-height`     | The line height of the title
+ * `--vaadin-header-layout-title-min-width`       | The minimum width of the title and the subtitle before the suffix moves below them
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
@@ -90,7 +99,6 @@ const SLOT_STATE_ATTRIBUTES = {
  * @slot subtitle - The subtitle, below the title
  * @slot suffix - Elements after the title, such as actions
  *
- * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-header-layout
  * @extends HTMLElement
  * @mixes ElementMixin
@@ -117,10 +125,14 @@ class HeaderLayout extends ElementMixin(ThemableMixin(PolylitMixin(LumoInjection
   render() {
     return html`
       <slot name="overline" @slotchange="${this.#onSlotChange}"></slot>
-      <slot name="prefix" @slotchange="${this.#onSlotChange}"></slot>
-      <slot name="title"></slot>
-      <slot name="subtitle"></slot>
-      <slot name="suffix" @slotchange="${this.#onSlotChange}"></slot>
+      <div class="row">
+        <slot name="prefix" @slotchange="${this.#onSlotChange}"></slot>
+        <div class="text">
+          <slot name="title"></slot>
+          <slot name="subtitle"></slot>
+        </div>
+        <slot name="suffix" @slotchange="${this.#onSlotChange}"></slot>
+      </div>
       <slot @slotchange="${this.#onSlotChange}"></slot>
     `;
   }

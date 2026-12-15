@@ -218,11 +218,11 @@ The package also includes Header Layout, which lays out the header of a view or 
 </vaadin-header-layout>
 ```
 
-The title and the subtitle get the text styles of the layout, and lose their margins. When the layout is narrower than 30rem, the suffix moves below the title and the subtitle.
+The title and the subtitle get the text styles of the layout, and lose their margins. The suffix moves below the title and the subtitle when the layout doesn't have room for the prefix, the suffix and the minimum width of the title (12rem by default).
 
 ### Title size
 
-The heading level of the title doesn't affect its size, so you can choose the level based on the structure of the page. Use a theme variant to change the size:
+The heading level of the title doesn't affect its size, so you can choose the level based on the structure of the page. Set a theme variant on the title to change its size. The variant doesn't affect the other slots, such as the buttons in the suffix.
 
 | Theme variant | Use                                       |
 | ------------- | ----------------------------------------- |
@@ -231,8 +231,8 @@ The heading level of the title doesn't affect its size, so you can choose the le
 | `large`       | Prominent page headers, such as a profile |
 
 ```html
-<vaadin-header-layout theme="small">
-  <h2 slot="title">Upcoming stays</h2>
+<vaadin-header-layout>
+  <h2 slot="title" theme="small">Upcoming stays</h2>
   <vaadin-button slot="suffix">Add booking</vaadin-button>
 </vaadin-header-layout>
 ```
@@ -250,6 +250,7 @@ The heading level of the title doesn't affect its size, so you can choose the le
 | `--vaadin-header-layout-title-font-size`      | The font size of the title                                                          |
 | `--vaadin-header-layout-title-font-weight`    | The font weight of the title                                                        |
 | `--vaadin-header-layout-title-line-height`    | The line height of the title                                                        |
+| `--vaadin-header-layout-title-min-width`      | The minimum width of the title and the subtitle before the suffix moves below them  |
 
 The `has-overline`, `has-prefix`, `has-suffix` and `has-content` (default slot) attributes are set on the layout when the corresponding slot has content.
 
