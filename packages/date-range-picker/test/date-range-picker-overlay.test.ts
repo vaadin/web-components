@@ -7,8 +7,8 @@ import '../vaadin-date-range-picker.js';
 import { getDeepActiveElement } from '@vaadin/a11y-base/src/focus-utils.js';
 import type { DateRangePicker } from '../vaadin-date-range-picker.js';
 import {
-  getOverlay,
   getOverlayContent,
+  getOverlayPart,
   getVisibleMonthTitle,
   isOverlayVisible,
   open,
@@ -147,7 +147,7 @@ describe('overlay', () => {
     it('should position the overlay below the input field', async () => {
       await open(picker);
       const inputField = picker.shadowRoot!.querySelector('[part~="input-field"]')!;
-      const overlayPart = getOverlay(picker).shadowRoot!.querySelector('[part~="overlay"]')!;
+      const overlayPart = getOverlayPart(picker);
       expect(overlayPart.getBoundingClientRect().top).to.be.closeTo(inputField.getBoundingClientRect().bottom, 1);
     });
 

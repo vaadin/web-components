@@ -1,0 +1,5 @@
+vaadin-date-range-picker {
+  &[focused] input {
+    caret-color: transparent;
+  }
+}
