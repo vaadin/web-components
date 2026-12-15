@@ -148,7 +148,7 @@ export const sideNavItemContentStyles = css`
   }
 
   :host([mode^='icon'][has-prefix])
-    slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']:not([theme~='filled'])) {
+    ::slotted(vaadin-badge[slot='suffix'][theme~='number-only']:not([theme~='filled'])) {
     background-color: var(--vaadin-background-color);
     background-image: linear-gradient(var(--vaadin-badge-background, transparent) 0 0);
   }
