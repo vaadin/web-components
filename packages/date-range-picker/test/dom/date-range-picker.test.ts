@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { fixtureSync, nextRender, nextUpdate } from '@vaadin/testing-helpers';
+import { aTimeout, fixtureSync, nextRender, nextUpdate } from '@vaadin/testing-helpers';
 import '../enable-feature-flag.js';
 import '../../src/vaadin-date-range-picker.js';
 import { resetUniqueId } from '@vaadin/component-base/src/unique-id-utils.js';
@@ -35,6 +35,18 @@ describe('vaadin-date-range-picker', () => {
     it('error', async () => {
       picker.errorMessage = 'Pick both dates';
       picker.invalid = true;
+      await aTimeout(0);
+      await expect(picker).dom.to.equalSnapshot();
+    });
+
+    it('required', async () => {
+      picker.required = true;
+      await nextUpdate(picker);
+      await expect(picker).dom.to.equalSnapshot();
+    });
+
+    it('accessibleDescriptionRef', async () => {
+      picker.accessibleDescriptionRef = 'accessible-description-ref-0';
       await nextUpdate(picker);
       await expect(picker).dom.to.equalSnapshot();
     });

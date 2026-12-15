@@ -73,6 +73,8 @@ assertType<DateRangePickerI18n>({
   today: 'Today',
   cancel: 'Cancel',
   dialogAccessibleName: 'Calendar',
+  startAccessibleName: 'Start date',
+  endAccessibleName: 'End date',
   formatTitle: (monthName: string, fullYear: number) => `${monthName} ${fullYear}`,
   referenceDate: '2026-01-01',
   formatDate: (date: DatePickerDate) => `${date.month + 1}/${date.day}/${date.year}`,

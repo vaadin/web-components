@@ -30,6 +30,12 @@ import { dateRangePickerStyles } from './styles/vaadin-date-range-picker-base-st
 // Same as in the overlay styles, which position the overlay at the bottom of the viewport
 const FULLSCREEN_MEDIA_QUERY = '(max-width: 450px), (max-height: 450px)';
 
+const DEFAULT_I18N = Object.freeze({
+  ...datePickerI18nDefaults,
+  startAccessibleName: 'Start date',
+  endAccessibleName: 'End date',
+});
+
 /**
  * `<vaadin-date-range-picker>` is an input field that allows to enter a date range
  * by typing or by picking the dates from a calendar.
@@ -233,7 +239,7 @@ class DateRangePicker extends I18nMixin(
   }
 
   static get defaultI18n() {
-    return datePickerI18nDefaults;
+    return DEFAULT_I18N;
   }
 
   /**
@@ -278,6 +284,12 @@ class DateRangePicker extends I18nMixin(
    *   // Accessible name of the overlay content, announced by screen readers
    *   // when the overlay opens.
    *   dialogAccessibleName: 'Calendar',
+   *
+   *   // Accessible name of the start input.
+   *   startAccessibleName: 'Start date',
+   *
+   *   // Accessible name of the end input.
+   *   endAccessibleName: 'End date',
    *
    *   // Used for adjusting the year value when parsing dates with short years.
    *   // The year values between 0 and 99 are evaluated and adjusted.
@@ -370,12 +382,28 @@ class DateRangePicker extends I18nMixin(
           <slot name="prefix" slot="prefix"></slot>
           <slot
             name="start-input"
-            ${slotContent(this.#renderInput('start-input', this.__startText, this.startPlaceholder, this.#onStartInput))}
+            ${slotContent(
+              this.#renderInput({
+                slot: 'start-input',
+                text: this.__startText,
+                placeholder: this.startPlaceholder,
+                accessibleName: this.__effectiveI18n.startAccessibleName,
+                onInput: this.#onStartInput,
+              }),
+            )}
           ></slot>
           <span part="separator" aria-hidden="true">–</span>
           <slot
             name="end-input"
-            ${slotContent(this.#renderInput('end-input', this.__endText, this.endPlaceholder, this.#onEndInput))}
+            ${slotContent(
+              this.#renderInput({
+                slot: 'end-input',
+                text: this.__endText,
+                placeholder: this.endPlaceholder,
+                accessibleName: this.__effectiveI18n.endAccessibleName,
+                onInput: this.#onEndInput,
+              }),
+            )}
           ></slot>
           <div
             id="toggleButton"
@@ -457,10 +485,16 @@ class DateRangePicker extends I18nMixin(
     this.#endInput = this.querySelector('[slot="end-input"]');
     this.#activeInput = this.#startInput;
 
+    if (!this.hasAttribute('role')) {
+      this.setAttribute('role', 'group');
+    }
+    this.ariaTarget = this;
+
     this.$.overlay.positionTarget = this.shadowRoot.querySelector('[part~="input-field"]');
 
     this.#tooltipController = new TooltipController(this);
     this.#tooltipController.setPosition('top');
+    this.#tooltipController.setAriaTarget(this.#startInput);
     this.#tooltipController.setShouldShow((target) => !target.opened);
     this.addController(this.#tooltipController);
 
@@ -682,7 +716,7 @@ class DateRangePicker extends I18nMixin(
     return this.querySelector(':scope > vaadin-date-range-picker-overlay-content');
   }
 
-  #renderInput(slot, text, placeholder, onInput) {
+  #renderInput({ slot, text, placeholder, accessibleName, onInput }) {
     return html`
       <input
         type="text"
@@ -693,6 +727,8 @@ class DateRangePicker extends I18nMixin(
         .readOnly="${this.readonly}"
         .value="${text}"
         role="combobox"
+        aria-label="${accessibleName}"
+        aria-required="${this.required ? 'true' : nothing}"
         aria-haspopup="dialog"
         aria-expanded="${this.opened ? 'true' : 'false'}"
         @focus="${this.#onInputFocus}"

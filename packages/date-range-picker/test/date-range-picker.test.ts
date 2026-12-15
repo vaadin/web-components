@@ -32,6 +32,34 @@ describe('vaadin-date-range-picker', () => {
     });
   });
 
+  describe('accessibility', () => {
+    describe('role', () => {
+      describe('default', () => {
+        it('should set role attribute to group by default', () => {
+          expect(picker.getAttribute('role')).to.equal('group');
+        });
+      });
+
+      describe('custom', () => {
+        beforeEach(async () => {
+          picker = fixtureSync('<vaadin-date-range-picker role="region"></vaadin-date-range-picker>');
+          await nextRender();
+        });
+
+        it('should not override custom role attribute', () => {
+          expect(picker.getAttribute('role')).to.equal('region');
+        });
+      });
+    });
+
+    it('should name the inputs with the texts from i18n', async () => {
+      picker.i18n = { startAccessibleName: 'Check-in', endAccessibleName: 'Check-out' };
+      await nextUpdate(picker);
+      expect(startInput.getAttribute('aria-label')).to.equal('Check-in');
+      expect(endInput.getAttribute('aria-label')).to.equal('Check-out');
+    });
+  });
+
   describe('disabled', () => {
     beforeEach(async () => {
       picker.disabled = true;

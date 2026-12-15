@@ -11,7 +11,17 @@ import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
 import type { DatePickerI18n } from '@vaadin/date-picker/src/vaadin-date-picker-mixin.js';
 import { FieldMixin } from '@vaadin/field-base/src/field-mixin.js';
 
-export type DateRangePickerI18n = DatePickerI18n;
+export interface DateRangePickerI18n extends DatePickerI18n {
+  /**
+   * Accessible name of the start input.
+   */
+  startAccessibleName?: string;
+
+  /**
+   * Accessible name of the end input.
+   */
+  endAccessibleName?: string;
+}
 
 /**
  * Fired when the user commits a value change.
@@ -238,6 +248,12 @@ declare class DateRangePicker extends FieldMixin(
    *   // Accessible name of the overlay content, announced by screen readers
    *   // when the overlay opens.
    *   dialogAccessibleName: 'Calendar',
+   *
+   *   // Accessible name of the start input.
+   *   startAccessibleName: 'Start date',
+   *
+   *   // Accessible name of the end input.
+   *   endAccessibleName: 'End date',
    *
    *   // Used for adjusting the year value when parsing dates with short years.
    *   // The year values between 0 and 99 are evaluated and adjusted.
