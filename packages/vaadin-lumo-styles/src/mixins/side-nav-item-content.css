@@ -81,4 +81,10 @@
   :host([current]) slot[name='prefix']::slotted(:is(vaadin-icon, [class*='icon'])) {
     color: inherit;
   }
+
+  :host([mode^='icon'][has-prefix])
+    slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']:not([theme~='filled'])) {
+    background: linear-gradient(var(--vaadin-badge-background, var(--lumo-primary-color-10pct)) 0 0)
+      var(--lumo-base-color);
+  }
 }

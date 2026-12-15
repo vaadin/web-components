@@ -204,5 +204,16 @@ describe('side-nav-item', () => {
       await nextRender();
       await visualDiff(div, 'icon-on-top-badge');
     });
+
+    it('badge default', async () => {
+      const badge = document.createElement('vaadin-badge');
+      badge.setAttribute('slot', 'suffix');
+      badge.setAttribute('theme', 'number-only');
+      badge.number = 12;
+      badge.textContent = 'new items';
+      element.querySelector('[slot="suffix"]').replaceWith(badge);
+      await nextRender();
+      await visualDiff(div, 'icon-on-top-badge-default');
+    });
   });
 });
