@@ -214,18 +214,15 @@ const sideNavItem = css`
   :host([mode^='icon'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
     inset-block-start: -0.375rem;
     scale: 0.75;
+    transform-origin: top left;
+  }
+
+  :host([mode^='icon'][has-prefix][dir='rtl']) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
     transform-origin: top right;
   }
 
   :host([mode='icon-only'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
-    inset-inline-end: -0.625rem;
-  }
-
-  /* Scale towards the inline side the badge is anchored to */
-  :host([mode='icon-only'][has-prefix][dir='rtl']) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']),
-  :host([mode='icon-on-top'][has-prefix]:not([dir='rtl']))
-    slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
-    transform-origin: top left;
+    inset-inline: calc(100% - 0.375rem) auto;
   }
 
   :host([mode^='icon'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge:not([theme~='number-only'])) {

@@ -108,6 +108,7 @@ describe('side-nav-item', () => {
       badge.number = 12;
       badge.textContent = 'new items';
       element.querySelector('[slot="suffix"]').replaceWith(badge);
+      div.style.paddingInlineEnd = '20px';
       await nextRender();
       await visualDiff(div, 'icon-only-badge');
     });
