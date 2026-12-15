@@ -566,7 +566,13 @@ class DateRangePicker extends I18nMixin(
    * @override
    */
   _shouldRemoveFocus(event) {
-    return !this.contains(event.relatedTarget);
+    const { relatedTarget } = event;
+
+    if (this.opened && !relatedTarget) {
+      return false;
+    }
+
+    return !this.contains(relatedTarget);
   }
 
   /**

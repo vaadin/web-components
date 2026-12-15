@@ -4,6 +4,7 @@ import { fixtureSync, nextRender, nextUpdate } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import './enable-feature-flag.js';
 import '../vaadin-date-range-picker.js';
+import { getDeepActiveElement } from '@vaadin/a11y-base/src/focus-utils.js';
 import type { DateRangePicker } from '../vaadin-date-range-picker.js';
 import {
   getOverlay,
@@ -532,6 +533,35 @@ describe('overlay', () => {
       after.focus();
       picker.close();
       expect(validatedSpy).to.be.calledOnce;
+    });
+
+    it('should keep focused attribute when the focused date loses focus to no other element', async () => {
+      startInput.focus();
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
+      // Happens when the focused date is scrolled out of view
+      (getDeepActiveElement() as HTMLElement).blur();
+      expect(picker.hasAttribute('focused')).to.be.true;
+    });
+
+    it('should not commit typed dates when the focused date loses focus to no other element', async () => {
+      const valueChangedSpy = sinon.spy();
+      const changeSpy = sinon.spy();
+      picker.addEventListener('value-changed', valueChangedSpy);
+      picker.addEventListener('change', changeSpy);
+
+      startInput.focus();
+      await sendKeys({ type: '1/1/2026' });
+      endInput.focus();
+      await sendKeys({ type: '1/5/2026' });
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
+      // Happens when the focused date is scrolled out of view
+      (getDeepActiveElement() as HTMLElement).blur();
+
+      expect(valueChangedSpy).to.be.not.called;
+      expect(changeSpy).to.be.not.called;
+      expect(validatedSpy).to.be.not.called;
     });
 
     it('should not set focus-ring when opened and closed with the mouse', async () => {
