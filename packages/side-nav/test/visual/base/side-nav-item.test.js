@@ -101,38 +101,36 @@ describe('side-nav-item', () => {
       await visualDiff(div, 'icon-only-tooltip');
     });
 
-    it('badge', async () => {
-      const badge = document.createElement('vaadin-badge');
-      badge.setAttribute('slot', 'suffix');
-      badge.setAttribute('theme', 'number-only filled');
-      badge.number = 12;
-      badge.textContent = 'new items';
-      element.querySelector('[slot="suffix"]').replaceWith(badge);
-      div.style.paddingInlineEnd = '20px';
-      await nextRender();
-      await visualDiff(div, 'icon-only-badge');
-    });
+    describe('badge', () => {
+      let badge;
 
-    it('badge default', async () => {
-      const badge = document.createElement('vaadin-badge');
-      badge.setAttribute('slot', 'suffix');
-      badge.setAttribute('theme', 'number-only');
-      badge.number = 12;
-      badge.textContent = 'new items';
-      element.querySelector('[slot="suffix"]').replaceWith(badge);
-      div.style.paddingInlineEnd = '20px';
-      await nextRender();
-      await visualDiff(div, 'icon-only-badge-default');
-    });
+      beforeEach(() => {
+        badge = document.createElement('vaadin-badge');
+        badge.setAttribute('slot', 'suffix');
+        badge.number = 12;
+        badge.textContent = 'new items';
+        element.querySelector('[slot="suffix"]').replaceWith(badge);
+      });
 
-    it('badge dot', async () => {
-      const badge = document.createElement('vaadin-badge');
-      badge.setAttribute('slot', 'suffix');
-      badge.setAttribute('theme', 'dot');
-      badge.textContent = 'new items';
-      element.querySelector('[slot="suffix"]').replaceWith(badge);
-      await nextRender();
-      await visualDiff(div, 'icon-only-badge-dot');
+      it('default', async () => {
+        badge.setAttribute('theme', 'number-only');
+        div.style.paddingInlineEnd = '20px';
+        await nextRender();
+        await visualDiff(div, 'icon-only-badge-default');
+      });
+
+      it('filled', async () => {
+        badge.setAttribute('theme', 'number-only filled');
+        div.style.paddingInlineEnd = '20px';
+        await nextRender();
+        await visualDiff(div, 'icon-only-badge');
+      });
+
+      it('dot', async () => {
+        badge.setAttribute('theme', 'dot');
+        await nextRender();
+        await visualDiff(div, 'icon-only-badge-dot');
+      });
     });
 
     describe('popover', () => {
@@ -211,26 +209,28 @@ describe('side-nav-item', () => {
       await visualDiff(div, 'icon-on-top-popover');
     });
 
-    it('badge', async () => {
-      const badge = document.createElement('vaadin-badge');
-      badge.setAttribute('slot', 'suffix');
-      badge.setAttribute('theme', 'number-only filled');
-      badge.number = 12;
-      badge.textContent = 'new items';
-      element.querySelector('[slot="suffix"]').replaceWith(badge);
-      await nextRender();
-      await visualDiff(div, 'icon-on-top-badge');
-    });
+    describe('badge', () => {
+      let badge;
 
-    it('badge default', async () => {
-      const badge = document.createElement('vaadin-badge');
-      badge.setAttribute('slot', 'suffix');
-      badge.setAttribute('theme', 'number-only');
-      badge.number = 12;
-      badge.textContent = 'new items';
-      element.querySelector('[slot="suffix"]').replaceWith(badge);
-      await nextRender();
-      await visualDiff(div, 'icon-on-top-badge-default');
+      beforeEach(() => {
+        badge = document.createElement('vaadin-badge');
+        badge.setAttribute('slot', 'suffix');
+        badge.number = 12;
+        badge.textContent = 'new items';
+        element.querySelector('[slot="suffix"]').replaceWith(badge);
+      });
+
+      it('default', async () => {
+        badge.setAttribute('theme', 'number-only');
+        await nextRender();
+        await visualDiff(div, 'icon-on-top-badge-default');
+      });
+
+      it('filled', async () => {
+        badge.setAttribute('theme', 'number-only filled');
+        await nextRender();
+        await visualDiff(div, 'icon-on-top-badge');
+      });
     });
   });
 
