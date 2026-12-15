@@ -328,12 +328,28 @@ export const viewLayoutStyles = css`
     --_vaadin-tabs-inset-inline: var(--vaadin-view-layout-content-inset);
   }
 
+  /* A gutter span extends the Tabs from the content column into the gutter by the overhang,
+     which is the whole gutter by default. A theme can set a smaller overhang on the Tabs,
+     such as the padding of a tab strip with a background. */
   :is(slot:not([name]), .middle)::slotted(vaadin-tabs[data-view-layout-span='gutter']:not([orientation='vertical'])) {
-    --_vaadin-tabs-inset-inline: var(--vaadin-view-layout-gutter);
+    --_overhang: var(--_vaadin-tabs-gutter-overhang, var(--vaadin-view-layout-gutter));
+    --_vaadin-tabs-inset-inline: var(--_overhang);
   }
 
+  slot:not([name])::slotted(vaadin-tabs[data-view-layout-span='gutter']:not([orientation='vertical'])) {
+    grid-column: content;
+    margin-inline: calc(var(--_overhang) * -1);
+    /* Overrides the max-width of the Tabs, which would keep them in the content column. */
+    max-inline-size: none;
+  }
+
+  .middle::slotted(vaadin-tabs[data-view-layout-span='gutter']:not([orientation='vertical'])) {
+    --_span-inset: calc(var(--vaadin-view-layout-content-inset) - var(--_overhang));
+  }
+
+  /* Tabs handle their own edges, as their overhang can leave them short of the layout edges. */
   @container style(--_vaadin-view-layout-outer-inset: 0px) {
-    :is(slot:not([name]), .middle)::slotted([data-view-layout-span='gutter']) {
+    :is(slot:not([name]), .middle)::slotted([data-view-layout-span='gutter']:not(vaadin-tabs)) {
       border-inline-width: 0 !important;
       border-radius: 0 !important;
     }

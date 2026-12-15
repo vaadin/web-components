@@ -66,7 +66,8 @@ const SLOT_STATE_ATTRIBUTES = {
  *
  * A spanning `<vaadin-grid>` uses the gutter width as the outer padding of its first
  * and last column. Spanning horizontal `<vaadin-tabs>` align the first tab with the
- * content column. With Lumo, the text of the first tab aligns with it.
+ * content column. With Lumo, the text of the first tab aligns with it. With Aura, a gutter
+ * span extends the tab strip only by its padding.
  *
  * When the only content element has the `data-view-layout-fill` attribute, it fills the
  * height between the header and the footer, and the layout itself doesn't scroll. Use it
