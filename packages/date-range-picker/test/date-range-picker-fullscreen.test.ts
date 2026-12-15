@@ -5,7 +5,7 @@ import sinon from 'sinon';
 import './enable-feature-flag.js';
 import '../vaadin-date-range-picker.js';
 import type { DateRangePicker } from '../vaadin-date-range-picker.js';
-import { getFocusedDate, getOverlay, getOverlayContent, isSameDay, open, untilOverlayRendered } from './helpers.js';
+import { getFocusedDate, getOverlayContent, getOverlayPart, isSameDay, open, untilOverlayRendered } from './helpers.js';
 
 describe('fullscreen', () => {
   let picker: DateRangePicker;
@@ -15,13 +15,9 @@ describe('fullscreen', () => {
   let width: number;
   let height: number;
 
-  function getOverlayPart() {
-    return getOverlay(picker).shadowRoot!.querySelector('[part~="overlay"]')!;
-  }
-
   // A position on the backdrop, above the overlay
   async function clickBackdrop() {
-    const { top } = getOverlayPart().getBoundingClientRect();
+    const { top } = getOverlayPart(picker).getBoundingClientRect();
     await sendMouse({ type: 'click', position: [200, Math.round(top / 2)] });
   }
 
@@ -51,18 +47,18 @@ describe('fullscreen', () => {
   describe('layout', () => {
     it('should show the overlay across the viewport width when the viewport is small', async () => {
       await open(picker);
-      expect(getOverlayPart().getBoundingClientRect().width).to.equal(window.innerWidth);
+      expect(getOverlayPart(picker).getBoundingClientRect().width).to.equal(window.innerWidth);
     });
 
     it('should show the overlay at the bottom of the viewport when the viewport is small', async () => {
       await open(picker);
-      expect(getOverlayPart().getBoundingClientRect().bottom).to.equal(window.innerHeight);
+      expect(getOverlayPart(picker).getBoundingClientRect().bottom).to.equal(window.innerHeight);
     });
 
     it('should not show the overlay across the viewport width when the viewport is large', async () => {
       await setViewport({ width: 500, height });
       await open(picker);
-      expect(getOverlayPart().getBoundingClientRect().width).to.be.below(window.innerWidth);
+      expect(getOverlayPart(picker).getBoundingClientRect().width).to.be.below(window.innerWidth);
     });
 
     it('should show the toolbar above the calendar when the viewport is small', async () => {

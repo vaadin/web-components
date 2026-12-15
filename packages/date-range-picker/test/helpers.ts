@@ -6,11 +6,20 @@ type DateCell = HTMLElement & { date: Date };
 
 type MonthCalendar = HTMLElement & { month: Date | undefined };
 
+type OverlayContent = HTMLElement & {
+  _revealPromise: Promise<void>;
+  scrollToDate(date: Date, animate?: boolean): void;
+};
+
 export function getOverlay(picker: DateRangePicker): HTMLElement {
   return picker.shadowRoot!.querySelector('vaadin-date-range-picker-overlay')!;
 }
 
-export function getOverlayContent(picker: DateRangePicker): HTMLElement | null {
+export function getOverlayPart(picker: DateRangePicker): HTMLElement {
+  return getOverlay(picker).shadowRoot!.querySelector<HTMLElement>('[part~="overlay"]')!;
+}
+
+export function getOverlayContent(picker: DateRangePicker): OverlayContent | null {
   return picker.querySelector('vaadin-date-range-picker-overlay-content');
 }
 
@@ -28,7 +37,7 @@ export async function untilOverlayRendered(picker: DateRangePicker): Promise<voi
   // Wait for the scrollers to render
   await nextRender();
 
-  await (getOverlayContent(picker) as any)._revealPromise;
+  await getOverlayContent(picker)!._revealPromise;
   await nextRender();
 }
 
