@@ -45,6 +45,7 @@ snapshots["vaadin-side-nav-button shadow default"] =
   <button
     id="button"
     part="button"
+    tabindex="0"
     type="button"
   >
     <slot name="prefix">
@@ -73,6 +74,7 @@ snapshots["vaadin-side-nav-button shadow disabled"] =
     disabled=""
     id="button"
     part="button"
+    tabindex="0"
     type="button"
   >
     <slot name="prefix">
