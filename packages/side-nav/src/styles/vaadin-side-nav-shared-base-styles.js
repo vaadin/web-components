@@ -34,7 +34,9 @@ export const sharedStyles = css`
     cursor: var(--vaadin-clickable-cursor);
     flex: none;
   }
+`;
 
+export const sharedChildrenStyles = css`
   [part='toggle-button'] {
     border-radius: var(--vaadin-side-nav-item-border-radius, var(--vaadin-radius-s));
     color: var(--vaadin-text-color-secondary);

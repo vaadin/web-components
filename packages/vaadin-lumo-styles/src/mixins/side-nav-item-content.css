@@ -1,0 +1,84 @@
+/**
+ * @license
+ * Copyright (c) 2000 - 2026 Vaadin Ltd.
+ * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
+ */
+@media lumo_mixins_side-nav-item-content {
+  :host {
+    gap: var(--vaadin-side-nav-items-gap, 0);
+    --_focus-ring-color: var(--vaadin-focus-ring-color, var(--lumo-primary-color-50pct));
+    --_focus-ring-width: var(--vaadin-focus-ring-width, 2px);
+  }
+
+  :host([disabled]) {
+    pointer-events: none;
+  }
+
+  [part='content'] {
+    padding: var(--vaadin-side-nav-item-padding, var(--lumo-space-s));
+    --_gap: var(--vaadin-side-nav-item-gap, var(--lumo-space-xs));
+    color: var(--vaadin-side-nav-item-text-color, var(--lumo-body-text-color));
+    border-radius: var(--vaadin-side-nav-item-border-radius, var(--lumo-border-radius-m));
+    --_lumo-child-indent: var(--vaadin-side-nav-child-indent, var(--lumo-space-l));
+    --_lumo-icon-size: var(--vaadin-icon-size, var(--lumo-icon-size-m));
+    cursor: var(--lumo-clickable-cursor);
+    transition:
+      background-color 140ms,
+      color 140ms;
+  }
+
+  /* Use Lumo sizes in the base indent calculation */
+  [part='content']::before {
+    --vaadin-side-nav-child-indent: var(--_lumo-child-indent);
+    --vaadin-icon-size: var(--_lumo-icon-size);
+  }
+
+  [part='link'] {
+    min-height: var(--lumo-icon-size-m);
+  }
+
+  [part='label'] {
+    margin-inline: var(--lumo-space-s);
+  }
+
+  :host([current]) [part='content'] {
+    transition: none;
+    --vaadin-side-nav-item-background: var(--lumo-primary-color-10pct);
+    --vaadin-side-nav-item-text-color: var(--vaadin-selection-color-text, var(--lumo-primary-text-color));
+  }
+
+  :host([disabled]) [part='content'] {
+    --vaadin-side-nav-item-text-color: var(--lumo-disabled-text-color);
+  }
+
+  @media (any-hover: hover) {
+    [part='link']:hover {
+      color: var(--lumo-header-text-color);
+    }
+  }
+
+  [part='link']:active {
+    color: var(--lumo-header-text-color);
+  }
+
+  [part='content']:has([part='link']:active:focus) {
+    --vaadin-side-nav-item-background: var(--lumo-contrast-5pct);
+  }
+
+  [part='content']:has(:not([part='toggle-button']):focus-visible) {
+    box-shadow: 0 0 0 var(--_focus-ring-width) var(--_focus-ring-color);
+  }
+
+  slot[name='prefix']::slotted(:is(vaadin-icon, [class*='icon'])) {
+    padding: 0.1em;
+    color: var(--lumo-contrast-60pct);
+  }
+
+  :host([disabled]) slot[name='prefix']::slotted(:is(vaadin-icon, [class*='icon'])) {
+    color: var(--lumo-disabled-text-color);
+  }
+
+  :host([current]) slot[name='prefix']::slotted(:is(vaadin-icon, [class*='icon'])) {
+    color: inherit;
+  }
+}
