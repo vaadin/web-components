@@ -29,7 +29,7 @@
     --vaadin-icon-size: var(--_lumo-icon-size);
   }
 
-  [part='link'] {
+  :is([part='link'], [part='button']) {
     min-height: var(--lumo-icon-size-m);
   }
 
@@ -48,16 +48,16 @@
   }
 
   @media (any-hover: hover) {
-    :host(:not([disabled])) [part='link']:hover {
+    :host(:not([disabled])) :is([part='link'], [part='button']):hover {
       color: var(--lumo-header-text-color);
     }
   }
 
-  :host(:not([disabled])) [part='link']:active {
+  :host(:not([disabled])) :is([part='link'], [part='button']):active {
     color: var(--lumo-header-text-color);
   }
 
-  :host(:not([disabled])) [part='content']:has([part='link']:active:focus) {
+  :host(:not([disabled])) [part='content']:has(:is([part='link'], [part='button']):active:focus) {
     --vaadin-side-nav-item-background: var(--lumo-contrast-5pct);
   }
 
