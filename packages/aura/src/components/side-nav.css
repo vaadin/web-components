@@ -77,6 +77,6 @@ vaadin-side-nav-button > vaadin-icon[slot='prefix'] {
   opacity: 0.8;
 }
 
-vaadin-side-nav-item[mode^='icon'][has-prefix] > vaadin-badge[slot='suffix'] {
+:is(vaadin-side-nav-item, vaadin-side-nav-button)[mode^='icon'][has-prefix] > vaadin-badge[slot='suffix'] {
   --aura-surface-opacity: 1;
 }
