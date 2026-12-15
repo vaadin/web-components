@@ -73,7 +73,7 @@ describe('side-nav', () => {
     });
   });
 
-  it('custom prefix', async () => {
+  it('prefix', async () => {
     element = fixtureSync(
       `
       <vaadin-side-nav>
@@ -84,22 +84,6 @@ describe('side-nav', () => {
         <vaadin-side-nav-item path="/sent">
           <span slot="prefix" style="display: block; width: 1em; height: 1em; border: 2px solid; border-radius: 50%"></span>
           <span>Sent</span>
-        </vaadin-side-nav-item>
-      </vaadin-side-nav>
-      `,
-      div,
-    );
-    await nextRender();
-    await visualDiff(div, 'custom-prefix');
-  });
-
-  it('button', async () => {
-    element = fixtureSync(
-      `
-      <vaadin-side-nav>
-        <vaadin-side-nav-item path="/inbox">
-          <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
-          <span>Inbox</span>
         </vaadin-side-nav-item>
         <vaadin-side-nav-button>
           <vaadin-icon icon="vaadin:bell" slot="prefix"></vaadin-icon>
@@ -113,7 +97,7 @@ describe('side-nav', () => {
       div,
     );
     await nextRender();
-    await visualDiff(div, 'button');
+    await visualDiff(div, 'prefix');
   });
 
   describe('icon-only', () => {
