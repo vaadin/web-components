@@ -495,7 +495,7 @@ class DateRangePicker extends I18nMixin(
    * Opens the calendar overlay.
    */
   open() {
-    if (this.isConnected && !this.disabled && !this.readonly) {
+    if (!this.disabled && !this.readonly) {
       this.opened = true;
     }
   }

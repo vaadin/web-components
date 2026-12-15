@@ -169,11 +169,6 @@ describe('overlay', () => {
       detached.remove();
     });
 
-    it('should not open on open() when not connected', () => {
-      detached.open();
-      expect(detached.opened).to.be.false;
-    });
-
     it('should not throw on close() when not connected', () => {
       expect(() => detached.close()).to.not.throw();
     });
