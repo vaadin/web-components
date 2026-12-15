@@ -1,3 +1,5 @@
+import '@vaadin/app-layout';
+import '@vaadin/app-layout/vaadin-drawer-toggle.js';
 import '@vaadin/icon';
 import '@vaadin/icons';
 import '@vaadin/side-nav';
@@ -19,28 +21,32 @@ export function href(path) {
   return `${path}${location.search}`;
 }
 
-/** Adds the navigation of the app shell. The view layout is the other column of the body. */
-function renderNav() {
-  const nav = document.createElement('nav');
-  nav.className = 'app-nav';
-  nav.innerHTML = `
-    <a class="app-brand" href="${href('index.html')}">
-      <vaadin-icon icon="vaadin:building-o"></vaadin-icon>
-      Seaside Hotel
-    </a>
-    <vaadin-side-nav>
-      ${pages
-        .map(
-          ({ path, label, icon }) => `
-            <vaadin-side-nav-item path="${href(path)}">
-              <vaadin-icon icon="${icon}" slot="prefix"></vaadin-icon>
-              ${label}
-            </vaadin-side-nav-item>`,
-        )
-        .join('')}
-    </vaadin-side-nav>
+/** Wraps the view layout of the page in an App Layout with the navigation in the drawer. */
+function renderAppLayout() {
+  const layout = document.createElement('vaadin-app-layout');
+  layout.innerHTML = `
+    <vaadin-drawer-toggle slot="navbar" aria-label="Menu"></vaadin-drawer-toggle>
+    <span class="app-brand" slot="navbar">Seaside Hotel</span>
+    <div class="app-nav" slot="drawer">
+      <a class="app-brand" href="${href('index.html')}">
+        <vaadin-icon icon="vaadin:building-o"></vaadin-icon>
+        Seaside Hotel
+      </a>
+      <vaadin-side-nav>
+        ${pages
+          .map(
+            ({ path, label, icon }) => `
+              <vaadin-side-nav-item path="${href(path)}">
+                <vaadin-icon icon="${icon}" slot="prefix"></vaadin-icon>
+                ${label}
+              </vaadin-side-nav-item>`,
+          )
+          .join('')}
+      </vaadin-side-nav>
+    </div>
   `;
-  document.body.prepend(nav);
+  layout.append(document.querySelector('vaadin-view-layout'));
+  document.body.prepend(layout);
 }
 
 /**
@@ -102,4 +108,4 @@ export const bookings = Array.from({ length: 40 }, (_, i) => {
   };
 });
 
-renderNav();
+renderAppLayout();

@@ -7,12 +7,18 @@ body {
   --aura-background-color-dark: #111;
 }
 
-/* The app shell: navigation and the view layout side by side. */
 body {
-  display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
   margin: 0;
+}
+
+/* The app shell: the navigation in the App Layout drawer, and the view layout as the content. */
+vaadin-app-layout {
+  --vaadin-app-layout-drawer-width: 15rem;
+}
+
+/* The navbar has only the drawer toggle, so it's shown only when the drawer is an overlay. */
+vaadin-app-layout:not([overlay])::part(navbar) {
+  display: none;
 }
 
 .app-nav {
@@ -20,7 +26,6 @@ body {
   flex-direction: column;
   gap: var(--vaadin-gap-m);
   padding: var(--vaadin-padding-m);
-  border-inline-end: 1px solid var(--vaadin-border-color-secondary);
 }
 
 .app-brand {
@@ -31,16 +36,6 @@ body {
   color: inherit;
   font-weight: 600;
   text-decoration: none;
-}
-
-@media (width < 48rem) {
-  body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .app-nav {
-    display: none;
-  }
 }
 
 /* The options of the use case, above the theme switcher. Not part of the example. */
