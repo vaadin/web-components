@@ -169,6 +169,23 @@ Add the `view-layout-header-reveal` class to a header element to show it only wh
 
 Elements in the header and the footer that get keyboard focus, and elements scrolled into view with `scrollIntoView()`, stay clear of the sticky header and footer.
 
+### Drawer toggle
+
+When the layout is inside `<vaadin-app-layout>` and the drawer is an overlay, the layout adds a `<vaadin-drawer-toggle>` to the `header-start` slot, so the App Layout doesn't need a navbar for it. The toggle is a light DOM element, so theme and application styles for `vaadin-drawer-toggle` apply to it.
+
+```html
+<vaadin-app-layout>
+  <vaadin-side-nav slot="drawer">…</vaadin-side-nav>
+  <vaadin-view-layout>
+    <!-- On small screens, a drawer toggle is added before the heading -->
+    <h2 slot="header">Guests</h2>
+    …
+  </vaadin-view-layout>
+</vaadin-app-layout>
+```
+
+Content in the `header-start` slot, such as a back button, replaces the toggle. So does a drawer toggle anywhere else in the layout, for example before the breadcrumbs of a Header Layout. A toggle that you add yourself is always visible, so remove it when the drawer isn't an overlay, based on the `overlay` property of the App Layout.
+
 ### Entry animation
 
 Set `--vaadin-view-layout-enter-duration` to make the content elements fade and slide in when the layout appears. Each element starts a little later than the previous one, in browsers that support `sibling-index()`. Elements inside the content elements can join the animation with the `view-layout-enter` class. The header and the footer don't animate.

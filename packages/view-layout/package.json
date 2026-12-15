@@ -36,6 +36,7 @@
     "web-component"
   ],
   "dependencies": {
+    "@vaadin/app-layout": "25.5.0-alpha0",
     "@vaadin/component-base": "25.5.0-alpha0",
     "@vaadin/scroller": "25.5.0-alpha0",
     "@vaadin/vaadin-themable-mixin": "25.5.0-alpha0",
