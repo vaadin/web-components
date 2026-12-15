@@ -19,6 +19,19 @@ class DateRangePickerContainer extends InputContainer {
     return 'vaadin-date-range-picker-container';
   }
 
+  static get properties() {
+    return {
+      /**
+       * Set to true to not focus the closest input on a click on the container.
+       */
+      noFocusOnClick: {
+        type: Boolean,
+        value: false,
+        attribute: false,
+      },
+    };
+  }
+
   #pointerDownOnContainer = false;
 
   /**
@@ -46,7 +59,7 @@ class DateRangePickerContainer extends InputContainer {
   _onClick(event) {
     // A text selection that starts in an input and ends outside of it also
     // results in a click on the container, and must not move focus.
-    if (event.target !== this || !this.#pointerDownOnContainer) {
+    if (this.noFocusOnClick || event.target !== this || !this.#pointerDownOnContainer) {
       return;
     }
 

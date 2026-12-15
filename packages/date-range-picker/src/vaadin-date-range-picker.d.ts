@@ -11,7 +11,7 @@ import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
 import type { DatePickerI18n } from '@vaadin/date-picker/src/vaadin-date-picker-mixin.js';
 import { FieldMixin } from '@vaadin/field-base/src/field-mixin.js';
 
-export type DateRangePickerI18n = Pick<DatePickerI18n, 'formatDate' | 'parseDate' | 'referenceDate'>;
+export type DateRangePickerI18n = DatePickerI18n;
 
 /**
  * Fired when the user commits a value change.
@@ -26,6 +26,11 @@ export type DateRangePickerChangeEvent = Event & {
 export type DateRangePickerInvalidChangedEvent = CustomEvent<{ value: boolean }>;
 
 /**
+ * Fired when the `opened` property changes.
+ */
+export type DateRangePickerOpenedChangedEvent = CustomEvent<{ value: boolean }>;
+
+/**
  * Fired when the `value` property changes.
  */
 export type DateRangePickerValueChangedEvent = CustomEvent<{ value: string }>;
@@ -37,6 +42,8 @@ export type DateRangePickerValidatedEvent = CustomEvent<{ valid: boolean }>;
 
 export interface DateRangePickerCustomEventMap {
   'invalid-changed': DateRangePickerInvalidChangedEvent;
+
+  'opened-changed': DateRangePickerOpenedChangedEvent;
 
   'value-changed': DateRangePickerValueChangedEvent;
 
@@ -76,6 +83,9 @@ export interface DateRangePickerEventMap extends HTMLElementEventMap, DateRangeP
  * `error-message`      | The error message element
  * `helper-text`        | The helper text element wrapper
  * `required-indicator` | The `required` state indicator element
+ * `backdrop`           | Backdrop of the overlay
+ * `overlay`            | The overlay container
+ * `content`            | The overlay content
  *
  * The following state attributes are available for styling:
  *
@@ -91,6 +101,7 @@ export interface DateRangePickerEventMap extends HTMLElementEventMap, DateRangeP
  * `focused`            | Set when the element is focused
  * `focus-ring`         | Set when the element is keyboard focused
  * `readonly`           | Set when the element is readonly
+ * `opened`             | Set when the overlay is opened
  *
  * The following custom CSS properties are available for styling:
  *
@@ -138,6 +149,7 @@ export interface DateRangePickerEventMap extends HTMLElementEventMap, DateRangeP
  *
  * @fires {Event} change - Fired when the user commits a value change.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
+ * @fires {CustomEvent} opened-changed - Fired when the `opened` property changes.
  * @fires {CustomEvent} value-changed - Fired when the `value` property changes.
  * @fires {CustomEvent} validated - Fired whenever the field is validated.
  */
@@ -156,6 +168,11 @@ declare class DateRangePicker extends FieldMixin(
    * Setting a value that cannot be parsed has no effect, and the previous value is kept.
    */
   value: string;
+
+  /**
+   * Set true to open the calendar overlay.
+   */
+  opened: boolean;
 
   /**
    * When present, it specifies that the field is read-only.
@@ -187,6 +204,41 @@ declare class DateRangePicker extends FieldMixin(
    * The object has the following JSON structure and default values:
    * ```js
    * {
+   *   // An array with the full names of months starting
+   *   // with January.
+   *   monthNames: [
+   *     'January', 'February', 'March', 'April', 'May',
+   *     'June', 'July', 'August', 'September',
+   *     'October', 'November', 'December'
+   *   ],
+   *
+   *   // An array of weekday names starting with Sunday. Used
+   *   // in screen reader announcements.
+   *   weekdays: [
+   *     'Sunday', 'Monday', 'Tuesday', 'Wednesday',
+   *     'Thursday', 'Friday', 'Saturday'
+   *   ],
+   *
+   *   // An array of short weekday names starting with Sunday.
+   *   // Displayed in the calendar.
+   *   weekdaysShort: [
+   *     'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'
+   *   ],
+   *
+   *   // An integer indicating the first day of the week
+   *   // (0 = Sunday, 1 = Monday, etc.).
+   *   firstDayOfWeek: 0,
+   *
+   *   // Translation of the Today shortcut button text.
+   *   today: 'Today',
+   *
+   *   // Translation of the Cancel button text.
+   *   cancel: 'Cancel',
+   *
+   *   // Accessible name of the overlay content, announced by screen readers
+   *   // when the overlay opens.
+   *   dialogAccessibleName: 'Calendar',
+   *
    *   // Used for adjusting the year value when parsing dates with short years.
    *   // The year values between 0 and 99 are evaluated and adjusted.
    *   // Example: for a referenceDate of 1970-10-30;
@@ -211,11 +263,27 @@ declare class DateRangePicker extends FieldMixin(
    *   parseDate: text => {
    *     // Parses a string in 'MM/DD/YY', 'MM/DD' or 'DD' -format to
    *     // an `Object` in the format `{ day: ..., month: ..., year: ... }`.
+   *   },
+   *
+   *   // A function to format given `monthName` and
+   *   // `fullYear` integer as calendar title string.
+   *   formatTitle: (monthName, fullYear) => {
+   *     return monthName + ' ' + fullYear;
    *   }
    * }
    * ```
    */
   i18n: DateRangePickerI18n | undefined;
+
+  /**
+   * Opens the calendar overlay.
+   */
+  open(): void;
+
+  /**
+   * Closes the calendar overlay.
+   */
+  close(): void;
 
   addEventListener<K extends keyof DateRangePickerEventMap>(
     type: K,

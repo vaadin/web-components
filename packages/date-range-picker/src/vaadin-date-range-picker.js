@@ -4,16 +4,20 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import './vaadin-date-range-picker-container.js';
-import { html, LitElement } from 'lit';
+import './vaadin-date-range-picker-overlay.js';
+import './vaadin-date-range-picker-overlay-content.js';
+import { html, LitElement, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { hideOthers } from '@vaadin/a11y-base/src/aria-hidden.js';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
-import { isElementFocused, isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
+import { getDeepActiveElement, isElementFocused, isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
 import { KeyboardMixin } from '@vaadin/a11y-base/src/keyboard-mixin.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
+import { MediaQueryController } from '@vaadin/component-base/src/media-query-controller.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
 import { TooltipController } from '@vaadin/component-base/src/tooltip-controller.js';
 import { extractDateParts, formatISODate, parseDate } from '@vaadin/date-picker/src/vaadin-date-picker-helper.js';
@@ -23,11 +27,8 @@ import { inputFieldShared } from '@vaadin/field-base/src/styles/input-field-shar
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { dateRangePickerStyles } from './styles/vaadin-date-range-picker-base-styles.js';
 
-const DEFAULT_I18N = Object.freeze({
-  referenceDate: datePickerI18nDefaults.referenceDate,
-  formatDate: datePickerI18nDefaults.formatDate,
-  parseDate: datePickerI18nDefaults.parseDate,
-});
+// Same as in the overlay styles, which position the overlay at the bottom of the viewport
+const FULLSCREEN_MEDIA_QUERY = '(max-width: 450px), (max-height: 450px)';
 
 /**
  * `<vaadin-date-range-picker>` is an input field that allows to enter a date range
@@ -58,6 +59,9 @@ const DEFAULT_I18N = Object.freeze({
  * `error-message`      | The error message element
  * `helper-text`        | The helper text element wrapper
  * `required-indicator` | The `required` state indicator element
+ * `backdrop`           | Backdrop of the overlay
+ * `overlay`            | The overlay container
+ * `content`            | The overlay content
  *
  * The following state attributes are available for styling:
  *
@@ -73,6 +77,7 @@ const DEFAULT_I18N = Object.freeze({
  * `focused`            | Set when the element is focused
  * `focus-ring`         | Set when the element is keyboard focused
  * `readonly`           | Set when the element is readonly
+ * `opened`             | Set when the overlay is opened
  *
  * The following custom CSS properties are available for styling:
  *
@@ -120,6 +125,7 @@ const DEFAULT_I18N = Object.freeze({
  *
  * @fires {Event} change - Fired when the user commits a value change.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
+ * @fires {CustomEvent} opened-changed - Fired when the `opened` property changes.
  * @fires {CustomEvent} value-changed - Fired when the `value` property changes.
  * @fires {CustomEvent} validated - Fired whenever the field is validated.
  *
@@ -156,6 +162,17 @@ class DateRangePicker extends I18nMixin(
       value: {
         type: String,
         value: '',
+        notify: true,
+        sync: true,
+      },
+
+      /**
+       * Set true to open the calendar overlay.
+       */
+      opened: {
+        type: Boolean,
+        value: false,
+        reflectToAttribute: true,
         notify: true,
         sync: true,
       },
@@ -205,11 +222,18 @@ class DateRangePicker extends I18nMixin(
         value: '',
         attribute: false,
       },
+
+      /** @private */
+      __fullscreen: {
+        type: Boolean,
+        value: false,
+        attribute: false,
+      },
     };
   }
 
   static get defaultI18n() {
-    return DEFAULT_I18N;
+    return datePickerI18nDefaults;
   }
 
   /**
@@ -220,6 +244,41 @@ class DateRangePicker extends I18nMixin(
    * The object has the following JSON structure and default values:
    * ```js
    * {
+   *   // An array with the full names of months starting
+   *   // with January.
+   *   monthNames: [
+   *     'January', 'February', 'March', 'April', 'May',
+   *     'June', 'July', 'August', 'September',
+   *     'October', 'November', 'December'
+   *   ],
+   *
+   *   // An array of weekday names starting with Sunday. Used
+   *   // in screen reader announcements.
+   *   weekdays: [
+   *     'Sunday', 'Monday', 'Tuesday', 'Wednesday',
+   *     'Thursday', 'Friday', 'Saturday'
+   *   ],
+   *
+   *   // An array of short weekday names starting with Sunday.
+   *   // Displayed in the calendar.
+   *   weekdaysShort: [
+   *     'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'
+   *   ],
+   *
+   *   // An integer indicating the first day of the week
+   *   // (0 = Sunday, 1 = Monday, etc.).
+   *   firstDayOfWeek: 0,
+   *
+   *   // Translation of the Today shortcut button text.
+   *   today: 'Today',
+   *
+   *   // Translation of the Cancel button text.
+   *   cancel: 'Cancel',
+   *
+   *   // Accessible name of the overlay content, announced by screen readers
+   *   // when the overlay opens.
+   *   dialogAccessibleName: 'Calendar',
+   *
    *   // Used for adjusting the year value when parsing dates with short years.
    *   // The year values between 0 and 99 are evaluated and adjusted.
    *   // Example: for a referenceDate of 1970-10-30;
@@ -244,6 +303,12 @@ class DateRangePicker extends I18nMixin(
    *   parseDate: text => {
    *     // Parses a string in 'MM/DD/YY', 'MM/DD' or 'DD' -format to
    *     // an `Object` in the format `{ day: ..., month: ..., year: ... }`.
+   *   },
+   *
+   *   // A function to format given `monthName` and
+   *   // `fullYear` integer as calendar title string.
+   *   formatTitle: (monthName, fullYear) => {
+   *     return monthName + ' ' + fullYear;
    *   }
    * }
    * ```
@@ -258,6 +323,22 @@ class DateRangePicker extends I18nMixin(
   }
 
   #startInput;
+
+  #endInput;
+
+  /**
+   * The input that was focused last. Focus goes to it when the overlay
+   * opens, and returns to it when the overlay closes.
+   */
+  #activeInput;
+
+  #overlayContentRendered = false;
+
+  #focusOverlayOnOpen = false;
+
+  #keepFocusRing = false;
+
+  #showOthers = null;
 
   #tooltipController;
 
@@ -283,6 +364,8 @@ class DateRangePicker extends I18nMixin(
           .readonly="${this.readonly}"
           .disabled="${this.disabled}"
           .invalid="${this.invalid}"
+          .noFocusOnClick="${this.__fullscreen}"
+          @click="${this.#onInputFieldClick}"
         >
           <slot name="prefix" slot="prefix"></slot>
           <slot
@@ -295,11 +378,11 @@ class DateRangePicker extends I18nMixin(
             ${slotContent(this.#renderInput('end-input', this.__endText, this.endPlaceholder, this.#onEndInput))}
           ></slot>
           <div
+            id="toggleButton"
             part="field-button toggle-button"
             slot="suffix"
             aria-hidden="true"
             @mousedown="${this.#onToggleButtonMouseDown}"
-            @click="${this.#onToggleButtonClick}"
           ></div>
         </vaadin-date-range-picker-container>
 
@@ -313,12 +396,32 @@ class DateRangePicker extends I18nMixin(
 
         <slot name="tooltip"></slot>
       </div>
+
+      <vaadin-date-range-picker-overlay
+        id="overlay"
+        exportparts="backdrop, overlay, content"
+        no-vertical-overlap
+        .owner="${this}"
+        .opened="${this.opened}"
+        ?fullscreen="${this.__fullscreen}"
+        @opened-changed="${this.#onOverlayOpenedChanged}"
+        @vaadin-overlay-open="${this.#onOverlayOpen}"
+        @vaadin-overlay-close="${this.#onOverlayClose}"
+        @vaadin-overlay-closing="${this.#onOverlayClosing}"
+      >
+        <slot name="overlay" ${slotContent(this.#renderOverlayContent())}></slot>
+      </vaadin-date-range-picker-overlay>
     `;
   }
 
   /** @protected */
   willUpdate(props) {
     super.willUpdate(props);
+
+    // The overlay content is rendered on first open, and stays after that
+    if (props.has('opened') && this.opened) {
+      this.#overlayContentRendered = true;
+    }
 
     let datesChanged = false;
 
@@ -351,10 +454,21 @@ class DateRangePicker extends I18nMixin(
     super.firstUpdated(props);
 
     this.#startInput = this.querySelector('[slot="start-input"]');
+    this.#endInput = this.querySelector('[slot="end-input"]');
+    this.#activeInput = this.#startInput;
+
+    this.$.overlay.positionTarget = this.shadowRoot.querySelector('[part~="input-field"]');
 
     this.#tooltipController = new TooltipController(this);
     this.#tooltipController.setPosition('top');
+    this.#tooltipController.setShouldShow((target) => !target.opened);
     this.addController(this.#tooltipController);
+
+    this.addController(
+      new MediaQueryController(FULLSCREEN_MEDIA_QUERY, (matches) => {
+        this.__fullscreen = matches;
+      }),
+    );
 
     if (this.autofocus && !this.disabled) {
       requestAnimationFrame(() => this.focus());
@@ -370,8 +484,34 @@ class DateRangePicker extends I18nMixin(
     }
   }
 
+  /** @protected */
+  disconnectedCallback() {
+    super.disconnectedCallback();
+
+    this.opened = false;
+  }
+
   /**
-   * Override method from `FocusMixin` to focus the start input.
+   * Opens the calendar overlay.
+   */
+  open() {
+    if (!this.disabled && !this.readonly) {
+      this.opened = true;
+    }
+  }
+
+  /**
+   * Closes the calendar overlay.
+   */
+  close() {
+    if (this.opened) {
+      this.$?.overlay.close();
+    }
+  }
+
+  /**
+   * Override method from `FocusMixin` to focus the start input. When the
+   * inputs cannot hold focus, the calendar overlay opens instead.
    *
    * @param {FocusOptions=} options
    * @protected
@@ -379,6 +519,11 @@ class DateRangePicker extends I18nMixin(
    */
   focus(options) {
     if (!this.#startInput || this.disabled) {
+      return;
+    }
+
+    if (!this.#canFocusInputs()) {
+      this.open();
       return;
     }
 
@@ -398,8 +543,22 @@ class DateRangePicker extends I18nMixin(
   }
 
   /**
+   * Override method from `FocusMixin` to keep the `focus-ring` attribute
+   * when focus returns to an input after a click, for example a click
+   * outside that closes the overlay.
+   *
+   * @param {FocusEvent} _event
+   * @return {boolean}
+   * @protected
+   * @override
+   */
+  _shouldSetFocus(_event) {
+    return !this.#keepFocusRing;
+  }
+
+  /**
    * Override method from `FocusMixin` to keep the focused state while focus
-   * moves between the inputs, which are both part of the field.
+   * moves between the inputs and the overlay content.
    *
    * @param {FocusEvent} event
    * @return {boolean}
@@ -407,7 +566,13 @@ class DateRangePicker extends I18nMixin(
    * @override
    */
   _shouldRemoveFocus(event) {
-    return !this.contains(event.relatedTarget);
+    const { relatedTarget } = event;
+
+    if (this.opened && !relatedTarget) {
+      return false;
+    }
+
+    return !this.contains(relatedTarget);
   }
 
   /**
@@ -418,22 +583,103 @@ class DateRangePicker extends I18nMixin(
    * @override
    */
   _setFocused(focused) {
+    const wasFocused = this.hasAttribute('focused');
+
     super._setFocused(focused);
 
-    if (!focused) {
+    this.#keepFocusRing = focused && isKeyboardActive();
+
+    if (wasFocused && !focused) {
+      this.#activeInput = this.#startInput;
       this.#commitInputValues('blur');
     }
   }
 
   /**
-   * Override method from `KeyboardMixin` to commit typed text on Enter.
+   * Override method from `KeyboardMixin` to open the overlay with the arrow
+   * keys, and to include the opened overlay in the Tab order of the field.
    *
-   * @param {KeyboardEvent} _event
+   * @param {KeyboardEvent} event
    * @protected
    * @override
    */
-  _onEnter(_event) {
+  _onKeyDown(event) {
+    super._onKeyDown(event);
+
+    if (event.target !== this.#startInput && event.target !== this.#endInput) {
+      return;
+    }
+
+    // In fullscreen, the inputs do not accept typing
+    if (this.__fullscreen && event.key !== 'Tab' && event.key !== 'Escape') {
+      event.preventDefault();
+    }
+
+    switch (event.key) {
+      case 'ArrowDown':
+      case 'ArrowUp':
+        // Prevent scrolling the page
+        event.preventDefault();
+        if (this.opened) {
+          this.#overlayContent.focusDateElement();
+        } else {
+          this.open();
+          this.#focusOverlayOnOpen = this.opened;
+        }
+        break;
+      case 'Tab':
+        if (!this.opened) {
+          break;
+        }
+        if (event.shiftKey && event.target === this.#startInput) {
+          event.preventDefault();
+          event.stopPropagation();
+          this.#overlayContent.focusCancel();
+        } else if (!event.shiftKey && event.target === this.#endInput) {
+          event.preventDefault();
+          event.stopPropagation();
+          this.#overlayContent.focusDateElement();
+        }
+        break;
+      default:
+        break;
+    }
+  }
+
+  /**
+   * Override method from `KeyboardMixin` to commit typed text
+   * and close the overlay on Enter.
+   *
+   * @param {KeyboardEvent} event
+   * @protected
+   * @override
+   */
+  _onEnter(event) {
+    if (this.#isFromOverlayContent(event)) {
+      return;
+    }
+
     this.#commitInputValues('enter');
+    this.close();
+  }
+
+  /**
+   * Override method from `KeyboardMixin` to close the overlay on Escape.
+   *
+   * @param {KeyboardEvent} event
+   * @protected
+   * @override
+   */
+  _onEscape(event) {
+    if (this.opened) {
+      // Do not close a parent overlay, such as a dialog
+      event.stopPropagation();
+      this.close();
+    }
+  }
+
+  get #overlayContent() {
+    return this.querySelector(':scope > vaadin-date-range-picker-overlay-content');
   }
 
   #renderInput(slot, text, placeholder, onInput) {
@@ -446,18 +692,59 @@ class DateRangePicker extends I18nMixin(
         .disabled="${this.disabled}"
         .readOnly="${this.readonly}"
         .value="${text}"
+        role="combobox"
+        aria-haspopup="dialog"
+        aria-expanded="${this.opened ? 'true' : 'false'}"
+        @focus="${this.#onInputFocus}"
+        @mousedown="${this.#onInputMouseDown}"
         @input="${onInput}"
         @change="${this.#onInputChange}"
       />
     `;
   }
 
+  #renderOverlayContent() {
+    if (!this.#overlayContentRendered) {
+      return nothing;
+    }
+
+    return html`
+      <vaadin-date-range-picker-overlay-content
+        slot="overlay"
+        .i18n="${this.__effectiveI18n}"
+        ?fullscreen="${this.__fullscreen}"
+        @close="${this.#onOverlayContentClose}"
+        @focus-input="${this.#onOverlayContentFocusInput}"
+      ></vaadin-date-range-picker-overlay-content>
+    `;
+  }
+
   #onStartInput(event) {
     this.__startText = event.target.value;
+    this.#openOnTyping(event.target);
   }
 
   #onEndInput(event) {
     this.__endText = event.target.value;
+    this.#openOnTyping(event.target);
+  }
+
+  #openOnTyping(input) {
+    if (input.value) {
+      this.open();
+    }
+  }
+
+  #onInputFocus(event) {
+    this.#activeInput = event.target;
+  }
+
+  #onInputMouseDown(event) {
+    // In fullscreen, a click opens the overlay without focusing the input
+    if (this.__fullscreen) {
+      event.preventDefault();
+      this.#activeInput = event.target;
+    }
   }
 
   #onInputChange(event) {
@@ -465,7 +752,10 @@ class DateRangePicker extends I18nMixin(
   }
 
   #onLabelClick() {
-    this.focus({ focusVisible: isKeyboardActive() });
+    if (!this.hasAttribute('focused')) {
+      this.focus({ focusVisible: isKeyboardActive() });
+    }
+    this.open();
   }
 
   #onToggleButtonMouseDown(event) {
@@ -473,10 +763,98 @@ class DateRangePicker extends I18nMixin(
     event.preventDefault();
   }
 
-  #onToggleButtonClick() {
-    if (!this.hasAttribute('focused')) {
-      this.focus({ focusVisible: isKeyboardActive() });
+  #onInputFieldClick(event) {
+    if (event.composedPath().includes(this.$.toggleButton)) {
+      if (this.opened) {
+        this.close();
+        return;
+      }
+
+      if (!this.hasAttribute('focused')) {
+        this.focus({ focusVisible: isKeyboardActive() });
+      }
     }
+
+    this.open();
+  }
+
+  #onOverlayOpenedChanged(event) {
+    this.opened = event.detail.value;
+  }
+
+  #onOverlayOpen() {
+    const content = this.#overlayContent;
+    content.reset();
+
+    // Shows the current month, and makes today the date that receives focus
+    const today = new Date();
+    content.initialPosition = today;
+    content.focusedDate = today;
+
+    if (this.#focusOverlayOnOpen || this.__fullscreen) {
+      this.#focusOverlayOnOpen = false;
+      content.focusDateElement();
+    } else {
+      this.#focusActiveInput();
+    }
+
+    // In fullscreen, the inputs cannot be used while the overlay is opened
+    this.#showOthers = hideOthers(this.__fullscreen ? content : this);
+  }
+
+  #onOverlayClose(event) {
+    // Do not close on a click on the label, which opens the overlay
+    const label = this.shadowRoot.querySelector('[part~="label"]');
+    if (event.detail.sourceEvent?.composedPath().includes(label)) {
+      event.preventDefault();
+    }
+  }
+
+  #onOverlayClosing() {
+    this.#showOthers?.();
+    this.#showOthers = null;
+
+    // Return focus to the field, unless it moved to another element
+    const isFocusInContent = this.#overlayContent.contains(this.getRootNode().activeElement);
+    if (isFocusInContent || getDeepActiveElement() === document.body) {
+      this.#focusActiveInput();
+    }
+
+    // While the overlay was opened, the field kept the focused state without a focused input
+    if (!isElementFocused(this.#startInput) && !isElementFocused(this.#endInput)) {
+      this._setFocused(false);
+    }
+  }
+
+  #onOverlayContentClose() {
+    this.close();
+  }
+
+  #onOverlayContentFocusInput() {
+    // Tab on the Cancel button continues with the start input,
+    // and Shift+Tab on the calendar goes back to the end input.
+    const cancelButton = this.#overlayContent.querySelector('[slot="cancel-button"]');
+    const input = isElementFocused(cancelButton) ? this.#startInput : this.#endInput;
+    input.focus({ focusVisible: true });
+    input.select();
+  }
+
+  #focusActiveInput() {
+    if (this.#canFocusInputs() && !isElementFocused(this.#activeInput)) {
+      this.#activeInput.focus({ focusVisible: isKeyboardActive() });
+    }
+  }
+
+  /**
+   * In fullscreen, an input only gets focus when the user works with the keyboard.
+   * Focus from a pointer would open the virtual keyboard, which covers the overlay.
+   */
+  #canFocusInputs() {
+    return !this.__fullscreen || isKeyboardActive();
+  }
+
+  #isFromOverlayContent(event) {
+    return event.composedPath().includes(this.#overlayContent);
   }
 
   /**

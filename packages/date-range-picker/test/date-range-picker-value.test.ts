@@ -222,6 +222,7 @@ describe('value', () => {
     it('should commit the typed dates when focus leaves the field', async () => {
       await type(startInput, '3/10/2026');
       await type(endInput, '3/15/2026');
+      picker.close();
       await sendKeys({ press: 'Tab' });
       expect(document.activeElement).to.equal(after);
       expect(picker.value).to.equal('2026-03-10/2026-03-15');
@@ -392,6 +393,7 @@ describe('value', () => {
 
     it('should validate once when focus leaves the field', async () => {
       await type(endInput, '3/15/2026');
+      picker.close();
       await sendKeys({ press: 'Tab' });
       expect(validatedSpy).to.be.calledOnce;
       expect(picker.invalid).to.be.true;
@@ -400,6 +402,7 @@ describe('value', () => {
     it('should validate once when focus leaves the field after a change', async () => {
       await type(startInput, '3/10/2026');
       await type(endInput, '3/15/2026');
+      picker.close();
       await sendKeys({ press: 'Tab' });
       expect(validatedSpy).to.be.calledOnce;
       expect(picker.invalid).to.be.false;
@@ -439,6 +442,7 @@ describe('value', () => {
         picker.addEventListener('change', changeSpy);
         await type(startInput, '3/10/2026');
         await type(endInput, '3/15/2026');
+        picker.close();
         sinon.stub(document, 'hasFocus').returns(false);
         endInput.blur();
         expect(picker.value).to.equal('2026-03-10/2026-03-15');

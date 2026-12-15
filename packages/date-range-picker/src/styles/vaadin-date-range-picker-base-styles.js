@@ -11,6 +11,10 @@ export const dateRangePickerStyles = css`
     width: 20em;
   }
 
+  :host([opened]) {
+    pointer-events: auto;
+  }
+
   :host([dir='rtl']) [part~='input-field'] {
     direction: ltr;
   }

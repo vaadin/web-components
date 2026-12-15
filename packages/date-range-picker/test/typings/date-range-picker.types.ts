@@ -13,6 +13,7 @@ import type {
   DateRangePickerChangeEvent,
   DateRangePickerI18n,
   DateRangePickerInvalidChangedEvent,
+  DateRangePickerOpenedChangedEvent,
   DateRangePickerValidatedEvent,
   DateRangePickerValueChangedEvent,
 } from '../../vaadin-date-range-picker.js';
@@ -39,6 +40,11 @@ picker.addEventListener('invalid-changed', (event) => {
   assertType<boolean>(event.detail.value);
 });
 
+picker.addEventListener('opened-changed', (event) => {
+  assertType<DateRangePickerOpenedChangedEvent>(event);
+  assertType<boolean>(event.detail.value);
+});
+
 picker.addEventListener('validated', (event) => {
   assertType<DateRangePickerValidatedEvent>(event);
   assertType<boolean>(event.detail.valid);
@@ -52,6 +58,7 @@ assertType<string | null | undefined>(picker.helperText);
 assertType<string | null | undefined>(picker.errorMessage);
 assertType<boolean>(picker.disabled);
 assertType<boolean>(picker.readonly);
+assertType<boolean>(picker.opened);
 assertType<boolean>(picker.autofocus);
 assertType<string | null | undefined>(picker.startPlaceholder);
 assertType<string | null | undefined>(picker.endPlaceholder);
@@ -59,6 +66,14 @@ assertType<string | null | undefined>(picker.endPlaceholder);
 // I18n
 assertType<DateRangePickerI18n>({});
 assertType<DateRangePickerI18n>({
+  monthNames: ['January'],
+  weekdays: ['Sunday'],
+  weekdaysShort: ['Sun'],
+  firstDayOfWeek: 1,
+  today: 'Today',
+  cancel: 'Cancel',
+  dialogAccessibleName: 'Calendar',
+  formatTitle: (monthName: string, fullYear: number) => `${monthName} ${fullYear}`,
   referenceDate: '2026-01-01',
   formatDate: (date: DatePickerDate) => `${date.month + 1}/${date.day}/${date.year}`,
   parseDate: (text: string) => {
@@ -66,6 +81,10 @@ assertType<DateRangePickerI18n>({
     return { day, month: month - 1, year };
   },
 });
+
+// Methods
+assertType<() => void>(picker.open);
+assertType<() => void>(picker.close);
 
 // Mixins
 assertType<DisabledMixinClass>(picker);
