@@ -31,10 +31,14 @@
         /* The header height changes as you scroll, which would make the browser adjust
            the scroll position to keep the content in place. */
         overflow-anchor: none;
+      }
 
-        &::part(content) {
-          min-height: calc(100% + var(--_vaadin-view-layout-header-block-size));
-        }
+      /* As the header shrinks, the scroll range would get shorter by the same amount. When
+         the view can only scroll a little, the scroll position would then jump back and
+         the header grow again. A margin below the header keeps the scroll range the same.
+         The script measures how much the header shrinks. */
+      vaadin-view-layout:has(> .shrinking-header)::part(header) {
+        margin-block-end: calc(var(--vaadin-view-layout-header-progress) * var(--header-shrink, 0px));
       }
 
       .shrinking-header {
@@ -110,6 +114,22 @@
         { item: 'Deposit paid', quantity: 1, amount: '−€45' },
       ];
 
+      // Measure how much the shrinking header gets smaller, when its width changes.
+      let headerWidth;
+      new ResizeObserver(([entry]) => {
+        const width = entry.contentBoxSize[0].inlineSize;
+        if (width === headerWidth || !header.classList.contains('shrinking-header')) {
+          return;
+        }
+        headerWidth = width;
+        header.style.setProperty('--_progress', '1');
+        const shrunkHeight = header.offsetHeight;
+        header.style.setProperty('--_progress', '0');
+        const fullHeight = header.offsetHeight;
+        header.style.removeProperty('--_progress');
+        layout.style.setProperty('--header-shrink', `${fullHeight - shrunkHeight}px`);
+      }).observe(header);
+
       addOptions([
         {
           label: 'Layout',
@@ -139,6 +159,7 @@
               el.hidden = inHeader;
             });
             header.classList.toggle('shrinking-header', inHeader);
+            headerWidth = undefined;
             divider.hidden = inHeader;
             if (inHeader) {
               header.slot = 'header';
