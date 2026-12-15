@@ -3,6 +3,7 @@ import { resetMouse, sendKeys, sendMouse, sendMouseToElement } from '@vaadin/tes
 import { fire, fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '@vaadin/popover/src/vaadin-popover.js';
+import '../src/vaadin-side-nav-button.js';
 import '../src/vaadin-side-nav.js';
 import { getDeepActiveElement } from '@vaadin/a11y-base/src/focus-utils.js';
 import { Tooltip } from '@vaadin/tooltip/src/vaadin-tooltip.js';

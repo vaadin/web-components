@@ -7,6 +7,7 @@ import '@vaadin/vaadin-lumo-styles/components/side-nav.css';
 import '@vaadin/vaadin-lumo-styles/components/icon.css';
 import '@vaadin/vaadin-lumo-styles/components/badge.css';
 import '../not-animated-styles.css';
+import '../../../vaadin-side-nav-button.js';
 import '../../../vaadin-side-nav.js';
 import '@vaadin/badge';
 import '@vaadin/icon';
