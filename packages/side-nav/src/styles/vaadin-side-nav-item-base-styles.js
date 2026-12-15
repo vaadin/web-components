@@ -201,6 +201,45 @@ const sideNavItem = css`
     --_icon-indent-2: 0;
   }
 
+  :host([mode^='icon'][has-prefix]) [part='link'] {
+    position: relative;
+  }
+
+  :host([mode^='icon'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge) {
+    position: absolute;
+    inset-block-start: -0.125rem;
+    inset-inline-end: -0.125rem;
+  }
+
+  :host([mode^='icon'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
+    inset-block-start: -0.375rem;
+    scale: 0.75;
+    transform-origin: top left;
+  }
+
+  :host([mode^='icon'][has-prefix][dir='rtl']) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
+    transform-origin: top right;
+  }
+
+  :host([mode='icon-only'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
+    inset-inline: calc(100% - 0.375rem) auto;
+  }
+
+  :host([mode^='icon'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge:not([theme~='number-only'])) {
+    width: round(0.5em, 0.125rem);
+    min-width: 0;
+    height: round(0.5em, 0.125rem);
+    padding: round(0.5em, 0.125rem) 0 0;
+    overflow: hidden;
+    border-radius: 50%;
+    --vaadin-badge-background: currentColor;
+    --vaadin-badge-border-width: 0px;
+  }
+
+  :host([mode='icon-on-top'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge) {
+    inset-inline: calc(50% + 0.25rem) auto;
+  }
+
   @media (forced-colors: active) {
     [part='content'] {
       border: 1px solid Canvas !important;
