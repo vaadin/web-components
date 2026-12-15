@@ -280,9 +280,13 @@ const createVisualTestsConfig = (theme) => {
   if (theme === 'base') {
     visualPackages = getAllVisualPackages().filter((dir) => dir !== 'vaadin-lumo-styles' && dir !== 'aura');
   } else if (theme === 'aura') {
-    visualPackages = getAllVisualPackages().filter((dir) => dir !== 'vaadin-lumo-styles' && dir !== 'field-base');
+    visualPackages = getAllVisualPackages().filter(
+      (dir) => dir !== 'vaadin-lumo-styles' && dir !== 'field-base' && dir !== 'date-range-picker',
+    );
   } else {
-    visualPackages = getAllVisualPackages().filter((dir) => dir !== 'field-base' && dir !== 'aura');
+    visualPackages = getAllVisualPackages().filter(
+      (dir) => dir !== 'field-base' && dir !== 'aura' && dir !== 'date-range-picker',
+    );
   }
 
   const packages = getTestPackages(visualPackages);
