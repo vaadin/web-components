@@ -24,7 +24,7 @@ describe('side-nav-button', () => {
         <vaadin-side-nav-button>
           <vaadin-icon icon="vaadin:bell" slot="prefix"></vaadin-icon>
           <span>Notifications</span>
-          <vaadin-badge slot="suffix" theme="number-only filled" number="3"></vaadin-badge>
+          <vaadin-badge slot="suffix" theme="number-only" number="3"></vaadin-badge>
         </vaadin-side-nav-button>
       `,
       div,
