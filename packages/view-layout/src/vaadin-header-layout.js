@@ -45,8 +45,9 @@ const SLOT_STATE_ATTRIBUTES = {
  * </vaadin-header-layout>
  * ```
  *
- * The heading level of the title doesn't affect its size. Set the `small` theme variant
- * on the title for section headers, and the `large` variant for prominent page headers:
+ * The heading level of the title doesn't affect its size. Set the `xsmall` theme variant
+ * on the title for subsection headers, the `small` variant for section headers, and the
+ * `large` variant for prominent page headers:
  *
  * ```html
  * <vaadin-header-layout>

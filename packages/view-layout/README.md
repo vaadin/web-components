@@ -106,7 +106,7 @@ With `theme="two-column"`, the content column splits into a start column and an 
   </vaadin-header-layout>
   <hr />
   <vaadin-header-layout>
-    <h2 slot="title" theme="small">Public profile</h2>
+    <h2 slot="title" theme="xsmall">Public profile</h2>
     <span slot="subtitle">Shown on the booking site.</span>
   </vaadin-header-layout>
   <vaadin-text-field aria-label="Hotel name"></vaadin-text-field>
@@ -300,6 +300,7 @@ The heading level of the title doesn't affect its size, so you can choose the le
 
 | Theme variant | Use                                       |
 | ------------- | ----------------------------------------- |
+| `xsmall`      | Subsection headers, such as in a form     |
 | `small`       | Section headers                           |
 | (none)        | Page headers                              |
 | `large`       | Prominent page headers, such as a profile |

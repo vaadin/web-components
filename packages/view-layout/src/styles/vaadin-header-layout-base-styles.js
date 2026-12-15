@@ -10,6 +10,7 @@ export const headerLayoutStyles = css`
   :host {
     --_gap: var(--vaadin-header-layout-gap, var(--vaadin-gap-m));
     /* The themes set the title font sizes of the size variants. */
+    --_title-font-size-xsmall: 1.125rem;
     --_title-font-size-small: 1.25rem;
     --_title-font-size-medium: 1.5rem;
     --_title-font-size-large: 1.75rem;
@@ -99,6 +100,12 @@ export const headerLayoutStyles = css`
   }
 
   /* The size variants are set on the title, so that they don't affect the other slots. */
+  /* The heavier weight keeps the title apart from the body text. */
+  ::slotted([slot='title'][theme~='xsmall']) {
+    --_title-font-size: var(--_title-font-size-xsmall);
+    --_title-font-weight: 600;
+  }
+
   ::slotted([slot='title'][theme~='small']) {
     --_title-font-size: var(--_title-font-size-small);
     --_title-font-weight: 550;
