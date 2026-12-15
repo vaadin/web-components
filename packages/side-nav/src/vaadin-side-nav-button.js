@@ -5,13 +5,15 @@
  */
 import { html, LitElement } from 'lit';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
+import { screenReaderOnly } from '@vaadin/a11y-base/src/styles/sr-only-styles.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
-import { sideNavButtonStyles } from './styles/vaadin-side-nav-button-base-styles.js';
+import { sideNavItemContentStyles } from './styles/vaadin-side-nav-item-content-base-styles.js';
+import { sharedStyles } from './styles/vaadin-side-nav-shared-base-styles.js';
 import { SideNavItemTooltipMixin } from './vaadin-side-nav-item-tooltip-mixin.js';
 
 /**
@@ -104,7 +106,7 @@ class SideNavButton extends SideNavItemTooltipMixin(
   }
 
   static get styles() {
-    return sideNavButtonStyles;
+    return [sharedStyles, screenReaderOnly, sideNavItemContentStyles];
   }
 
   static get lumoInjector() {
