@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["web-dev-server", "--node-resolve", "--port", "8000"],
+      "port": 8000
+    }
+  ]
+}

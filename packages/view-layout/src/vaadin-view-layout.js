@@ -49,7 +49,8 @@ const SLOT_STATE_ATTRIBUTES = {
  *
  * - `data-view-layout-span` without a value spans the full layout width. The element loses its
  *   inline borders and rounded corners, so it sits flush against the layout edges.
- *   As the first content element, it also sits flush under the header.
+ *   As the first content element, it also sits flush under the header, and as the last
+ *   content element, flush above the footer.
  * - `data-view-layout-span="gutter"` spans the content column and the gutters on both
  *   sides of it. When it reaches the layout edges, it loses its inline borders and
  *   rounded corners.
@@ -71,6 +72,10 @@ const SLOT_STATE_ATTRIBUTES = {
  * background, a backdrop blur and a border. The change follows the scroll position
  * over the first and the last 48 pixels of scrolling. Without support for scroll-driven
  * animations, and with reduced motion, the change is instant.
+ *
+ * Add the `view-layout-title` class to the title of the view in the header, such as a
+ * heading, to give it the title text styles of the layout. The class works on any
+ * direct child of the layout.
  *
  * Add the `view-layout-header-reveal` class to a header element to show it only when
  * content scrolls under the header, for example a compact title for a large heading
@@ -125,6 +130,10 @@ const SLOT_STATE_ATTRIBUTES = {
  * `--vaadin-view-layout-gap`                 | The space between the content elements
  * `--vaadin-view-layout-padding-block`       | The vertical padding of the header, the content and the footer. Falls back to `--vaadin-scroller-padding-block`.
  * `--vaadin-view-layout-padding-inline`      | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`.
+ * `--vaadin-view-layout-title-color`         | The text color of the `view-layout-title` element
+ * `--vaadin-view-layout-title-font-size`     | The font size of the `view-layout-title` element
+ * `--vaadin-view-layout-title-font-weight`   | The font weight of the `view-layout-title` element
+ * `--vaadin-view-layout-title-line-height`   | The line height of the `view-layout-title` element
  *
  * The following read-only custom CSS properties are available to the content elements,
  * for example to align their own content with the content column:
@@ -176,7 +185,8 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
     const tag = this.localName;
     const content = ":is(:not([slot]), [slot=''])";
 
-    // A full-width first content element, such as a hero image, sits flush under the header.
+    // A full-width first content element, such as a hero image, sits flush under the header,
+    // and a full-width last content element sits flush above the footer.
     // A fill element, the only content element, gets the full height of the content area.
     // Its own content scrolls under the header and the footer, so their progress is 1.
     return [
@@ -184,6 +194,10 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
       `
         ${tag}:has(> [data-view-layout-span='']${content}:not(${content} ~ *))::part(content) {
           padding-block-start: 0;
+        }
+
+        ${tag}:has(> [data-view-layout-span='']:nth-last-child(1 of ${content}))::part(content) {
+          padding-block-end: 0;
         }
 
         ${tag}:has(> [data-view-layout-fill]${content})::part(content) {
@@ -194,6 +208,16 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
           animation: none;
           --vaadin-view-layout-header-progress: 1;
           --vaadin-view-layout-footer-progress: 1;
+        }
+
+        /* The title of the view, such as a heading in the header. The themes set the
+           private properties on the layout. */
+        ${tag} > .view-layout-title {
+          margin: 0;
+          color: var(--vaadin-view-layout-title-color, var(--_view-title-color));
+          font-size: var(--vaadin-view-layout-title-font-size, var(--_view-title-font-size));
+          font-weight: var(--vaadin-view-layout-title-font-weight, var(--_view-title-font-weight));
+          line-height: var(--vaadin-view-layout-title-line-height, var(--_view-title-line-height));
         }
 
         /* Without overflow-clip-margin (Safari), clipping would cut off the focus rings of

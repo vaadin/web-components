@@ -9,5 +9,8 @@
     --vaadin-scroller-padding-inline: var(--lumo-space-l);
     --_focus-ring-color: var(--vaadin-focus-ring-color, var(--lumo-primary-color-50pct));
     --_focus-ring-width: var(--vaadin-focus-ring-width, 2px);
+    --_view-title-color: var(--lumo-header-text-color);
+    --_view-title-font-size: var(--lumo-font-size-l);
+    --_view-title-line-height: var(--lumo-line-height-xs);
   }
 }

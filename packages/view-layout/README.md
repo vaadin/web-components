@@ -65,7 +65,7 @@ A direct content element can span wider than the content column with the `data-v
 | (no value) | The full layout width                                  | Removed                                           |
 | `gutter`   | The content column and the gutters on both sides of it | Removed when the element reaches the layout edges |
 
-A full-width span as the first content element, such as a hero image, also sits flush under the header.
+A full-width span as the first content element, such as a hero image, also sits flush under the header. As the last content element, it sits flush above the footer.
 
 Some components adjust to a span:
 
@@ -136,11 +136,20 @@ Elements in the layout can follow the same change with two read-only properties,
 }
 ```
 
+Add the `view-layout-title` class to the title of the view in the header to give it the title text styles of the layout. Use it for a consistent view title across the views of an application:
+
+```html
+<vaadin-view-layout>
+  <h1 slot="header" class="view-layout-title">Bookings</h1>
+  …
+</vaadin-view-layout>
+```
+
 Add the `view-layout-header-reveal` class to a header element to show it only when content scrolls under the header, for example a compact title for a large heading in the content. The element fades in with the header background, and it's hidden before that, so it can't be focused or clicked. Without support for scroll-driven animations, it's always visible.
 
 ```html
 <vaadin-view-layout>
-  <h2 slot="header" class="view-layout-header-reveal">Sea view room</h2>
+  <h2 slot="header" class="view-layout-title view-layout-header-reveal">Sea view room</h2>
   <h1>Sea view room</h1>
   …
 </vaadin-view-layout>
@@ -176,9 +185,13 @@ The delay counts all the elements in the layout, so header and footer elements b
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------- |
 | `--vaadin-view-layout-background`        | The background of the layout. The header and the footer use it at 80% opacity when content scrolls under them.   | `var(--vaadin-background-color)` |
 | `--vaadin-view-layout-content-max-width` | The maximum width of the content column, excluding the gutters. Must be a length.                                | No limit                         |
-| `--vaadin-view-layout-gap`               | The space between the content elements                                                                           | `var(--vaadin-gap-m)`            |
+| `--vaadin-view-layout-gap`               | The space between the content elements                                                                           | `var(--vaadin-gap-l)`            |
 | `--vaadin-view-layout-padding-block`     | The vertical padding of the header, the content and the footer. Falls back to `--vaadin-scroller-padding-block`. | `var(--vaadin-padding-m)`        |
 | `--vaadin-view-layout-padding-inline`    | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`.   | `var(--vaadin-padding-l)`        |
+| `--vaadin-view-layout-title-color`       | The text color of the `view-layout-title` element                                                                | `var(--vaadin-text-color)`       |
+| `--vaadin-view-layout-title-font-size`   | The font size of the `view-layout-title` element                                                                 | `1.25rem`                        |
+| `--vaadin-view-layout-title-font-weight` | The font weight of the `view-layout-title` element                                                               | `600`                            |
+| `--vaadin-view-layout-title-line-height` | The line height of the `view-layout-title` element                                                               | `1.25`                           |
 
 The `header`, `content` and `footer` shadow parts are available for styling.
 

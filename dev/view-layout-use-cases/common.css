@@ -79,13 +79,6 @@ body {
   margin: 0;
 }
 
-/* A title in the header that appears when the content scrolls under it. */
-.compact-title {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
 /* A row of fields and buttons above a list. */
 .toolbar {
   display: flex;

@@ -52,6 +52,11 @@ export const viewLayoutStyles = css`
     );
     --_bar-border-color: var(--vaadin-border-color-secondary);
     --_bar-blur: 8px;
+    /* The text styles of the view-layout-title class. */
+    --_view-title-color: var(--vaadin-text-color);
+    --_view-title-font-size: 1.25rem;
+    --_view-title-font-weight: 600;
+    --_view-title-line-height: 1.25;
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);

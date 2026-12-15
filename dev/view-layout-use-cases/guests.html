@@ -53,6 +53,12 @@
           value: 'fill',
           onChange(value) {
             grid.toggleAttribute('data-view-layout-fill', value === 'fill');
+            // The header and the footer borders replace the Grid borders.
+            if (value === 'fill') {
+              grid.setAttribute('theme', 'no-border');
+            } else {
+              grid.removeAttribute('theme');
+            }
             grid.allRowsVisible = value === 'rows';
           },
         },
@@ -74,7 +80,7 @@
         </vaadin-button>
       </vaadin-header-layout>
 
-      <vaadin-grid data-view-layout-span>
+      <vaadin-grid data-view-layout-span theme="no-border">
         <vaadin-grid-column id="name-column" header="Guest" flex-grow="2"></vaadin-grid-column>
         <vaadin-grid-column path="country"></vaadin-grid-column>
         <vaadin-grid-column path="stays" width="6rem" flex-grow="0" text-align="end"></vaadin-grid-column>

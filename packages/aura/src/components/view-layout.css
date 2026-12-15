@@ -8,4 +8,7 @@ vaadin-view-layout {
     transparent
   );
   --_bar-blur: 20px;
+  --_view-title-font-size: var(--aura-font-size-xl);
+  --_view-title-font-weight: var(--aura-font-weight-semibold);
+  --_view-title-line-height: var(--aura-line-height-xl);
 }
