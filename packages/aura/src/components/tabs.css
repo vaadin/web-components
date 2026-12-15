@@ -8,6 +8,9 @@
 }
 
 vaadin-tabs {
+  --_text-offset: calc(
+    var(--vaadin-tabs-padding) + var(--vaadin-tab-border-width, 1px) + var(--vaadin-padding-inline-container)
+  );
   --aura-surface-level: -0.5;
   --aura-surface-opacity: 0.3;
   background: var(--vaadin-tabs-background, var(--vaadin-background-container));
@@ -15,7 +18,7 @@ vaadin-tabs {
 
 vaadin-tabs::part(tabs) {
   padding: 3px;
-  margin: -3px calc(var(--_vaadin-tabs-inset-inline, 0px) - 3px);
+  margin: -3px calc(var(--_inset-inline) - 3px);
 }
 
 vaadin-tabs[overflow]::part(tabs) {

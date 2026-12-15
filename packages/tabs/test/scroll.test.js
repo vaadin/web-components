@@ -278,11 +278,21 @@ describe('scrollable tabs', () => {
       await nextRender();
     });
 
-    it('should keep the scroller inside the inset', () => {
+    it('should align the content of the first tab with the inset', () => {
+      const tabsRect = tabs.getBoundingClientRect();
+      const itemStyle = getComputedStyle(items[0]);
+      const contentLeft =
+        items[0].getBoundingClientRect().left +
+        parseFloat(itemStyle.paddingLeft) +
+        parseFloat(itemStyle.borderLeftWidth);
+      expect(contentLeft - tabsRect.left).to.equal(100);
+    });
+
+    it('should inset the scroller equally on both sides', () => {
       const tabsRect = tabs.getBoundingClientRect();
       const scrollerRect = scroller.getBoundingClientRect();
-      expect(scrollerRect.left - tabsRect.left).to.equal(100);
-      expect(tabsRect.right - scrollerRect.right).to.equal(100);
+      expect(scrollerRect.left - tabsRect.left).to.be.above(0);
+      expect(tabsRect.right - scrollerRect.right).to.equal(scrollerRect.left - tabsRect.left);
     });
 
     it('should have overflow when the scroller is narrower than the items', () => {

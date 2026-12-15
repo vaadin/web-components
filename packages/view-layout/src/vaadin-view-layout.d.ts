@@ -43,8 +43,8 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  *   rounded corners.
  *
  * A spanning `<vaadin-grid>` uses the gutter width as the outer padding of its first
- * and last column. Spanning horizontal `<vaadin-tabs>` keep their tabs and scroll
- * buttons inside the content column.
+ * and last column. Spanning horizontal `<vaadin-tabs>` align the text of the first tab
+ * with the content column.
  *
  * When the only content element has the `data-view-layout-fill` attribute, it fills the
  * height between the header and the footer, and the layout itself doesn't scroll. Use it

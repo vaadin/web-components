@@ -293,7 +293,7 @@ export const viewLayoutStyles = css`
     }
   }
 
-  /* Spanning horizontal Tabs keep the tabs and the scroll buttons inside the content column. */
+  /* Spanning horizontal Tabs align the text of the first tab with the content column. */
   slot:not([name])::slotted(vaadin-tabs[data-view-layout-span='']:not([orientation='vertical'])) {
     --_vaadin-tabs-inset-inline: var(--vaadin-view-layout-content-inset);
   }

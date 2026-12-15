@@ -5,6 +5,9 @@
  */
 @media lumo_components_tabs {
   :host {
+    /* A parent layout can set an inset that aligns the text of the first tab with its own
+       content. The tabs leave out the scroll button space and the tab padding from it. */
+    --_inset-inline: max(0px, var(--_vaadin-tabs-inset-inline, 0px) - 1.5rem);
     display: flex;
     align-items: center;
     -webkit-tap-highlight-color: transparent;
@@ -37,7 +40,7 @@
     display: flex;
     align-self: stretch;
     overflow-x: auto;
-    margin: 0 calc(0.75rem + var(--_vaadin-tabs-inset-inline, 0px));
+    margin: 0 calc(0.75rem + var(--_inset-inline));
   }
 
   :host([orientation='horizontal']) [part='tabs'] ::slotted(vaadin-tab:not([theme~='icon-on-top'])) {
@@ -76,7 +79,7 @@
     height: 100%;
     transition: 0.2s opacity;
     top: 0;
-    margin-inline: var(--_vaadin-tabs-inset-inline, 0);
+    margin-inline: var(--_inset-inline);
   }
 
   [part='forward-button']:hover,

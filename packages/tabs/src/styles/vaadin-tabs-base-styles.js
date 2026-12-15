@@ -8,6 +8,14 @@ import { css } from 'lit';
 
 export const tabsStyles = css`
   :host {
+    /* The distance from the start edge of the tabs to the text of the first tab. A parent
+       layout can set an inset that aligns the text with its own content. */
+    --_text-offset: calc(
+      var(--vaadin-tabs-padding, 0px) + var(--vaadin-tabs-border-width, 0px) + var(--vaadin-tab-border-width, 0px) +
+        var(--vaadin-padding-inline-container)
+    );
+    --_inset-inline: max(0px, var(--_vaadin-tabs-inset-inline, 0px) - var(--_text-offset));
+
     display: flex;
     max-width: 100%;
     max-height: 100%;
@@ -60,12 +68,12 @@ export const tabsStyles = css`
     flex-direction: row;
     scrollbar-width: none;
     /* Lets a parent layout keep the tabs and the scroll buttons inside a narrower column. */
-    margin-inline: var(--_vaadin-tabs-inset-inline, 0px);
+    margin-inline: var(--_inset-inline);
     min-width: 0;
   }
 
   :host([orientation='horizontal']) [part$='button'] {
-    margin-inline: var(--_vaadin-tabs-inset-inline, 0px);
+    margin-inline: var(--_inset-inline);
   }
 
   /* scrollbar-width is supported in Safari 18.2, use the following for earlier */
