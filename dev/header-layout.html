@@ -12,6 +12,7 @@
     </script>
     <script type="module">
       import '@vaadin/avatar';
+      import '@vaadin/badge';
       import '@vaadin/breadcrumbs';
       import '@vaadin/button';
       import '@vaadin/card';
@@ -49,6 +50,22 @@
       }
 
       p {
+        margin: 0;
+      }
+
+      .details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--vaadin-gap-s) var(--vaadin-gap-xl);
+        margin: 0;
+      }
+
+      .details dt {
+        color: var(--vaadin-text-color-secondary);
+        font-size: 0.875em;
+      }
+
+      .details dd {
         margin: 0;
       }
 
@@ -103,14 +120,39 @@
       <vaadin-button slot="header-end" theme="primary" class="view-layout-header-reveal">Book</vaadin-button>
 
       <vaadin-header-layout>
-        <vaadin-breadcrumbs>
+        <vaadin-breadcrumbs slot="overline">
           <vaadin-breadcrumbs-item path="#">Rooms</vaadin-breadcrumbs-item>
           <vaadin-breadcrumbs-item path="#">Floor 2</vaadin-breadcrumbs-item>
         </vaadin-breadcrumbs>
-        <h1 class="header-layout-title">Sea view room</h1>
+        <vaadin-icon slot="prefix" icon="vaadin:bed"></vaadin-icon>
+        <h1 slot="title">Sea view room</h1>
         <span slot="subtitle">Room 204 · Sleeps 2 · Balcony</span>
         <vaadin-button slot="suffix">Edit</vaadin-button>
         <vaadin-button slot="suffix" theme="primary">Book</vaadin-button>
+        <dl class="details">
+          <div>
+            <dt>Status</dt>
+            <dd><vaadin-badge theme="success">Available</vaadin-badge></dd>
+          </div>
+          <div>
+            <dt>Floor</dt>
+            <dd>2</dd>
+          </div>
+          <div>
+            <dt>Rate</dt>
+            <dd>€140 / night</dd>
+          </div>
+          <div>
+            <dt>Next booking</dt>
+            <dd>May 12, 2027</dd>
+          </div>
+        </dl>
+      </vaadin-header-layout>
+
+      <vaadin-header-layout theme="small">
+        <h2 slot="title">Upcoming stays</h2>
+        <span slot="subtitle">Bookings for the next 30 days</span>
+        <vaadin-button slot="suffix">Add booking</vaadin-button>
       </vaadin-header-layout>
 
       <div class="paragraphs"></div>

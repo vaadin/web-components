@@ -9,11 +9,11 @@ import { css } from 'lit';
 export const headerLayoutStyles = css`
   :host {
     --_gap: var(--vaadin-header-layout-gap, var(--vaadin-gap-m));
-    /* The themes set the default title font sizes, full and shrunk. */
-    --_default-title-font-size: 1.5rem;
-    --_compact-title-font-size: 1.125rem;
-    --_full-title-font-size: var(--vaadin-header-layout-title-font-size, var(--_default-title-font-size));
-    --_title-font-size: var(--_full-title-font-size);
+    /* The themes set the title font sizes of the size variants. */
+    --_title-font-size-small: 1.25rem;
+    --_title-font-size-medium: 1.5rem;
+    --_title-font-size-large: 2rem;
+    --_title-font-size: var(--_title-font-size-medium);
 
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -28,12 +28,44 @@ export const headerLayoutStyles = css`
     display: none !important;
   }
 
+  :host([theme~='small']) {
+    --_title-font-size: var(--_title-font-size-small);
+  }
+
+  :host([theme~='large']) {
+    --_title-font-size: var(--_title-font-size-large);
+  }
+
+  /* The overline and the other content span all columns, above and below the rest. */
+  slot[name='overline'],
+  slot:not([name]) {
+    display: block;
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+  }
+
+  slot[name='overline'] {
+    grid-row: 1;
+  }
+
+  :host([has-overline]) slot[name='overline'] {
+    padding-block-end: var(--vaadin-gap-s);
+  }
+
+  slot:not([name]) {
+    grid-row: 4;
+  }
+
+  :host([has-content]) slot:not([name]) {
+    padding-block-start: var(--_gap);
+  }
+
   slot[name='prefix'],
   slot[name='suffix'] {
     display: flex;
     align-items: center;
     gap: var(--vaadin-gap-s);
-    grid-row: 1 / span 3;
+    grid-row: 2 / span 2;
   }
 
   slot[name='prefix'] {
@@ -53,7 +85,6 @@ export const headerLayoutStyles = css`
   }
 
   slot[name='title'],
-  slot:not([name]),
   slot[name='subtitle'] {
     display: block;
     grid-column: 2;
@@ -61,10 +92,6 @@ export const headerLayoutStyles = css`
   }
 
   slot[name='title'] {
-    grid-row: 1;
-  }
-
-  slot:not([name]) {
     grid-row: 2;
   }
 
@@ -73,10 +100,9 @@ export const headerLayoutStyles = css`
   }
 
   /* The important declarations override the styles of the heading element and of the theme. */
-  ::slotted([slot='title']),
-  ::slotted(.header-layout-title:not([slot])) {
+  ::slotted([slot='title']) {
     color: var(--vaadin-header-layout-title-color, var(--vaadin-text-color)) !important;
-    font-size: var(--_title-font-size) !important;
+    font-size: var(--vaadin-header-layout-title-font-size, var(--_title-font-size)) !important;
     font-weight: var(--vaadin-header-layout-title-font-weight, 600) !important;
     line-height: var(--vaadin-header-layout-title-line-height, 1.25) !important;
     margin: 0 !important;
@@ -90,11 +116,15 @@ export const headerLayoutStyles = css`
     margin: 0 !important;
   }
 
-  /* In a narrow layout, the suffix moves below the other content. */
+  /* In a narrow layout, the suffix moves below the title and the subtitle. */
   @container (width < 30rem) {
     slot[name='suffix'] {
       grid-column: 2 / -1;
       grid-row: 4;
+    }
+
+    slot:not([name]) {
+      grid-row: 5;
     }
 
     :host([has-suffix]) slot[name='suffix'] {

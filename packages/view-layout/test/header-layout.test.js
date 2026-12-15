@@ -25,6 +25,7 @@ describe('vaadin-header-layout', () => {
     beforeEach(async () => {
       layout = fixtureSync(`
         <vaadin-header-layout>
+          <div slot="overline">Overline</div>
           <div slot="prefix">Prefix</div>
           <h1 slot="title">Title</h1>
           <div id="content">Content</div>
@@ -35,7 +36,7 @@ describe('vaadin-header-layout', () => {
       await nextRender();
     });
 
-    ['prefix', 'title', 'subtitle', 'suffix'].forEach((name) => {
+    ['overline', 'prefix', 'title', 'subtitle', 'suffix'].forEach((name) => {
       it(`should render ${name} slot content`, () => {
         const child = layout.querySelector(`[slot="${name}"]`);
         expect(child.assignedSlot.name).to.equal(name);
@@ -54,7 +55,7 @@ describe('vaadin-header-layout', () => {
       await nextRender();
     });
 
-    ['prefix', 'suffix'].forEach((name) => {
+    ['overline', 'prefix', 'suffix'].forEach((name) => {
       it(`should toggle has-${name} attribute on ${name} slot content`, async () => {
         const child = document.createElement('div');
         child.slot = name;
@@ -66,6 +67,29 @@ describe('vaadin-header-layout', () => {
         await nextFrame();
         expect(layout.hasAttribute(`has-${name}`)).to.be.false;
       });
+    });
+
+    it('should toggle has-content attribute on default slot content', async () => {
+      const child = document.createElement('div');
+      layout.appendChild(child);
+      await nextFrame();
+      expect(layout.hasAttribute('has-content')).to.be.true;
+
+      child.remove();
+      await nextFrame();
+      expect(layout.hasAttribute('has-content')).to.be.false;
+    });
+
+    it('should not set has-content attribute for whitespace text', async () => {
+      layout.appendChild(document.createTextNode('\n  '));
+      await nextFrame();
+      expect(layout.hasAttribute('has-content')).to.be.false;
+    });
+
+    it('should set has-content attribute for non-whitespace text', async () => {
+      layout.appendChild(document.createTextNode('Text'));
+      await nextFrame();
+      expect(layout.hasAttribute('has-content')).to.be.true;
     });
 
     it('should set has-* attributes for initial slot content', async () => {

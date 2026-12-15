@@ -7,8 +7,8 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 
 /**
- * `<vaadin-header-layout>` lays out the header of a view or a section: a title, a subtitle
- * and other content, with elements before and after them.
+ * `<vaadin-header-layout>` lays out the header of a view or a section: a title and a
+ * subtitle, with elements before and after them, and other content above and below them.
  *
  * ```html
  * <vaadin-header-layout>
@@ -19,20 +19,24 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * </vaadin-header-layout>
  * ```
  *
- * The title and the subtitle get the text styles of the layout. To place other content
- * above the title, such as breadcrumbs, put the title in the default slot with the
- * `header-layout-title` class:
+ * The title and the subtitle get the text styles of the layout. The overline, such as
+ * breadcrumbs, spans the full width above them. The other content, such as details of
+ * the item, spans the full width below them:
  *
  * ```html
  * <vaadin-header-layout>
- *   <vaadin-breadcrumbs>
+ *   <vaadin-breadcrumbs slot="overline">
  *     <vaadin-breadcrumbs-item path="/bookings">Bookings</vaadin-breadcrumbs-item>
  *   </vaadin-breadcrumbs>
- *   <h1 class="header-layout-title">Sea view room</h1>
+ *   <h1 slot="title">Booking 204</h1>
+ *   <dl>…</dl>
  * </vaadin-header-layout>
  * ```
  *
- * When the layout is narrower than 30rem, the suffix moves below the other content.
+ * The heading level of the title doesn't affect its size. Use the `small` theme variant
+ * for section headers, and the `large` variant for prominent page headers.
+ *
+ * When the layout is narrower than 30rem, the suffix moves below the title and the subtitle.
  *
  * This component is experimental. Enable it with the `viewLayoutComponent` feature flag:
  *
@@ -44,16 +48,18 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * The following state attributes are available for styling:
  *
- * Attribute    | Description
- * -------------|-------------
- * `has-prefix` | Set when the `prefix` slot has content
- * `has-suffix` | Set when the `suffix` slot has content
+ * Attribute      | Description
+ * ---------------|-------------
+ * `has-content`  | Set when the default slot has content
+ * `has-overline` | Set when the `overline` slot has content
+ * `has-prefix`   | Set when the `prefix` slot has content
+ * `has-suffix`   | Set when the `suffix` slot has content
  *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                            | Description
  * :----------------------------------------------|:-------------
- * `--vaadin-header-layout-gap`                   | The space between the prefix, the content and the suffix
+ * `--vaadin-header-layout-gap`                   | The space between the prefix, the title and the suffix, and above the other content
  * `--vaadin-header-layout-subtitle-color`        | The text color of the subtitle
  * `--vaadin-header-layout-subtitle-font-size`    | The font size of the subtitle
  * `--vaadin-header-layout-subtitle-font-weight`  | The font weight of the subtitle
@@ -65,10 +71,11 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
- * @slot - Other content, below the title
+ * @slot - Other content, below the title, the subtitle, the prefix and the suffix
+ * @slot overline - Content above the title, the prefix and the suffix, such as breadcrumbs
  * @slot prefix - Elements before the title, such as an avatar or an icon
  * @slot title - The title, such as a heading
- * @slot subtitle - The subtitle, below the other content
+ * @slot subtitle - The subtitle, below the title
  * @slot suffix - Elements after the title, such as actions
  */
 declare class HeaderLayout extends ElementMixin(ThemableMixin(HTMLElement)) {}

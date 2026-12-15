@@ -5,12 +5,12 @@
  */
 @media lumo_components_header-layout {
   :host {
-    --_default-title-font-size: var(--lumo-font-size-xxl);
-    --_compact-title-font-size: var(--lumo-font-size-l);
+    --_title-font-size-small: var(--lumo-font-size-xl);
+    --_title-font-size-medium: var(--lumo-font-size-xxl);
+    --_title-font-size-large: var(--lumo-font-size-xxxl);
   }
 
-  ::slotted([slot='title']),
-  ::slotted(.header-layout-title:not([slot])) {
+  ::slotted([slot='title']) {
     color: var(--vaadin-header-layout-title-color, var(--lumo-header-text-color)) !important;
     line-height: var(--vaadin-header-layout-title-line-height, var(--lumo-line-height-xs)) !important;
   }
