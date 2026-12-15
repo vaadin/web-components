@@ -105,6 +105,11 @@ class SideNavButton extends SideNavItemTooltipMixin(
     };
   }
 
+  /** @protected */
+  static get shadowRootOptions() {
+    return { ...LitElement.shadowRootOptions, delegatesFocus: true };
+  }
+
   static get styles() {
     return [sharedStyles, screenReaderOnly, sideNavItemContentStyles];
   }
@@ -118,7 +123,7 @@ class SideNavButton extends SideNavItemTooltipMixin(
    * @protected
    */
   get focusElement() {
-    return this.$.button;
+    return this.$?.button;
   }
 
   /**
@@ -126,7 +131,7 @@ class SideNavButton extends SideNavItemTooltipMixin(
    * @protected
    */
   get ariaTarget() {
-    return this.$.button;
+    return this.$?.button;
   }
 
   /**
@@ -143,11 +148,20 @@ class SideNavButton extends SideNavItemTooltipMixin(
     }
   }
 
+  /**
+   * @return {boolean}
+   * @protected
+   * @override
+   */
+  _shouldShowTooltip() {
+    return this.$.button.getAttribute('aria-expanded') !== 'true';
+  }
+
   /** @protected */
   render() {
     return html`
       <div id="content" part="content" @click="${this.__onContentClick}">
-        <button id="button" part="button" type="button" ?disabled="${this.disabled}">
+        <button id="button" part="button" type="button" tabindex="0" ?disabled="${this.disabled}">
           <slot name="prefix" @slotchange="${this.__onSlotChange}"></slot>
           <span part="label">
             <slot @slotchange="${this.__updateLabelText}"></slot>

@@ -1,8 +1,10 @@
 import { expect } from '@vaadin/chai-plugins';
+import { resetMouse, sendKeys, sendMouse, sendMouseToElement } from '@vaadin/test-runner-commands';
 import { fire, fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '@vaadin/popover/src/vaadin-popover.js';
 import '../src/vaadin-side-nav.js';
+import { getDeepActiveElement } from '@vaadin/a11y-base/src/focus-utils.js';
 import { Tooltip } from '@vaadin/tooltip/src/vaadin-tooltip.js';
 
 describe('side-nav-button', () => {
@@ -23,6 +25,10 @@ describe('side-nav-button', () => {
     await nextRender();
     content = button.shadowRoot.querySelector('[part="content"]');
     nativeButton = button.shadowRoot.querySelector('[part="button"]');
+  });
+
+  afterEach(async () => {
+    await resetMouse();
   });
 
   it('should have a valid static "is" getter', () => {
@@ -72,21 +78,80 @@ describe('side-nav-button', () => {
     expect(spy).to.be.calledOnce;
   });
 
-  it('should set popover ARIA attributes on the native button', async () => {
-    const wrapper = fixtureSync(`
-      <div>
-        <vaadin-side-nav-button id="button">Label</vaadin-side-nav-button>
-        <vaadin-popover for="button"></vaadin-popover>
-      </div>
-    `);
-    await nextRender();
-    const [button, popover] = wrapper.children;
-    const nativeButton = button.shadowRoot.querySelector('[part="button"]');
-    nativeButton.click();
-    await nextRender();
-    expect(popover.opened).to.be.true;
-    expect(nativeButton.getAttribute('aria-expanded')).to.equal('true');
-    expect(button.hasAttribute('aria-expanded')).to.be.false;
+  [true, false].forEach((isPadding) => {
+    it(`should not fire click event when disabled and clicking the ${isPadding ? 'content padding' : 'native button'}`, async () => {
+      button.disabled = true;
+      await nextRender();
+      const spy = sinon.spy();
+      button.addEventListener('click', spy);
+      (isPadding ? content : nativeButton).click();
+      expect(spy).to.be.not.called;
+    });
+  });
+
+  it('should focus the native button when calling focus() on the host', () => {
+    button.focus();
+    expect(getDeepActiveElement()).to.equal(nativeButton);
+  });
+
+  it('should focus the native button on mouse click', async () => {
+    await sendMouseToElement({ type: 'click', element: nativeButton });
+    expect(getDeepActiveElement()).to.equal(nativeButton);
+  });
+
+  it('should focus the native button on content padding mouse click', async () => {
+    const { x, y } = content.getBoundingClientRect();
+    await sendMouse({ type: 'click', position: [Math.ceil(x) + 2, Math.ceil(y) + 2] });
+    expect(getDeepActiveElement()).to.equal(nativeButton);
+  });
+
+  describe('popover', () => {
+    let popover;
+
+    beforeEach(async () => {
+      popover = document.createElement('vaadin-popover');
+      popover.append(document.createElement('input'));
+      button.after(popover);
+      popover.target = button;
+      await nextRender();
+    });
+
+    afterEach(() => {
+      popover.remove();
+    });
+
+    it('should set popover ARIA attributes on the native button', async () => {
+      nativeButton.click();
+      await nextRender();
+      expect(popover.opened).to.be.true;
+      expect(nativeButton.getAttribute('aria-expanded')).to.equal('true');
+      expect(button.hasAttribute('aria-expanded')).to.be.false;
+    });
+
+    it('should restore focus to the native button when closing popover on Esc', async () => {
+      nativeButton.focus();
+      await sendKeys({ press: 'Enter' });
+      await nextRender();
+      popover.querySelector('input').focus();
+      await sendKeys({ press: 'Escape' });
+      await nextRender();
+      expect(popover.opened).to.be.false;
+      expect(getDeepActiveElement()).to.equal(nativeButton);
+    });
+
+    it('should not show the label tooltip while the popover is open', async () => {
+      button.mode = 'icon-only';
+      nativeButton.click();
+      await nextRender();
+      fire(content, 'mouseenter');
+      expect(button.querySelector('vaadin-tooltip').opened).to.be.not.ok;
+    });
+
+    it('should not throw when a not attached button is set as popover target', () => {
+      expect(() => {
+        popover.target = document.createElement('vaadin-side-nav-button');
+      }).to.not.throw(Error);
+    });
   });
 
   it('should get mode from the side nav', async () => {
