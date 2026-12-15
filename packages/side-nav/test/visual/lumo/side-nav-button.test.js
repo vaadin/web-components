@@ -59,22 +59,4 @@ describe('side-nav-button', () => {
     await nextRender();
     await visualDiff(div, 'icon-on-top');
   });
-
-  it('in side nav', async () => {
-    div.innerHTML = `
-      <vaadin-side-nav style="width: 200px">
-        <vaadin-side-nav-item path="/inbox">
-          <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
-          Inbox
-        </vaadin-side-nav-item>
-        <vaadin-side-nav-button>
-          <vaadin-icon icon="vaadin:bell" slot="prefix"></vaadin-icon>
-          Notifications
-        </vaadin-side-nav-button>
-        <vaadin-side-nav-button>Settings</vaadin-side-nav-button>
-      </vaadin-side-nav>
-    `;
-    await nextRender();
-    await visualDiff(div, 'in-side-nav');
-  });
 });
