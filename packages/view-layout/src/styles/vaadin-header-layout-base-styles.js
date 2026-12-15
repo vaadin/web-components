@@ -31,6 +31,14 @@ export const headerLayoutStyles = css`
     min-inline-size: 0;
   }
 
+  /* The text wraps also where the layout inherits nowrap, such as in the View Layout
+     header. Otherwise the title and the subtitle would run under the suffix. */
+  slot[name='overline'],
+  slot:not([name]),
+  .row {
+    white-space: normal;
+  }
+
   :host([has-overline]) slot[name='overline'] {
     padding-block-end: var(--vaadin-gap-s);
   }
@@ -47,7 +55,7 @@ export const headerLayoutStyles = css`
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--vaadin-gap-s) var(--_gap);
+    gap: var(--vaadin-gap-m) var(--_gap);
   }
 
   slot[name='prefix'],
