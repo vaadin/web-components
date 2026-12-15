@@ -6,3 +6,5 @@
 import type { CSSResult } from 'lit';
 
 export const sharedStyles: CSSResult;
+
+export const sharedChildrenStyles: CSSResult;

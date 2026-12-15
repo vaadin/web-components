@@ -6,7 +6,7 @@
 import '@vaadin/component-base/src/styles/style-props.js';
 import { css } from 'lit';
 import { screenReaderOnly } from '@vaadin/a11y-base/src/styles/sr-only-styles.js';
-import { sharedStyles } from './vaadin-side-nav-shared-base-styles.js';
+import { sharedChildrenStyles, sharedStyles } from './vaadin-side-nav-shared-base-styles.js';
 
 const sideNav = css`
   :host {
@@ -59,7 +59,7 @@ const sideNav = css`
   }
 `;
 
-export const sideNavStyles = [sharedStyles, screenReaderOnly, sideNav];
+export const sideNavStyles = [sharedStyles, sharedChildrenStyles, screenReaderOnly, sideNav];
 
 export const sideNavSlotStyles = css`
   :where(vaadin-side-nav:has(> vaadin-side-nav-item > vaadin-icon[slot='prefix']))::part(children),
