@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guests</title>
+    <script type="module" src="../common.js"></script>
+    <link rel="stylesheet" href="./common.css" />
+    <style>
+      .guest {
+        display: flex;
+        align-items: center;
+        gap: var(--vaadin-gap-s);
+      }
+
+      .guest span {
+        display: block;
+        color: var(--vaadin-text-color-secondary);
+        font-size: 0.875em;
+      }
+
+      vaadin-grid[data-view-layout-fill] {
+        min-height: 10rem;
+      }
+    </style>
+    <script type="module">
+      import '@vaadin/avatar';
+      import '@vaadin/button';
+      import '@vaadin/grid';
+      import '@vaadin/text-field';
+      import '@vaadin/view-layout';
+      import '@vaadin/view-layout/vaadin-header-layout.js';
+      import { addOptions, guests, href } from './common.js';
+
+      const grid = document.querySelector('vaadin-grid');
+      grid.items = guests;
+
+      document.querySelector('#name-column').renderer = (root, _column, { item }) => {
+        root.innerHTML = `
+          <div class="guest">
+            <vaadin-avatar name="${item.name}" aria-hidden="true"></vaadin-avatar>
+            <div><a href="${href('guest-profile.html')}">${item.name}</a><span>${item.email}</span></div>
+          </div>`;
+      };
+
+      addOptions([
+        {
+          label: 'Grid height',
+          values: [
+            ['fill', 'Fill the layout'],
+            ['rows', 'All rows visible'],
+          ],
+          value: 'fill',
+          onChange(value) {
+            grid.toggleAttribute('data-view-layout-fill', value === 'fill');
+            grid.allRowsVisible = value === 'rows';
+          },
+        },
+      ]);
+    </script>
+  </head>
+  <body>
+    <!-- A Header Layout in the header, and a Grid that fills the height between the header and
+         the footer. The Grid scrolls under the header and the footer. -->
+    <vaadin-view-layout>
+      <vaadin-header-layout slot="header" theme="small">
+        <h1 slot="title">Guests</h1>
+        <vaadin-text-field slot="suffix" placeholder="Search guests" aria-label="Search guests">
+          <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
+        </vaadin-text-field>
+        <vaadin-button slot="suffix" theme="primary">
+          <vaadin-icon icon="vaadin:plus" slot="prefix"></vaadin-icon>
+          Add guest
+        </vaadin-button>
+      </vaadin-header-layout>
+
+      <vaadin-grid data-view-layout-span>
+        <vaadin-grid-column id="name-column" header="Guest" flex-grow="2"></vaadin-grid-column>
+        <vaadin-grid-column path="country"></vaadin-grid-column>
+        <vaadin-grid-column path="stays" width="6rem" flex-grow="0" text-align="end"></vaadin-grid-column>
+        <vaadin-grid-column path="lastStay" header="Last stay"></vaadin-grid-column>
+      </vaadin-grid>
+
+      <span slot="footer-start">100 guests</span>
+      <vaadin-button slot="footer-end">
+        <vaadin-icon icon="vaadin:download" slot="prefix"></vaadin-icon>
+        Export
+      </vaadin-button>
+    </vaadin-view-layout>
+  </body>
+</html>

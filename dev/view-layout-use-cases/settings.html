@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings</title>
+    <script type="module" src="../common.js"></script>
+    <link rel="stylesheet" href="./common.css" />
+    <style>
+      .section-header {
+        margin-block-start: var(--vaadin-gap-l);
+      }
+
+      .integrations {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+        gap: var(--vaadin-gap-m);
+      }
+
+      .integrations vaadin-icon[slot='header-prefix'] {
+        box-sizing: content-box;
+        padding: var(--vaadin-padding-s);
+        border: 1px solid var(--vaadin-border-color-secondary);
+        border-radius: var(--vaadin-radius-m);
+      }
+
+      .staff-member {
+        display: flex;
+        align-items: center;
+        gap: var(--vaadin-gap-s);
+      }
+    </style>
+    <script type="module">
+      import '@vaadin/avatar';
+      import '@vaadin/button';
+      import '@vaadin/card';
+      import '@vaadin/grid';
+      import '@vaadin/switch';
+      import '@vaadin/tabs';
+      import '@vaadin/text-field';
+      import '@vaadin/view-layout';
+      import '@vaadin/view-layout/vaadin-header-layout.js';
+      import { addOptions } from './common.js';
+
+      const layout = document.querySelector('vaadin-view-layout');
+
+      const integrations = [
+        ['vaadin:globe', 'Booking.com', 'Sync availability and rates, and import reservations.', true],
+        ['vaadin:globe', 'Expedia', 'Sync availability and rates, and import reservations.', true],
+        ['vaadin:credit-card', 'Stripe', 'Take deposits and payments at check-in.', true],
+        ['vaadin:envelope', 'Mailchimp', 'Send pre-arrival and post-stay emails to guests.', false],
+        ['vaadin:chat', 'Slack', 'Notify the front desk about arrivals and requests.', true],
+        ['vaadin:calendar', 'Google Calendar', 'Show housekeeping and maintenance schedules.', false],
+      ];
+      document.querySelector('.integrations').innerHTML = integrations
+        .map(
+          ([icon, name, description, enabled]) => `
+            <vaadin-card theme="outlined" class="view-layout-enter">
+              <vaadin-icon slot="header-prefix" icon="${icon}"></vaadin-icon>
+              <div slot="title">${name}</div>
+              <vaadin-switch slot="header-suffix" aria-label="Enable ${name}" ${enabled ? 'checked' : ''}></vaadin-switch>
+              ${description}
+              <vaadin-button slot="footer" theme="tertiary">View integration</vaadin-button>
+            </vaadin-card>`,
+        )
+        .join('');
+
+      const grid = document.querySelector('vaadin-grid');
+      grid.items = [
+        { name: 'Grace Hopper', email: 'grace@seaside.example', role: 'Manager' },
+        { name: 'Alan Turing', email: 'alan@seaside.example', role: 'Front desk' },
+        { name: 'Hedy Lamarr', email: 'hedy@seaside.example', role: 'Front desk' },
+        { name: 'Dennis Ritchie', email: 'dennis@seaside.example', role: 'Housekeeping' },
+        { name: 'Barbara Liskov', email: 'barbara@seaside.example', role: 'Housekeeping' },
+      ];
+      document.querySelector('#name-column').renderer = (root, _column, { item }) => {
+        root.innerHTML = `
+          <div class="staff-member">
+            <vaadin-avatar name="${item.name}" aria-hidden="true"></vaadin-avatar>
+            ${item.name}
+          </div>`;
+      };
+      document.querySelector('#actions-column').renderer = (root) => {
+        root.innerHTML = `
+          <vaadin-button theme="tertiary">Remove</vaadin-button>
+          <vaadin-button theme="tertiary">Edit</vaadin-button>`;
+      };
+
+      addOptions([
+        {
+          label: 'Entry animation',
+          values: [
+            ['400ms', 'On'],
+            ['0s', 'Off'],
+          ],
+          value: '400ms',
+          onChange(value) {
+            layout.style.setProperty('--vaadin-view-layout-enter-duration', value);
+          },
+        },
+        {
+          label: 'Content max-width',
+          values: [
+            ['48rem', '48rem'],
+            ['64rem', '64rem'],
+            ['none', 'None'],
+          ],
+          value: '64rem',
+          onChange(value) {
+            if (value === 'none') {
+              layout.style.removeProperty('--vaadin-view-layout-content-max-width');
+            } else {
+              layout.style.setProperty('--vaadin-view-layout-content-max-width', value);
+            }
+          },
+        },
+      ]);
+    </script>
+  </head>
+  <body>
+    <!-- A view without a header bar: the page header, tabs and section headers are all in the content. -->
+    <vaadin-view-layout>
+      <vaadin-header-layout>
+        <h1 slot="title">Settings</h1>
+        <vaadin-text-field slot="suffix" placeholder="Search settings" aria-label="Search settings">
+          <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
+        </vaadin-text-field>
+      </vaadin-header-layout>
+
+      <vaadin-tabs data-view-layout-span="gutter" selected="4">
+        <vaadin-tab>Hotel details</vaadin-tab>
+        <vaadin-tab>Rooms</vaadin-tab>
+        <vaadin-tab>Rates</vaadin-tab>
+        <vaadin-tab>Staff</vaadin-tab>
+        <vaadin-tab>Integrations</vaadin-tab>
+        <vaadin-tab>Billing</vaadin-tab>
+        <vaadin-tab>Notifications</vaadin-tab>
+      </vaadin-tabs>
+
+      <vaadin-header-layout theme="small" class="section-header">
+        <h2 slot="title">Integrations and connected apps</h2>
+        <span slot="subtitle">Connect the tools your staff use every day.</span>
+        <vaadin-button slot="suffix">
+          <vaadin-icon icon="vaadin:plus" slot="prefix"></vaadin-icon>
+          Request integration
+        </vaadin-button>
+      </vaadin-header-layout>
+
+      <div class="integrations"></div>
+
+      <vaadin-header-layout theme="small" class="section-header">
+        <h2 slot="title">Staff with access</h2>
+        <span slot="subtitle">People who can change the integrations.</span>
+        <vaadin-button slot="suffix">
+          <vaadin-icon icon="vaadin:plus" slot="prefix"></vaadin-icon>
+          Add staff member
+        </vaadin-button>
+      </vaadin-header-layout>
+
+      <vaadin-grid all-rows-visible>
+        <vaadin-grid-column id="name-column" header="Name"></vaadin-grid-column>
+        <vaadin-grid-column path="email"></vaadin-grid-column>
+        <vaadin-grid-column path="role" width="9rem" flex-grow="0"></vaadin-grid-column>
+        <vaadin-grid-column id="actions-column" width="12rem" flex-grow="0" text-align="end"></vaadin-grid-column>
+      </vaadin-grid>
+    </vaadin-view-layout>
+  </body>
+</html>

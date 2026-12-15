@@ -15,42 +15,39 @@
       import '@vaadin/badge';
       import '@vaadin/breadcrumbs';
       import '@vaadin/button';
-      import '@vaadin/card';
       import '@vaadin/icon';
       import '@vaadin/icons';
-      import '@vaadin/view-layout';
       import '@vaadin/view-layout/vaadin-header-layout.js';
-
-      const paragraph = document.querySelector('template#paragraphs');
-      document.querySelectorAll('vaadin-view-layout').forEach((layout) => {
-        layout
-          .querySelector('.paragraphs')
-          .replaceWith(paragraph.content.cloneNode(true), paragraph.content.cloneNode(true));
-      });
     </script>
     <style>
-      html,
-      body {
-        height: 100%;
+      /* Drag the bottom-right corner of a box to see how the layout adapts to its width. */
+      .box {
+        box-sizing: border-box;
+        width: 56rem;
+        min-width: 16rem;
+        max-width: 100%;
+        padding: var(--vaadin-padding-l);
+        overflow: auto;
+        resize: horizontal;
+        border: 1px solid var(--vaadin-border-color-secondary);
+        border-radius: var(--vaadin-radius-l);
       }
 
-      body {
-        margin: 0;
+      .box.stack {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: minmax(0, 1fr);
+        gap: var(--vaadin-gap-xl);
       }
 
-      vaadin-view-layout {
-        --vaadin-view-layout-content-max-width: 36rem;
+      .tile-icon {
+        box-sizing: content-box;
+        padding: var(--vaadin-padding-s);
+        border: 1px solid var(--vaadin-border-color-secondary);
+        border-radius: var(--vaadin-radius-m);
       }
 
-      vaadin-view-layout + vaadin-view-layout {
-        border-inline-start: 1px solid var(--vaadin-border-color-secondary);
-      }
-
-      p {
-        margin: 0;
+      .overline {
+        color: var(--vaadin-text-color-secondary);
+        font-size: 0.875em;
       }
 
       .details {
@@ -68,134 +65,149 @@
       .details dd {
         margin: 0;
       }
-
-      .compact-title {
-        margin: 0;
-        font-size: 1rem;
-        font-weight: 600;
-      }
-
-      .view-layout-header-shrink {
-        --_progress: var(--vaadin-view-layout-header-progress, 0);
-
-        [slot='title'],
-        [slot='prefix'] {
-          scale: calc(1 - var(--_progress) * 0.2);
-          transform-origin: 0;
-        }
-
-        [slot='subtitle'] {
-          font-size: var(--vaadin-header-layout-subtitle-font-size, inherit);
-          line-height: var(--vaadin-header-layout-subtitle-line-height, inherit);
-          max-block-size: calc((1 - var(--_progress)) * 1lh);
-          opacity: calc(1 - var(--_progress));
-          overflow: clip;
-          display: block;
-        }
-      }
     </style>
   </head>
   <body>
-    <!-- A Header Layout in the header that shrinks as content scrolls under it. -->
-    <vaadin-view-layout>
-      <vaadin-button slot="header-start" theme="tertiary" aria-label="Back">
-        <vaadin-icon icon="vaadin:arrow-left" slot="prefix"></vaadin-icon>
-      </vaadin-button>
-      <vaadin-header-layout slot="header" class="view-layout-header-shrink">
-        <vaadin-avatar slot="prefix" name="Ada Lovelace"></vaadin-avatar>
-        <h1 slot="title">Ada Lovelace</h1>
-        <span slot="subtitle">Guest since 2024 · 12 bookings</span>
-        <vaadin-button slot="suffix">Edit</vaadin-button>
-      </vaadin-header-layout>
+    <p>Drag the bottom-right corner of a box to resize it. Below 30rem, the suffix moves below the title.</p>
 
-      <div class="paragraphs"></div>
-    </vaadin-view-layout>
+    <section class="section">
+      <h2 class="heading">Title, subtitle and actions</h2>
+      <div class="box">
+        <vaadin-header-layout>
+          <h1 slot="title">Bookings</h1>
+          <span slot="subtitle">View and manage the reservations of all rooms.</span>
+          <vaadin-button slot="suffix">Export</vaadin-button>
+          <vaadin-button slot="suffix" theme="primary">New booking</vaadin-button>
+        </vaadin-header-layout>
+      </div>
+    </section>
 
-    <!-- A large Header Layout in the content, and a compact title that the header reveals. -->
-    <vaadin-view-layout>
-      <vaadin-button slot="header-start" theme="tertiary" aria-label="Back">
-        <vaadin-icon icon="vaadin:arrow-left" slot="prefix"></vaadin-icon>
-      </vaadin-button>
-      <h2 slot="header" class="compact-title view-layout-header-reveal">Sea view room</h2>
-      <vaadin-button slot="header-end" theme="primary" class="view-layout-header-reveal">Book</vaadin-button>
+    <section class="section">
+      <h2 class="heading">Icon and details</h2>
+      <div class="box">
+        <vaadin-header-layout>
+          <vaadin-icon slot="prefix" class="tile-icon" icon="vaadin:car"></vaadin-icon>
+          <h1 slot="title">Speed On</h1>
+          <vaadin-button slot="suffix" theme="tertiary">
+            <vaadin-icon icon="vaadin:plus" slot="prefix"></vaadin-icon>
+            Compensation request
+          </vaadin-button>
+          <vaadin-button slot="suffix" theme="tertiary">
+            <vaadin-icon icon="vaadin:plus" slot="prefix"></vaadin-icon>
+            New standing order
+          </vaadin-button>
+          <dl class="details">
+            <div>
+              <dt>Policy number</dt>
+              <dd>133465421</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd><vaadin-badge theme="success">Active</vaadin-badge></dd>
+            </div>
+            <div>
+              <dt>Start date</dt>
+              <dd>30/08/2024</dd>
+            </div>
+            <div>
+              <dt>Policy holder</dt>
+              <dd>Ada Lovelace</dd>
+            </div>
+            <div>
+              <dt>Premium</dt>
+              <dd>42,04 € / month</dd>
+            </div>
+          </dl>
+        </vaadin-header-layout>
+      </div>
+    </section>
 
-      <vaadin-header-layout>
-        <vaadin-breadcrumbs slot="overline">
-          <vaadin-breadcrumbs-item path="#">Rooms</vaadin-breadcrumbs-item>
-          <vaadin-breadcrumbs-item path="#">Floor 2</vaadin-breadcrumbs-item>
-        </vaadin-breadcrumbs>
-        <vaadin-icon slot="prefix" icon="vaadin:bed"></vaadin-icon>
-        <h1 slot="title">Sea view room</h1>
-        <span slot="subtitle">Room 204 · Sleeps 2 · Balcony</span>
-        <vaadin-button slot="suffix">Edit</vaadin-button>
-        <vaadin-button slot="suffix" theme="primary">Book</vaadin-button>
-        <dl class="details">
-          <div>
-            <dt>Status</dt>
-            <dd><vaadin-badge theme="success">Available</vaadin-badge></dd>
-          </div>
-          <div>
-            <dt>Floor</dt>
-            <dd>2</dd>
-          </div>
-          <div>
-            <dt>Rate</dt>
-            <dd>€140 / night</dd>
-          </div>
-          <div>
-            <dt>Next booking</dt>
-            <dd>May 12, 2027</dd>
-          </div>
-        </dl>
-      </vaadin-header-layout>
+    <section class="section">
+      <h2 class="heading">Overline text, avatar and details</h2>
+      <div class="box">
+        <vaadin-header-layout>
+          <span slot="overline" class="overline">Attached to golden record 10014743</span>
+          <vaadin-avatar slot="prefix" name="Grace Hopper" aria-hidden="true"></vaadin-avatar>
+          <h1 slot="title">Grace Hopper</h1>
+          <vaadin-button slot="suffix" theme="tertiary">
+            <vaadin-icon icon="vaadin:close-small" slot="prefix"></vaadin-icon>
+            Close
+          </vaadin-button>
+          <dl class="details">
+            <div>
+              <dt>Source system</dt>
+              <dd>GS400</dd>
+            </div>
+            <div>
+              <dt>Source system ID</dt>
+              <dd>100432</dd>
+            </div>
+            <div>
+              <dt>Similarity</dt>
+              <dd><vaadin-badge theme="success">88%</vaadin-badge></dd>
+            </div>
+            <div>
+              <dt>Accuracy</dt>
+              <dd><vaadin-badge theme="success">82%</vaadin-badge></dd>
+            </div>
+          </dl>
+        </vaadin-header-layout>
+      </div>
+    </section>
 
-      <vaadin-header-layout theme="small">
-        <h2 slot="title">Upcoming stays</h2>
-        <span slot="subtitle">Bookings for the next 30 days</span>
-        <vaadin-button slot="suffix">Add booking</vaadin-button>
-      </vaadin-header-layout>
+    <section class="section">
+      <h2 class="heading">Breadcrumbs and avatar</h2>
+      <div class="box">
+        <vaadin-header-layout>
+          <vaadin-breadcrumbs slot="overline">
+            <vaadin-breadcrumbs-item path="#">Home</vaadin-breadcrumbs-item>
+            <vaadin-breadcrumbs-item path="#">Guests</vaadin-breadcrumbs-item>
+            <vaadin-breadcrumbs-item>Ada Lovelace</vaadin-breadcrumbs-item>
+          </vaadin-breadcrumbs>
+          <vaadin-avatar slot="prefix" name="Ada Lovelace" aria-hidden="true"></vaadin-avatar>
+          <h1 slot="title">Ada Lovelace</h1>
+          <span slot="subtitle">Guest since 2024 · 12 bookings</span>
+          <vaadin-button slot="suffix">Message</vaadin-button>
+          <vaadin-button slot="suffix" theme="primary">New booking</vaadin-button>
+        </vaadin-header-layout>
+      </div>
+    </section>
 
-      <div class="paragraphs"></div>
-    </vaadin-view-layout>
+    <section class="section">
+      <h2 class="heading">Sizes</h2>
+      <div class="box stack">
+        <vaadin-header-layout theme="large">
+          <h1 slot="title">Large</h1>
+          <span slot="subtitle">Prominent page headers, such as a profile</span>
+          <vaadin-button slot="suffix">Action</vaadin-button>
+        </vaadin-header-layout>
+        <vaadin-header-layout>
+          <h1 slot="title">Default</h1>
+          <span slot="subtitle">Page headers</span>
+          <vaadin-button slot="suffix">Action</vaadin-button>
+        </vaadin-header-layout>
+        <vaadin-header-layout theme="small">
+          <h2 slot="title">Small</h2>
+          <span slot="subtitle">Section headers</span>
+          <vaadin-button slot="suffix">Action</vaadin-button>
+        </vaadin-header-layout>
+      </div>
+    </section>
 
-    <template id="paragraphs">
-      <vaadin-card theme="outlined">
-        <div slot="title">Next stay</div>
-        <div slot="subtitle">May 12 – May 15</div>
-        Three nights in a sea view room with breakfast.
-      </vaadin-card>
-      <p>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere
-        velit aliquet. Maecenas faucibus mollis interdum. Cras mattis consectetur purus sit amet fermentum.
-      </p>
-      <p>
-        Vestibulum id ligula porta felis euismod semper. Sed posuere consectetur est at lobortis. Aenean eu leo quam.
-        Pellentesque ornare sem lacinia quam venenatis vestibulum. Nullam quis risus eget urna mollis ornare vel eu leo.
-      </p>
-      <p>
-        Curabitur blandit tempus porttitor. Etiam porta sem malesuada magna mollis euismod. Morbi leo risus, porta ac
-        consectetur ac, vestibulum at eros. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.
-      </p>
-      <p>
-        Donec sed odio dui. Nulla vitae elit libero, a pharetra augue. Maecenas sed diam eget risus varius blandit sit
-        amet non magna. Cras justo odio, dapibus ac facilisis in, egestas eget quam.
-      </p>
-      <p>
-        Aenean lacinia bibendum nulla sed consectetur. Duis mollis, est non commodo luctus, nisi erat porttitor ligula,
-        eget lacinia odio sem nec elit. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.
-      </p>
-      <p>
-        Maecenas faucibus mollis interdum. Nullam id dolor id nibh ultricies vehicula ut id elit. Etiam porta sem
-        malesuada magna mollis euismod. Sed posuere consectetur est at lobortis.
-      </p>
-      <p>
-        Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Donec ullamcorper nulla non metus auctor
-        fringilla. Cras mattis consectetur purus sit amet fermentum. Nullam quis risus eget urna mollis ornare.
-      </p>
-      <p>
-        Etiam porta sem malesuada magna mollis euismod. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor
-        auctor. Praesent commodo cursus magna, vel scelerisque nisl consectetur et.
-      </p>
-    </template>
+    <section class="section">
+      <h2 class="heading">Section header with a menu</h2>
+      <div class="box">
+        <vaadin-header-layout theme="small">
+          <h2 slot="title">Integrations and connected apps</h2>
+          <span slot="subtitle">Connect the tools your staff use every day.</span>
+          <vaadin-button slot="suffix">Request integration</vaadin-button>
+          <vaadin-button slot="suffix" theme="tertiary icon" aria-label="More actions">
+            <vaadin-icon icon="vaadin:ellipsis-dots-v"></vaadin-icon>
+          </vaadin-button>
+        </vaadin-header-layout>
+      </div>
+    </section>
+
+    <p>For the Header Layout in a View Layout, see the <a href="view-layout-use-cases/">View Layout use cases</a>.</p>
   </body>
 </html>

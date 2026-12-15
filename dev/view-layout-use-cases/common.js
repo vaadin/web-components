@@ -1,0 +1,105 @@
+import '@vaadin/icon';
+import '@vaadin/icons';
+import '@vaadin/side-nav';
+
+window.Vaadin ||= {};
+window.Vaadin.featureFlags ||= {};
+window.Vaadin.featureFlags.viewLayoutComponent = true;
+
+const pages = [
+  { path: 'bookings.html', label: 'Bookings', icon: 'vaadin:calendar' },
+  { path: 'booking-details.html', label: 'Booking details', icon: 'vaadin:file-text-o' },
+  { path: 'guests.html', label: 'Guests', icon: 'vaadin:users' },
+  { path: 'guest-profile.html', label: 'Guest profile', icon: 'vaadin:user' },
+  { path: 'settings.html', label: 'Settings', icon: 'vaadin:cog' },
+];
+
+/** Links to another use case, keeping the theme query parameter. */
+export function href(path) {
+  return `${path}${location.search}`;
+}
+
+/** Adds the navigation of the app shell. The view layout is the other column of the body. */
+function renderNav() {
+  const nav = document.createElement('nav');
+  nav.className = 'app-nav';
+  nav.innerHTML = `
+    <a class="app-brand" href="${href('index.html')}">
+      <vaadin-icon icon="vaadin:building-o"></vaadin-icon>
+      Seaside Hotel
+    </a>
+    <vaadin-side-nav>
+      ${pages
+        .map(
+          ({ path, label, icon }) => `
+            <vaadin-side-nav-item path="${href(path)}">
+              <vaadin-icon icon="${icon}" slot="prefix"></vaadin-icon>
+              ${label}
+            </vaadin-side-nav-item>`,
+        )
+        .join('')}
+    </vaadin-side-nav>
+  `;
+  document.body.prepend(nav);
+}
+
+/**
+ * Adds a panel of options next to the theme switcher. Each option is a select:
+ * `{ label, values: [[value, text], …], value, onChange(value) }`.
+ */
+export function addOptions(options) {
+  const panel = document.createElement('form');
+  panel.className = 'use-case-options';
+  options.forEach(({ label, values, value, onChange }) => {
+    const field = document.createElement('label');
+    field.textContent = label;
+    const select = document.createElement('select');
+    select.innerHTML = values.map(([v, text]) => `<option value="${v}">${text}</option>`).join('');
+    select.value = value;
+    select.addEventListener('change', () => onChange(select.value));
+    field.append(select);
+    panel.append(field);
+    onChange(value);
+  });
+  document.body.append(panel);
+}
+
+const firstNames = ['Ada', 'Alan', 'Grace', 'Linus', 'Margaret', 'Tim', 'Hedy', 'Katherine', 'Dennis', 'Barbara'];
+const lastNames = ['Lovelace', 'Turing', 'Hopper', 'Torvalds', 'Hamilton', 'Berners-Lee', 'Lamarr', 'Johnson'];
+const countries = ['Finland', 'Germany', 'United Kingdom', 'United States', 'Japan', 'Brazil', 'Spain'];
+const rooms = ['Sea view 204', 'Garden 112', 'Suite 301', 'Standard 105', 'Sea view 210', 'Family 118'];
+const statuses = [
+  ['Confirmed', 'success'],
+  ['Checked in', ''],
+  ['Pending', 'warning'],
+  ['Cancelled', 'error'],
+];
+
+export const guests = Array.from({ length: 100 }, (_, i) => {
+  const first = firstNames[i % firstNames.length];
+  const last = lastNames[(i * 3) % lastNames.length];
+  return {
+    name: `${first} ${last}`,
+    email: `${first}.${last}${i}@example.com`.toLowerCase().replace("'", ''),
+    country: countries[(i * 5) % countries.length],
+    stays: (i * 7) % 12,
+    lastStay: `2027-0${(i % 9) + 1}-${String((i % 27) + 1).padStart(2, '0')}`,
+  };
+});
+
+export const bookings = Array.from({ length: 40 }, (_, i) => {
+  const [status, theme] = statuses[(i * 7) % statuses.length];
+  const day = (i % 27) + 1;
+  return {
+    id: `BK-${2041 + i}`,
+    guest: guests[(i * 3) % guests.length].name,
+    room: rooms[i % rooms.length],
+    arrival: `May ${day}, 2027`,
+    nights: (i % 5) + 1,
+    total: `€${((i % 5) + 1) * 140}`,
+    status,
+    theme,
+  };
+});
+
+renderNav();

@@ -1,0 +1,104 @@
+html,
+body {
+  height: 100%;
+}
+
+/* The app shell: navigation and the view layout side by side. */
+body {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  margin: 0;
+}
+
+.app-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vaadin-gap-m);
+  padding: var(--vaadin-padding-m);
+  border-inline-end: 1px solid var(--vaadin-border-color-secondary);
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--vaadin-gap-s);
+  padding: var(--vaadin-padding-s);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (width < 48rem) {
+  body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-nav {
+    display: none;
+  }
+}
+
+/* The options of the use case, above the theme switcher. Not part of the example. */
+.use-case-options {
+  position: fixed;
+  right: 1rem;
+  bottom: 4rem;
+  z-index: 9999;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: white;
+  color: black;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font:
+    0.75rem system-ui,
+    sans-serif;
+}
+
+.use-case-options label {
+  display: grid;
+  gap: 0.125rem;
+}
+
+/* Label and value pairs, such as the details below a title. */
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vaadin-gap-s) var(--vaadin-gap-xl);
+  margin: 0;
+}
+
+.details dt {
+  color: var(--vaadin-text-color-secondary);
+  font-size: 0.875em;
+}
+
+.details dd {
+  margin: 0;
+}
+
+/* A title in the header that appears when the content scrolls under it. */
+.compact-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* A row of fields and buttons above a list. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--vaadin-gap-s);
+}
+
+.toolbar .search {
+  flex: 1 1 12rem;
+  max-width: 20rem;
+}
+
+.toolbar .end {
+  margin-inline-start: auto;
+}

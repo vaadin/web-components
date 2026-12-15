@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guest profile</title>
+    <script type="module" src="../common.js"></script>
+    <link rel="stylesheet" href="./common.css" />
+    <style>
+      .banner {
+        block-size: 10rem;
+        border-radius: var(--vaadin-radius-l);
+        background: linear-gradient(115deg, #fde68a, #a5f3fc 30%, #c4b5fd 70%, #f5d0fe);
+      }
+
+      /* The avatar overlaps the bottom of the banner. */
+      .profile-avatar {
+        --vaadin-avatar-size: 6rem;
+        --vaadin-avatar-font-size: 2rem;
+        outline: 4px solid var(--vaadin-background-color);
+      }
+
+      .banner:not([hidden]) + vaadin-header-layout .profile-avatar {
+        margin-block-start: -4rem;
+      }
+
+      .profile-body {
+        display: grid;
+        grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+        gap: var(--vaadin-gap-xl);
+        margin-block-start: var(--vaadin-gap-l);
+      }
+
+      @container (width < 40rem) {
+        .profile-body {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .contact {
+        display: grid;
+        gap: var(--vaadin-gap-m);
+        align-content: start;
+        margin: 0;
+      }
+
+      .contact dt {
+        color: var(--vaadin-text-color-secondary);
+        font-size: 0.875em;
+      }
+
+      .contact dd {
+        margin: 0;
+      }
+
+      section {
+        display: grid;
+        gap: var(--vaadin-gap-m);
+        margin-block-end: var(--vaadin-gap-xl);
+      }
+
+      section p {
+        margin: 0;
+      }
+
+      .stays {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+        gap: var(--vaadin-gap-m);
+      }
+    </style>
+    <script type="module">
+      import '@vaadin/avatar';
+      import '@vaadin/button';
+      import '@vaadin/card';
+      import '@vaadin/view-layout';
+      import '@vaadin/view-layout/vaadin-header-layout.js';
+      import { addOptions, href } from './common.js';
+
+      const banner = document.querySelector('.banner');
+
+      document.querySelector('#back').addEventListener('click', () => {
+        location.href = href('guests.html');
+      });
+
+      addOptions([
+        {
+          label: 'Banner',
+          values: [
+            ['', 'Full width'],
+            ['gutter', 'Gutter'],
+            ['none', 'No banner'],
+          ],
+          value: '',
+          onChange(value) {
+            banner.hidden = value === 'none';
+            if (value === 'none') {
+              // A hidden full-width banner would still remove the space above the content.
+              banner.removeAttribute('data-view-layout-span');
+            } else {
+              banner.setAttribute('data-view-layout-span', value);
+            }
+          },
+        },
+      ]);
+    </script>
+  </head>
+  <body>
+    <!-- A banner as the first content element, which sits flush under the header, and a large
+         Header Layout with an avatar that overlaps the banner. -->
+    <vaadin-view-layout style="--vaadin-view-layout-content-max-width: 60rem">
+      <vaadin-button id="back" slot="header-start" theme="tertiary icon" aria-label="Back to guests">
+        <vaadin-icon icon="vaadin:arrow-left"></vaadin-icon>
+      </vaadin-button>
+      <h2 slot="header" class="compact-title view-layout-header-reveal">Jaya Willis</h2>
+      <vaadin-button slot="header-end" theme="primary" class="view-layout-header-reveal">New booking</vaadin-button>
+
+      <div class="banner" data-view-layout-span></div>
+
+      <vaadin-header-layout theme="large">
+        <vaadin-avatar slot="prefix" class="profile-avatar" name="Jaya Willis" aria-hidden="true"></vaadin-avatar>
+        <h1 slot="title">Jaya Willis</h1>
+        <span slot="subtitle">Gold member · Guest since 2021</span>
+        <vaadin-button slot="suffix" theme="icon" aria-label="More actions">
+          <vaadin-icon icon="vaadin:ellipsis-dots-h"></vaadin-icon>
+        </vaadin-button>
+        <vaadin-button slot="suffix">
+          <vaadin-icon icon="vaadin:envelope" slot="prefix"></vaadin-icon>
+          Message
+        </vaadin-button>
+        <vaadin-button slot="suffix" theme="primary">
+          <vaadin-icon icon="vaadin:plus" slot="prefix"></vaadin-icon>
+          New booking
+        </vaadin-button>
+      </vaadin-header-layout>
+
+      <div class="profile-body">
+        <dl class="contact">
+          <div>
+            <dt>Location</dt>
+            <dd>Melbourne, Australia</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:jaya@example.com">jaya@example.com</a></dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd>+61 3 9000 0000</dd>
+          </div>
+          <div>
+            <dt>Preferred language</dt>
+            <dd>English</dd>
+          </div>
+        </dl>
+
+        <div>
+          <section>
+            <vaadin-header-layout theme="small">
+              <h2 slot="title">Notes</h2>
+              <vaadin-button slot="suffix" theme="tertiary">Edit</vaadin-button>
+            </vaadin-header-layout>
+            <p>
+              Prefers a quiet room on a high floor, away from the elevators. Usually arrives late in the evening, so
+              keep the room for a late check-in. Allergic to feather pillows.
+            </p>
+            <p>Travels for work about once a quarter, and with family in the summer.</p>
+          </section>
+
+          <section>
+            <vaadin-header-layout theme="small">
+              <h2 slot="title">Stays</h2>
+              <span slot="subtitle">12 stays since 2021</span>
+              <vaadin-button slot="suffix" theme="tertiary">View all</vaadin-button>
+            </vaadin-header-layout>
+            <div class="stays">
+              <vaadin-card theme="outlined">
+                <vaadin-icon slot="header-prefix" icon="vaadin:bed"></vaadin-icon>
+                <div slot="title">Suite 301</div>
+                <div slot="subtitle">Mar 2 – Mar 6, 2027</div>
+                4 nights · €1,120
+                <vaadin-button slot="footer" theme="tertiary">View booking</vaadin-button>
+              </vaadin-card>
+              <vaadin-card theme="outlined">
+                <vaadin-icon slot="header-prefix" icon="vaadin:bed"></vaadin-icon>
+                <div slot="title">Sea view 204</div>
+                <div slot="subtitle">Dec 20 – Dec 27, 2026</div>
+                7 nights · €980
+                <vaadin-button slot="footer" theme="tertiary">View booking</vaadin-button>
+              </vaadin-card>
+              <vaadin-card theme="outlined">
+                <vaadin-icon slot="header-prefix" icon="vaadin:bed"></vaadin-icon>
+                <div slot="title">Garden 112</div>
+                <div slot="subtitle">Sep 14 – Sep 16, 2026</div>
+                2 nights · €240
+                <vaadin-button slot="footer" theme="tertiary">View booking</vaadin-button>
+              </vaadin-card>
+            </div>
+          </section>
+        </div>
+      </div>
+    </vaadin-view-layout>
+  </body>
+</html>

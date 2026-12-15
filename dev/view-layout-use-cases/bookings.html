@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookings</title>
+    <script type="module" src="../common.js"></script>
+    <link rel="stylesheet" href="./common.css" />
+    <script type="module">
+      import '@vaadin/badge';
+      import '@vaadin/breadcrumbs';
+      import '@vaadin/button';
+      import '@vaadin/date-picker';
+      import '@vaadin/grid';
+      import '@vaadin/select';
+      import '@vaadin/tabs';
+      import '@vaadin/text-field';
+      import '@vaadin/view-layout';
+      import '@vaadin/view-layout/vaadin-header-layout.js';
+      import { addOptions, bookings, href } from './common.js';
+
+      const grid = document.querySelector('vaadin-grid');
+      grid.items = bookings;
+
+      document.querySelector('#id-column').renderer = (root, _column, { item }) => {
+        root.innerHTML = `<a href="${href('booking-details.html')}">${item.id}</a>`;
+      };
+
+      document.querySelector('#status-column').renderer = (root, _column, { item }) => {
+        root.innerHTML = `<vaadin-badge theme="${item.theme}">${item.status}</vaadin-badge>`;
+      };
+
+      document.querySelector('#status').items = [
+        { label: 'All statuses', value: 'all' },
+        { label: 'Confirmed', value: 'confirmed' },
+        { label: 'Pending', value: 'pending' },
+        { label: 'Cancelled', value: 'cancelled' },
+      ];
+
+      addOptions([
+        {
+          label: 'Grid span',
+          values: [
+            ['', 'Full width'],
+            ['gutter', 'Gutter'],
+            ['none', 'Content column'],
+          ],
+          value: '',
+          onChange(value) {
+            if (value === 'none') {
+              grid.removeAttribute('data-view-layout-span');
+            } else {
+              grid.setAttribute('data-view-layout-span', value);
+            }
+          },
+        },
+      ]);
+    </script>
+  </head>
+  <body>
+    <!-- The page header is in the content. A compact title and the primary action appear in the
+         header when the page header scrolls under it. -->
+    <vaadin-view-layout style="--vaadin-view-layout-content-max-width: 72rem">
+      <h2 slot="header" class="compact-title view-layout-header-reveal">Bookings</h2>
+      <vaadin-button slot="header-end" theme="primary" class="view-layout-header-reveal">New booking</vaadin-button>
+
+      <vaadin-header-layout>
+        <vaadin-breadcrumbs slot="overline">
+          <vaadin-breadcrumbs-item path="#">Seaside Hotel</vaadin-breadcrumbs-item>
+          <vaadin-breadcrumbs-item path="#">Front desk</vaadin-breadcrumbs-item>
+          <vaadin-breadcrumbs-item>Bookings</vaadin-breadcrumbs-item>
+        </vaadin-breadcrumbs>
+        <h1 slot="title">Bookings</h1>
+        <span slot="subtitle">View and manage the reservations of all rooms.</span>
+        <vaadin-button slot="suffix">
+          <vaadin-icon icon="vaadin:download" slot="prefix"></vaadin-icon>
+          Export
+        </vaadin-button>
+        <vaadin-button slot="suffix" theme="primary">
+          <vaadin-icon icon="vaadin:plus" slot="prefix"></vaadin-icon>
+          New booking
+        </vaadin-button>
+      </vaadin-header-layout>
+
+      <vaadin-tabs data-view-layout-span>
+        <vaadin-tab>All bookings</vaadin-tab>
+        <vaadin-tab>Arrivals today</vaadin-tab>
+        <vaadin-tab>Departures today</vaadin-tab>
+        <vaadin-tab>In house</vaadin-tab>
+      </vaadin-tabs>
+
+      <div class="toolbar">
+        <vaadin-text-field class="search" placeholder="Search bookings" aria-label="Search bookings">
+          <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
+        </vaadin-text-field>
+        <vaadin-date-picker class="end" placeholder="Arrival" aria-label="Arrival"></vaadin-date-picker>
+        <vaadin-select id="status" aria-label="Status" value="all"></vaadin-select>
+      </div>
+
+      <vaadin-grid all-rows-visible>
+        <vaadin-grid-column id="id-column" header="Booking" width="7rem" flex-grow="0"></vaadin-grid-column>
+        <vaadin-grid-column path="guest"></vaadin-grid-column>
+        <vaadin-grid-column path="room"></vaadin-grid-column>
+        <vaadin-grid-column path="arrival"></vaadin-grid-column>
+        <vaadin-grid-column path="nights" width="6rem" flex-grow="0" text-align="end"></vaadin-grid-column>
+        <vaadin-grid-column path="total" width="6rem" flex-grow="0" text-align="end"></vaadin-grid-column>
+        <vaadin-grid-column id="status-column" header="Status" width="9rem" flex-grow="0"></vaadin-grid-column>
+      </vaadin-grid>
+    </vaadin-view-layout>
+  </body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking details</title>
+    <script type="module" src="../common.js"></script>
+    <link rel="stylesheet" href="./common.css" />
+    <style>
+      .tile-icon {
+        box-sizing: content-box;
+        padding: var(--vaadin-padding-s);
+        border: 1px solid var(--vaadin-border-color-secondary);
+        border-radius: var(--vaadin-radius-m);
+      }
+
+      .overline {
+        color: var(--vaadin-text-color-secondary);
+        font-size: 0.875em;
+      }
+
+      section {
+        display: grid;
+        gap: var(--vaadin-gap-m);
+        margin-block-start: var(--vaadin-gap-l);
+      }
+
+      /* A custom shrinking header: as content scrolls under the header, the title and the
+         prefix get smaller, and the overline, the subtitle and the details collapse. */
+      vaadin-view-layout:has(> .shrinking-header) {
+        /* The header height changes as you scroll, which would make the browser adjust
+           the scroll position to keep the content in place. */
+        overflow-anchor: none;
+      }
+
+      .shrinking-header {
+        --_progress: var(--vaadin-view-layout-header-progress, 0);
+
+        [slot='title'],
+        [slot='prefix'] {
+          scale: calc(1 - var(--_progress) * 0.2);
+          transform-origin: 0;
+        }
+
+        [slot='subtitle'],
+        [slot='overline'],
+        > :not([slot]) {
+          max-block-size: calc((1 - var(--_progress)) * var(--_max-block-size, 1lh));
+          opacity: calc(1 - var(--_progress));
+          overflow: clip;
+        }
+
+        [slot='subtitle'],
+        [slot='overline'] {
+          display: block;
+        }
+
+        [slot='subtitle'] {
+          font-size: var(--vaadin-header-layout-subtitle-font-size, inherit);
+          line-height: var(--vaadin-header-layout-subtitle-line-height, inherit);
+        }
+
+        /* The details, and the space above them. */
+        > :not([slot]) {
+          --_max-block-size: 4rem;
+          margin-block-start: calc(var(--_progress) * var(--vaadin-gap-m) * -1);
+        }
+      }
+    </style>
+    <script type="module">
+      import '@vaadin/badge';
+      import '@vaadin/button';
+      import '@vaadin/date-picker';
+      import '@vaadin/email-field';
+      import '@vaadin/form-layout';
+      import '@vaadin/grid';
+      import '@vaadin/integer-field';
+      import '@vaadin/select';
+      import '@vaadin/text-area';
+      import '@vaadin/text-field';
+      import '@vaadin/view-layout';
+      import '@vaadin/view-layout/vaadin-header-layout.js';
+      import { addOptions, href } from './common.js';
+
+      const layout = document.querySelector('vaadin-view-layout');
+      const header = document.querySelector('#booking-header');
+      const revealed = layout.querySelectorAll('.view-layout-header-reveal');
+
+      document.querySelector('#back').addEventListener('click', () => {
+        location.href = href('bookings.html');
+      });
+
+      document.querySelector('#room').items = [
+        { label: 'Sea view 204', value: '204' },
+        { label: 'Sea view 210', value: '210' },
+        { label: 'Suite 301', value: '301' },
+      ];
+
+      document.querySelector('#charges').items = [
+        { item: 'Sea view room, 3 nights', quantity: 3, amount: '€360' },
+        { item: 'Breakfast', quantity: 6, amount: '€60' },
+        { item: 'Parking', quantity: 3, amount: '€45' },
+        { item: 'Late check-in', quantity: 1, amount: '€0' },
+        { item: 'Deposit paid', quantity: 1, amount: '−€45' },
+      ];
+
+      addOptions([
+        {
+          label: 'Booking header',
+          values: [
+            ['content', 'In the content, title revealed in the header'],
+            ['header', 'In the header, shrinks on scroll'],
+          ],
+          value: 'content',
+          onChange(value) {
+            const inHeader = value === 'header';
+            revealed.forEach((el) => {
+              el.hidden = inHeader;
+            });
+            header.classList.toggle('shrinking-header', inHeader);
+            if (inHeader) {
+              header.slot = 'header';
+            } else {
+              header.removeAttribute('slot');
+              layout.querySelector(':scope > :not([slot])').before(header);
+            }
+          },
+        },
+      ]);
+    </script>
+  </head>
+  <body>
+    <vaadin-view-layout>
+      <vaadin-button id="back" slot="header-start" theme="tertiary icon" aria-label="Back to bookings">
+        <vaadin-icon icon="vaadin:arrow-left"></vaadin-icon>
+      </vaadin-button>
+      <h2 slot="header" class="compact-title view-layout-header-reveal">BK-2041</h2>
+      <vaadin-button slot="header-end" theme="primary" class="view-layout-header-reveal">Check in</vaadin-button>
+
+      <vaadin-header-layout id="booking-header">
+        <span slot="overline" class="overline">Booking for Ada Lovelace · Created May 2, 2027</span>
+        <vaadin-icon slot="prefix" class="tile-icon" icon="vaadin:calendar"></vaadin-icon>
+        <h1 slot="title">BK-2041</h1>
+        <span slot="subtitle">Sea view room 204 · 2 adults</span>
+        <vaadin-button slot="suffix">Edit</vaadin-button>
+        <vaadin-button slot="suffix" theme="primary">Check in</vaadin-button>
+        <dl class="details">
+          <div>
+            <dt>Status</dt>
+            <dd><vaadin-badge theme="success">Confirmed</vaadin-badge></dd>
+          </div>
+          <div>
+            <dt>Arrival</dt>
+            <dd>May 12, 2027</dd>
+          </div>
+          <div>
+            <dt>Departure</dt>
+            <dd>May 15, 2027</dd>
+          </div>
+          <div>
+            <dt>Total</dt>
+            <dd>€420</dd>
+          </div>
+          <div>
+            <dt>Channel</dt>
+            <dd>Direct</dd>
+          </div>
+        </dl>
+      </vaadin-header-layout>
+
+      <section>
+        <vaadin-header-layout theme="small">
+          <h2 slot="title">Guest</h2>
+          <span slot="subtitle">Contact details of the main guest</span>
+        </vaadin-header-layout>
+        <vaadin-form-layout auto-responsive auto-rows max-columns="2">
+          <vaadin-text-field label="First name" value="Ada"></vaadin-text-field>
+          <vaadin-text-field label="Last name" value="Lovelace"></vaadin-text-field>
+          <vaadin-email-field label="Email" value="ada@example.com"></vaadin-email-field>
+          <vaadin-text-field label="Phone" value="+44 20 7946 0958"></vaadin-text-field>
+        </vaadin-form-layout>
+      </section>
+
+      <section>
+        <vaadin-header-layout theme="small">
+          <h2 slot="title">Stay</h2>
+          <vaadin-button slot="suffix" theme="tertiary">Change room</vaadin-button>
+        </vaadin-header-layout>
+        <vaadin-form-layout auto-responsive auto-rows max-columns="2">
+          <vaadin-date-picker label="Arrival" value="2027-05-12"></vaadin-date-picker>
+          <vaadin-date-picker label="Departure" value="2027-05-15"></vaadin-date-picker>
+          <vaadin-select id="room" label="Room" value="204"></vaadin-select>
+          <vaadin-integer-field label="Adults" value="2" step-buttons-visible min="1"></vaadin-integer-field>
+        </vaadin-form-layout>
+      </section>
+
+      <section>
+        <vaadin-header-layout theme="small">
+          <h2 slot="title">Charges</h2>
+          <span slot="subtitle">€420 due at check-in</span>
+          <vaadin-button slot="suffix" theme="tertiary">Add charge</vaadin-button>
+        </vaadin-header-layout>
+        <vaadin-grid id="charges" all-rows-visible>
+          <vaadin-grid-column path="item"></vaadin-grid-column>
+          <vaadin-grid-column path="quantity" width="7rem" flex-grow="0" text-align="end"></vaadin-grid-column>
+          <vaadin-grid-column path="amount" width="7rem" flex-grow="0" text-align="end"></vaadin-grid-column>
+        </vaadin-grid>
+      </section>
+
+      <section>
+        <vaadin-header-layout theme="small">
+          <h2 slot="title">Notes</h2>
+        </vaadin-header-layout>
+        <vaadin-text-area
+          aria-label="Notes"
+          value="Late check-in, around 23:00. Celebrating an anniversary, so a bottle of sparkling wine in the room on arrival."
+        ></vaadin-text-area>
+      </section>
+
+      <span slot="footer-start" class="overline">Last changed by Grace Hopper on May 4</span>
+      <vaadin-button slot="footer-end">Cancel</vaadin-button>
+      <vaadin-button slot="footer-end" theme="primary">Save</vaadin-button>
+    </vaadin-view-layout>
+  </body>
+</html>
