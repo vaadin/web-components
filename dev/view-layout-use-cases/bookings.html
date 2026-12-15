@@ -79,11 +79,14 @@
          on a row of their own, below the page header. -->
     <vaadin-view-layout style="--vaadin-view-layout-content-max-width: 72rem">
       <vaadin-header-layout slot="header">
-        <vaadin-breadcrumbs slot="overline">
-          <vaadin-breadcrumbs-item path="#">Seaside Hotel</vaadin-breadcrumbs-item>
-          <vaadin-breadcrumbs-item path="#">Front desk</vaadin-breadcrumbs-item>
-          <vaadin-breadcrumbs-item>Bookings</vaadin-breadcrumbs-item>
-        </vaadin-breadcrumbs>
+        <div slot="overline" class="overline-row">
+          <vaadin-drawer-toggle aria-label="Menu"></vaadin-drawer-toggle>
+          <vaadin-breadcrumbs>
+            <vaadin-breadcrumbs-item path="#">Seaside Hotel</vaadin-breadcrumbs-item>
+            <vaadin-breadcrumbs-item path="#">Front desk</vaadin-breadcrumbs-item>
+            <vaadin-breadcrumbs-item>Bookings</vaadin-breadcrumbs-item>
+          </vaadin-breadcrumbs>
+        </div>
         <h1 slot="title">Bookings</h1>
         <span slot="subtitle">View and manage the reservations of all rooms.</span>
         <vaadin-button slot="suffix">

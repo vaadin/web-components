@@ -21,12 +21,13 @@ export function href(path) {
   return `${path}${location.search}`;
 }
 
-/** Wraps the view layout of the page in an App Layout with the navigation in the drawer. */
+/**
+ * Wraps the view layout of the page in an App Layout with the navigation in the drawer.
+ * There is no navbar: the views put the drawer toggle in front of their title.
+ */
 function renderAppLayout() {
   const layout = document.createElement('vaadin-app-layout');
   layout.innerHTML = `
-    <vaadin-drawer-toggle slot="navbar" aria-label="Menu"></vaadin-drawer-toggle>
-    <span class="app-brand" slot="navbar">Seaside Hotel</span>
     <div class="app-nav" slot="drawer">
       <a class="app-brand" href="${href('index.html')}">
         <vaadin-icon icon="vaadin:building-o"></vaadin-icon>

@@ -3,7 +3,7 @@ body {
   height: 100%;
   --aura-accent-color-light: var(--aura-neutral);
   --aura-accent-color-dark: var(--aura-neutral);
-  --aura-background-color-light: #fff;
+  --aura-background-color-light: #f0f0f0;
   --aura-background-color-dark: #111;
 }
 
@@ -16,9 +16,11 @@ vaadin-app-layout {
   --vaadin-app-layout-drawer-width: 15rem;
 }
 
-/* The navbar has only the drawer toggle, so it's shown only when the drawer is an overlay. */
-vaadin-app-layout:not([overlay])::part(navbar) {
-  display: none;
+/* The drawer toggle and the breadcrumbs on one row, above the title. */
+.overline-row {
+  display: flex;
+  align-items: center;
+  gap: var(--vaadin-gap-s);
 }
 
 .app-nav {
