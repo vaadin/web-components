@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel details</title>
+    <script type="module" src="../common.js"></script>
+    <link rel="stylesheet" href="./common.css" />
+    <style>
+      hr {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-top: 1px solid var(--vaadin-border-color-secondary);
+      }
+
+      .fields {
+        display: flex;
+        flex-direction: column;
+        gap: var(--vaadin-gap-m);
+      }
+
+      .fields > * {
+        max-width: 32rem;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: var(--vaadin-gap-m);
+      }
+    </style>
+    <script type="module">
+      import '@vaadin/avatar';
+      import '@vaadin/button';
+      import '@vaadin/checkbox';
+      import '@vaadin/checkbox-group';
+      import '@vaadin/tabs';
+      import '@vaadin/text-area';
+      import '@vaadin/text-field';
+      import '@vaadin/view-layout';
+      import '@vaadin/view-layout/vaadin-header-layout.js';
+      import { addOptions } from './common.js';
+
+      const layout = document.querySelector('vaadin-view-layout');
+      document.querySelector('vaadin-checkbox-group').value = ['reports', 'emails'];
+
+      addOptions([
+        {
+          label: 'Layout',
+          values: [
+            ['two-column', 'Two columns'],
+            ['', 'One column'],
+          ],
+          value: 'two-column',
+          onChange(value) {
+            if (value) {
+              layout.setAttribute('theme', value);
+            } else {
+              layout.removeAttribute('theme');
+            }
+          },
+        },
+        {
+          label: 'Content max-width',
+          values: [
+            ['56rem', '56rem'],
+            ['72rem', '72rem'],
+            ['none', 'None'],
+          ],
+          value: '56rem',
+          onChange(value) {
+            if (value === 'none') {
+              layout.style.removeProperty('--vaadin-view-layout-content-max-width');
+            } else {
+              layout.style.setProperty('--vaadin-view-layout-content-max-width', value);
+            }
+          },
+        },
+      ]);
+    </script>
+  </head>
+  <body>
+    <!-- The two-column variant: section headers in the start column and their fields in the end
+         column. The page header, the tabs and the form header span both columns. -->
+    <vaadin-view-layout theme="two-column">
+      <vaadin-header-layout data-view-layout-span="content">
+        <vaadin-drawer-toggle slot="prefix" aria-label="Menu"></vaadin-drawer-toggle>
+        <h1 slot="title">Settings</h1>
+      </vaadin-header-layout>
+
+      <vaadin-tabs data-view-layout-span="content">
+        <vaadin-tab>Hotel details</vaadin-tab>
+        <vaadin-tab>Rooms</vaadin-tab>
+        <vaadin-tab>Rates</vaadin-tab>
+        <vaadin-tab>Staff</vaadin-tab>
+        <vaadin-tab>Integrations</vaadin-tab>
+        <vaadin-tab>Billing</vaadin-tab>
+        <vaadin-tab>Notifications</vaadin-tab>
+      </vaadin-tabs>
+
+      <vaadin-header-layout data-view-layout-span="content">
+        <h2 slot="title" theme="small">Hotel profile</h2>
+        <span slot="subtitle">Update the hotel details that guests see.</span>
+        <vaadin-button slot="suffix">Cancel</vaadin-button>
+        <vaadin-button slot="suffix" theme="primary">Save</vaadin-button>
+      </vaadin-header-layout>
+
+      <hr />
+
+      <vaadin-header-layout>
+        <h3 slot="title" theme="small">Public profile</h3>
+        <span slot="subtitle">Shown on the booking site.</span>
+      </vaadin-header-layout>
+      <div class="fields">
+        <vaadin-text-field aria-label="Hotel name" value="Seaside Hotel"></vaadin-text-field>
+        <vaadin-text-field aria-label="Profile address" value="seaside">
+          <span slot="prefix">book.example.com/</span>
+        </vaadin-text-field>
+      </div>
+
+      <hr />
+
+      <vaadin-header-layout>
+        <h3 slot="title" theme="small">Description</h3>
+        <span slot="subtitle">A short introduction to the hotel.</span>
+      </vaadin-header-layout>
+      <vaadin-text-area
+        aria-label="Description"
+        maxlength="200"
+        helper-text="200 characters at most"
+        value="A family-run hotel on the seafront, five minutes from the old town. All rooms have a balcony and most of them a sea view."
+        style="max-width: 32rem"
+      ></vaadin-text-area>
+
+      <hr />
+
+      <vaadin-header-layout>
+        <h3 slot="title" theme="small">Logo</h3>
+        <span slot="subtitle">Shown on the booking site, in emails and on invoices.</span>
+      </vaadin-header-layout>
+      <div class="logo">
+        <vaadin-avatar name="Seaside Hotel" abbr="SH" theme="large"></vaadin-avatar>
+        <vaadin-button>Upload</vaadin-button>
+        <vaadin-button theme="tertiary">Remove</vaadin-button>
+      </div>
+
+      <hr />
+
+      <vaadin-header-layout>
+        <h3 slot="title" theme="small">Branding</h3>
+        <span slot="subtitle">Add the logo to reports and emails.</span>
+      </vaadin-header-layout>
+      <vaadin-checkbox-group aria-label="Branding" theme="vertical">
+        <vaadin-checkbox value="reports" label="Reports"></vaadin-checkbox>
+        <vaadin-checkbox value="emails" label="Emails"></vaadin-checkbox>
+      </vaadin-checkbox-group>
+
+      <hr />
+
+      <vaadin-header-layout>
+        <h3 slot="title" theme="small">Social profiles</h3>
+      </vaadin-header-layout>
+      <div class="fields">
+        <vaadin-text-field aria-label="Instagram" value="seasidehotel">
+          <span slot="prefix">instagram.com/</span>
+        </vaadin-text-field>
+        <vaadin-text-field aria-label="Facebook" value="seasidehotel">
+          <span slot="prefix">facebook.com/</span>
+        </vaadin-text-field>
+      </div>
+
+      <vaadin-button slot="footer-end">Cancel</vaadin-button>
+      <vaadin-button slot="footer-end" theme="primary">Save</vaadin-button>
+    </vaadin-view-layout>
+  </body>
+</html>

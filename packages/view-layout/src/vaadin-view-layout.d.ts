@@ -50,12 +50,23 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  * - `data-view-layout-span="gutter"` spans the content column and the gutters on both
  *   sides of it. When it reaches the layout edges, it loses its inline borders and
  *   rounded corners.
+ * - `data-view-layout-span="content"` spans the content column. It's for the two-column
+ *   variant, where it spans both columns. In the `header` or the `footer` slot, it takes
+ *   a row of its own, aligned with the content column.
  *
  * A spanning `<vaadin-grid>` uses the gutter width as the outer padding of its first
  * and last column. Spanning horizontal `<vaadin-tabs>` align the first tab with the
  * content column. With Lumo, the text of the first tab aligns with it. With Aura, a gutter
  * span extends the tab strip only by its padding. Horizontal `<vaadin-tabs>` that don't span
  * keep the width of their tabs, and their padding extends into the gutter.
+ *
+ * With `theme="two-column"`, the content column splits into a start column and an end
+ * column, for example for a settings form with the section headers beside their fields.
+ * Header Layouts go to the start column, and the other content elements to the end column.
+ * A section header and the element after it share a row, and the next elements go below.
+ * Elements with `data-view-layout-span="content"`, such as the page header, and `<hr>`
+ * elements span both columns. When the end column would be narrower than the start
+ * column, the layout falls back to a single column.
  *
  * When the only content element has the `data-view-layout-fill` attribute, it fills the
  * height between the header and the footer, and the layout itself doesn't scroll. Use it
@@ -126,6 +137,7 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  * Custom CSS property                        | Description
  * :------------------------------------------|:-------------
  * `--vaadin-view-layout-background`          | The background of the layout. The header and the footer use it at 80% opacity when content scrolls under them.
+ * `--vaadin-view-layout-column-gap`          | The space between the start and the end column of the two-column variant
  * `--vaadin-view-layout-content-max-width`   | The maximum width of the content column, excluding the gutters. Must be a length.
  * `--vaadin-view-layout-enter-duration`      | The duration of the entry animation of the content elements. The animation runs only when this is set.
  * `--vaadin-view-layout-enter-stagger`       | The delay between the entry animations of sibling elements
@@ -133,6 +145,7 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  * `--vaadin-view-layout-gap`                 | The space between the content elements
  * `--vaadin-view-layout-padding-block`       | The vertical padding of the header, the content and the footer. Falls back to `--vaadin-scroller-padding-block`.
  * `--vaadin-view-layout-padding-inline`      | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`.
+ * `--vaadin-view-layout-start-column-width` | The width of the start column of the two-column variant
  * `--vaadin-view-layout-title-color`         | The text color of the `view-layout-title` element
  * `--vaadin-view-layout-title-font-size`     | The font size of the `view-layout-title` element
  * `--vaadin-view-layout-title-font-weight`   | The font weight of the `view-layout-title` element

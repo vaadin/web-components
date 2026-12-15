@@ -9,11 +9,14 @@ import { registerCSSProperty } from '@vaadin/component-base/src/css-utils.js';
 
 // Registered so that the values compute to absolute lengths where they are set,
 // which lets content elements use them and lets style queries compare them.
-['--vaadin-view-layout-content-inset', '--vaadin-view-layout-gutter', '--_vaadin-view-layout-outer-inset'].forEach(
-  (name) => {
-    registerCSSProperty({ name, syntax: '<length>', inherits: true, initialValue: '0px' });
-  },
-);
+[
+  '--vaadin-view-layout-content-inset',
+  '--vaadin-view-layout-gutter',
+  '--_vaadin-view-layout-outer-inset',
+  '--_vaadin-view-layout-two-column',
+].forEach((name) => {
+  registerCSSProperty({ name, syntax: '<length>', inherits: true, initialValue: '0px' });
+});
 
 // Registered so that the scroll-driven animations interpolate the values.
 ['--vaadin-view-layout-header-progress', '--vaadin-view-layout-footer-progress'].forEach((name) => {
@@ -57,6 +60,9 @@ export const viewLayoutStyles = css`
     --_view-title-font-size: 1.25rem;
     --_view-title-font-weight: 600;
     --_view-title-line-height: 1.25;
+    /* The two-column variant. */
+    --_start-column-width: var(--vaadin-view-layout-start-column-width, 16rem);
+    --_column-gap: var(--vaadin-view-layout-column-gap, calc(var(--vaadin-gap-xl) * 2));
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -231,6 +237,10 @@ export const viewLayoutStyles = css`
     --_span-inset: var(--_vaadin-view-layout-outer-inset);
   }
 
+  .middle::slotted([data-view-layout-span='content']) {
+    --_span-inset: var(--vaadin-view-layout-content-inset);
+  }
+
   /* The header and footer content stays on one line and truncates when it runs out of space. */
   [part~='header'] ::slotted(*),
   [part~='footer'] ::slotted(*) {
@@ -286,6 +296,51 @@ export const viewLayoutStyles = css`
     grid-column: content;
   }
 
+  /* The two-column variant splits the content column into a start column for the section
+     headers and an end column for the other content. */
+  :host([theme~='two-column']) [part~='content'] {
+    grid-template-columns:
+      [full-start] var(--_outer-inset)
+      [gutter-start] var(--_gutter)
+      [content-start start-start] minmax(0, var(--_start-column-width))
+      [start-end] var(--_column-gap)
+      [end-start] minmax(0, 1fr)
+      [end-end content-end] var(--_gutter)
+      [gutter-end] var(--_outer-inset)
+      [full-end];
+  }
+
+  /* 1px when the end column is at least as wide as the start column, and 0px otherwise,
+     when the variant falls back to a single column. */
+  :host([theme~='two-column']) [part~='content'] > slot {
+    --_vaadin-view-layout-two-column: clamp(
+      0px,
+      (
+          100cqi - 2 * var(--vaadin-view-layout-content-inset) - 2 * var(--_start-column-width) - var(--_column-gap) +
+            1px
+        ) *
+        1000,
+      1px
+    );
+  }
+
+  /* Elements go to the end column, except Header Layouts, which go to the start column,
+     and dividers. Grid auto-placement puts a section header and the element after it on the
+     same row, and the next elements below that element. */
+  @container style(--_vaadin-view-layout-two-column: 1px) {
+    slot:not([name])::slotted(:not([data-view-layout-span])) {
+      grid-column: end;
+    }
+
+    slot:not([name])::slotted(vaadin-header-layout:not([data-view-layout-span])) {
+      grid-column: start;
+    }
+
+    slot:not([name])::slotted(hr:not([data-view-layout-span])) {
+      grid-column: content;
+    }
+  }
+
   /* Size containment keeps the content height of the fill element out of the
      content area height, so the element stretches to the height of the layout. */
   slot:not([name])::slotted([data-view-layout-fill]) {
@@ -311,7 +366,9 @@ export const viewLayoutStyles = css`
   /* A spanning Grid uses the gutter as the outer padding of its first and last column.
      A gutter span keeps its inline borders when it doesn't reach the layout edges, so
      the padding leaves them out to keep the cell content aligned with the content column. */
-  :is(slot:not([name]), .middle)::slotted(:is(vaadin-grid, vaadin-grid-pro)[data-view-layout-span]) {
+  :is(slot:not([name]), .middle)::slotted(
+    :is(vaadin-grid, vaadin-grid-pro):is([data-view-layout-span=''], [data-view-layout-span='gutter'])
+  ) {
     --_vaadin-grid-edge-padding-inline: var(--vaadin-view-layout-gutter);
   }
 
@@ -326,7 +383,9 @@ export const viewLayoutStyles = css`
   /* Horizontal Tabs in the content column keep the width of their tabs, instead of
      stretching to the column width. They scroll when the column is too narrow. Their
      padding and border extend into the gutter, so the first tab aligns with the column. */
-  slot:not([name])::slotted(vaadin-tabs:not([data-view-layout-span], [orientation='vertical'])) {
+  slot:not([name])::slotted(
+      vaadin-tabs:is(:not([data-view-layout-span]), [data-view-layout-span='content']):not([orientation='vertical'])
+    ) {
     --_overhang: calc(var(--vaadin-tabs-padding, 0px) + var(--vaadin-tabs-border-width, 0px));
     justify-self: start;
     min-inline-size: 0;

@@ -14,6 +14,7 @@ const pages = [
   { path: 'guests.html', label: 'Guests', icon: 'vaadin:users' },
   { path: 'guest-profile.html', label: 'Guest profile', icon: 'vaadin:user' },
   { path: 'settings.html', label: 'Settings', icon: 'vaadin:cog' },
+  { path: 'hotel-details.html', label: 'Hotel details', icon: 'vaadin:home-o' },
 ];
 
 /** Links to another use case, keeping the theme query parameter. */

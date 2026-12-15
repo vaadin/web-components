@@ -60,10 +60,11 @@ vaadin-view-layout {
 
 A direct content element can span wider than the content column with the `data-view-layout-span` attribute:
 
-| Value      | Span                                                   | Inline borders and rounded corners                |
-| ---------- | ------------------------------------------------------ | ------------------------------------------------- |
-| (no value) | The full layout width                                  | Removed                                           |
-| `gutter`   | The content column and the gutters on both sides of it | Removed when the element reaches the layout edges |
+| Value      | Span                                                       | Inline borders and rounded corners                |
+| ---------- | ---------------------------------------------------------- | ------------------------------------------------- |
+| (no value) | The full layout width                                      | Removed                                           |
+| `gutter`   | The content column and the gutters on both sides of it     | Removed when the element reaches the layout edges |
+| `content`  | The content column, both columns in the two-column variant | Kept                                              |
 
 A full-width span as the first content element, such as a hero image, also sits flush under the header. As the last content element, it sits flush above the footer.
 
@@ -92,6 +93,37 @@ Content elements can use two read-only properties, for example to align their ow
   padding-inline: var(--vaadin-view-layout-content-inset);
 }
 ```
+
+### Two columns
+
+With `theme="two-column"`, the content column splits into a start column and an end column, for example for a settings form with the section headers beside their fields. Header Layouts go to the start column, and the other content elements to the end column. A section header and the element after it share a row, and the next elements go below. Elements with `data-view-layout-span="content"`, such as the page header, and `<hr>` elements span both columns.
+
+```html
+<vaadin-view-layout theme="two-column">
+  <vaadin-header-layout data-view-layout-span="content">
+    <h1 slot="title">Hotel profile</h1>
+    <vaadin-button slot="suffix" theme="primary">Save</vaadin-button>
+  </vaadin-header-layout>
+  <hr />
+  <vaadin-header-layout>
+    <h2 slot="title" theme="small">Public profile</h2>
+    <span slot="subtitle">Shown on the booking site.</span>
+  </vaadin-header-layout>
+  <vaadin-text-field aria-label="Hotel name"></vaadin-text-field>
+  <vaadin-text-field aria-label="Website"></vaadin-text-field>
+  <hr />
+  …
+</vaadin-view-layout>
+```
+
+When the end column would be narrower than the start column, the layout falls back to a single column, with the section headers above their content. The other spans work as without the variant.
+
+| Custom CSS property                       | Description                                    | Default                          |
+| ----------------------------------------- | ---------------------------------------------- | -------------------------------- |
+| `--vaadin-view-layout-start-column-width` | The width of the start column                  | `16rem`                          |
+| `--vaadin-view-layout-column-gap`         | The space between the start and the end column | `calc(var(--vaadin-gap-xl) * 2)` |
+
+In the `header` or the `footer` slot, an element with `data-view-layout-span="content"` takes a row of its own, aligned with the content column.
 
 ### Filling the height
 
