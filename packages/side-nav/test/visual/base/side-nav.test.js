@@ -72,6 +72,29 @@ describe('side-nav', () => {
     await visualDiff(div, 'custom-prefix');
   });
 
+  it('button', async () => {
+    element = fixtureSync(
+      `
+      <vaadin-side-nav>
+        <vaadin-side-nav-item path="/inbox">
+          <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
+          <span>Inbox</span>
+        </vaadin-side-nav-item>
+        <vaadin-side-nav-button>
+          <vaadin-icon icon="vaadin:bell" slot="prefix"></vaadin-icon>
+          <span>Notifications</span>
+        </vaadin-side-nav-button>
+        <vaadin-side-nav-button>
+          <span>Settings</span>
+        </vaadin-side-nav-button>
+      </vaadin-side-nav>
+      `,
+      div,
+    );
+    await nextRender();
+    await visualDiff(div, 'button');
+  });
+
   describe('icon-only', () => {
     beforeEach(async () => {
       element = fixtureSync(
