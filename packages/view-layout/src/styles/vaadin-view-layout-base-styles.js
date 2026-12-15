@@ -324,11 +324,14 @@ export const viewLayoutStyles = css`
   }
 
   /* Horizontal Tabs in the content column keep the width of their tabs, instead of
-     stretching to the column width. They scroll when the column is too narrow. */
+     stretching to the column width. They scroll when the column is too narrow. Their
+     padding and border extend into the gutter, so the first tab aligns with the column. */
   slot:not([name])::slotted(vaadin-tabs:not([data-view-layout-span], [orientation='vertical'])) {
+    --_overhang: calc(var(--vaadin-tabs-padding, 0px) + var(--vaadin-tabs-border-width, 0px));
     justify-self: start;
     min-inline-size: 0;
-    max-inline-size: 100%;
+    max-inline-size: calc(100% + var(--_overhang) * 2);
+    margin-inline: calc(var(--_overhang) * -1);
   }
 
   /* Spanning horizontal Tabs align the first tab with the content column. */
