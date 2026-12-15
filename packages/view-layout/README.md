@@ -70,7 +70,7 @@ A full-width span as the first content element, such as a hero image, also sits 
 Some components adjust to a span:
 
 - `<vaadin-grid>` uses the gutter width as the outer padding of its first and last column.
-- Horizontal `<vaadin-tabs>` align the text of the first tab with the content column. The tab strip and the selected tab extend into the gutter.
+- Horizontal `<vaadin-tabs>` align the first tab with the content column, and the tab strip extends into the gutter. With Lumo, the text of the first tab aligns with the content column.
 
 ```html
 <vaadin-view-layout>

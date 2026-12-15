@@ -8,13 +8,12 @@ import { css } from 'lit';
 
 export const tabsStyles = css`
   :host {
-    /* The distance from the start edge of the tabs to the text of the first tab. A parent
-       layout can set an inset that aligns the text with its own content. */
-    --_text-offset: calc(
-      var(--vaadin-tabs-padding, 0px) + var(--vaadin-tabs-border-width, 0px) + var(--vaadin-tab-border-width, 0px) +
-        var(--vaadin-padding-inline-container)
+    /* A parent layout can set an inset that aligns the first tab with its own content.
+       The padding and the border of the tabs are part of the inset. */
+    --_inset-inline: max(
+      0px,
+      var(--_vaadin-tabs-inset-inline, 0px) - var(--vaadin-tabs-padding, 0px) - var(--vaadin-tabs-border-width, 0px)
     );
-    --_inset-inline: max(0px, var(--_vaadin-tabs-inset-inline, 0px) - var(--_text-offset));
 
     display: flex;
     max-width: 100%;

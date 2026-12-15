@@ -8,9 +8,6 @@
 }
 
 vaadin-tabs {
-  --_text-offset: calc(
-    var(--vaadin-tabs-padding) + var(--vaadin-tab-border-width, 1px) + var(--vaadin-padding-inline-container)
-  );
   --aura-surface-level: -0.5;
   --aura-surface-opacity: 0.3;
   background: var(--vaadin-tabs-background, var(--vaadin-background-container));

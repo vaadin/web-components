@@ -278,14 +278,9 @@ describe('scrollable tabs', () => {
       await nextRender();
     });
 
-    it('should align the content of the first tab with the inset', () => {
+    it('should align the first tab with the inset', () => {
       const tabsRect = tabs.getBoundingClientRect();
-      const itemStyle = getComputedStyle(items[0]);
-      const contentLeft =
-        items[0].getBoundingClientRect().left +
-        parseFloat(itemStyle.paddingLeft) +
-        parseFloat(itemStyle.borderLeftWidth);
-      expect(contentLeft - tabsRect.left).to.equal(100);
+      expect(items[0].getBoundingClientRect().left - tabsRect.left).to.equal(100);
     });
 
     it('should inset the scroller equally on both sides', () => {
