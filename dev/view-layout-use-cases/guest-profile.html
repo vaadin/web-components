@@ -11,13 +11,17 @@
         block-size: 10rem;
         border-radius: var(--vaadin-radius-l);
         background: linear-gradient(115deg, #fde68a, #a5f3fc 30%, #c4b5fd 70%, #f5d0fe);
+        margin-top: calc(var(--_vaadin-view-layout-header-block-size) * -1);
       }
 
       /* The avatar overlaps the bottom of the banner. */
       .profile-avatar {
         --vaadin-avatar-size: 6rem;
-        --vaadin-avatar-font-size: 2rem;
-        outline: 4px solid var(--vaadin-background-color);
+        --vaadin-avatar-background: var(--lumo-base-color, var(--aura-surface-color-solid));
+        border-color: var(--aura-background-color, var(--vaadin-background-color));
+        border-width: 4px;
+        outline: 1px solid var(--vaadin-border-color-secondary);
+        box-shadow: var(--aura-shadow-m, var(--lumo-box-shadow-s));
       }
 
       .banner:not([hidden]) + vaadin-header-layout .profile-avatar {
@@ -118,7 +122,13 @@
       <div class="banner" data-view-layout-span></div>
 
       <vaadin-header-layout theme="large">
-        <vaadin-avatar slot="prefix" class="profile-avatar" name="Jaya Willis" aria-hidden="true"></vaadin-avatar>
+        <vaadin-avatar
+          slot="prefix"
+          class="profile-avatar"
+          name="Jaya Willis"
+          aria-hidden="true"
+          img="https://randomuser.me/api/portraits/women/64.jpg"
+        ></vaadin-avatar>
         <h1 slot="title">Jaya Willis</h1>
         <span slot="subtitle">Gold member · Guest since 2021</span>
         <vaadin-button slot="suffix" theme="icon" aria-label="More actions">
@@ -174,21 +184,21 @@
               <vaadin-button slot="suffix" theme="tertiary">View all</vaadin-button>
             </vaadin-header-layout>
             <div class="stays">
-              <vaadin-card theme="outlined">
+              <vaadin-card>
                 <vaadin-icon slot="header-prefix" icon="vaadin:bed"></vaadin-icon>
                 <div slot="title">Suite 301</div>
                 <div slot="subtitle">Mar 2 – Mar 6, 2027</div>
                 4 nights · €1,120
                 <vaadin-button slot="footer" theme="tertiary">View booking</vaadin-button>
               </vaadin-card>
-              <vaadin-card theme="outlined">
+              <vaadin-card>
                 <vaadin-icon slot="header-prefix" icon="vaadin:bed"></vaadin-icon>
                 <div slot="title">Sea view 204</div>
                 <div slot="subtitle">Dec 20 – Dec 27, 2026</div>
                 7 nights · €980
                 <vaadin-button slot="footer" theme="tertiary">View booking</vaadin-button>
               </vaadin-card>
-              <vaadin-card theme="outlined">
+              <vaadin-card>
                 <vaadin-icon slot="header-prefix" icon="vaadin:bed"></vaadin-icon>
                 <div slot="title">Garden 112</div>
                 <div slot="subtitle">Sep 14 – Sep 16, 2026</div>

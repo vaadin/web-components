@@ -55,7 +55,7 @@
       document.querySelector('.integrations').innerHTML = integrations
         .map(
           ([icon, name, description, enabled]) => `
-            <vaadin-card theme="outlined" class="view-layout-enter">
+            <vaadin-card class="view-layout-enter">
               <vaadin-icon slot="header-prefix" icon="${icon}"></vaadin-icon>
               <div slot="title">${name}</div>
               <vaadin-switch slot="header-suffix" aria-label="Enable ${name}" ${enabled ? 'checked' : ''}></vaadin-switch>
@@ -157,7 +157,7 @@
         </vaadin-button>
       </vaadin-header-layout>
 
-      <vaadin-grid all-rows-visible>
+      <vaadin-grid all-rows-visible data-view-layout-span="gutter">
         <vaadin-grid-column id="name-column" header="Name"></vaadin-grid-column>
         <vaadin-grid-column path="email"></vaadin-grid-column>
         <vaadin-grid-column path="role" width="9rem" flex-grow="0"></vaadin-grid-column>

@@ -5,9 +5,9 @@
  */
 @media lumo_components_header-layout {
   :host {
-    --_title-font-size-small: var(--lumo-font-size-xl);
-    --_title-font-size-medium: var(--lumo-font-size-xxl);
-    --_title-font-size-large: var(--lumo-font-size-xxxl);
+    --_title-font-size-small: var(--lumo-font-size-l);
+    --_title-font-size-medium: var(--lumo-font-size-xl);
+    --_title-font-size-large: var(--lumo-font-size-xxl);
   }
 
   ::slotted([slot='title']) {

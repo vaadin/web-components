@@ -12,7 +12,7 @@ export const headerLayoutStyles = css`
     /* The themes set the title font sizes of the size variants. */
     --_title-font-size-small: 1.25rem;
     --_title-font-size-medium: 1.5rem;
-    --_title-font-size-large: 2rem;
+    --_title-font-size-large: 1.75rem;
     --_title-font-size: var(--_title-font-size-medium);
 
     display: grid;
@@ -30,10 +30,12 @@ export const headerLayoutStyles = css`
 
   :host([theme~='small']) {
     --_title-font-size: var(--_title-font-size-small);
+    --_title-font-weight: 550;
   }
 
   :host([theme~='large']) {
     --_title-font-size: var(--_title-font-size-large);
+    --_title-font-weight: 650;
   }
 
   /* The overline and the other content span all columns, above and below the rest. */
@@ -103,15 +105,15 @@ export const headerLayoutStyles = css`
   ::slotted([slot='title']) {
     color: var(--vaadin-header-layout-title-color, var(--vaadin-text-color)) !important;
     font-size: var(--vaadin-header-layout-title-font-size, var(--_title-font-size)) !important;
-    font-weight: var(--vaadin-header-layout-title-font-weight, 600) !important;
-    line-height: var(--vaadin-header-layout-title-line-height, 1.25) !important;
+    font-weight: var(--vaadin-header-layout-title-font-weight, var(--_title-font-weight, 600)) !important;
+    line-height: var(--vaadin-header-layout-title-line-height, 1.125) !important;
     margin: 0 !important;
   }
 
   ::slotted([slot='subtitle']) {
     color: var(--vaadin-header-layout-subtitle-color, var(--vaadin-text-color-secondary)) !important;
     font-size: var(--vaadin-header-layout-subtitle-font-size, inherit) !important;
-    font-weight: var(--vaadin-header-layout-subtitle-font-weight, 400) !important;
+    font-weight: var(--vaadin-header-layout-subtitle-font-weight, 450) !important;
     line-height: var(--vaadin-header-layout-subtitle-line-height, inherit) !important;
     margin: 0 !important;
   }

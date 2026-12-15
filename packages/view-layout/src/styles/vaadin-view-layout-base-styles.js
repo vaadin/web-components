@@ -235,7 +235,7 @@ export const viewLayoutStyles = css`
       [gutter-end] var(--_outer-inset)
       [full-end];
     align-content: start;
-    row-gap: var(--vaadin-view-layout-gap, var(--vaadin-gap-m));
+    row-gap: var(--vaadin-view-layout-gap, var(--vaadin-gap-l));
     padding-block: var(--_padding-block);
     /* Lets the content elements resolve the read-only properties against the layout width. */
     container-type: inline-size;

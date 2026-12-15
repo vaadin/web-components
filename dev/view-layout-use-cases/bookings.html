@@ -61,10 +61,7 @@
     <!-- The page header is in the content. A compact title and the primary action appear in the
          header when the page header scrolls under it. -->
     <vaadin-view-layout style="--vaadin-view-layout-content-max-width: 72rem">
-      <h2 slot="header" class="compact-title view-layout-header-reveal">Bookings</h2>
-      <vaadin-button slot="header-end" theme="primary" class="view-layout-header-reveal">New booking</vaadin-button>
-
-      <vaadin-header-layout>
+      <vaadin-header-layout slot="header">
         <vaadin-breadcrumbs slot="overline">
           <vaadin-breadcrumbs-item path="#">Seaside Hotel</vaadin-breadcrumbs-item>
           <vaadin-breadcrumbs-item path="#">Front desk</vaadin-breadcrumbs-item>
