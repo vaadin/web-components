@@ -147,6 +147,12 @@ export const sideNavItemContentStyles = css`
     inset-inline: calc(100% - 0.375rem) auto;
   }
 
+  :host([mode^='icon'][has-prefix])
+    ::slotted(vaadin-badge[slot='suffix'][theme~='number-only']:not([theme~='filled'])) {
+    background-color: var(--vaadin-background-color);
+    background-image: linear-gradient(var(--vaadin-badge-background, transparent) 0 0);
+  }
+
   :host([mode^='icon'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge:not([theme~='number-only'])) {
     width: round(0.5em, 0.125rem);
     min-width: 0;
