@@ -1,6 +1,10 @@
 html,
 body {
   height: 100%;
+  --aura-accent-color-light: var(--aura-neutral);
+  --aura-accent-color-dark: var(--aura-neutral);
+  --aura-background-color-light: #fff;
+  --aura-background-color-dark: #111;
 }
 
 /* The app shell: navigation and the view layout side by side. */

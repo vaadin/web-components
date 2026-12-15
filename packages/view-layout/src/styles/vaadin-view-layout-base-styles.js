@@ -149,38 +149,38 @@ export const viewLayoutStyles = css`
       color-mix(in srgb, var(--_bar-border-color) calc(var(--_progress) * 100%), transparent);
   }
 
-  [part~='header'] > slot,
-  [part~='footer'] > slot {
+  :host(:is([has-header-start], [has-header], [has-header-end])) [part~='header'],
+  :host(:is([has-footer-start], [has-footer], [has-footer-end])) [part~='footer'] {
+    display: flex;
+  }
+
+  /* The start slot, the middle slot elements and the end slot share a row. Spanning
+     middle slot elements wrap to rows of their own, above or below the shared row. */
+  [part~='header'],
+  [part~='footer'] {
+    flex-wrap: wrap;
+    gap: var(--_padding-block) var(--_slot-gap);
+    /* Lets the spanning elements resolve the read-only properties against the layout width. */
+    container-type: inline-size;
+  }
+
+  .start,
+  .end {
     display: flex;
     align-items: center;
     gap: var(--_slot-gap);
     box-sizing: border-box;
-  }
-
-  /* All slots share the row equally, but the start and end slots never grow wider
-     than their content. The middle slot takes the rest of the space. The start and
-     end slots reserve at least the space beside the content column, which keeps the
-     middle slot aligned with the content until the start or end content pushes it aside. */
-  .start,
-  .end,
-  .middle {
+    /* The items of the shared row grow from zero, so they never wrap, and share the row
+       equally. They don't grow wider than their content. The start and end slots reserve at
+       least the space beside the content column, which keeps the middle slot elements
+       aligned with the content until the start or end content pushes them aside. */
     flex: 1 1 0;
-    min-inline-size: 0;
-  }
-
-  .start,
-  .end {
     max-inline-size: max-content;
-    min-inline-size: var(--_inset);
+    min-inline-size: calc(var(--_inset) - var(--_slot-gap));
   }
 
-  .end {
-    justify-content: flex-end;
-  }
-
-  :host(:is([has-header-start], [has-header], [has-header-end])) [part~='header'],
-  :host(:is([has-footer-start], [has-footer], [has-footer-end])) [part~='footer'] {
-    display: flex;
+  .middle {
+    display: contents;
   }
 
   .start {
@@ -188,18 +188,47 @@ export const viewLayoutStyles = css`
   }
 
   .end {
+    justify-content: flex-end;
+    margin-inline-start: auto;
     padding-inline-end: var(--_gutter);
   }
 
-  /* Separate the start and end content from the middle slot. */
-  :host([has-header-start]) slot[name='header-start'],
-  :host([has-footer-start]) slot[name='footer-start'] {
-    padding-inline-end: var(--_slot-gap);
+  /* An empty start or end slot cancels the gap next to it. */
+  :host(:not([has-header-start])) slot[name='header-start'],
+  :host(:not([has-footer-start])) slot[name='footer-start'] {
+    min-inline-size: var(--_inset);
+    margin-inline-end: calc(var(--_slot-gap) * -1);
   }
 
-  :host([has-header-end]) slot[name='header-end'],
-  :host([has-footer-end]) slot[name='footer-end'] {
-    padding-inline-start: var(--_slot-gap);
+  :host(:not([has-header-end])) slot[name='header-end'],
+  :host(:not([has-footer-end])) slot[name='footer-end'] {
+    min-inline-size: var(--_inset);
+    margin-inline-start: calc(var(--_slot-gap) * -1);
+  }
+
+  .middle::slotted(:not([data-view-layout-span])) {
+    flex: 1 1 0;
+    max-inline-size: max-content;
+  }
+
+  /* A Header Layout fills the space, so that its suffix is at the end. */
+  .middle::slotted(vaadin-header-layout:not([data-view-layout-span])) {
+    max-inline-size: none;
+  }
+
+  /* A spanning middle slot element takes a row of its own. The layout places it above or
+     below the shared row, based on its position among the other elements. */
+  .middle::slotted([data-view-layout-span]) {
+    flex: 1 1 calc(100% - 2 * var(--_span-inset));
+    margin-inline: var(--_span-inset);
+  }
+
+  .middle::slotted([data-view-layout-span='']) {
+    --_span-inset: 0px;
+  }
+
+  .middle::slotted([data-view-layout-span='gutter']) {
+    --_span-inset: var(--_vaadin-view-layout-outer-inset);
   }
 
   /* The header and footer content stays on one line and truncates when it runs out of space. */
@@ -246,7 +275,8 @@ export const viewLayoutStyles = css`
     container-type: inline-size;
   }
 
-  [part~='content'] > slot {
+  [part~='content'] > slot,
+  .middle {
     --vaadin-view-layout-gutter: var(--_gutter);
     --vaadin-view-layout-content-inset: max(var(--_gutter), (100cqi - var(--_content-max-width)) / 2);
     --_vaadin-view-layout-outer-inset: max(0px, var(--vaadin-view-layout-content-inset) - var(--_gutter));
@@ -273,7 +303,7 @@ export const viewLayoutStyles = css`
 
   /* A span that reaches the layout edges sits flush against them. The important
      declarations override the styles of the element and of its theme. */
-  slot:not([name])::slotted([data-view-layout-span='']) {
+  :is(slot:not([name]), .middle)::slotted([data-view-layout-span='']) {
     border-inline-width: 0 !important;
     border-radius: 0 !important;
   }
@@ -281,29 +311,29 @@ export const viewLayoutStyles = css`
   /* A spanning Grid uses the gutter as the outer padding of its first and last column.
      A gutter span keeps its inline borders when it doesn't reach the layout edges, so
      the padding leaves them out to keep the cell content aligned with the content column. */
-  slot:not([name])::slotted(:is(vaadin-grid, vaadin-grid-pro)[data-view-layout-span]) {
+  :is(slot:not([name]), .middle)::slotted(:is(vaadin-grid, vaadin-grid-pro)[data-view-layout-span]) {
     --_vaadin-grid-edge-padding-inline: var(--vaadin-view-layout-gutter);
   }
 
   @container not style(--_vaadin-view-layout-outer-inset: 0px) {
-    slot:not([name])::slotted(
-        :is(vaadin-grid, vaadin-grid-pro)[data-view-layout-span='gutter']:not([theme~='no-border'])
-      ) {
+    :is(slot:not([name]), .middle)::slotted(
+      :is(vaadin-grid, vaadin-grid-pro)[data-view-layout-span='gutter']:not([theme~='no-border'])
+    ) {
       --_vaadin-grid-edge-padding-inline: calc(var(--vaadin-view-layout-gutter) - var(--vaadin-grid-border-width, 1px));
     }
   }
 
   /* Spanning horizontal Tabs align the text of the first tab with the content column. */
-  slot:not([name])::slotted(vaadin-tabs[data-view-layout-span='']:not([orientation='vertical'])) {
+  :is(slot:not([name]), .middle)::slotted(vaadin-tabs[data-view-layout-span='']:not([orientation='vertical'])) {
     --_vaadin-tabs-inset-inline: var(--vaadin-view-layout-content-inset);
   }
 
-  slot:not([name])::slotted(vaadin-tabs[data-view-layout-span='gutter']:not([orientation='vertical'])) {
+  :is(slot:not([name]), .middle)::slotted(vaadin-tabs[data-view-layout-span='gutter']:not([orientation='vertical'])) {
     --_vaadin-tabs-inset-inline: var(--vaadin-view-layout-gutter);
   }
 
   @container style(--_vaadin-view-layout-outer-inset: 0px) {
-    slot:not([name])::slotted([data-view-layout-span='gutter']) {
+    :is(slot:not([name]), .middle)::slotted([data-view-layout-span='gutter']) {
       border-inline-width: 0 !important;
       border-radius: 0 !important;
     }

@@ -41,8 +41,17 @@ const SLOT_STATE_ATTRIBUTES = {
  * aligned with the content column. Elements in the start and end slots are placed at
  * the layout edges, inside the gutter. When they need more space, they push the middle
  * slot aside, so it no longer aligns with the content column. The header and footer
- * content stays on one line. When the layout is too narrow, the slots share the space
- * and their content truncates.
+ * content stays on one line. When the layout is too narrow, the start slot, the end slot
+ * and each element in the middle slot share the space equally, and their content
+ * truncates. The elements don't grow wider than their content, except Header Layout,
+ * which fills the space.
+ *
+ * An element with the `data-view-layout-span` attribute in the `header` or the `footer`
+ * slot takes a row of its own and spans the layout width, or the content column and the
+ * gutters with `data-view-layout-span="gutter"`. It goes above the other header or footer
+ * elements, or below them when it comes after any of them in the DOM. Use it for tabs
+ * in the header, for example. A full-width span in the first or the last row sits flush
+ * against the edge of the header or the footer.
  *
  * A direct content element can span wider than the content column with the
  * `data-view-layout-span` attribute:
@@ -209,6 +218,39 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
           --vaadin-view-layout-header-progress: 1;
           --vaadin-view-layout-footer-progress: 1;
         }
+
+        ${['header', 'footer']
+          .map((bar) => {
+            const span = `[slot='${bar}'][data-view-layout-span]`;
+            const fullSpan = `[slot='${bar}'][data-view-layout-span='']`;
+            const other = `[slot^='${bar}']:not([data-view-layout-span])`;
+            return `
+              /* A spanning ${bar} element goes above the shared row, or below it when it comes
+                 after the other ${bar} elements. */
+              :where(${tag} > ${span}) {
+                order: -1;
+              }
+
+              :where(${tag} > ${other} ~ ${span}) {
+                order: 1;
+              }
+
+              /* Without other ${bar} elements, the empty shared row leaves no gap. */
+              ${tag}:not(:has(> ${other}))::part(${bar}) {
+                row-gap: 0;
+              }
+
+              /* A full-width span in the first or the last row sits flush against the edge. */
+              ${tag}:has(> ${fullSpan}:not(${other} ~ *))::part(${bar}) {
+                padding-block-start: 0;
+              }
+
+              ${tag}:is(:has(> ${other} ~ ${fullSpan}), :has(> ${fullSpan}):not(:has(> ${other})))::part(${bar}) {
+                padding-block-end: 0;
+              }
+            `;
+          })
+          .join('')}
 
         /* The title of the view, such as a heading in the header. The themes set the
            private properties on the layout. */

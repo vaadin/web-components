@@ -37,7 +37,24 @@
         { label: 'Cancelled', value: 'cancelled' },
       ];
 
+      const tabs = document.querySelector('vaadin-tabs');
+
       addOptions([
+        {
+          label: 'Tabs',
+          values: [
+            ['header', 'In the header'],
+            ['content', 'In the content'],
+          ],
+          value: 'header',
+          onChange(value) {
+            if (value === 'header') {
+              tabs.slot = 'header';
+            } else {
+              tabs.removeAttribute('slot');
+            }
+          },
+        },
         {
           label: 'Grid span',
           values: [
@@ -58,8 +75,8 @@
     </script>
   </head>
   <body>
-    <!-- The page header is in the content. A compact title and the primary action appear in the
-         header when the page header scrolls under it. -->
+    <!-- The page header and the tabs are in the sticky header. The tabs span the full width
+         on a row of their own, below the page header. -->
     <vaadin-view-layout style="--vaadin-view-layout-content-max-width: 72rem">
       <vaadin-header-layout slot="header">
         <vaadin-breadcrumbs slot="overline">
@@ -79,7 +96,7 @@
         </vaadin-button>
       </vaadin-header-layout>
 
-      <vaadin-tabs data-view-layout-span>
+      <vaadin-tabs slot="header" data-view-layout-span>
         <vaadin-tab>All bookings</vaadin-tab>
         <vaadin-tab>Arrivals today</vaadin-tab>
         <vaadin-tab>Departures today</vaadin-tab>

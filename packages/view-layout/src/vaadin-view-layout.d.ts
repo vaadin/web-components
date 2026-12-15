@@ -28,8 +28,17 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  * aligned with the content column. Elements in the start and end slots are placed at
  * the layout edges, inside the gutter. When they need more space, they push the middle
  * slot aside, so it no longer aligns with the content column. The header and footer
- * content stays on one line. When the layout is too narrow, the slots share the space
- * and their content truncates.
+ * content stays on one line. When the layout is too narrow, the start slot, the end slot
+ * and each element in the middle slot share the space equally, and their content
+ * truncates. The elements don't grow wider than their content, except Header Layout,
+ * which fills the space.
+ *
+ * An element with the `data-view-layout-span` attribute in the `header` or the `footer`
+ * slot takes a row of its own and spans the layout width, or the content column and the
+ * gutters with `data-view-layout-span="gutter"`. It goes above the other header or footer
+ * elements, or below them when it comes after any of them in the DOM. Use it for tabs
+ * in the header, for example. A full-width span in the first or the last row sits flush
+ * against the edge of the header or the footer.
  *
  * A direct content element can span wider than the content column with the
  * `data-view-layout-span` attribute:

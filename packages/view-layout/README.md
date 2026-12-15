@@ -117,7 +117,19 @@ The header and the footer have three slots each:
 | `header`, `footer`             | Aligned with the content column                                  |
 | `header-end`, `footer-end`     | At the end edge of the layout, separated from it by the gutter   |
 
-Content in the start and end slots can push the middle slot aside, so it no longer aligns with the content column. When the layout is too narrow for all the content, the slots share the space and their content truncates. The header and footer content never wraps to a new line.
+Content in the start and end slots can push the middle slot aside, so it no longer aligns with the content column. When the layout is too narrow for all the content, the start slot, the end slot and each element in the middle slot share the space equally, and their content truncates. The elements don't grow wider than their content, except Header Layout, which fills the space. The header and footer content never wraps to a new line.
+
+An element with the `data-view-layout-span` attribute in the `header` or the `footer` slot takes a row of its own, and spans the layout width, or the content column and the gutters with `data-view-layout-span="gutter"`. It goes above the other header or footer elements, or below them when it comes after any of them in the DOM. A full-width span in the first or the last row sits flush against the edge of the header or the footer.
+
+```html
+<vaadin-view-layout>
+  <vaadin-header-layout slot="header">
+    <h1 slot="title">Bookings</h1>
+  </vaadin-header-layout>
+  <vaadin-tabs slot="header" data-view-layout-span>…</vaadin-tabs>
+  …
+</vaadin-view-layout>
+```
 
 A header or a footer without content is hidden.
 
