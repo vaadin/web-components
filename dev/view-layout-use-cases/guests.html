@@ -69,16 +69,14 @@
     <!-- A Header Layout in the header, and a Grid that fills the height between the header and
          the footer. The Grid scrolls under the header and the footer. -->
     <vaadin-view-layout>
-      <vaadin-header-layout slot="header">
-        <h1 slot="title" theme="small">Guests</h1>
-        <vaadin-text-field slot="suffix" placeholder="Search guests" aria-label="Search guests">
-          <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
-        </vaadin-text-field>
-        <vaadin-button slot="suffix" theme="primary">
-          <vaadin-icon icon="vaadin:plus" slot="prefix"></vaadin-icon>
-          Add guest
-        </vaadin-button>
-      </vaadin-header-layout>
+      <h1 slot="header" class="view-layout-title">Guests</h1>
+      <vaadin-text-field slot="header-end" placeholder="Search guests" aria-label="Search guests">
+        <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
+      </vaadin-text-field>
+      <vaadin-button slot="header-end" theme="primary">
+        <vaadin-icon icon="vaadin:plus" slot="prefix"></vaadin-icon>
+        Add guest
+      </vaadin-button>
 
       <vaadin-grid data-view-layout-span theme="no-border">
         <vaadin-grid-column id="name-column" header="Guest" flex-grow="2"></vaadin-grid-column>
