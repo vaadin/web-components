@@ -46,6 +46,7 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
  * -------------|-------------
  * `has-header` | Set when the element has header content.
  * `has-footer` | Set when the element has footer content.
+ * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *

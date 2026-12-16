@@ -3,10 +3,10 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import '@vaadin/scroller/src/vaadin-scroller.js';
 import { html, LitElement } from 'lit';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
+import { OverflowController } from '@vaadin/component-base/src/overflow-controller.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
@@ -52,6 +52,7 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * -------------|-------------
  * `has-header` | Set when the element has header content.
  * `has-footer` | Set when the element has footer content.
+ * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
@@ -78,11 +79,16 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
   render() {
     return html`
       <header part="header" role="banner"><slot name="header" @slotchange="${this.#onSlotChange}"></slot></header>
-      <vaadin-scroller part="content" scroll-direction="vertical" tabindex="-1">
-        <slot></slot>
-      </vaadin-scroller>
+      <div part="content"><slot></slot></div>
       <div part="footer"><slot name="footer" @slotchange="${this.#onSlotChange}"></slot></div>
     `;
+  }
+
+  /** @protected */
+  ready() {
+    super.ready();
+
+    this.addController(new OverflowController(this, this.shadowRoot.querySelector('[part~="content"]')));
   }
 
   #onSlotChange() {

@@ -9,14 +9,10 @@ snapshots["vaadin-app-sidebar shadow"] =
   <slot name="header">
   </slot>
 </header>
-<vaadin-scroller
-  part="content"
-  scroll-direction="vertical"
-  tabindex="-1"
->
+<div part="content">
   <slot>
   </slot>
-</vaadin-scroller>
+</div>
 <div part="footer">
   <slot name="footer">
   </slot>

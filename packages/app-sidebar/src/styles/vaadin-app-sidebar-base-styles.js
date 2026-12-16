@@ -31,11 +31,20 @@ export const appSidebarStyles = css`
 
   [part~='content'] {
     flex: 1;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow-y: auto;
     scrollbar-width: thin;
-    --vaadin-scroller-padding-block: var(--vaadin-padding-s);
-    --vaadin-scroller-padding-inline: var(--vaadin-padding-s);
-    /* Show dividers at the edges where content overflows */
-    --vaadin-scroller-overflow-indicator-top-opacity: 1;
-    --vaadin-scroller-overflow-indicator-bottom-opacity: 1;
+    padding: var(--vaadin-padding-s);
+    /* Transparent by default so that showing a divider doesn't change the layout */
+    border-block: 1px solid transparent;
+  }
+
+  :host([overflow~='top']) [part~='content'] {
+    border-top-color: var(--vaadin-border-color-secondary);
+  }
+
+  :host([overflow~='bottom']) [part~='content'] {
+    border-bottom-color: var(--vaadin-border-color-secondary);
   }
 `;

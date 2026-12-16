@@ -62,6 +62,74 @@ describe('vaadin-app-sidebar', () => {
     });
   });
 
+  describe('overflow', () => {
+    let content: HTMLElement;
+
+    function addItems(count: number) {
+      const items = Array.from({ length: count }, () => {
+        const item = document.createElement('div');
+        item.textContent = 'Item';
+        item.className = 'item';
+        return item;
+      });
+      sidebar.append(...items);
+    }
+
+    beforeEach(async () => {
+      sidebar.style.height = '300px';
+      content = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="content"]')!;
+      await nextFrame();
+    });
+
+    it('should not set overflow attribute when content fits', () => {
+      expect(sidebar.hasAttribute('overflow')).to.be.false;
+    });
+
+    it('should set overflow attribute to bottom when content is added', async () => {
+      addItems(50);
+      await nextFrame();
+      await nextFrame();
+      expect(sidebar.getAttribute('overflow')).to.equal('bottom');
+    });
+
+    it('should remove overflow attribute when content is removed', async () => {
+      addItems(50);
+      await nextFrame();
+      await nextFrame();
+
+      sidebar.querySelectorAll('.item').forEach((item) => item.remove());
+      await nextFrame();
+      await nextFrame();
+      expect(sidebar.hasAttribute('overflow')).to.be.false;
+    });
+
+    it('should update overflow attribute when content grows', async () => {
+      const item = sidebar.querySelector<HTMLElement>(':scope > :not([slot])')!;
+      item.style.height = '1000px';
+      await nextFrame();
+      await nextFrame();
+      expect(sidebar.getAttribute('overflow')).to.equal('bottom');
+    });
+
+    it('should update overflow attribute on scroll', async () => {
+      addItems(50);
+      await nextFrame();
+      await nextFrame();
+
+      content.scrollTop = 10;
+      content.dispatchEvent(new Event('scroll'));
+      expect(sidebar.getAttribute('overflow')).to.equal('top bottom');
+
+      content.scrollTop = content.scrollHeight;
+      content.dispatchEvent(new Event('scroll'));
+      expect(sidebar.getAttribute('overflow')).to.equal('top');
+    });
+
+    it('should not make content part focusable', () => {
+      expect(content.hasAttribute('tabindex')).to.be.false;
+    });
+  });
+
   describe('header and footer', () => {
     it('should hide header part when there is no header content', async () => {
       const header = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="header"]')!;
