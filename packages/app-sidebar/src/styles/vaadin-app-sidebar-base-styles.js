@@ -37,14 +37,14 @@ export const appSidebarStyles = css`
     scrollbar-width: thin;
     padding: var(--vaadin-padding-s);
     /* Transparent by default so that showing a divider doesn't change the layout */
-    border-block: 1px solid transparent;
+    border-block: var(--vaadin-app-sidebar-divider-width, 1px) solid transparent;
   }
 
   :host([overflow~='top']) [part~='content'] {
-    border-top-color: var(--vaadin-border-color-secondary);
+    border-top-color: var(--vaadin-app-sidebar-divider-color, var(--vaadin-border-color-secondary));
   }
 
   :host([overflow~='bottom']) [part~='content'] {
-    border-bottom-color: var(--vaadin-border-color-secondary);
+    border-bottom-color: var(--vaadin-app-sidebar-divider-color, var(--vaadin-border-color-secondary));
   }
 `;

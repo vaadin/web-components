@@ -54,6 +54,13 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * `has-footer` | Set when the element has footer content.
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
  *
+ * The following custom CSS properties are available for styling:
+ *
+ * Custom CSS property                  |
+ * :------------------------------------|
+ * `--vaadin-app-sidebar-divider-color` |
+ * `--vaadin-app-sidebar-divider-width` |
+ *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The main navigation content, such as a side nav. Scrolls when it does not fit.
