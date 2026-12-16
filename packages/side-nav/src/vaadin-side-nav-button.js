@@ -103,6 +103,14 @@ class SideNavButton extends SideNavItemTooltipMixin(
         type: String,
         reflectToAttribute: true,
       },
+
+      /**
+       * A target element to which ARIA attributes are set.
+       * @protected
+       */
+      ariaTarget: {
+        type: Object,
+      },
     };
   }
 
@@ -127,12 +135,11 @@ class SideNavButton extends SideNavItemTooltipMixin(
     return this.$?.button;
   }
 
-  /**
-   * The native button, used by `vaadin-popover` to set ARIA attributes.
-   * @protected
-   */
-  get ariaTarget() {
-    return this.$?.button;
+  /** @protected */
+  ready() {
+    super.ready();
+
+    this.ariaTarget = this.$.button;
   }
 
   /**
