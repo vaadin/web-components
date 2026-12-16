@@ -687,10 +687,9 @@ class Popover extends PopoverPositionMixin(
   /** @private */
   __updateAriaAttributes(opened, role, target, isConnected) {
     if (this.__oldTarget) {
-      const oldEffectiveTarget = this.__oldTarget.ariaTarget || this.__oldTarget;
-      oldEffectiveTarget.removeAttribute('aria-haspopup');
-      oldEffectiveTarget.removeAttribute('aria-expanded');
-      oldEffectiveTarget.removeAttribute('aria-controls');
+      this.__oldTarget.removeAttribute('aria-haspopup');
+      this.__oldTarget.removeAttribute('aria-expanded');
+      this.__oldTarget.removeAttribute('aria-controls');
       this.__oldTarget = null;
     }
 
@@ -705,7 +704,7 @@ class Popover extends PopoverPositionMixin(
       // Always set aria-controls to make VoiceOver + Chrome announce it.
       effectiveTarget.setAttribute('aria-controls', this.id);
 
-      this.__oldTarget = target;
+      this.__oldTarget = effectiveTarget;
     }
   }
 

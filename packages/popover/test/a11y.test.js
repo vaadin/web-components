@@ -189,6 +189,20 @@ describe('a11y', () => {
         });
       });
     });
+
+    it('should move ARIA attributes to ariaTarget when it is set after the target', async () => {
+      const element = document.createElement('span');
+      target.append(element);
+      target.ariaTarget = element;
+
+      popover.opened = true;
+      await oneEvent(overlay, 'vaadin-overlay-open');
+
+      ['aria-haspopup', 'aria-expanded', 'aria-controls'].forEach((attr) => {
+        expect(target.hasAttribute(attr)).to.be.false;
+        expect(element.hasAttribute(attr)).to.be.true;
+      });
+    });
   });
 
   describe('accessible name', () => {
