@@ -26,13 +26,10 @@ snapshots["vaadin-app-sidebar host footer"] =
 /* end snapshot vaadin-app-sidebar host footer */
 
 snapshots["vaadin-app-sidebar shadow default"] = 
-`<header
-  part="header"
-  role="banner"
->
+`<div part="header">
   <slot name="header">
   </slot>
-</header>
+</div>
 <div
   id="content"
   part="content"
