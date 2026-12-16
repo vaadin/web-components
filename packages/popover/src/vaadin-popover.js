@@ -689,6 +689,7 @@ class Popover extends PopoverPositionMixin(
     if (this.__oldTarget) {
       this.__oldTarget.removeAttribute('aria-haspopup');
       this.__oldTarget.removeAttribute('aria-expanded');
+      // Also clears `ariaControlsElements`
       this.__oldTarget.removeAttribute('aria-controls');
       this.__oldTarget = null;
     }

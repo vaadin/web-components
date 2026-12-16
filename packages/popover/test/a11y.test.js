@@ -220,6 +220,12 @@ describe('a11y', () => {
         expect(element.ariaControlsElements).to.eql([popover]);
       });
 
+      it('should remove aria-controls element reference from the ariaTarget when target is changed', async () => {
+        popover.target = fixtureSync('<button>Other</button>');
+        await nextUpdate(popover);
+        expect(element.ariaControlsElements).to.be.null;
+      });
+
       it('should remove aria-controls element reference from the ariaTarget when target is cleared', async () => {
         popover.target = null;
         await nextUpdate(popover);
