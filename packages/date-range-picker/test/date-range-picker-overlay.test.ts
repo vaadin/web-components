@@ -12,6 +12,7 @@ import {
   getVisibleMonthTitle,
   isOverlayVisible,
   open,
+  setInputValue,
   untilOverlayRendered,
 } from './helpers.js';
 
@@ -329,10 +330,69 @@ describe('overlay', () => {
       expect(getVisibleMonthTitle(picker)).to.equal(getCurrentMonthTitle());
     });
 
-    it('should show the current month when the inputs have dates', async () => {
-      picker.value = '2020-03-10/2020-03-15';
+    it('should show the month of the start date when opened from the start input', async () => {
+      picker.value = '2020-03-10/2020-05-15';
       await open(picker);
+      expect(getVisibleMonthTitle(picker)).to.equal('March 2020');
+    });
+
+    it('should show the month of the end date when opened from the end input', async () => {
+      picker.value = '2020-03-10/2020-05-15';
+      endInput.focus();
+      await open(picker);
+      expect(getVisibleMonthTitle(picker)).to.equal('May 2020');
+    });
+
+    it('should show the month of the start date when opened from the end input without a date', async () => {
+      setInputValue(startInput, '3/10/2020');
+      picker.close();
+      endInput.focus();
+      await open(picker);
+      expect(getVisibleMonthTitle(picker)).to.equal('March 2020');
+    });
+
+    it('should show the month of the end date when opened from the start input without a date', async () => {
+      setInputValue(endInput, '5/15/2020');
+      picker.close();
+      startInput.focus();
+      await open(picker);
+      expect(getVisibleMonthTitle(picker)).to.equal('May 2020');
+    });
+
+    it('should show the current month when the typed text cannot be parsed', async () => {
+      startInput.focus();
+      setInputValue(startInput, 'foo');
+      await untilOverlayRendered(picker);
       expect(getVisibleMonthTitle(picker)).to.equal(getCurrentMonthTitle());
+    });
+
+    it('should scroll to the date of the other input when it gets focus while opened', async () => {
+      picker.value = '2020-03-10/2020-08-15';
+      startInput.focus();
+      await open(picker);
+      endInput.focus();
+      await untilOverlayRendered(picker);
+      expect(getVisibleMonthTitle(picker)).to.equal('August 2020');
+    });
+
+    it('should not scroll when an empty input gets focus while opened', async () => {
+      picker.value = '2020-03-10/2020-03-14';
+      setInputValue(endInput, '');
+      startInput.focus();
+      await open(picker);
+      endInput.focus();
+      await untilOverlayRendered(picker);
+      expect(getVisibleMonthTitle(picker)).to.equal('March 2020');
+    });
+
+    it('should scroll to the typed date while opened', async () => {
+      picker.value = '2020-03-10/2020-05-15';
+      endInput.focus();
+      await open(picker);
+      startInput.focus();
+      setInputValue(startInput, '1/12/2020');
+      await untilOverlayRendered(picker);
+      expect(getVisibleMonthTitle(picker)).to.equal('January 2020');
     });
 
     it('should show the current month again when reopened after navigating', async () => {

@@ -113,6 +113,7 @@ export interface DateRangePickerEventMap extends HTMLElementEventMap, DateRangeP
  * `readonly`           | Set when the element is readonly
  * `opened`             | Set when the overlay is opened
  * `week-numbers`       | Set when week numbers are shown in the calendar
+ * `active-input`       | The end of the range being edited: `start` or `end`. Resets to `start` when the field has no focus
  *
  * The following custom CSS properties are available for styling:
  *

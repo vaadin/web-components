@@ -5,7 +5,7 @@ import '../../enable-feature-flag.js';
 import '../not-animated-styles.css';
 import '../../../src/vaadin-date-range-picker.js';
 import type { DateRangePicker } from '../../../src/vaadin-date-range-picker.js';
-import { getOverlayContent, getOverlayPart, open } from '../../helpers.js';
+import { getOverlayContent, getOverlayPart, open, setInputValue, untilOverlayRendered } from '../../helpers.js';
 
 describe('date-range-picker', () => {
   let div: HTMLDivElement;
@@ -115,14 +115,9 @@ describe('date-range-picker', () => {
         });
 
         describe('dropdown', () => {
-          async function openOverlay() {
-            await open(element);
-            getOverlayContent(element)!.scrollToDate(new Date(2000, 0, 1));
-            await nextRender();
-          }
-
           it('default', async () => {
-            await openOverlay();
+            element.value = '2000-01-01/2000-01-01';
+            await open(element);
             fitOverlay();
             await visualDiff(div, `${dir}-dropdown`);
           });
@@ -130,18 +125,112 @@ describe('date-range-picker', () => {
           it('week numbers', async () => {
             element.showWeekNumbers = true;
             element.i18n = { firstDayOfWeek: 1 };
-            await openOverlay();
+            element.value = '2000-01-01/2000-01-01';
+            await open(element);
             fitOverlay();
             await visualDiff(div, `${dir}-week-numbers`);
           });
 
           it('fullscreen', async () => {
+            element.value = '2000-01-01/2000-01-01';
             (element as any).__fullscreen = true;
-            await openOverlay();
+            await open(element);
             await visualDiff(getOverlayContent(element)!, `${dir}-fullscreen`);
           });
         });
       });
+    });
+  });
+
+  describe('range', () => {
+    let startInput: HTMLInputElement;
+    let endInput: HTMLInputElement;
+
+    beforeEach(async () => {
+      await nextRender();
+      [startInput, endInput] = element.querySelectorAll('input');
+    });
+
+    afterEach(() => {
+      document.documentElement.removeAttribute('dir');
+    });
+
+    it('basic', async () => {
+      element.value = '2000-01-05/2000-01-20';
+      await open(element);
+      fitOverlay();
+      await visualDiff(div, 'range-basic');
+    });
+
+    it('RTL', async () => {
+      document.documentElement.setAttribute('dir', 'rtl');
+      element.value = '2000-01-05/2000-01-20';
+      await open(element);
+      fitOverlay();
+      await visualDiff(div, 'range-rtl');
+    });
+
+    it('active end', async () => {
+      element.value = '2000-01-05/2000-01-20';
+      endInput.focus();
+      await open(element);
+      fitOverlay();
+      await visualDiff(div, 'range-active-end');
+    });
+
+    it('single day', async () => {
+      element.value = '2000-01-05/2000-01-05';
+      await open(element);
+      fitOverlay();
+      await visualDiff(div, 'range-single-day');
+    });
+
+    it('start only', async () => {
+      startInput.focus();
+      setInputValue(startInput, '1/5/2000');
+      await open(element);
+      fitOverlay();
+      await visualDiff(div, 'range-start-only');
+    });
+
+    it('end only', async () => {
+      endInput.focus();
+      setInputValue(endInput, '1/20/2000');
+      await open(element);
+      fitOverlay();
+      await visualDiff(div, 'range-end-only');
+    });
+
+    it('keyboard focused active end', async () => {
+      element.value = '2000-01-05/2000-01-20';
+      endInput.focus();
+      await open(element);
+      fitOverlay();
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(element);
+      await visualDiff(div, 'range-focused-active-end');
+    });
+
+    it('keyboard focused inactive end', async () => {
+      element.value = '2000-01-05/2000-01-06';
+      startInput.focus();
+      await open(element);
+      fitOverlay();
+      await sendKeys({ press: 'ArrowDown' });
+      await sendKeys({ press: 'ArrowRight' });
+      await untilOverlayRendered(element);
+      await visualDiff(div, 'range-focused-inactive-end');
+    });
+
+    it('keyboard focused date in range', async () => {
+      element.value = '2000-01-05/2000-01-20';
+      startInput.focus();
+      await open(element);
+      fitOverlay();
+      await sendKeys({ press: 'ArrowDown' });
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(element);
+      await visualDiff(div, 'range-focused-date-in-range');
     });
   });
 });

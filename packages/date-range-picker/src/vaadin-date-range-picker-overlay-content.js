@@ -34,6 +34,36 @@ class DateRangePickerOverlayContent extends DatePickerOverlayContentMixin(
     return overlayContentStyles;
   }
 
+  static get properties() {
+    return {
+      /**
+       * The first date of the displayed range.
+       */
+      rangeStart: {
+        type: Object,
+        value: null,
+        sync: true,
+      },
+
+      /**
+       * The last date of the displayed range.
+       */
+      rangeEnd: {
+        type: Object,
+        value: null,
+        sync: true,
+      },
+
+      /**
+       * The end of the range being edited: `start` or `end`.
+       */
+      activeRangeEnd: {
+        type: String,
+        sync: true,
+      },
+    };
+  }
+
   /** @protected */
   render() {
     return html`
@@ -62,6 +92,19 @@ class DateRangePickerOverlayContent extends DatePickerOverlayContentMixin(
     this.setAttribute('role', 'dialog');
 
     this._initControllers();
+  }
+
+  /** @protected */
+  updated(props) {
+    super.updated(props);
+
+    if (props.has('calendars') || props.has('rangeStart') || props.has('rangeEnd') || props.has('activeRangeEnd')) {
+      this.calendars.forEach((calendar) => {
+        calendar.rangeStart = this.rangeStart;
+        calendar.rangeEnd = this.rangeEnd;
+        calendar.activeRangeEnd = this.activeRangeEnd;
+      });
+    }
   }
 }
 

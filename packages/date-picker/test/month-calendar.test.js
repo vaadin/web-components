@@ -296,4 +296,126 @@ describe('vaadin-month-calendar', () => {
       expect(monthCalendar.hasAttribute('disabled')).to.be.false;
     });
   });
+
+  describe('range', () => {
+    const RANGE_PARTS = ['range-start', 'range-end', 'in-range', 'active-range-end'];
+
+    function getRangeParts(day) {
+      const parts = getDateCell(monthCalendar, day).getAttribute('part').split(' ');
+      return parts.filter((part) => RANGE_PARTS.includes(part));
+    }
+
+    function isSelected(day) {
+      return getDateCell(monthCalendar, day).getAttribute('aria-selected') === 'true';
+    }
+
+    beforeEach(async () => {
+      monthCalendar.rangeStart = new Date(2016, 1, 10);
+      monthCalendar.rangeEnd = new Date(2016, 1, 14);
+      await nextRender();
+    });
+
+    it('should set range parts on the start, the end and the dates between', () => {
+      expect(getRangeParts(9)).to.be.empty;
+      expect(getRangeParts(10)).to.have.members(['range-start', 'in-range']);
+      expect(getRangeParts(12)).to.have.members(['in-range']);
+      expect(getRangeParts(14)).to.have.members(['range-end', 'in-range']);
+      expect(getRangeParts(15)).to.be.empty;
+    });
+
+    it('should set range parts on a range of a single day', async () => {
+      monthCalendar.rangeEnd = new Date(2016, 1, 10);
+      await nextRender();
+      expect(getRangeParts(10)).to.have.members(['range-start', 'range-end', 'in-range']);
+      expect(getRangeParts(11)).to.be.empty;
+    });
+
+    it('should only set range-start part when the range has no end', async () => {
+      monthCalendar.rangeEnd = null;
+      await nextRender();
+      expect(getRangeParts(10)).to.have.members(['range-start']);
+      expect(getRangeParts(12)).to.be.empty;
+    });
+
+    it('should only set range-end part when the range has no start', async () => {
+      monthCalendar.rangeStart = null;
+      await nextRender();
+      expect(getRangeParts(12)).to.be.empty;
+      expect(getRangeParts(14)).to.have.members(['range-end']);
+    });
+
+    it('should not set in-range part when the start is after the end', async () => {
+      monthCalendar.rangeStart = new Date(2016, 1, 14);
+      monthCalendar.rangeEnd = new Date(2016, 1, 10);
+      await nextRender();
+      expect(getRangeParts(10)).to.have.members(['range-end']);
+      expect(getRangeParts(12)).to.be.empty;
+      expect(getRangeParts(14)).to.have.members(['range-start']);
+    });
+
+    it('should set in-range part on all dates when the range starts and ends in other months', async () => {
+      monthCalendar.rangeStart = new Date(2016, 0, 20);
+      monthCalendar.rangeEnd = new Date(2016, 2, 5);
+      await nextRender();
+      expect(getRangeParts(1)).to.have.members(['in-range']);
+      expect(getRangeParts(29)).to.have.members(['in-range']);
+    });
+
+    it('should not set range parts on empty cells', async () => {
+      monthCalendar.rangeStart = new Date(2016, 0, 20);
+      monthCalendar.rangeEnd = new Date(2016, 2, 5);
+      await nextRender();
+      const emptyCell = monthCalendar.shadowRoot.querySelector('[part~="date"]:empty');
+      expect(emptyCell.getAttribute('part')).to.not.contain('range');
+    });
+
+    it('should set active-range-end part on the start when activeRangeEnd is start', async () => {
+      monthCalendar.activeRangeEnd = 'start';
+      await nextRender();
+      expect(getRangeParts(10)).to.include('active-range-end');
+      expect(getRangeParts(14)).to.not.include('active-range-end');
+    });
+
+    it('should set active-range-end part on the end when activeRangeEnd is end', async () => {
+      monthCalendar.activeRangeEnd = 'end';
+      await nextRender();
+      expect(getRangeParts(10)).to.not.include('active-range-end');
+      expect(getRangeParts(14)).to.include('active-range-end');
+    });
+
+    it('should not set active-range-end part when activeRangeEnd is not set', () => {
+      expect(getRangeParts(10)).to.not.include('active-range-end');
+      expect(getRangeParts(14)).to.not.include('active-range-end');
+    });
+
+    it('should set aria-selected to true on the start and the end only', () => {
+      expect(isSelected(10)).to.be.true;
+      expect(isSelected(12)).to.be.false;
+      expect(isSelected(14)).to.be.true;
+    });
+
+    it('should set aria-selected to true on an end without a start', async () => {
+      monthCalendar.rangeStart = null;
+      await nextRender();
+      expect(isSelected(14)).to.be.true;
+    });
+
+    it('should not set selected part on the dates of the range', () => {
+      [10, 12, 14].forEach((day) => {
+        expect(getDateCell(monthCalendar, day).getAttribute('part')).to.not.contain('selected');
+      });
+    });
+
+    it('should not change the accessible name of the dates of the range', () => {
+      expect(getDateButton(getDateCell(monthCalendar, 10)).getAttribute('aria-label')).to.equal(
+        '10 February 2016, Wednesday',
+      );
+      expect(getDateButton(getDateCell(monthCalendar, 12)).getAttribute('aria-label')).to.equal(
+        '12 February 2016, Friday',
+      );
+      expect(getDateButton(getDateCell(monthCalendar, 14)).getAttribute('aria-label')).to.equal(
+        '14 February 2016, Sunday',
+      );
+    });
+  });
 });
