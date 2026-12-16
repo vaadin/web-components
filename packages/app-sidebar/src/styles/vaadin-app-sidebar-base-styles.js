@@ -25,7 +25,7 @@ export const appSidebarStyles = css`
   }
 
   [part~='header'] {
-    padding: var(--vaadin-app-sidebar-header-padding, var(--vaadin-padding-m) var(--vaadin-padding-s));
+    padding: var(--vaadin-app-sidebar-header-padding, var(--vaadin-padding-s));
   }
 
   [part~='footer'] {
