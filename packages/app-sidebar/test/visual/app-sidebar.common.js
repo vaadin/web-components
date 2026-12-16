@@ -1,5 +1,7 @@
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
+import '@vaadin/icon';
+import '@vaadin/icons';
 import '@vaadin/side-nav';
 
 describe('app-sidebar', () => {
@@ -27,6 +29,30 @@ describe('app-sidebar', () => {
 
     it('default', async () => {
       await visualDiff(div, 'default');
+    });
+  });
+
+  describe('logo and title', () => {
+    beforeEach(async () => {
+      sidebar = fixtureSync(
+        `
+          <vaadin-app-sidebar header-title="App name">
+            <vaadin-icon icon="vaadin:vaadin-h" slot="logo"></vaadin-icon>
+            <vaadin-side-nav>
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
+                Item
+              </vaadin-side-nav-item>
+            </vaadin-side-nav>
+          </vaadin-app-sidebar>
+        `,
+        div,
+      );
+      await nextRender();
+    });
+
+    it('default', async () => {
+      await visualDiff(div, 'logo-title');
     });
   });
 
