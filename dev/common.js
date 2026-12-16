@@ -49,7 +49,7 @@ class ThemeSwitcher extends LitElement {
       display: flex;
       gap: 0.25rem;
       padding: 0.5rem;
-      background: white;
+      background: light-dark(white, #111);
       border-radius: 0.5rem;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
       z-index: 9999;
@@ -57,16 +57,16 @@ class ThemeSwitcher extends LitElement {
 
     button {
       padding: 0.25rem 0.5rem;
-      border: 1px solid #ccc;
+      border: 1px solid light-dark(#ccc, #555);
       border-radius: 0.25rem;
-      background: #f5f5f5;
+      background: light-dark(#f5f5f5, #222);
       cursor: pointer;
       font-size: 0.75rem;
-      color: #000;
+      color: light-dark(#000, #fff);
     }
 
     button:hover {
-      background: #e5e5e5;
+      background: light-dark(#e5e5e5, #333);
     }
 
     button[active] {

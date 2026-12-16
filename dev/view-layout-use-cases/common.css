@@ -43,14 +43,14 @@ vaadin-app-layout {
 /* The options of the use case, above the theme switcher. Not part of the example. */
 .use-case-options {
   position: fixed;
-  right: 1rem;
+  left: 1rem;
   bottom: 4rem;
   z-index: 9999;
   display: grid;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  background: white;
-  color: black;
+  background: light-dark(white, #111);
+  color: light-dark(black, white);
   border-radius: 0.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   font:
@@ -61,6 +61,11 @@ vaadin-app-layout {
 .use-case-options label {
   display: grid;
   gap: 0.125rem;
+}
+
+theme-switcher {
+  right: auto;
+  left: 1rem;
 }
 
 /* Label and value pairs, such as the details below a title. */
