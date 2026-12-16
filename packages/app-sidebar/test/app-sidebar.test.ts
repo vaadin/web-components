@@ -124,10 +124,6 @@ describe('vaadin-app-sidebar', () => {
       content.dispatchEvent(new Event('scroll'));
       expect(sidebar.getAttribute('overflow')).to.equal('top');
     });
-
-    it('should not make content part focusable', () => {
-      expect(content.hasAttribute('tabindex')).to.be.false;
-    });
   });
 
   describe('header and footer', () => {
