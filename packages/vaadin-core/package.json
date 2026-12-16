@@ -35,6 +35,7 @@
     "@vaadin/a11y-base": "25.5.0-alpha1",
     "@vaadin/accordion": "25.5.0-alpha1",
     "@vaadin/app-layout": "25.5.0-alpha1",
+    "@vaadin/app-sidebar": "25.5.0-alpha1",
     "@vaadin/aura": "25.5.0-alpha1",
     "@vaadin/avatar": "25.5.0-alpha1",
     "@vaadin/avatar-group": "25.5.0-alpha1",
