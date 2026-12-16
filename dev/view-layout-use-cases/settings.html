@@ -15,6 +15,10 @@
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
         gap: var(--vaadin-gap-m);
+
+        vaadin-card {
+          color: var(--vaadin-text-color-secondary);
+        }
       }
 
       .integrations vaadin-icon[slot='header-prefix'] {
@@ -28,6 +32,11 @@
         display: flex;
         align-items: center;
         gap: var(--vaadin-gap-s);
+        color: var(--vaadin-text-color);
+      }
+
+      vaadin-grid {
+        color: var(--vaadin-text-color-secondary);
       }
     </style>
     <script type="module">

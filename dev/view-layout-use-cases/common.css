@@ -70,15 +70,13 @@ theme-switcher {
 
 /* Label and value pairs, such as the details below a title. */
 .details {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--vaadin-gap-s) var(--vaadin-gap-xl);
-  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6em, 1fr));
+  gap: var(--vaadin-gap-m) var(--vaadin-gap-xl);
 }
 
 .details dt {
   color: var(--vaadin-text-color-secondary);
-  font-size: 0.875em;
 }
 
 .details dd {

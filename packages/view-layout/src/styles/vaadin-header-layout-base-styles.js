@@ -103,12 +103,10 @@ export const headerLayoutStyles = css`
   /* The heavier weight keeps the title apart from the body text. */
   ::slotted([slot='title'][theme~='xsmall']) {
     --_title-font-size: var(--_title-font-size-xsmall);
-    --_title-font-weight: 600;
   }
 
   ::slotted([slot='title'][theme~='small']) {
     --_title-font-size: var(--_title-font-size-small);
-    --_title-font-weight: 550;
   }
 
   ::slotted([slot='title'][theme~='large']) {

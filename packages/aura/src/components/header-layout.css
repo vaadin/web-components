@@ -1,6 +1,6 @@
 vaadin-header-layout {
   /* The same sizes as the h4, h3, h2 and h1 elements. */
-  --_title-font-size-xsmall: var(--aura-font-size-l);
+  --_title-font-size-xsmall: var(--aura-font-size-m);
   --_title-font-size-small: var(--aura-font-size-xl);
   --_title-font-size-medium: round(var(--aura-font-size-xl) * 1.125, 0.0625rem);
   --_title-font-size-large: round(var(--aura-font-size-xl) * 1.25, 0.0625rem);

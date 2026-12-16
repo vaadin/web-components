@@ -34,7 +34,7 @@ registerCSSProperty({
 export const viewLayoutStyles = css`
   :host {
     /* The View Layout properties fall back to the Scroller padding properties. */
-    --vaadin-scroller-padding-block: var(--vaadin-padding-m);
+    --vaadin-scroller-padding-block: var(--vaadin-padding-l);
     --vaadin-scroller-padding-inline: clamp(var(--vaadin-padding-m), 3cqw, var(--vaadin-padding-xl));
     --_gutter: var(--vaadin-view-layout-padding-inline, var(--vaadin-scroller-padding-inline));
     --_padding-block: var(--vaadin-view-layout-padding-block, var(--vaadin-scroller-padding-block));
