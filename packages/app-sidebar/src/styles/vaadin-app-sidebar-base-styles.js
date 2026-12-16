@@ -18,18 +18,15 @@ export const appSidebarStyles = css`
     display: none !important;
   }
 
-  :host(:not([has-header])) [part~='header'] {
+  :host(:not([has-header])) [part~='header'],
+  :host(:not([has-footer])) [part~='footer'] {
     display: none;
   }
 
   [part~='header'],
   [part~='footer'] {
-    padding-inline: var(--vaadin-padding-s);
-  }
-
-  :host([has-header]) [part~='header'],
-  :host([has-footer]) [part~='footer'] {
     padding-block: var(--vaadin-padding-m);
+    padding-inline: var(--vaadin-padding-s);
   }
 
   [part~='content'] {

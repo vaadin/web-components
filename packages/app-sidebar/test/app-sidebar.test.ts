@@ -62,19 +62,23 @@ describe('vaadin-app-sidebar', () => {
     });
   });
 
-  describe('header', () => {
-    let header: HTMLElement;
-
-    beforeEach(() => {
-      header = sidebar.shadowRoot!.querySelector('[part~="header"]')!;
-    });
-
+  describe('header and footer', () => {
     it('should hide header part when there is no header content', async () => {
+      const header = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="header"]')!;
       expect(getComputedStyle(header).display).to.not.equal('none');
 
       sidebar.querySelector('[slot="header"]')!.remove();
       await nextFrame();
       expect(getComputedStyle(header).display).to.equal('none');
+    });
+
+    it('should hide footer part when there is no footer content', async () => {
+      const footer = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="footer"]')!;
+      expect(getComputedStyle(footer).display).to.not.equal('none');
+
+      sidebar.querySelector('[slot="footer"]')!.remove();
+      await nextFrame();
+      expect(getComputedStyle(footer).display).to.equal('none');
     });
   });
 });
