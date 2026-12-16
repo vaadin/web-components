@@ -37,6 +37,10 @@
     min-height: var(--lumo-icon-size-m);
   }
 
+  [part='button'] {
+    cursor: inherit;
+  }
+
   [part='label'] {
     margin-inline: var(--lumo-space-s);
   }
