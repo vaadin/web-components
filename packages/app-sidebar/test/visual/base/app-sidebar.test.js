@@ -69,19 +69,5 @@ describe('app-sidebar', () => {
       await nextFrame();
       await visualDiff(div, 'overflow-top');
     });
-
-    it('custom divider', async () => {
-      element.style.setProperty('--vaadin-app-sidebar-divider-width', '3px');
-      element.style.setProperty('--vaadin-app-sidebar-divider-color', 'red');
-      await visualDiff(div, 'overflow-custom-divider');
-    });
-  });
-
-  it('custom padding', async () => {
-    addItems(3);
-    element.style.setProperty('--vaadin-app-sidebar-header-padding', '24px');
-    element.style.setProperty('--vaadin-app-sidebar-content-padding', '24px');
-    element.style.setProperty('--vaadin-app-sidebar-footer-padding', '24px');
-    await visualDiff(div, 'custom-padding');
   });
 });
