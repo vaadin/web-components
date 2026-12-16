@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>App Sidebar</title>
+    <script type="module" src="./common.js"></script>
+    <script>
+      window.Vaadin = window.Vaadin || {};
+      window.Vaadin.featureFlags = window.Vaadin.featureFlags || {};
+      window.Vaadin.featureFlags.appSidebarComponent = true;
+    </script>
+    <script type="module">
+      import '@vaadin/app-sidebar';
+    </script>
+  </head>
+
+  <body>
+    <vaadin-app-sidebar></vaadin-app-sidebar>
+  </body>
+</html>

@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@vaadin/accordion": "25.5.0-alpha1",
+    "@vaadin/app-sidebar": "25.5.0-alpha1",
     "@vaadin/avatar": "25.5.0-alpha1",
     "@vaadin/avatar-group": "25.5.0-alpha1",
     "@vaadin/button": "25.5.0-alpha1",

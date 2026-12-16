@@ -1,0 +1,52 @@
+{
+  "name": "@vaadin/app-sidebar",
+  "version": "25.5.0-alpha1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "Web component for an application sidebar",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vaadin/web-components.git",
+    "directory": "packages/app-sidebar"
+  },
+  "author": "Vaadin Ltd",
+  "homepage": "https://vaadin.com/components",
+  "bugs": {
+    "url": "https://github.com/vaadin/web-components/issues"
+  },
+  "main": "vaadin-app-sidebar.js",
+  "module": "vaadin-app-sidebar.js",
+  "type": "module",
+  "files": [
+    "src",
+    "vaadin-*.d.ts",
+    "vaadin-*.js",
+    "custom-elements.json",
+    "web-types.json",
+    "web-types.lit.json"
+  ],
+  "keywords": [
+    "Vaadin",
+    "app-sidebar",
+    "navigation",
+    "sidebar",
+    "web-components",
+    "web-component"
+  ],
+  "dependencies": {
+    "@vaadin/component-base": "25.5.0-alpha1",
+    "@vaadin/vaadin-themable-mixin": "25.5.0-alpha1",
+    "lit": "^3.0.0"
+  },
+  "devDependencies": {
+    "@vaadin/chai-plugins": "25.5.0-alpha1",
+    "@vaadin/testing-helpers": "^2.0.0"
+  },
+  "customElements": "custom-elements.json",
+  "web-types": [
+    "web-types.json",
+    "web-types.lit.json"
+  ]
+}

@@ -24,6 +24,7 @@
     "@vaadin/a11y-base": "25.5.0-alpha1",
     "@vaadin/accordion": "25.5.0-alpha1",
     "@vaadin/app-layout": "25.5.0-alpha1",
+    "@vaadin/app-sidebar": "25.5.0-alpha1",
     "@vaadin/avatar": "25.5.0-alpha1",
     "@vaadin/avatar-group": "25.5.0-alpha1",
     "@vaadin/badge": "25.5.0-alpha1",
@@ -143,6 +144,10 @@
     "./AppLayout.js": {
       "types": "./AppLayout.d.ts",
       "default": "./AppLayout.js"
+    },
+    "./AppSidebar.js": {
+      "types": "./AppSidebar.d.ts",
+      "default": "./AppSidebar.js"
     },
     "./Avatar.js": {
       "types": "./Avatar.d.ts",
@@ -472,6 +477,7 @@
     "./AccordionHeading": "./AccordionHeading.js",
     "./AccordionPanel": "./AccordionPanel.js",
     "./AppLayout": "./AppLayout.js",
+    "./AppSidebar": "./AppSidebar.js",
     "./Avatar": "./Avatar.js",
     "./AvatarGroup": "./AvatarGroup.js",
     "./Badge": "./Badge.js",
