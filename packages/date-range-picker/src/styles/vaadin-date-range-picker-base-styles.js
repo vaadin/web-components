@@ -19,6 +19,18 @@ export const dateRangePickerStyles = css`
     direction: ltr;
   }
 
+  :host([dir='rtl']) [part~='separator'] {
+    order: 1;
+  }
+
+  :host([dir='rtl']) ::slotted([slot='start-input']) {
+    order: 2;
+  }
+
+  :host([dir='rtl']) [slot='suffix'] {
+    order: 3;
+  }
+
   [part~='separator'] {
     display: flex;
     align-items: center;

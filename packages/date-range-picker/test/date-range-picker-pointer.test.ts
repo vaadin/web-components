@@ -111,6 +111,17 @@ describe('vaadin-date-range-picker - pointer', () => {
     expect(document.activeElement).to.equal(startInput);
   });
 
+  it('should focus the closest input when clicking the separator in RTL', async () => {
+    picker.setAttribute('dir', 'rtl');
+    await nextRender();
+    const { left, right, top, height } = separator.getBoundingClientRect();
+    const y = Math.round(top + height / 2);
+    await sendMouse({ type: 'click', position: [Math.round(right - 1), y] });
+    expect(document.activeElement).to.equal(startInput);
+    await sendMouse({ type: 'click', position: [Math.round(left + 1), y] });
+    expect(document.activeElement).to.equal(endInput);
+  });
+
   it('should focus the start input without focus-ring when clicking the toggle button', async () => {
     await sendMouse({ type: 'click', position: center(toggleButton) });
     expect(document.activeElement).to.equal(startInput);
