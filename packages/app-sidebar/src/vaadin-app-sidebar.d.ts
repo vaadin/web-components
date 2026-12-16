@@ -10,8 +10,8 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
  * a scrollable content area and a footer.
  *
  * ```html
- * <vaadin-app-sidebar>
- *   <div slot="header">My App</div>
+ * <vaadin-app-sidebar header-title="My App">
+ *   <img slot="logo" src="logo.svg" alt="">
  *
  *   <vaadin-side-nav>
  *     <vaadin-side-nav-item path="/">Home</vaadin-side-nav-item>
@@ -37,6 +37,7 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
  * Part name | Description
  * ----------|-------------
  * `header`  | The container for the header content.
+ * `brand`   | The container for the logo and the title.
  * `content` | The scrollable container for the main content.
  * `footer`  | The container for the footer content.
  *
@@ -44,27 +45,38 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
  *
  * Attribute    | Description
  * -------------|-------------
- * `has-header` | Set when the element has header content.
+ * `has-header` | Set when the element has header content, a logo or a title.
  * `has-footer` | Set when the element has footer content.
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
  *
  * The following custom CSS properties are available for styling:
  *
- * Custom CSS property                    |
- * :--------------------------------------|
- * `--vaadin-app-sidebar-content-padding` |
- * `--vaadin-app-sidebar-divider-color`   |
- * `--vaadin-app-sidebar-divider-width`   |
- * `--vaadin-app-sidebar-footer-padding`  |
- * `--vaadin-app-sidebar-header-padding`  |
+ * Custom CSS property                         |
+ * :-------------------------------------------|
+ * `--vaadin-app-sidebar-brand-gap`            |
+ * `--vaadin-app-sidebar-brand-padding-inline` |
+ * `--vaadin-app-sidebar-content-padding`      |
+ * `--vaadin-app-sidebar-divider-color`        |
+ * `--vaadin-app-sidebar-divider-width`        |
+ * `--vaadin-app-sidebar-footer-padding`       |
+ * `--vaadin-app-sidebar-header-padding`       |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The main navigation content, such as a side nav. Scrolls when it does not fit.
- * @slot header - The content above the main content, such as an app logo and name.
+ * @slot logo - The app logo: an `<img>`, `<svg>` or `<vaadin-icon>` element.
+ * @slot title - Custom title content that replaces the `headerTitle` property.
+ * @slot header - Custom content above the main content. Replaces the logo and the title.
  * @slot footer - The content below the main content, such as a side nav with secondary links.
  */
-declare class AppSidebar extends ElementMixin(HTMLElement) {}
+declare class AppSidebar extends ElementMixin(HTMLElement) {
+  /**
+   * The title shown next to the logo, such as the application name.
+   *
+   * @attr {string} header-title
+   */
+  headerTitle: string | null | undefined;
+}
 
 declare global {
   interface HTMLElementTagNameMap {
