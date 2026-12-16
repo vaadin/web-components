@@ -14,7 +14,7 @@ env:
 jobs:
   base:
     name: Base
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     container:
       image: mcr.microsoft.com/playwright:v1.62.0-noble
       options: --ipc=host
@@ -56,7 +56,7 @@ jobs:
 
   lumo:
     name: Lumo
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     container:
       image: mcr.microsoft.com/playwright:v1.62.0-noble
       options: --ipc=host
@@ -99,7 +99,7 @@ jobs:
 
   aura:
     name: Aura
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     container:
       image: mcr.microsoft.com/playwright:v1.62.0-noble
       options: --ipc=host
