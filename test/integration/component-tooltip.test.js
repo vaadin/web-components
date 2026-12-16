@@ -76,6 +76,7 @@ before(() => {
   {
     tagName: DateRangePicker.is,
     position: 'top',
+    ariaTargetSelector: '[slot="start-input"]',
     applyShouldNotShowCondition: (dateRangePicker) => dateRangePicker.querySelector('input').click(),
   },
   {

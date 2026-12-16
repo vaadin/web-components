@@ -2,10 +2,11 @@
 export const snapshots = {};
 
 snapshots["vaadin-date-range-picker host default"] = 
-`<vaadin-date-range-picker>
+`<vaadin-date-range-picker role="group">
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
+    aria-label="Start date"
     autocomplete="off"
     role="combobox"
     slot="start-input"
@@ -14,6 +15,7 @@ snapshots["vaadin-date-range-picker host default"] =
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
+    aria-label="End date"
     autocomplete="off"
     role="combobox"
     slot="end-input"
@@ -35,10 +37,15 @@ snapshots["vaadin-date-range-picker host default"] =
 /* end snapshot vaadin-date-range-picker host default */
 
 snapshots["vaadin-date-range-picker host label"] = 
-`<vaadin-date-range-picker has-label="">
+`<vaadin-date-range-picker
+  aria-labelledby="label-vaadin-date-range-picker-0"
+  has-label=""
+  role="group"
+>
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
+    aria-label="Start date"
     autocomplete="off"
     role="combobox"
     slot="start-input"
@@ -47,6 +54,7 @@ snapshots["vaadin-date-range-picker host label"] =
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
+    aria-label="End date"
     autocomplete="off"
     role="combobox"
     slot="end-input"
@@ -69,10 +77,15 @@ snapshots["vaadin-date-range-picker host label"] =
 /* end snapshot vaadin-date-range-picker host label */
 
 snapshots["vaadin-date-range-picker host helper"] = 
-`<vaadin-date-range-picker has-helper="">
+`<vaadin-date-range-picker
+  aria-describedby="helper-vaadin-date-range-picker-1"
+  has-helper=""
+  role="group"
+>
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
+    aria-label="Start date"
     autocomplete="off"
     role="combobox"
     slot="start-input"
@@ -81,6 +94,7 @@ snapshots["vaadin-date-range-picker host helper"] =
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
+    aria-label="End date"
     autocomplete="off"
     role="combobox"
     slot="end-input"
@@ -109,12 +123,15 @@ snapshots["vaadin-date-range-picker host helper"] =
 
 snapshots["vaadin-date-range-picker host error"] = 
 `<vaadin-date-range-picker
+  aria-describedby="error-message-vaadin-date-range-picker-2"
   has-error-message=""
   invalid=""
+  role="group"
 >
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
+    aria-label="Start date"
     autocomplete="off"
     role="combobox"
     slot="start-input"
@@ -123,6 +140,7 @@ snapshots["vaadin-date-range-picker host error"] =
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
+    aria-label="End date"
     autocomplete="off"
     role="combobox"
     slot="end-input"
@@ -143,14 +161,95 @@ snapshots["vaadin-date-range-picker host error"] =
 `;
 /* end snapshot vaadin-date-range-picker host error */
 
-snapshots["vaadin-date-range-picker host disabled"] = 
+snapshots["vaadin-date-range-picker host required"] = 
 `<vaadin-date-range-picker
-  aria-disabled="true"
-  disabled=""
+  aria-required="true"
+  required=""
+  role="group"
 >
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
+    aria-label="Start date"
+    aria-required="true"
+    autocomplete="off"
+    role="combobox"
+    slot="start-input"
+    type="text"
+  >
+  <input
+    aria-expanded="false"
+    aria-haspopup="dialog"
+    aria-label="End date"
+    aria-required="true"
+    autocomplete="off"
+    role="combobox"
+    slot="end-input"
+    type="text"
+  >
+  <label
+    id="label-vaadin-date-range-picker-0"
+    slot="label"
+  >
+  </label>
+  <div
+    hidden=""
+    id="error-message-vaadin-date-range-picker-2"
+    slot="error-message"
+  >
+  </div>
+</vaadin-date-range-picker>
+`;
+/* end snapshot vaadin-date-range-picker host required */
+
+snapshots["vaadin-date-range-picker host accessibleDescriptionRef"] = 
+`<vaadin-date-range-picker
+  aria-describedby="accessible-description-ref-0"
+  role="group"
+>
+  <input
+    aria-expanded="false"
+    aria-haspopup="dialog"
+    aria-label="Start date"
+    autocomplete="off"
+    role="combobox"
+    slot="start-input"
+    type="text"
+  >
+  <input
+    aria-expanded="false"
+    aria-haspopup="dialog"
+    aria-label="End date"
+    autocomplete="off"
+    role="combobox"
+    slot="end-input"
+    type="text"
+  >
+  <label
+    id="label-vaadin-date-range-picker-0"
+    slot="label"
+  >
+  </label>
+  <div
+    hidden=""
+    id="error-message-vaadin-date-range-picker-2"
+    slot="error-message"
+  >
+  </div>
+</vaadin-date-range-picker>
+`;
+/* end snapshot vaadin-date-range-picker host accessibleDescriptionRef */
+
+snapshots["vaadin-date-range-picker host disabled"] = 
+`<vaadin-date-range-picker
+  aria-disabled="true"
+  disabled=""
+  role="group"
+>
+  <input
+    aria-expanded="false"
+    aria-haspopup="dialog"
+    aria-label="Start date"
     autocomplete="off"
     disabled=""
     role="combobox"
@@ -160,6 +259,7 @@ snapshots["vaadin-date-range-picker host disabled"] =
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
+    aria-label="End date"
     autocomplete="off"
     disabled=""
     role="combobox"
@@ -182,10 +282,14 @@ snapshots["vaadin-date-range-picker host disabled"] =
 /* end snapshot vaadin-date-range-picker host disabled */
 
 snapshots["vaadin-date-range-picker host readonly"] = 
-`<vaadin-date-range-picker readonly="">
+`<vaadin-date-range-picker
+  readonly=""
+  role="group"
+>
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
+    aria-label="Start date"
     autocomplete="off"
     readonly=""
     role="combobox"
@@ -195,6 +299,7 @@ snapshots["vaadin-date-range-picker host readonly"] =
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
+    aria-label="End date"
     autocomplete="off"
     readonly=""
     role="combobox"
@@ -217,10 +322,11 @@ snapshots["vaadin-date-range-picker host readonly"] =
 /* end snapshot vaadin-date-range-picker host readonly */
 
 snapshots["vaadin-date-range-picker host placeholders"] = 
-`<vaadin-date-range-picker>
+`<vaadin-date-range-picker role="group">
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
+    aria-label="Start date"
     autocomplete="off"
     placeholder="Start date"
     role="combobox"
@@ -230,6 +336,7 @@ snapshots["vaadin-date-range-picker host placeholders"] =
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
+    aria-label="End date"
     autocomplete="off"
     placeholder="End date"
     role="combobox"
@@ -255,12 +362,14 @@ snapshots["vaadin-date-range-picker host opened default"] =
 `<vaadin-date-range-picker
   focused=""
   opened=""
+  role="group"
   start-aligned=""
   top-aligned=""
 >
   <input
     aria-expanded="true"
     aria-haspopup="dialog"
+    aria-label="Start date"
     autocomplete="off"
     role="combobox"
     slot="start-input"
@@ -269,6 +378,7 @@ snapshots["vaadin-date-range-picker host opened default"] =
   <input
     aria-expanded="true"
     aria-haspopup="dialog"
+    aria-label="End date"
     autocomplete="off"
     role="combobox"
     slot="end-input"
