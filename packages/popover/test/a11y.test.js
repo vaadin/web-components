@@ -203,6 +203,40 @@ describe('a11y', () => {
         expect(element.hasAttribute(attr)).to.be.true;
       });
     });
+
+    describe('ariaTarget in shadow root', () => {
+      let element;
+
+      beforeEach(async () => {
+        target = fixtureSync('<div></div>');
+        target.attachShadow({ mode: 'open' }).innerHTML = '<button>Target</button>';
+        element = target.shadowRoot.firstElementChild;
+        target.ariaTarget = element;
+        popover.target = target;
+        await nextUpdate(popover);
+      });
+
+      it('should set aria-controls element reference on the ariaTarget', () => {
+        expect(element.ariaControlsElements).to.eql([popover]);
+      });
+
+      it('should remove aria-controls element reference from the ariaTarget when target is changed', async () => {
+        popover.target = fixtureSync('<button>Other</button>');
+        await nextUpdate(popover);
+        expect(element.ariaControlsElements).to.be.null;
+      });
+
+      it('should remove aria-controls element reference from the ariaTarget when target is cleared', async () => {
+        popover.target = null;
+        await nextUpdate(popover);
+        expect(element.ariaControlsElements).to.be.null;
+      });
+
+      it('should remove aria-controls element reference from the ariaTarget when popover is removed', () => {
+        popover.remove();
+        expect(element.ariaControlsElements).to.be.null;
+      });
+    });
   });
 
   describe('accessible name', () => {

@@ -689,6 +689,7 @@ class Popover extends PopoverPositionMixin(
     if (this.__oldTarget) {
       this.__oldTarget.removeAttribute('aria-haspopup');
       this.__oldTarget.removeAttribute('aria-expanded');
+      // Also clears `ariaControlsElements`
       this.__oldTarget.removeAttribute('aria-controls');
       this.__oldTarget = null;
     }
@@ -701,8 +702,13 @@ class Popover extends PopoverPositionMixin(
 
       effectiveTarget.setAttribute('aria-expanded', opened ? 'true' : 'false');
 
-      // Always set aria-controls to make VoiceOver + Chrome announce it.
-      effectiveTarget.setAttribute('aria-controls', this.id);
+      // Lets JAWS users move to the popover with Insert+Alt+M.
+      // ID references do not resolve across shadow roots, use an element reference instead.
+      if (effectiveTarget.getRootNode() === this.getRootNode()) {
+        effectiveTarget.setAttribute('aria-controls', this.id);
+      } else {
+        effectiveTarget.ariaControlsElements = [this];
+      }
 
       this.__oldTarget = effectiveTarget;
     }
