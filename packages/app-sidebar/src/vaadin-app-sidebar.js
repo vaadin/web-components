@@ -3,6 +3,7 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import '@vaadin/scroller/src/vaadin-scroller.js';
 import { html, LitElement } from 'lit';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
@@ -11,10 +12,21 @@ import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection
 import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
 
 /**
- * `<vaadin-app-sidebar>` is a sidebar for application navigation.
+ * `<vaadin-app-sidebar>` is a sidebar for application navigation, with a header,
+ * a scrollable content area and a footer.
  *
  * ```html
- * <vaadin-app-sidebar></vaadin-app-sidebar>
+ * <vaadin-app-sidebar>
+ *   <div slot="header">My App</div>
+ *
+ *   <vaadin-side-nav>
+ *     <vaadin-side-nav-item path="/">Home</vaadin-side-nav-item>
+ *   </vaadin-side-nav>
+ *
+ *   <vaadin-side-nav slot="footer">
+ *     <vaadin-side-nav-item path="/support">Support</vaadin-side-nav-item>
+ *   </vaadin-side-nav>
+ * </vaadin-app-sidebar>
  * ```
  *
  * The component is experimental and its API may change. To use it, enable
@@ -24,6 +36,28 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * window.Vaadin.featureFlags.appSidebarComponent = true;
  * ```
  *
+ * ### Styling
+ *
+ * The following shadow DOM parts are available for styling:
+ *
+ * Part name | Description
+ * ----------|-------------
+ * `header`  | The container for the header content.
+ * `content` | The scrollable container for the main content.
+ * `footer`  | The container for the footer content.
+ *
+ * The following state attributes are available for styling:
+ *
+ * Attribute    | Description
+ * -------------|-------------
+ * `has-header` | Set when the element has header content.
+ * `has-footer` | Set when the element has footer content.
+ *
+ * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The main navigation content, such as a side nav. Scrolls when it does not fit.
+ * @slot header - The content above the main content, such as an app logo and name.
+ * @slot footer - The content below the main content, such as a side nav with secondary links.
  * @customElement vaadin-app-sidebar
  * @extends HTMLElement
  */
@@ -42,7 +76,18 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
 
   /** @protected */
   render() {
-    return html``;
+    return html`
+      <header part="header" role="banner"><slot name="header" @slotchange="${this.#onSlotChange}"></slot></header>
+      <vaadin-scroller part="content" scroll-direction="vertical" tabindex="-1">
+        <slot></slot>
+      </vaadin-scroller>
+      <div part="footer"><slot name="footer" @slotchange="${this.#onSlotChange}"></slot></div>
+    `;
+  }
+
+  #onSlotChange() {
+    this.toggleAttribute('has-header', !!this.querySelector(':scope > [slot="header"]'));
+    this.toggleAttribute('has-footer', !!this.querySelector(':scope > [slot="footer"]'));
   }
 }
 
