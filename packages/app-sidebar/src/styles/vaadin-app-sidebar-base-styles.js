@@ -11,7 +11,6 @@ export const appSidebarStyles = css`
     flex-direction: column;
     box-sizing: border-box;
     height: 100%;
-    padding-block: var(--vaadin-padding-s);
   }
 
   :host([hidden]) {
@@ -23,10 +22,12 @@ export const appSidebarStyles = css`
     display: none;
   }
 
-  [part~='header'],
+  [part~='header'] {
+    padding: var(--vaadin-app-sidebar-header-padding, var(--vaadin-padding-m) var(--vaadin-padding-s));
+  }
+
   [part~='footer'] {
-    padding-block: var(--vaadin-padding-m);
-    padding-inline: var(--vaadin-padding-s);
+    padding: var(--vaadin-app-sidebar-footer-padding, var(--vaadin-padding-m) var(--vaadin-padding-s));
   }
 
   [part~='content'] {
@@ -35,7 +36,7 @@ export const appSidebarStyles = css`
     box-sizing: border-box;
     overflow-y: auto;
     scrollbar-width: thin;
-    padding: var(--vaadin-padding-s);
+    padding: var(--vaadin-app-sidebar-content-padding, var(--vaadin-padding-s));
     /* Transparent by default so that showing a divider doesn't change the layout */
     border-block: var(--vaadin-app-sidebar-divider-width, 1px) solid transparent;
   }
