@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { resetMouse, sendKeys, sendMouse, sendMouseToElement } from '@vaadin/test-runner-commands';
+import { resetMouse, sendKeys, sendMouse } from '@vaadin/test-runner-commands';
 import { fire, fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '@vaadin/popover/src/vaadin-popover.js';
@@ -64,45 +64,34 @@ describe('side-nav-button', () => {
     expect(nativeButton.disabled).to.be.true;
   });
 
-  it('should fire a single click event from the native button when clicking the content padding', () => {
-    const spy = sinon.spy((event) => event.composedPath()[0]);
-    button.addEventListener('click', spy);
-    content.click();
-    expect(spy).to.be.calledOnce;
-    expect(spy.firstCall.returnValue).to.equal(nativeButton);
-  });
+  ['content padding', 'native button'].forEach((area) => {
+    describe(`${area} click`, () => {
+      let spy, position;
 
-  it('should fire a single click event when clicking the native button', () => {
-    const spy = sinon.spy();
-    button.addEventListener('click', spy);
-    nativeButton.click();
-    expect(spy).to.be.calledOnce;
-  });
+      beforeEach(() => {
+        spy = sinon.spy();
+        button.addEventListener('click', spy);
+        const { x, y } = (area === 'native button' ? nativeButton : content).getBoundingClientRect();
+        position = [Math.ceil(x) + 2, Math.ceil(y) + 2];
+      });
 
-  [true, false].forEach((isPadding) => {
-    it(`should not fire click event when disabled and clicking the ${isPadding ? 'content padding' : 'native button'}`, async () => {
-      button.disabled = true;
-      await nextRender();
-      const spy = sinon.spy();
-      button.addEventListener('click', spy);
-      (isPadding ? content : nativeButton).click();
-      expect(spy).to.be.not.called;
+      it('should fire a single click event and focus the native button', async () => {
+        await sendMouse({ type: 'click', position });
+        expect(spy).to.be.calledOnce;
+        expect(getDeepActiveElement()).to.equal(nativeButton);
+      });
+
+      it('should not fire click event when disabled', async () => {
+        button.disabled = true;
+        await nextRender();
+        await sendMouse({ type: 'click', position });
+        expect(spy).to.be.not.called;
+      });
     });
   });
 
   it('should focus the native button when calling focus() on the host', () => {
     button.focus();
-    expect(getDeepActiveElement()).to.equal(nativeButton);
-  });
-
-  it('should focus the native button on mouse click', async () => {
-    await sendMouseToElement({ type: 'click', element: nativeButton });
-    expect(getDeepActiveElement()).to.equal(nativeButton);
-  });
-
-  it('should focus the native button on content padding mouse click', async () => {
-    const { x, y } = content.getBoundingClientRect();
-    await sendMouse({ type: 'click', position: [Math.ceil(x) + 2, Math.ceil(y) + 2] });
     expect(getDeepActiveElement()).to.equal(nativeButton);
   });
 

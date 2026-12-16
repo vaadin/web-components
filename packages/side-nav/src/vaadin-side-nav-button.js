@@ -3,7 +3,7 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { html, LitElement } from 'lit';
+import { css, html, LitElement } from 'lit';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { screenReaderOnly } from '@vaadin/a11y-base/src/styles/sr-only-styles.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
@@ -120,7 +120,16 @@ class SideNavButton extends SideNavItemTooltipMixin(
   }
 
   static get styles() {
-    return [sharedStyles, screenReaderOnly, sideNavItemContentStyles];
+    return [
+      sharedStyles,
+      screenReaderOnly,
+      sideNavItemContentStyles,
+      css`
+        :host([disabled]) {
+          pointer-events: none;
+        }
+      `,
+    ];
   }
 
   static get lumoInjector() {
@@ -168,7 +177,7 @@ class SideNavButton extends SideNavItemTooltipMixin(
   /** @protected */
   render() {
     return html`
-      <div id="content" part="content" @click="${this.__onContentClick}">
+      <div id="content" part="content">
         <button id="button" part="button" type="button" tabindex="0" ?disabled="${this.disabled}">
           <slot name="prefix" @slotchange="${this.__onSlotChange}"></slot>
           <span part="label">
@@ -180,16 +189,6 @@ class SideNavButton extends SideNavItemTooltipMixin(
       </div>
       <slot name="tooltip" ${slotContent(this.__renderLabelTooltip())}></slot>
     `;
-  }
-
-  /** @private */
-  __onContentClick(event) {
-    // Forward clicks on the content padding to the button,
-    // so that the host gets a single click event
-    if (!event.composedPath().includes(this.$.button)) {
-      event.stopPropagation();
-      this.$.button.click();
-    }
   }
 }
 
