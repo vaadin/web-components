@@ -38,7 +38,6 @@ export const appSidebarStyles = css`
     overflow-y: auto;
     scrollbar-width: thin;
     padding: var(--vaadin-app-sidebar-content-padding, var(--vaadin-padding-s));
-    /* Transparent by default so that showing a divider doesn't change the layout */
     border-block: var(--vaadin-app-sidebar-divider-width, 1px) solid transparent;
   }
 

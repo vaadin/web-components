@@ -89,7 +89,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
   render() {
     return html`
       <header part="header" role="banner"><slot name="header" @slotchange="${this.#onSlotChange}"></slot></header>
-      <div part="content"><slot></slot></div>
+      <div id="content" part="content"><slot></slot></div>
       <div part="footer"><slot name="footer" @slotchange="${this.#onSlotChange}"></slot></div>
     `;
   }
@@ -98,7 +98,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
   ready() {
     super.ready();
 
-    this.addController(new OverflowController(this, this.shadowRoot.querySelector('[part~="content"]')));
+    this.addController(new OverflowController(this, this.$.content));
   }
 
   #onSlotChange() {
