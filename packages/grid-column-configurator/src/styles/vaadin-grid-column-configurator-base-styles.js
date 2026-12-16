@@ -126,4 +126,32 @@ export const gridColumnConfiguratorSlotStyles = css`
   :where(vaadin-grid-column-configurator) > :where([slot='search-field']) > :where([slot='prefix']) {
     pointer-events: none;
   }
+
+  :where(vaadin-grid-column-configurator) > :where([slot='search-field']) > :where([slot='prefix']),
+  :where(vaadin-grid-column-configurator) > :where([slot='sort-button']) > :where(:not([slot])) {
+    display: block;
+    flex: none;
+    width: var(--vaadin-icon-size, 1lh);
+    height: var(--vaadin-icon-size, 1lh);
+    background: var(--vaadin-icon-color, currentColor);
+    mask: var(--_vaadin-icon-search) 50% / var(--vaadin-icon-visual-size, 100%) no-repeat;
+  }
+
+  :where(vaadin-grid-column-configurator) > :where([slot='sort-button']) > :where(:not([slot])) {
+    mask-image: var(--_vaadin-icon-sort-alphabetical);
+  }
+
+  @media (forced-colors: active) {
+    :where(vaadin-grid-column-configurator) > :where([slot='search-field']) > :where([slot='prefix']) {
+      background: CanvasText;
+    }
+
+    :where(vaadin-grid-column-configurator) > :where([slot='sort-button']) > :where(:not([slot])) {
+      background: ButtonText;
+    }
+
+    :where(vaadin-grid-column-configurator) > :where([slot='sort-button'][aria-pressed='true']) > :where(:not([slot])) {
+      background: HighlightText;
+    }
+  }
 `;

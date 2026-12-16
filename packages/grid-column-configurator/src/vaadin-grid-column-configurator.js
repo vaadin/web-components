@@ -5,7 +5,6 @@
  */
 import '@vaadin/button/src/vaadin-button.js';
 import '@vaadin/checkbox/src/vaadin-checkbox.js';
-import '@vaadin/icon/src/vaadin-icon.js';
 import '@vaadin/text-field/src/vaadin-text-field.js';
 import '@vaadin/tooltip/src/vaadin-tooltip.js';
 import { html, LitElement } from 'lit';

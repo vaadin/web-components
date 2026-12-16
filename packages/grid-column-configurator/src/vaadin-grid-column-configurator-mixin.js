@@ -3,7 +3,7 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { html, nothing, render, svg } from 'lit';
+import { html, nothing, render } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { announce } from '@vaadin/a11y-base/src/announce.js';
@@ -28,24 +28,6 @@ const DEFAULT_I18N = {
   searchResultOne: '1 matching column',
   searchResultMany: '{count} matching columns',
 };
-
-// Lucide icons "search" and "arrow-down-a-z" (ISC license)
-const searchIcon = svg`
-  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="11" cy="11" r="8" />
-    <path d="m21 21-4.34-4.34" />
-  </g>
-`;
-
-const sortIcon = svg`
-  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="m3 16 4 4 4-4" />
-    <path d="M7 20V4" />
-    <path d="M20 8h-5" />
-    <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10" />
-    <path d="M15 14h5l-5 6h5" />
-  </g>
-`;
 
 /**
  * Returns the name of an entry of the column list from the columns that it
@@ -566,7 +548,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
                     @focusin="${this.#onFilterFocusIn}"
                     @focusout="${this.#onFilterFocusOut}"
                   >
-                    <vaadin-icon slot="prefix" .svg="${searchIcon}"></vaadin-icon>
+                    <span slot="prefix"></span>
                   </vaadin-text-field>
                 `
               : nothing
@@ -580,7 +562,7 @@ export const GridColumnConfiguratorMixin = (superClass) =>
                     aria-pressed="${alphabetic}"
                     @click="${this.#onSortButtonClick}"
                   >
-                    <vaadin-icon .svg="${sortIcon}"></vaadin-icon>
+                    <span></span>
                     <vaadin-tooltip
                       slot="tooltip"
                       text="${i18n.sortAlphabetically}"

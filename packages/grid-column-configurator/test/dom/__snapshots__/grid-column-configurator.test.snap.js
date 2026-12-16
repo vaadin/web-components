@@ -664,8 +664,8 @@ snapshots["vaadin-grid-column-configurator host search field visible"] =
     placeholder="Search columns"
     slot="search-field"
   >
-    <vaadin-icon slot="prefix">
-    </vaadin-icon>
+    <span slot="prefix">
+    </span>
     <label
       for="input-vaadin-text-field-28"
       id="label-vaadin-text-field-25"
@@ -856,8 +856,8 @@ snapshots["vaadin-grid-column-configurator host search field visible with title 
     placeholder="Search columns"
     slot="search-field"
   >
-    <vaadin-icon slot="prefix">
-    </vaadin-icon>
+    <span slot="prefix">
+    </span>
     <label
       for="input-vaadin-text-field-28"
       id="label-vaadin-text-field-25"
@@ -1058,8 +1058,8 @@ snapshots["vaadin-grid-column-configurator host sort button visible"] =
     tabindex="0"
     theme="tertiary icon"
   >
-    <vaadin-icon>
-    </vaadin-icon>
+    <span>
+    </span>
     <vaadin-tooltip
       modeless=""
       slot="tooltip"
@@ -1254,8 +1254,8 @@ snapshots["vaadin-grid-column-configurator host list order alphabetic"] =
     tabindex="0"
     theme="tertiary icon"
   >
-    <vaadin-icon>
-    </vaadin-icon>
+    <span>
+    </span>
     <vaadin-tooltip
       modeless=""
       slot="tooltip"
