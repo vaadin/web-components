@@ -395,6 +395,18 @@ describe('overlay', () => {
       expect(getVisibleMonthTitle(picker)).to.equal('January 2020');
     });
 
+    it('should show the month of the start date again when reopened after scrolling', async () => {
+      picker.value = '2020-03-10/2020-03-14';
+      await open(picker);
+      getOverlayContent(picker)!.scrollToDate(new Date(2021, 0, 1));
+      await untilOverlayRendered(picker);
+      picker.close();
+
+      await open(picker);
+
+      expect(getVisibleMonthTitle(picker)).to.equal('March 2020');
+    });
+
     it('should show the current month again when reopened after navigating', async () => {
       startInput.focus();
       await sendKeys({ press: 'ArrowDown' });
