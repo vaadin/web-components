@@ -12,6 +12,7 @@ export const appSidebarStyles = css`
     flex-direction: column;
     box-sizing: border-box;
     height: 100%;
+    padding-block: var(--vaadin-padding-s);
   }
 
   :host([hidden]) {
@@ -28,7 +29,7 @@ export const appSidebarStyles = css`
   }
 
   [part~='footer'] {
-    padding: var(--vaadin-app-sidebar-footer-padding, var(--vaadin-padding-m) var(--vaadin-padding-s));
+    padding: var(--vaadin-app-sidebar-footer-padding, var(--vaadin-padding-s));
   }
 
   [part~='content'] {
