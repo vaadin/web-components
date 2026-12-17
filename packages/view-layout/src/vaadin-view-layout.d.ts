@@ -94,6 +94,13 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  * in the content. The element fades in with the header background, and it's hidden
  * before that. Without support for scroll-driven animations, it's always visible.
  *
+ * Add the `view-layout-header-reveal-trigger` class to that large heading, or another
+ * element in the content, to time the header change to it. The change then starts when
+ * the element reaches the bottom of the header, and ends when it's fully under the
+ * header, instead of following the first 48 pixels of scrolling. Use one trigger, and
+ * don't place it inside another scrolling element. Without support for scroll-driven
+ * view timelines, and with reduced motion, the change happens when the layout scrolls.
+ *
  * Set `--vaadin-view-layout-enter-duration` to make the content elements fade and slide
  * in when the layout appears. Elements inside them can join the animation with the
  * `view-layout-enter` class. The animation replaces the own animation of the element,

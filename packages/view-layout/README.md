@@ -174,7 +174,7 @@ An element with the `data-view-layout-span` attribute in the `header` or the `fo
 
 A header or a footer without content is hidden.
 
-When content scrolls under the header or the footer, it gets a semi-transparent background, a backdrop blur and a border. The change follows the scroll position over the first and the last 48 pixels of scrolling. Without support for scroll-driven animations, and with reduced motion, the change is instant. With a [fill element](#filling-the-height), the header and the footer always have this style.
+When content scrolls under the header or the footer, it gets a semi-transparent background, a backdrop blur and a border. The change follows the scroll position over the first and the last 48 pixels of scrolling. A reveal trigger, described below, can time the header change instead. Without support for scroll-driven animations, and with reduced motion, the change is instant. With a [fill element](#filling-the-height), the header and the footer always have this style.
 
 Elements in the layout can follow the same change with two read-only properties, which go from 0 to 1:
 
@@ -204,6 +204,18 @@ Add the `view-layout-header-reveal` class to a header element to show it only wh
 <vaadin-view-layout>
   <h2 slot="header" class="view-layout-title view-layout-header-reveal">Sea view room</h2>
   <h1>Sea view room</h1>
+  …
+</vaadin-view-layout>
+```
+
+To time the header change to that heading, add the `view-layout-header-reveal-trigger` class to it. The header background, the border and the elements with the `view-layout-header-reveal` class then start to change when the heading reaches the bottom of the header, and finish when it's fully under the header, instead of following the first 48 pixels of scrolling. The compact title appears as the large one goes out of sight. The trigger can be a content element or an element inside one, such as the title of a Header Layout. Use one trigger per layout, and don't place it inside another scrolling element. Without support for scroll-driven view timelines, and with reduced motion, the change happens when the layout scrolls.
+
+```html
+<vaadin-view-layout>
+  <h2 slot="header" class="view-layout-title view-layout-header-reveal">Sea view room</h2>
+  <vaadin-header-layout>
+    <h1 slot="title" class="view-layout-header-reveal-trigger">Sea view room</h1>
+  </vaadin-header-layout>
   …
 </vaadin-view-layout>
 ```

@@ -105,6 +105,13 @@ const SLOT_STATE_ATTRIBUTES = {
  * in the content. The element fades in with the header background, and it's hidden
  * before that. Without support for scroll-driven animations, it's always visible.
  *
+ * Add the `view-layout-header-reveal-trigger` class to that large heading, or another
+ * element in the content, to time the header change to it. The change then starts when
+ * the element reaches the bottom of the header, and ends when it's fully under the
+ * header, instead of following the first 48 pixels of scrolling. Use one trigger, and
+ * don't place it inside another scrolling element. Without support for scroll-driven
+ * view timelines, and with reduced motion, the change happens when the layout scrolls.
+ *
  * Set `--vaadin-view-layout-enter-duration` to make the content elements fade and slide
  * in when the layout appears. Elements inside them can join the animation with the
  * `view-layout-enter` class. The animation replaces the own animation of the element,
@@ -207,6 +214,10 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
     const tag = this.localName;
     const content = ":is(:not([slot]), [slot=''])";
     const hiddenToggle = "vaadin-drawer-toggle[theme~='overlay-only']";
+    const trigger = '.view-layout-header-reveal-trigger';
+    // A trigger is a content element, or an element inside one.
+    const hasTrigger = `:has(> ${content}${trigger}, > ${content} ${trigger})`;
+    const contentTrigger = `:is(${tag} > ${content}${trigger}, ${tag} > ${content} ${trigger})`;
 
     // A full-width first content element, such as a hero image, sits flush under the header,
     // and a full-width last content element sits flush above the footer.
@@ -225,6 +236,53 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
 
         ${tag}:has(> [data-view-layout-fill]${content})::part(content) {
           grid-template-rows: 1fr;
+        }
+
+        /* With a reveal trigger in the content, the header progress follows the trigger
+           as it scrolls under the header, instead of the first 48px of scrolling. The view
+           timeline insets the top of the scrollport by the header height. The timeline,
+           the animation and the keyframes are declared here, in the same tree scope as the
+           trigger. The low specificity lets the fill rule below override this. */
+        @supports (timeline-scope: --a) and (view-timeline-inset: 1px) {
+          @media (prefers-reduced-motion: no-preference) {
+            ${tag}:where(:not([theme~='static-bars'])${hasTrigger}) {
+              timeline-scope: --vaadin-view-layout-header-reveal-trigger;
+              animation:
+                vaadin-view-layout-header-progress linear both,
+                vaadin-view-layout-footer-progress linear both;
+              animation-timeline:
+                --vaadin-view-layout-header-reveal-trigger,
+                scroll(self block);
+              animation-range:
+                exit 0% exit 100%,
+                calc(100% - 48px) 100%;
+            }
+
+            ${contentTrigger} {
+              view-timeline: --vaadin-view-layout-header-reveal-trigger block;
+              view-timeline-inset: var(--_vaadin-view-layout-header-block-size, 0px) 0px;
+            }
+          }
+        }
+
+        @keyframes vaadin-view-layout-header-progress {
+          from {
+            --vaadin-view-layout-header-progress: 0;
+          }
+
+          to {
+            --vaadin-view-layout-header-progress: 1;
+          }
+        }
+
+        @keyframes vaadin-view-layout-footer-progress {
+          from {
+            --vaadin-view-layout-footer-progress: 1;
+          }
+
+          to {
+            --vaadin-view-layout-footer-progress: 0;
+          }
         }
 
         ${tag}:has(> [data-view-layout-fill]${content}) {
