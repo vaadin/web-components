@@ -62,7 +62,7 @@ export interface {Name}EventMap extends HTMLElementEventMap {
   'value-changed': {Name}ValueChangedEvent;
 }
 
-declare class {Name} extends {Name}Mixin(ElementMixin(HTMLElement)) {
+declare class {Name} extends {Name}Mixin(ElementMixin(LitElement)) {
   value: string;
 
   addEventListener<K extends keyof {Name}EventMap>(
@@ -107,7 +107,7 @@ parameterise the item type. The conventions:
 ```ts
 export type {Name}DefaultItem = any;
 
-declare class {Name}<TItem = {Name}DefaultItem> extends HTMLElement {
+declare class {Name}<TItem = {Name}DefaultItem> extends LitElement {
   addEventListener<K extends keyof {Name}EventMap<TItem>>(
     type: K,
     listener: (this: {Name}<TItem>, ev: {Name}EventMap<TItem>[K]) => void,
