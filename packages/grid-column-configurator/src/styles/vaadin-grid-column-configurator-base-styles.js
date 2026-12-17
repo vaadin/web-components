@@ -78,15 +78,15 @@ export const gridColumnConfiguratorStyles = css`
 
   [part~='list'] {
     /* Room for the focus ring of the checkboxes, which the scrolling list would clip */
-    --_focus-ring-room: calc(var(--vaadin-focus-ring-width, 2px) + 1px);
+    --_focus-ring-space: calc(var(--vaadin-focus-ring-width, 2px) + 2px);
     display: flex;
     flex-direction: column;
     gap: var(--_gap);
     flex: 1 1 auto;
     min-height: 0;
-    margin: calc(var(--_focus-ring-room) * -1);
-    padding: var(--_focus-ring-room);
-    scroll-padding-block: var(--_focus-ring-room);
+    margin: calc(var(--_focus-ring-space) * -1);
+    padding: var(--_focus-ring-space);
+    scroll-padding-block: var(--_focus-ring-space);
     overflow: auto;
     list-style: none;
     border-top: 1px solid transparent;
