@@ -11,12 +11,12 @@
     --_title-font-size-large: var(--lumo-font-size-xxl);
   }
 
-  ::slotted([slot='title']) {
+  ::slotted(:is(h1, h2, h3, h4, h5, h6)[slot='title']) {
     color: var(--vaadin-header-layout-title-color, var(--lumo-header-text-color)) !important;
     line-height: var(--vaadin-header-layout-title-line-height, var(--lumo-line-height-xs)) !important;
   }
 
-  ::slotted([slot='subtitle']) {
-    color: var(--vaadin-header-layout-subtitle-color, var(--lumo-secondary-text-color)) !important;
+  slot[name='subtitle'] {
+    color: var(--vaadin-header-layout-subtitle-color, var(--lumo-secondary-text-color));
   }
 }

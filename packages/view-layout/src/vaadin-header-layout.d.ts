@@ -19,9 +19,7 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * </vaadin-header-layout>
  * ```
  *
- * The title and the subtitle get the text styles of the layout. The overline, such as
- * breadcrumbs, spans the full width above them. The other content, such as details of
- * the item, spans the full width below them:
+ * The overline, such as breadcrumbs, spans the full width above the other slots:
  *
  * ```html
  * <vaadin-header-layout>
@@ -29,7 +27,25 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *     <vaadin-breadcrumbs-item path="/bookings">Bookings</vaadin-breadcrumbs-item>
  *   </vaadin-breadcrumbs>
  *   <h1 slot="title">Booking 204</h1>
- *   <dl>…</dl>
+ * </vaadin-header-layout>
+ * ```
+ *
+ * The layout has no default slot. Place other content, such as details of the item,
+ * after the layout.
+ *
+ * The title and the subtitle can have several elements, which line up in a row and wrap
+ * when the row is too narrow. Use it for a badge after the title, or an avatar before
+ * the subtitle, for example. A heading in the title slot gets the title text styles of
+ * the layout, and the other elements keep their own styles. The subtitle text styles
+ * are inherited, so text elements get them, and components keep their own styles.
+ * The title and the subtitle elements lose their margins.
+ *
+ * ```html
+ * <vaadin-header-layout>
+ *   <h1 slot="title">Add the Delivery tab</h1>
+ *   <vaadin-badge slot="title" theme="success">Open</vaadin-badge>
+ *   <vaadin-avatar slot="subtitle" name="Ada Lovelace" style="--vaadin-avatar-size: 1.5rem"></vaadin-avatar>
+ *   <span slot="subtitle">Ada Lovelace · rideshare#101</span>
  * </vaadin-header-layout>
  * ```
  *
@@ -85,8 +101,8 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * @slot overline - Content above the title, the prefix and the suffix, such as breadcrumbs
  * @slot prefix - Elements before the title, such as an avatar or an icon
- * @slot title - The title, such as a heading
- * @slot subtitle - The subtitle, below the title
+ * @slot title - The title heading, and elements next to it, such as a badge
+ * @slot subtitle - The subtitle below the title: text, and elements such as an avatar
  * @slot suffix - Elements after the title, such as actions
  */
 declare class HeaderLayout extends ElementMixin(ThemableMixin(HTMLElement)) {}

@@ -80,20 +80,33 @@ export const headerLayoutStyles = css`
   .text {
     flex: 1 1 var(--vaadin-header-layout-title-min-width, 12rem);
     min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--vaadin-gap-xs) var(--vaadin-gap-s);
   }
 
+  /* The title and the subtitle are rows, so that they can have other elements next to the
+     text, such as a badge after the title or an avatar before the subtitle. */
   slot[name='title'],
   slot[name='subtitle'] {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: inherit;
   }
 
-  /* The important declarations override the styles of the heading element and of the theme. */
-  ::slotted([slot='title']) {
+  ::slotted([slot='title']),
+  ::slotted([slot='subtitle']) {
+    margin: 0 !important;
+  }
+
+  /* The title styles apply to headings, so that the other elements keep their own styles.
+     The important declarations override the styles of the heading element and of the theme. */
+  ::slotted(:is(h1, h2, h3, h4, h5, h6)[slot='title']) {
     color: var(--vaadin-header-layout-title-color, var(--vaadin-text-color)) !important;
     font-size: var(--vaadin-header-layout-title-font-size, var(--_title-font-size)) !important;
     font-weight: var(--vaadin-header-layout-title-font-weight, var(--_title-font-weight, 600)) !important;
     line-height: var(--vaadin-header-layout-title-line-height, 1.125) !important;
-    margin: 0 !important;
   }
 
   /* The size variants are set on the title, so that they don't affect the other slots. */
@@ -111,11 +124,12 @@ export const headerLayoutStyles = css`
     --_title-font-weight: 650;
   }
 
-  ::slotted([slot='subtitle']) {
-    color: var(--vaadin-header-layout-subtitle-color, var(--vaadin-text-color-secondary)) !important;
-    font-size: var(--vaadin-header-layout-subtitle-font-size, inherit) !important;
-    font-weight: var(--vaadin-header-layout-subtitle-font-weight, 450) !important;
-    line-height: var(--vaadin-header-layout-subtitle-line-height, inherit) !important;
-    margin: 0 !important;
+  /* The subtitle text styles are inherited, so that elements such as badges and avatars
+     keep their own styles. */
+  slot[name='subtitle'] {
+    color: var(--vaadin-header-layout-subtitle-color, var(--vaadin-text-color-secondary));
+    font-size: var(--vaadin-header-layout-subtitle-font-size, inherit);
+    font-weight: var(--vaadin-header-layout-subtitle-font-weight, 450);
+    line-height: var(--vaadin-header-layout-subtitle-line-height, inherit);
   }
 `;

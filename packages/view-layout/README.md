@@ -309,8 +309,8 @@ The package also includes Header Layout, which lays out the header of a view or 
 | ---------- | --------------------------------------------------------------- |
 | `overline` | Above everything else, full width, such as breadcrumbs          |
 | `prefix`   | Before the title and the subtitle, such as an avatar or an icon |
-| `title`    | The title, such as a heading                                    |
-| `subtitle` | Below the title                                                 |
+| `title`    | The title heading, and elements next to it, such as a badge     |
+| `subtitle` | Below the title, text and elements such as an avatar            |
 | `suffix`   | After the title and the subtitle, such as actions               |
 
 ```html
@@ -327,6 +327,17 @@ The package also includes Header Layout, which lays out the header of a view or 
 The title and the subtitle get the text styles of the layout, and lose their margins. The suffix moves below the title and the subtitle when the layout doesn't have room for the prefix, the suffix and the minimum width of the title (12rem by default).
 
 The layout has no default slot. Place other content, such as details of the item, after the layout.
+
+The title and the subtitle can have several elements, which line up in a row and wrap when the row is too narrow, for example a badge after the title or an avatar before the subtitle. A heading (`h1`–`h6`) in the title slot gets the title text styles, and the other elements, such as a badge, keep their own styles. The subtitle text styles are inherited, so text elements such as a `<span>` get them, and components such as an avatar keep their own styles. The gap replaces the space between the elements, so place separators such as "·" inside an element.
+
+```html
+<vaadin-header-layout>
+  <h1 slot="title">Add the Delivery tab</h1>
+  <vaadin-badge slot="title" theme="success">Open</vaadin-badge>
+  <vaadin-avatar slot="subtitle" name="Ada Lovelace" style="--vaadin-avatar-size: 1.5rem"></vaadin-avatar>
+  <span slot="subtitle">Ada Lovelace · rideshare#101</span>
+</vaadin-header-layout>
+```
 
 ### Title size
 

@@ -172,6 +172,26 @@
     </section>
 
     <section class="section">
+      <h2 class="heading">Badge after the title, avatar before the subtitle</h2>
+      <div class="box">
+        <vaadin-header-layout>
+          <h1 slot="title">Add the Delivery tab for parcel delivery</h1>
+          <vaadin-badge slot="title" theme="success">Open</vaadin-badge>
+          <vaadin-avatar
+            slot="subtitle"
+            name="Tuomas Artman"
+            style="--vaadin-avatar-size: 1.5rem"
+            aria-hidden="true"
+          ></vaadin-avatar>
+          <span slot="subtitle">Tuomas Artman</span>
+          <code slot="subtitle">rideshare#101 · main ← tuomas/build-it</code>
+          <vaadin-button slot="suffix">Review</vaadin-button>
+          <vaadin-button slot="suffix" theme="primary">Merge</vaadin-button>
+        </vaadin-header-layout>
+      </div>
+    </section>
+
+    <section class="section">
       <h2 class="heading">Sizes</h2>
       <div class="box stack">
         <vaadin-header-layout>
