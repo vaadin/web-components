@@ -340,6 +340,13 @@ export const GridColumnConfiguratorMixin = (superClass) =>
         this.#setTargetById(true);
       }
 
+      if (props.has('searchFieldVisible') && !this.searchFieldVisible) {
+        // The search ends with the search field, which may be removed while
+        // focused, without a `focusout` event in some browsers
+        this.__filterText = '';
+        this.__filterFocused = false;
+      }
+
       if (props.has('__filterFocused') || props.has('__filterText')) {
         this.#keepWidthWhileSearching();
       }

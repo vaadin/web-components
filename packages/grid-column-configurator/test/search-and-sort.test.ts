@@ -87,6 +87,17 @@ describe('search and sort', () => {
       expect(getLabels(configurator)).to.eql(['Name', 'Last name', 'First name', 'Email']);
     });
 
+    it('should clear the search when the search field is hidden', async () => {
+      await search('first');
+      configurator.searchFieldVisible = false;
+      await update(grid);
+      configurator.searchFieldVisible = true;
+      await update(grid);
+      searchField = configurator.querySelector('[slot="search-field"]')!;
+      expect(searchField.value).to.equal('');
+      expect(getLabels(configurator)).to.eql(['Name', 'Last name', 'First name', 'Email']);
+    });
+
     it('should not change the grid columns', async () => {
       await search('first');
       expect(grid.querySelector<GridColumn>('vaadin-grid-column[path="email"]')!.hidden).to.be.false;
@@ -160,6 +171,16 @@ describe('search and sort', () => {
         await search('mail');
         await search('');
         searchField.blur();
+        longColumn.remove();
+        await update(grid);
+        expect(configurator.getBoundingClientRect().width).to.be.below(width);
+      });
+
+      it('should follow its content again when the search field is hidden while searching', async () => {
+        const width = configurator.getBoundingClientRect().width;
+        searchField.focus();
+        await search('mail');
+        configurator.searchFieldVisible = false;
         longColumn.remove();
         await update(grid);
         expect(configurator.getBoundingClientRect().width).to.be.below(width);
