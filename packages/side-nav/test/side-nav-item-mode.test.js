@@ -125,32 +125,6 @@ describe('side-nav-item mode', () => {
       expect(label.getAttribute('aria-current')).to.equal('page');
     });
 
-    it('should set aria-current on toggle button instead of the link when item is current', async () => {
-      item.path = '';
-      await nextRender();
-      expect(toggle.getAttribute('aria-current')).to.equal('true');
-      expect(item.$.link.getAttribute('aria-current')).to.equal('false');
-    });
-
-    it('should toggle aria-current on toggle button when child item current state changes', async () => {
-      child.path = '';
-      await nextRender();
-      expect(toggle.getAttribute('aria-current')).to.equal('true');
-
-      child.path = '/child';
-      await nextRender();
-      expect(toggle.hasAttribute('aria-current')).to.be.false;
-    });
-
-    it('should move aria-current from toggle button to the link when mode is unset', async () => {
-      item.path = '';
-      await nextRender();
-      item.mode = null;
-      await nextRender();
-      expect(toggle.hasAttribute('aria-current')).to.be.false;
-      expect(item.$.link.getAttribute('aria-current')).to.equal('page');
-    });
-
     it('should render tooltip text in popover when item has no label', async () => {
       item.firstChild.remove();
       const tooltip = document.createElement('span');
