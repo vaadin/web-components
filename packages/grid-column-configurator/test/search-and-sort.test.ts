@@ -214,7 +214,7 @@ describe('search and sort', () => {
       });
 
       it('should use the announcements from i18n', async () => {
-        configurator.i18n = { searchResultMany: '{count} Spalten' };
+        configurator.i18n = { searchResult: { many: '{count} Spalten' } };
         await typeAndWait('name');
         expect(region.textContent).to.equal('2 Spalten');
       });

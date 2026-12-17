@@ -45,9 +45,11 @@ assertType<GridColumnConfiguratorI18n>({
   sortAlphabetically: 'Sort alphabetically',
   allColumns: 'All columns',
   matchingColumns: 'All matching columns',
-  searchResultNone: 'No matching columns',
-  searchResultOne: '1 matching column',
-  searchResultMany: '{count} matching columns',
+  searchResult: {
+    none: 'No matching columns',
+    one: '1 matching column',
+    many: '{count} matching columns',
+  },
 });
 
 // Events

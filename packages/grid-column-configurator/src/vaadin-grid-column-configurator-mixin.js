@@ -24,9 +24,11 @@ const DEFAULT_I18N = {
   sortAlphabetically: 'Sort alphabetically',
   allColumns: 'All columns',
   matchingColumns: 'All matching columns',
-  searchResultNone: 'No matching columns',
-  searchResultOne: '1 matching column',
-  searchResultMany: '{count} matching columns',
+  searchResult: {
+    none: 'No matching columns',
+    one: '1 matching column',
+    many: '{count} matching columns',
+  },
 };
 
 /**
@@ -225,14 +227,16 @@ export const GridColumnConfiguratorMixin = (superClass) =>
      *   sortAlphabetically: 'Sort alphabetically',
      *   allColumns: 'All columns',
      *   matchingColumns: 'All matching columns',
-     *   searchResultNone: 'No matching columns',
-     *   searchResultOne: '1 matching column',
-     *   searchResultMany: '{count} matching columns'
+     *   searchResult: {
+     *     none: 'No matching columns',
+     *     one: '1 matching column',
+     *     many: '{count} matching columns'
+     *   }
      * }
      * ```
      *
-     * `searchResultNone`, `searchResultOne` and `searchResultMany` are
-     * announced to screen readers after the user searches the list.
+     * The `searchResult` strings are announced to screen readers after
+     * the user searches the list.
      * `{count}` is replaced with the number of matching columns.
      * @type {GridColumnConfiguratorI18n | undefined}
      */
@@ -687,11 +691,11 @@ export const GridColumnConfiguratorMixin = (superClass) =>
       const count = filterItems(this.#getItems(), filter).flatMap(getLeafItems).length;
       const i18n = this.__effectiveI18n;
       if (count === 0) {
-        announce(i18n.searchResultNone);
+        announce(i18n.searchResult.none);
       } else if (count === 1) {
-        announce(i18n.searchResultOne);
+        announce(i18n.searchResult.one);
       } else {
-        announce(i18n.searchResultMany.replace('{count}', count));
+        announce(i18n.searchResult.many.replace('{count}', count));
       }
     }
 
