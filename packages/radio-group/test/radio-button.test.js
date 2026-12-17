@@ -74,6 +74,14 @@ describe('radio-button', () => {
         expect(document.elementFromPoint(x, y)).to.equal(label);
       });
 
+      it('should cover the space below the content when the radio button is taller', () => {
+        radio.style.height = '100px';
+        const { bottom } = radio.getBoundingClientRect();
+        const part = radio.shadowRoot.querySelector('[part="radio"]');
+        expect(document.elementFromPoint(middleOfNode(part).x, bottom - 5)).to.equal(radio.inputElement);
+        expect(document.elementFromPoint(middleOfNode(label).x, bottom - 5)).to.equal(label);
+      });
+
       it('should not cover the label link with the input', () => {
         const link = document.createElement('a');
         link.href = '#';
