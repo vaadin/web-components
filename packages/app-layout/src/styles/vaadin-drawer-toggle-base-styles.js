@@ -19,6 +19,15 @@ export const drawerToggle = css`
     display: none !important;
   }
 
+  /* With the overlay-only variant, the toggle is visible only when the drawer of the App
+     Layout around it is an overlay. The App Layout sets the property, and descendants inherit
+     it, also inside shadow roots. Without support for style queries, the toggle is visible. */
+  @container not style(--vaadin-app-layout-drawer-overlay: true) {
+    :host([theme~='overlay-only']) {
+      display: none !important;
+    }
+  }
+
   @media (forced-colors: active) {
     [part='icon'] {
       background: CanvasText;

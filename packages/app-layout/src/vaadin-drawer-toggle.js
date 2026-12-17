@@ -24,6 +24,11 @@ import { drawerToggle } from './styles/vaadin-drawer-toggle-base-styles.js';
  * </vaadin-app-layout>
  * ```
  *
+ * Add `theme="overlay-only"` to show the toggle only when the drawer of the App Layout
+ * around it is an overlay, for example when the toggle is in the header of a view instead
+ * of the navbar. The toggle is hidden with CSS, so it takes no space in a flex layout.
+ * Without support for container style queries, the toggle is always visible.
+ *
  * ### Styling
  *
  * The following shadow DOM parts are available for styling:
