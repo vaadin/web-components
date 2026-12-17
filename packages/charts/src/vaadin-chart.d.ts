@@ -8,6 +8,7 @@
  * See https://vaadin.com/commercial-license-and-service-terms for the full
  * license.
  */
+import { LitElement } from 'lit';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { type ChartEventMap, ChartMixin } from './vaadin-chart-mixin.js';
@@ -145,7 +146,7 @@ export * from './vaadin-chart-mixin.js';
  * @fires {CustomEvent} xaxes-extremes-set - Fired when the minimum and maximum is set for the X axis.
  * @fires {CustomEvent} yaxes-extremes-set - Fired when the minimum and maximum is set for the Y axis.
  */
-declare class Chart extends ChartMixin(ThemableMixin(ElementMixin(HTMLElement))) {
+declare class Chart extends ChartMixin(ThemableMixin(ElementMixin(LitElement))) {
   addEventListener<K extends keyof ChartEventMap>(
     type: K,
     listener: (this: Chart, ev: ChartEventMap[K]) => void,

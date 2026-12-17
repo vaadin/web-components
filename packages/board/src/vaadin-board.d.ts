@@ -8,6 +8,7 @@
  * See https://vaadin.com/commercial-license-and-service-terms for the full
  * license.
  */
+import { LitElement } from 'lit';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 
 /**
@@ -33,7 +34,7 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
  * @deprecated `<vaadin-board>` is deprecated and will be removed in Vaadin 26.
  * Consider using `<vaadin-dashboard>` or `<vaadin-dashboard-layout>` as an alternative.
  */
-declare class Board extends ElementMixin(HTMLElement) {
+declare class Board extends ElementMixin(LitElement) {
   /**
    * Redraws the board and all rows inside it, if necessary.
    *

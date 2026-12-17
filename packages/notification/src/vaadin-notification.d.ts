@@ -4,6 +4,7 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import type { TemplateResult } from 'lit';
+import { LitElement } from 'lit';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import {
@@ -42,12 +43,12 @@ export interface NotificationEventMap extends HTMLElementEventMap, NotificationC
 /**
  * An element used internally by `<vaadin-notification>`. Not intended to be used separately.
  */
-declare class NotificationContainer extends NotificationContainerMixin(ElementMixin(ThemableMixin(HTMLElement))) {}
+declare class NotificationContainer extends NotificationContainerMixin(ElementMixin(ThemableMixin(LitElement))) {}
 
 /**
  * An element used internally by `<vaadin-notification>`. Not intended to be used separately.
  */
-declare class NotificationCard extends ThemableMixin(HTMLElement) {}
+declare class NotificationCard extends ThemableMixin(LitElement) {}
 
 /**
  * `<vaadin-notification>` is a Web Component providing accessible and customizable notifications (toasts).
@@ -110,7 +111,7 @@ declare class NotificationCard extends ThemableMixin(HTMLElement) {}
  * @fires {CustomEvent} opened-changed - Fired when the `opened` property changes.
  * @fires {CustomEvent} closed - Fired when the notification is closed.
  */
-declare class Notification extends NotificationMixin(ElementMixin(HTMLElement)) {
+declare class Notification extends NotificationMixin(ElementMixin(LitElement)) {
   /**
    * Shows a notification with the given content.
    * By default, positions the notification at `bottom-start` and uses a 5 second duration.

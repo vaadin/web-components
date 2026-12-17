@@ -1,4 +1,5 @@
 import '../../vaadin-tooltip.js';
+import type { LitElement } from 'lit';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { ThemePropertyMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-theme-property-mixin.js';
 import { Tooltip, type TooltipContentChangedEvent, type TooltipPosition } from '../../vaadin-tooltip.js';
@@ -6,6 +7,7 @@ import { Tooltip, type TooltipContentChangedEvent, type TooltipPosition } from '
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const tooltip = document.createElement('vaadin-tooltip');
+assertType<LitElement>(tooltip);
 
 // Mixins
 assertType<ElementMixinClass>(tooltip);

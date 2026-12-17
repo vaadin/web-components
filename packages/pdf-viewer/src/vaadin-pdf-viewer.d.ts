@@ -8,6 +8,7 @@
  * See https://vaadin.com/commercial-license-and-service-terms for the full
  * license.
  */
+import { LitElement } from 'lit';
 import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
@@ -195,7 +196,7 @@ export interface PdfViewerEventMap extends HTMLElementEventMap, PdfViewerCustomE
  * @fires {CustomEvent} zoom-changed - Fired when the `zoom` property changes.
  */
 declare class PdfViewer extends PdfViewerMixin(
-  FocusMixin(ElementMixin(I18nMixin<typeof HTMLElement, PdfViewerI18n>(HTMLElement))),
+  FocusMixin(ElementMixin(I18nMixin<typeof LitElement, PdfViewerI18n>(LitElement))),
 ) {
   /**
    * The object used to localize this component. To change the default

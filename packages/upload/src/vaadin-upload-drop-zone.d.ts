@@ -3,6 +3,7 @@
  * Copyright (c) 2000 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { ThemableMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import type { UploadManager } from './vaadin-upload-manager.js';
@@ -41,7 +42,7 @@ import type { UploadManager } from './vaadin-upload-manager.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  */
-declare class UploadDropZone extends HTMLElement {
+declare class UploadDropZone extends LitElement {
   /**
    * Reference to an UploadManager.
    * When set, dropped files will be automatically added to the manager.

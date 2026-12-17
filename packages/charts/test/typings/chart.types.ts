@@ -1,5 +1,6 @@
 import '../../vaadin-chart.js';
 import type { Axis, Chart as HighchartsChart, Point, Series, SeriesOptionsType } from 'highcharts';
+import type { LitElement } from 'lit';
 import type {
   ChartAddSeriesEvent,
   ChartAfterExportEvent,
@@ -41,6 +42,7 @@ import type { ChartSeries, ChartSeriesOptions, ChartSeriesValues } from '../../v
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const chart = document.createElement('vaadin-chart');
+assertType<LitElement>(chart);
 
 chart.addEventListener('chart-add-series', (event) => {
   assertType<ChartAddSeriesEvent>(event);
@@ -260,6 +262,7 @@ chart.addEventListener('yaxes-extremes-set', (event) => {
 
 // Series properties
 const series: ChartSeries = document.createElement('vaadin-chart-series');
+assertType<LitElement>(series);
 assertType<ChartSeriesOptions>(series.options);
 assertType<ChartSeriesValues | null>(series.values);
 assertType<number | null | undefined>(series.valueMin);

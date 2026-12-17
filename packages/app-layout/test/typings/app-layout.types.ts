@@ -1,4 +1,5 @@
 import '../../vaadin-app-layout.js';
+import type { LitElement } from 'lit';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { I18nMixinClass } from '@vaadin/component-base/src/i18n-mixin.js';
 import type { ThemableMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
@@ -12,6 +13,7 @@ import type {
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const layout = document.createElement('vaadin-app-layout');
+assertType<LitElement>(layout);
 
 // Mixins
 assertType<ElementMixinClass>(layout);

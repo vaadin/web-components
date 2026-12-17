@@ -1,3 +1,4 @@
+import type { LitElement } from 'lit';
 import type { DirMixinClass } from '@vaadin/component-base/src/dir-mixin.js';
 import type { ThemableMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import type { PositionMixinClass } from '../../src/vaadin-overlay-position-mixin.js';
@@ -15,6 +16,7 @@ import { Overlay } from '../../vaadin-overlay.js';
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const overlay = document.createElement('vaadin-overlay');
+assertType<LitElement>(overlay);
 
 assertType<boolean>(overlay.focusTrap);
 assertType<boolean>(overlay.autofocus);

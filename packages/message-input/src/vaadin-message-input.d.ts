@@ -3,6 +3,7 @@
  * Copyright (c) 2021 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { MessageInputMixin } from './vaadin-message-input-mixin.js';
@@ -78,7 +79,7 @@ export type MessageInputEventMap = HTMLElementEventMap & MessageInputCustomEvent
  * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {CustomEvent} submit - Fired when a new message is submitted, either by clicking the "send" button, or pressing the Enter key.
  */
-declare class MessageInput extends MessageInputMixin(ThemableMixin(ElementMixin(HTMLElement))) {
+declare class MessageInput extends MessageInputMixin(ThemableMixin(ElementMixin(LitElement))) {
   addEventListener<K extends keyof MessageInputEventMap>(
     type: K,
     listener: (this: MessageInput, ev: MessageInputEventMap[K]) => void,

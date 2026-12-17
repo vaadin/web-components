@@ -3,6 +3,7 @@
  * Copyright (c) 2019 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { ActiveMixin } from '@vaadin/a11y-base/src/active-mixin.js';
 import { DirMixin } from '@vaadin/component-base/src/dir-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
@@ -57,7 +58,7 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * @slot - The heading text.
  */
-declare class AccordionHeading extends ActiveMixin(DirMixin(ThemableMixin(HTMLElement))) {
+declare class AccordionHeading extends ActiveMixin(DirMixin(ThemableMixin(LitElement))) {
   /**
    * When true, the element is opened.
    */

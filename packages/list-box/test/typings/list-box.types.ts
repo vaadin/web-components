@@ -1,4 +1,5 @@
 import '../../vaadin-list-box.js';
+import type { LitElement } from 'lit';
 import type { ListMixinClass } from '@vaadin/a11y-base/src/list-mixin.js';
 import type { MultiSelectListMixinClass } from '../../src/vaadin-multi-select-list-mixin.js';
 import type {
@@ -10,6 +11,7 @@ import type {
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const listBox = document.createElement('vaadin-list-box');
+assertType<LitElement>(listBox);
 
 listBox.addEventListener('items-changed', (event) => {
   assertType<ListBoxItemsChangedEvent>(event);

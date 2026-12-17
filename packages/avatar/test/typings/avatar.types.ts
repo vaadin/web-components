@@ -1,4 +1,5 @@
 import '../../vaadin-avatar.js';
+import type { LitElement } from 'lit';
 import type { FocusMixinClass } from '@vaadin/a11y-base/src/focus-mixin.js';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { I18nMixinClass } from '@vaadin/component-base/src/i18n-mixin.js';
@@ -9,6 +10,7 @@ import type { AvatarI18n } from '../../vaadin-avatar.js';
 const assertType = <TExpected>(value: TExpected) => value;
 
 const avatar = document.createElement('vaadin-avatar');
+assertType<LitElement>(avatar);
 
 // Properties
 assertType<string | null | undefined>(avatar.img);

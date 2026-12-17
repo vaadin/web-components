@@ -1,5 +1,6 @@
 import '../../vaadin-message.js';
 import '../../vaadin-message-list.js';
+import type { LitElement } from 'lit';
 import type { FocusMixinClass } from '@vaadin/a11y-base/src/focus-mixin.js';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { ThemableMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
@@ -8,6 +9,7 @@ import type { MessageAttachment, MessageListItem } from '../../vaadin-message-li
 const assertType = <TExpected>(value: TExpected) => value;
 
 const list = document.createElement('vaadin-message-list');
+assertType<LitElement>(list);
 
 // Properties
 assertType<MessageListItem[] | null | undefined>(list.items);
@@ -43,6 +45,7 @@ assertType<ElementMixinClass>(list);
 assertType<ThemableMixinClass>(list);
 
 const message = document.createElement('vaadin-message');
+assertType<LitElement>(message);
 
 // Message properties
 assertType<string | null | undefined>(message.time);

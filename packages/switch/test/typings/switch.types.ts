@@ -1,4 +1,5 @@
 import '../../vaadin-switch.js';
+import type { LitElement } from 'lit';
 import type { ActiveMixinClass } from '@vaadin/a11y-base/src/active-mixin.js';
 import type { DelegateFocusMixinClass } from '@vaadin/a11y-base/src/delegate-focus-mixin.js';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
@@ -21,6 +22,7 @@ import type {
 const assertType = <TExpected>(value: TExpected) => value;
 
 const element = document.createElement('vaadin-switch');
+assertType<LitElement>(element);
 
 // Properties
 assertType<boolean>(element.autofocus);

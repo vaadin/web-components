@@ -3,6 +3,7 @@
  * Copyright (c) 2019 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { ButtonMixin } from '@vaadin/button/src/vaadin-button-mixin.js';
 import { DirMixin } from '@vaadin/component-base/src/dir-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
@@ -48,7 +49,7 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * @slot - The summary text.
  */
-declare class DetailsSummary extends ButtonMixin(DirMixin(ThemableMixin(HTMLElement))) {
+declare class DetailsSummary extends ButtonMixin(DirMixin(ThemableMixin(LitElement))) {
   /**
    * When true, the element is opened.
    */

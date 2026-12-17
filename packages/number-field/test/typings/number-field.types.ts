@@ -1,4 +1,5 @@
 import '../../vaadin-number-field.js';
+import type { LitElement } from 'lit';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { SlotStylesMixinClass } from '@vaadin/component-base/src/slot-styles-mixin.js';
 import type { ClearButtonMixinClass } from '@vaadin/field-base/src/clear-button-mixin.js';
@@ -15,6 +16,7 @@ import type {
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const field = document.createElement('vaadin-number-field');
+assertType<LitElement>(field);
 
 // Mixins
 assertType<ClearButtonMixinClass>(field);

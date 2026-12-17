@@ -1,4 +1,5 @@
 import '../../vaadin-dialog.js';
+import type { LitElement } from 'lit';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { ThemePropertyMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-theme-property-mixin.js';
 import type { DialogDraggableMixinClass } from '../../src/vaadin-dialog-draggable-mixin.js';
@@ -19,6 +20,7 @@ import type {
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const dialog = document.createElement('vaadin-dialog');
+assertType<LitElement>(dialog);
 
 // Mixins
 assertType<ElementMixinClass>(dialog);

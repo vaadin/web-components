@@ -3,6 +3,7 @@
  * Copyright (c) 2021 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
 
 /**
@@ -97,7 +98,7 @@ export type AiFieldRevertEvent = CustomEvent<{ value: unknown }>;
  *
  * @fires {CustomEvent} ai-field-revert - Fired from the field element when the user activates the revert control. The host restores the value.
  */
-declare class AiFieldMarker extends I18nMixin<typeof HTMLElement, AiFieldMarkerI18n>(HTMLElement) {
+declare class AiFieldMarker extends I18nMixin<typeof LitElement, AiFieldMarkerI18n>(LitElement) {
   /**
    * The object used to localize this component. To change the default
    * localization, set this to an object that provides all properties, or

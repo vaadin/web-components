@@ -1,10 +1,12 @@
 import '../../vaadin-accordion.js';
+import type { LitElement } from 'lit';
 import type { AccordionItemsChangedEvent, AccordionOpenedChangedEvent } from '../../vaadin-accordion.js';
 import type { AccordionPanel, AccordionPanelOpenedChangedEvent } from '../../vaadin-accordion-panel';
 
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const accordion = document.createElement('vaadin-accordion');
+assertType<LitElement>(accordion);
 
 accordion.opened = null;
 
@@ -21,6 +23,7 @@ accordion.addEventListener('items-changed', (event) => {
 });
 
 const panel = document.createElement('vaadin-accordion-panel');
+assertType<LitElement>(panel);
 
 assertType<string | null | undefined>(panel.summary);
 

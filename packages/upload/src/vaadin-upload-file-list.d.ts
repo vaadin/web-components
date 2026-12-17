@@ -3,6 +3,7 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { UploadFileListI18n, UploadFileListMixin } from './vaadin-upload-file-list-mixin.js';
 
@@ -72,7 +73,7 @@ export { UploadFileListI18n };
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  */
-declare class UploadFileList extends UploadFileListMixin(ThemableMixin(HTMLElement)) {}
+declare class UploadFileList extends UploadFileListMixin(ThemableMixin(LitElement)) {}
 
 declare global {
   interface HTMLElementTagNameMap {

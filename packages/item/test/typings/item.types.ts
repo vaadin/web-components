@@ -1,4 +1,5 @@
 import '../../vaadin-item.js';
+import type { LitElement } from 'lit';
 import type { ActiveMixinClass } from '@vaadin/a11y-base/src/active-mixin.js';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import type { FocusMixinClass } from '@vaadin/a11y-base/src/focus-mixin.js';
@@ -9,6 +10,7 @@ import type { ItemMixinClass } from '../../src/vaadin-item-mixin.js';
 const assertType = <TExpected>(value: TExpected) => value;
 
 const item = document.createElement('vaadin-item');
+assertType<LitElement>(item);
 
 // Properties
 assertType<string>(item.value);

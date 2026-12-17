@@ -1,4 +1,5 @@
 import '../../vaadin-avatar-group.js';
+import type { LitElement } from 'lit';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { I18nMixinClass } from '@vaadin/component-base/src/i18n-mixin.js';
 import type { ResizeMixinClass } from '@vaadin/component-base/src/resize-mixin.js';
@@ -9,6 +10,7 @@ import type { AvatarGroupI18n, AvatarGroupItem } from '../../vaadin-avatar-group
 const assertType = <TExpected>(value: TExpected) => value;
 
 const group = document.createElement('vaadin-avatar-group');
+assertType<LitElement>(group);
 
 // Properties
 assertType<AvatarGroupItem[] | undefined>(group.items);

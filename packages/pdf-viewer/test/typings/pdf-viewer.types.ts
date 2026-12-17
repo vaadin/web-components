@@ -1,4 +1,5 @@
 import '../../vaadin-pdf-viewer.js';
+import type { LitElement } from 'lit';
 import type { FocusMixinClass } from '@vaadin/a11y-base/src/focus-mixin.js';
 import type { KeyboardMixinClass } from '@vaadin/a11y-base/src/keyboard-mixin.js';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
@@ -31,6 +32,7 @@ import type { PdfViewerZoomMixinClass } from '../../src/vaadin-pdf-viewer-zoom-m
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const viewer = document.createElement('vaadin-pdf-viewer');
+assertType<LitElement>(viewer);
 
 assertType<PdfViewer>(viewer);
 

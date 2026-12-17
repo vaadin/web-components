@@ -3,6 +3,7 @@
  * Copyright (c) 2019 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { AccordionPanelMixin } from './vaadin-accordion-panel-mixin.js';
 
@@ -45,7 +46,7 @@ export type AccordionPanelEventMap = AccordionPanelCustomEventMap & HTMLElementE
  * @slot tooltip - A `<vaadin-tooltip>` element.
  * @fires {CustomEvent} opened-changed - Fired when the `opened` property changes.
  */
-declare class AccordionPanel extends AccordionPanelMixin(ThemableMixin(HTMLElement)) {
+declare class AccordionPanel extends AccordionPanelMixin(ThemableMixin(LitElement)) {
   addEventListener<K extends keyof AccordionPanelEventMap>(
     type: K,
     listener: (this: AccordionPanel, ev: AccordionPanelEventMap[K]) => void,

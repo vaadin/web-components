@@ -1,3 +1,4 @@
+import type { LitElement } from 'lit';
 import type { CSSResult } from 'lit';
 import { aiFieldMarkerHostStyles, aiFieldMarkerStyles } from '../../src/styles/vaadin-ai-field-marker-base-styles.js';
 import type { AiFieldMarkerI18n, AiFieldRevertEvent } from '../../src/vaadin-ai-field-marker.js';
@@ -10,6 +11,7 @@ assertType<CSSResult>(aiFieldMarkerHostStyles);
 
 // Element
 const marker = document.createElement('vaadin-ai-field-marker');
+assertType<LitElement>(marker);
 assertType<AiFieldMarkerI18n | undefined>(marker.i18n);
 assertType<Node | null | undefined>(marker.content);
 assertType<boolean>(marker.working);

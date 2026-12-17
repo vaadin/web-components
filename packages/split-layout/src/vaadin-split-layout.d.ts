@@ -3,6 +3,7 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
 import { KeyboardMixin } from '@vaadin/a11y-base/src/keyboard-mixin.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
@@ -190,7 +191,7 @@ export interface SplitLayoutEventMap extends HTMLElementEventMap, SplitLayoutCus
  * @fires {Event} splitter-dragend - Fired after resizing the splitter via pointer or keyboard has ended.
  */
 declare class SplitLayout extends SplitLayoutMixin(
-  FocusMixin(KeyboardMixin(ElementMixin(ThemableMixin(I18nMixin<typeof HTMLElement, SplitLayoutI18n>(HTMLElement))))),
+  FocusMixin(KeyboardMixin(ElementMixin(ThemableMixin(I18nMixin<typeof LitElement, SplitLayoutI18n>(LitElement))))),
 ) {
   /**
    * The object used to localize this component. To change the default

@@ -1,4 +1,5 @@
 import '../../vaadin-date-range-picker.js';
+import type { LitElement } from 'lit';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import type { FocusMixinClass } from '@vaadin/a11y-base/src/focus-mixin.js';
 import type { KeyboardMixinClass } from '@vaadin/a11y-base/src/keyboard-mixin.js';
@@ -21,6 +22,7 @@ import type {
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const picker = document.createElement('vaadin-date-range-picker');
+assertType<LitElement>(picker);
 
 assertType<DateRangePicker>(picker);
 

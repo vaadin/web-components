@@ -1,4 +1,5 @@
 import '../../vaadin-text-field.js';
+import type { LitElement } from 'lit';
 import type { DelegateFocusMixinClass } from '@vaadin/a11y-base/src/delegate-focus-mixin.js';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import type { FocusMixinClass } from '@vaadin/a11y-base/src/focus-mixin.js';
@@ -26,6 +27,7 @@ import type {
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const field = document.createElement('vaadin-text-field');
+assertType<LitElement>(field);
 
 // Mixins
 assertType<ClearButtonMixinClass>(field);

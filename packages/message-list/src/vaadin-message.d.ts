@@ -3,6 +3,7 @@
  * Copyright (c) 2021 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { type MessageAttachmentClickEvent, MessageMixin } from './vaadin-message-mixin.js';
@@ -99,7 +100,7 @@ export type MessageEventMap = HTMLElementEventMap & {
  *
  * @fires {CustomEvent} attachment-click - Fired when an attachment is clicked.
  */
-declare class Message extends MessageMixin(ThemableMixin(ElementMixin(HTMLElement))) {
+declare class Message extends MessageMixin(ThemableMixin(ElementMixin(LitElement))) {
   addEventListener<K extends keyof MessageEventMap>(
     type: K,
     listener: (this: Message, ev: MessageEventMap[K]) => void,

@@ -77,6 +77,7 @@ assertType<MenuBarI18n>({ moreOptions: 'More' });
 
 // Item
 const item = document.createElement('vaadin-menu-bar-item');
+assertType<LitElement>(item);
 
 assertType<MenuBarItem>(item);
 assertType<ItemMixinClass>(item);
@@ -85,6 +86,7 @@ assertType<ThemableMixinClass>(item);
 
 // List-box
 const listBox = document.createElement('vaadin-menu-bar-list-box');
+assertType<LitElement>(listBox);
 
 assertType<MenuBarListBox>(listBox);
 assertType<DirMixinClass>(listBox);
@@ -99,6 +101,7 @@ assertType<ThemableMixinClass>(button);
 
 // Submenu
 const submenu = document.createElement('vaadin-menu-bar-submenu');
+assertType<LitElement>(submenu);
 
 assertType<MenuBarSubmenu>(submenu);
 assertType<ThemePropertyMixinClass>(submenu);

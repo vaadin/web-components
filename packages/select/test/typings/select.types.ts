@@ -1,4 +1,5 @@
 import '../../vaadin-select.js';
+import type { LitElement } from 'lit';
 import type { DelegateFocusMixinClass } from '@vaadin/a11y-base/src/delegate-focus-mixin.js';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import type { FocusMixinClass } from '@vaadin/a11y-base/src/focus-mixin.js';
@@ -29,6 +30,7 @@ import type { SelectListBox } from '../../vaadin-select-list-box.js';
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const select: Select = document.createElement('vaadin-select');
+assertType<LitElement>(select);
 
 // Properties
 assertType<SelectItemData[] | null | undefined>(select.items);
@@ -101,6 +103,7 @@ select.renderer = renderer;
 
 // Item
 const option = document.createElement('vaadin-select-item');
+assertType<LitElement>(option);
 
 assertType<SelectItem>(option);
 assertType<ItemMixinClass>(option);
@@ -112,6 +115,7 @@ assertType<string | undefined>(option.label);
 
 // List box
 const listBox = document.createElement('vaadin-select-list-box');
+assertType<LitElement>(listBox);
 
 assertType<SelectListBox>(listBox);
 assertType<ListMixinClass>(listBox);

@@ -3,6 +3,7 @@
  * Copyright (c) 2017 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { FormItemMixin } from './vaadin-form-item-mixin.js';
 
@@ -98,7 +99,7 @@ import { FormItemMixin } from './vaadin-form-item-mixin.js';
  * @slot - The field element.
  * @slot label - The label of the field, displayed next to or above it.
  */
-declare class FormItem extends FormItemMixin(ThemableMixin(HTMLElement)) {}
+declare class FormItem extends FormItemMixin(ThemableMixin(LitElement)) {}
 
 declare global {
   interface HTMLElementTagNameMap {

@@ -290,6 +290,7 @@ narrowedColumnGroup.headerRenderer = (root, column) => {
 
 /* GridFilter */
 const filter = document.createElement('vaadin-grid-filter');
+assertType<LitElement>(filter);
 assertType<GridFilter>(filter);
 assertType<HTMLElement>(filter);
 assertType<string | null | undefined>(filter.path);
@@ -346,6 +347,7 @@ narrowedSortColumn.addEventListener('direction-changed', (event) => {
 
 /* GridSorter */
 const sorter = document.createElement('vaadin-grid-sorter');
+assertType<LitElement>(sorter);
 assertType<GridSorter>(sorter);
 
 sorter.addEventListener('sorter-changed', (event) => {
@@ -373,6 +375,7 @@ assertType<string | null | undefined>(narrowedTreeColumn.path);
 
 /* GridTreeToggle */
 const treeToggle = document.createElement('vaadin-grid-tree-toggle');
+assertType<LitElement>(treeToggle);
 assertType<GridTreeToggle>(treeToggle);
 assertType<ThemableMixinClass>(treeToggle);
 assertType<number>(treeToggle.level);

@@ -1,4 +1,5 @@
 import '../../vaadin-breadcrumbs.js';
+import type { LitElement } from 'lit';
 import type { KeyboardDirectionMixinClass } from '@vaadin/a11y-base/src/keyboard-direction-mixin.js';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { I18nMixinClass } from '@vaadin/component-base/src/i18n-mixin.js';
@@ -8,6 +9,7 @@ import type { Breadcrumbs, BreadcrumbsI18n } from '../../src/vaadin-breadcrumbs.
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const breadcrumbs = document.createElement('vaadin-breadcrumbs');
+assertType<LitElement>(breadcrumbs);
 
 assertType<Breadcrumbs>(breadcrumbs);
 

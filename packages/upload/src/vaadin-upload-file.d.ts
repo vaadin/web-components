@@ -3,6 +3,7 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { UploadFileMixin } from './vaadin-upload-file-mixin.js';
 
@@ -101,7 +102,7 @@ export interface UploadFileEventMap extends HTMLElementEventMap, UploadFileCusto
  * @fires {CustomEvent} file-retry - Fired when the retry button is pressed to request retrying the upload of this file.
  * @fires {CustomEvent} file-start - Fired when the start button is pressed to request starting the upload of this file.
  */
-declare class UploadFile extends UploadFileMixin(ThemableMixin(HTMLElement)) {
+declare class UploadFile extends UploadFileMixin(ThemableMixin(LitElement)) {
   addEventListener<K extends keyof UploadFileEventMap>(
     type: K,
     listener: (this: UploadFile, ev: UploadFileEventMap[K]) => void,

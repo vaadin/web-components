@@ -3,6 +3,7 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
@@ -43,7 +44,7 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  */
-declare class BreadcrumbsItem extends FocusMixin(DisabledMixin(ElementMixin(HTMLElement))) {
+declare class BreadcrumbsItem extends FocusMixin(DisabledMixin(ElementMixin(LitElement))) {
   /**
    * The path to navigate to. When set, the item renders as a link
    * (`<a part="link">`); when unset, it renders as a non-link

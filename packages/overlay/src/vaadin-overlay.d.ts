@@ -3,6 +3,7 @@
  * Copyright (c) 2017 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { DirMixin } from '@vaadin/component-base/src/dir-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { OverlayMixin } from './vaadin-overlay-mixin.js';
@@ -121,7 +122,7 @@ export type OverlayEventMap = HTMLElementEventMap & OverlayCustomEventMap;
  * @deprecated `<vaadin-overlay>` is deprecated and will be removed in Vaadin 26.
  * Consider using `OverlayMixin` and `PositionMixin` instead.
  */
-declare class Overlay extends OverlayMixin(ThemableMixin(DirMixin(HTMLElement))) {
+declare class Overlay extends OverlayMixin(ThemableMixin(DirMixin(LitElement))) {
   addEventListener<K extends keyof OverlayEventMap>(
     type: K,
     listener: (this: Overlay, ev: OverlayEventMap[K]) => void,

@@ -7,6 +7,7 @@
  * See https://vaadin.com/commercial-license-and-service-terms for the full
  * license.
  */
+import { LitElement } from 'lit';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin';
 import { MapMixin } from './vaadin-map-mixin.js';
@@ -46,7 +47,7 @@ import { MapMixin } from './vaadin-map-mixin.js';
  * ```
  * @extends HTMLElement
  */
-declare class Map extends MapMixin(ThemableMixin(ElementMixin(HTMLElement))) {}
+declare class Map extends MapMixin(ThemableMixin(ElementMixin(LitElement))) {}
 
 declare global {
   interface HTMLElementTagNameMap {

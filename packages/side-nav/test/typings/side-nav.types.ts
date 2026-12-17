@@ -1,5 +1,6 @@
 import '../../vaadin-side-nav.js';
 import '../../vaadin-side-nav-item.js';
+import type { LitElement } from 'lit';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { I18nMixinClass } from '@vaadin/component-base/src/i18n-mixin.js';
@@ -12,6 +13,7 @@ import type { SideNavItemTooltipMixinClass } from '../../src/vaadin-side-nav-ite
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const sideNav: SideNav = document.createElement('vaadin-side-nav');
+assertType<LitElement>(sideNav);
 
 // Properties
 assertType<boolean>(sideNav.collapsed);
@@ -48,6 +50,7 @@ assertType<any>(sideNav.location);
 assertType<boolean>(sideNav.noAutoExpand);
 
 const sideNavItem: SideNavItem = document.createElement('vaadin-side-nav-item');
+assertType<LitElement>(sideNavItem);
 
 // Item properties
 assertType<string | null | undefined>(sideNavItem.path);

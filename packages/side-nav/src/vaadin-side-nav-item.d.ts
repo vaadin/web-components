@@ -3,6 +3,7 @@
  * Copyright (c) 2023 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
@@ -104,7 +105,7 @@ export type SideNavMode = 'icon-only' | 'icon-on-top';
  * @fires {CustomEvent} expanded-changed - Fired when the `expanded` property changes.
  */
 declare class SideNavItem extends SideNavChildrenMixin(
-  SideNavItemTooltipMixin(DisabledMixin(ElementMixin(ThemableMixin(HTMLElement)))),
+  SideNavItemTooltipMixin(DisabledMixin(ElementMixin(ThemableMixin(LitElement)))),
 ) {
   /**
    * The path to navigate to

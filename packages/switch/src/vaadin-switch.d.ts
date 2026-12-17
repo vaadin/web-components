@@ -3,6 +3,7 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { CheckboxMixin } from '@vaadin/checkbox/src/vaadin-checkbox-mixin.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 
@@ -122,7 +123,7 @@ export interface SwitchEventMap extends HTMLElementEventMap, SwitchCustomEventMa
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
  * @fires {CustomEvent} validated - Fired whenever the field is validated.
  */
-declare class Switch extends CheckboxMixin(ElementMixin(HTMLElement)) {
+declare class Switch extends CheckboxMixin(ElementMixin(LitElement)) {
   addEventListener<K extends keyof SwitchEventMap>(
     type: K,
     listener: (this: Switch, ev: SwitchEventMap[K]) => void,

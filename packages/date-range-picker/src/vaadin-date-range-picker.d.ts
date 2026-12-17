@@ -3,6 +3,7 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
 import { KeyboardMixin } from '@vaadin/a11y-base/src/keyboard-mixin.js';
@@ -164,9 +165,7 @@ export interface DateRangePickerEventMap extends HTMLElementEventMap, DateRangeP
  * @fires {CustomEvent} validated - Fired whenever the field is validated.
  */
 declare class DateRangePicker extends FieldMixin(
-  FocusMixin(
-    DisabledMixin(KeyboardMixin(ElementMixin(I18nMixin<typeof HTMLElement, DateRangePickerI18n>(HTMLElement)))),
-  ),
+  FocusMixin(DisabledMixin(KeyboardMixin(ElementMixin(I18nMixin<typeof LitElement, DateRangePickerI18n>(LitElement))))),
 ) {
   /**
    * The selected range as an ISO 8601 time interval of two dates,

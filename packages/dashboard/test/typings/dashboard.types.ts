@@ -134,6 +134,7 @@ narrowedDashboard.addEventListener('dashboard-item-resize-mode-changed', (event)
 
 /* DashboardLayout */
 const layout = document.createElement('vaadin-dashboard-layout');
+assertType<LitElement>(layout);
 assertType<DashboardLayout>(layout);
 assertType<boolean>(layout.denseLayout);
 
@@ -142,12 +143,14 @@ assertType<DashboardLayoutMixinClass>(layout);
 
 /* DashboardWidget */
 const widget = document.createElement('vaadin-dashboard-widget');
+assertType<LitElement>(widget);
 assertType<DashboardWidget>(widget);
 
 assertType<string | null | undefined>(widget.widgetTitle);
 
 /* DashboardSection */
 const section = document.createElement('vaadin-dashboard-section');
+assertType<LitElement>(section);
 assertType<DashboardSection>(section);
 
 assertType<string | null | undefined>(section.sectionTitle);

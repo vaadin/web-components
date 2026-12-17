@@ -1,4 +1,5 @@
 import '../../src/vaadin-upload-file.js';
+import type { LitElement } from 'lit';
 import type {
   UploadFileAbortEvent,
   UploadFileI18n,
@@ -9,6 +10,7 @@ import type {
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const uploadFile = document.createElement('vaadin-upload-file');
+assertType<LitElement>(uploadFile);
 
 // Properties
 assertType<boolean>(uploadFile.disabled);

@@ -30,4 +30,5 @@ assertType<ElementMixinClass>(layout);
 assertType<ThemableMixinClass>(layout);
 
 const row = document.createElement('vaadin-form-row');
+assertType<LitElement>(row);
 assertType<FormRow>(row);

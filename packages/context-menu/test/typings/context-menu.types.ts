@@ -86,6 +86,7 @@ narrowedMenu.addEventListener('item-selected', (event) => {
 
 // Item
 const item = document.createElement('vaadin-context-menu-item');
+assertType<LitElement>(item);
 
 assertType<ContextMenuItem>(item);
 assertType<ItemMixinClass>(item);
@@ -94,6 +95,7 @@ assertType<ThemableMixinClass>(item);
 
 // List-box
 const listBox = document.createElement('vaadin-context-menu-list-box');
+assertType<LitElement>(listBox);
 
 assertType<ContextMenuListBox>(listBox);
 assertType<DirMixinClass>(listBox);

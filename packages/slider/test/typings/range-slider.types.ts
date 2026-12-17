@@ -1,4 +1,5 @@
 import '../../vaadin-range-slider.js';
+import type { LitElement } from 'lit';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import type { FocusMixinClass } from '@vaadin/a11y-base/src/focus-mixin.js';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
@@ -19,6 +20,7 @@ import type {
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const slider = document.createElement('vaadin-range-slider');
+assertType<LitElement>(slider);
 
 assertType<RangeSlider>(slider);
 

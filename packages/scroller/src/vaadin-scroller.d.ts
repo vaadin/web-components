@@ -3,6 +3,7 @@
  * Copyright (c) 2020 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { ScrollerMixin } from './vaadin-scroller-mixin.js';
@@ -51,7 +52,7 @@ import { ScrollerMixin } from './vaadin-scroller-mixin.js';
  *
  * @slot - The scrollable content.
  */
-declare class Scroller extends ScrollerMixin(ThemableMixin(ElementMixin(HTMLElement))) {}
+declare class Scroller extends ScrollerMixin(ThemableMixin(ElementMixin(LitElement))) {}
 
 declare global {
   interface HTMLElementTagNameMap {

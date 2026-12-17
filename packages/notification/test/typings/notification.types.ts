@@ -1,4 +1,5 @@
 import '../../vaadin-notification.js';
+import type { LitElement } from 'lit';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { OverlayClassMixinClass } from '@vaadin/component-base/src/overlay-class-mixin.js';
 import type { ThemePropertyMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-theme-property-mixin.js';
@@ -13,6 +14,7 @@ import { Notification } from '../../vaadin-notification.js';
 const assertType = <TExpected>(value: TExpected) => value;
 
 const notification = document.createElement('vaadin-notification');
+assertType<LitElement>(notification);
 
 // Mixins
 assertType<ElementMixinClass>(notification);

@@ -1,4 +1,5 @@
 import '../../vaadin-login-form.js';
+import type { LitElement } from 'lit';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type {
   LoginFormDisabledChangedEvent,
@@ -17,6 +18,7 @@ import type {
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const overlay = document.createElement('vaadin-login-overlay');
+assertType<LitElement>(overlay);
 
 assertType<ElementMixinClass>(overlay);
 
@@ -50,6 +52,7 @@ overlay.addEventListener('closed', (event) => {
 });
 
 const form = document.createElement('vaadin-login-form');
+assertType<LitElement>(form);
 
 assertType<number>(form.headingLevel);
 assertType<LoginI18n | undefined>(form.i18n);

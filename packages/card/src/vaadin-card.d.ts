@@ -3,6 +3,7 @@
  * Copyright (c) 2024 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 
@@ -64,7 +65,7 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * @slot header-suffix - The content after the title and subtitle, such as a badge.
  * @slot footer - The footer content, such as buttons.
  */
-declare class Card extends ElementMixin(ThemableMixin(HTMLElement)) {
+declare class Card extends ElementMixin(ThemableMixin(LitElement)) {
   /**
    * The title of the card. A custom slotted title takes precedence over this property. The card is labelled with `aria-labelledby` by the title element in the `title` slot, generated or custom.
    * @attr {string} card-title

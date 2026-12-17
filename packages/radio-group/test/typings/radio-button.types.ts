@@ -1,5 +1,6 @@
 import '../../vaadin-radio-button.js';
 import '../../vaadin-radio-group.js';
+import type { LitElement } from 'lit';
 import type { ActiveMixinClass } from '@vaadin/a11y-base/src/active-mixin.js';
 import type { DelegateFocusMixinClass } from '@vaadin/a11y-base/src/delegate-focus-mixin.js';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
@@ -21,6 +22,7 @@ import type {
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const radio = document.createElement('vaadin-radio-button');
+assertType<LitElement>(radio);
 
 // Radio properties
 assertType<boolean>(radio.autofocus);
@@ -48,6 +50,7 @@ radio.addEventListener('checked-changed', (event) => {
 });
 
 const group = document.createElement('vaadin-radio-group');
+assertType<LitElement>(group);
 
 // Group properties
 assertType<string | null | undefined>(group.name);

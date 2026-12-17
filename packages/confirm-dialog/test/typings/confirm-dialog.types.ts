@@ -1,4 +1,5 @@
 import '../../vaadin-confirm-dialog.js';
+import type { LitElement } from 'lit';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { ThemePropertyMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-theme-property-mixin.js';
 import type { ConfirmDialogClosedEvent, ConfirmDialogOpenedChangedEvent } from '../../vaadin-confirm-dialog.js';
@@ -6,6 +7,7 @@ import type { ConfirmDialogClosedEvent, ConfirmDialogOpenedChangedEvent } from '
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const dialog = document.createElement('vaadin-confirm-dialog');
+assertType<LitElement>(dialog);
 
 // Mixins
 assertType<ElementMixinClass>(dialog);

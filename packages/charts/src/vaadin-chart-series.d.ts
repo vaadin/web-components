@@ -8,6 +8,7 @@
  * See https://vaadin.com/commercial-license-and-service-terms for the full
  * license.
  */
+import { LitElement } from 'lit';
 import { ChartSeriesMixin } from './vaadin-chart-series-mixin.js';
 export * from './vaadin-chart-series-mixin.js';
 
@@ -54,7 +55,7 @@ export * from './vaadin-chart-series-mixin.js';
  * chart.removeChild(seriesToBeRemoved);
  * ```
  */
-declare class ChartSeries extends ChartSeriesMixin(HTMLElement) {}
+declare class ChartSeries extends ChartSeriesMixin(LitElement) {}
 
 declare global {
   interface HTMLElementTagNameMap {

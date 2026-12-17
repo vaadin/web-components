@@ -1,4 +1,5 @@
 import '../../vaadin-details.js';
+import type { LitElement } from 'lit';
 import type { DelegateFocusMixinClass } from '@vaadin/a11y-base/src/delegate-focus-mixin.js';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import type { FocusMixinClass } from '@vaadin/a11y-base/src/focus-mixin.js';
@@ -12,6 +13,7 @@ import type { DetailsOpenedChangedEvent } from '../../vaadin-details.js';
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const details = document.createElement('vaadin-details');
+assertType<LitElement>(details);
 
 details.addEventListener('opened-changed', (event) => {
   assertType<DetailsOpenedChangedEvent>(event);

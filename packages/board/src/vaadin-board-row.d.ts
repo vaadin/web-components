@@ -8,6 +8,7 @@
  * See https://vaadin.com/commercial-license-and-service-terms for the full
  * license.
  */
+import { LitElement } from 'lit';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { BoardRowMixin } from './vaadin-board-row-mixin.js';
 
@@ -49,7 +50,7 @@ import { BoardRowMixin } from './vaadin-board-row-mixin.js';
  * @deprecated `<vaadin-board-row>` is deprecated and will be removed in Vaadin 26.
  * Consider using `<vaadin-dashboard>` or `<vaadin-dashboard-layout>` as an alternative.
  */
-declare class BoardRow extends BoardRowMixin(ElementMixin(HTMLElement)) {}
+declare class BoardRow extends BoardRowMixin(ElementMixin(LitElement)) {}
 
 declare global {
   interface HTMLElementTagNameMap {

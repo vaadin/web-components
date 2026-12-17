@@ -8,6 +8,7 @@
  * See https://vaadin.com/commercial-license-and-service-terms for the full
  * license.
  */
+import { LitElement } from 'lit';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin';
 import { DashboardItemMixin } from './vaadin-dashboard-item-mixin.js';
@@ -61,7 +62,7 @@ import { DashboardItemMixin } from './vaadin-dashboard-item-mixin.js';
  *
  * @slot - The `<vaadin-dashboard-widget>` elements of the section.
  */
-declare class DashboardSection extends DashboardItemMixin(ElementMixin(ThemableMixin(HTMLElement))) {
+declare class DashboardSection extends DashboardItemMixin(ElementMixin(ThemableMixin(LitElement))) {
   /**
    * The title of the section
    *

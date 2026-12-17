@@ -1,4 +1,5 @@
 import '../../vaadin-checkbox.js';
+import type { LitElement } from 'lit';
 import type { ActiveMixinClass } from '@vaadin/a11y-base/src/active-mixin.js';
 import type { DelegateFocusMixinClass } from '@vaadin/a11y-base/src/delegate-focus-mixin.js';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
@@ -23,6 +24,7 @@ import type {
 const assertType = <TExpected>(value: TExpected) => value;
 
 const checkbox = document.createElement('vaadin-checkbox');
+assertType<LitElement>(checkbox);
 
 // Properties
 assertType<boolean>(checkbox.autofocus);

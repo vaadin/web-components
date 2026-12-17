@@ -3,6 +3,7 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 
 /**
@@ -64,7 +65,7 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
  * @slot header - The content above the main content, such as an app logo and name.
  * @slot footer - The content below the main content, such as a side nav with secondary links.
  */
-declare class AppSidebar extends ElementMixin(HTMLElement) {}
+declare class AppSidebar extends ElementMixin(LitElement) {}
 
 declare global {
   interface HTMLElementTagNameMap {

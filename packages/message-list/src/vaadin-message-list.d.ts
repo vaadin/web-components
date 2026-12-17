@@ -3,6 +3,7 @@
  * Copyright (c) 2021 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { SlotStylesMixin } from '@vaadin/component-base/src/slot-styles-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
@@ -70,7 +71,7 @@ export type MessageListEventMap = HTMLElementEventMap & {
  *
  * @fires {CustomEvent} attachment-click - Fired when an attachment is clicked.
  */
-declare class MessageList extends SlotStylesMixin(MessageListMixin(ThemableMixin(ElementMixin(HTMLElement)))) {
+declare class MessageList extends SlotStylesMixin(MessageListMixin(ThemableMixin(ElementMixin(LitElement)))) {
   addEventListener<K extends keyof MessageListEventMap>(
     type: K,
     listener: (this: MessageList, ev: MessageListEventMap[K]) => void,

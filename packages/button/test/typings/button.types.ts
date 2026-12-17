@@ -1,4 +1,5 @@
 import '../../vaadin-button.js';
+import type { LitElement } from 'lit';
 import type { ActiveMixinClass } from '@vaadin/a11y-base/src/active-mixin.js';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import type { FocusMixinClass } from '@vaadin/a11y-base/src/focus-mixin.js';
@@ -10,6 +11,7 @@ import type { ThemableMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-th
 const assertType = <TExpected>(value: TExpected) => value;
 
 const button = document.createElement('vaadin-button');
+assertType<LitElement>(button);
 
 // Properties
 assertType<boolean>(button.autofocus);

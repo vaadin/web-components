@@ -1,4 +1,5 @@
 import '../../vaadin-time-picker.js';
+import type { LitElement } from 'lit';
 import type {
   ComboBoxItemMixinClass,
   ComboBoxItemRenderer,
@@ -25,6 +26,7 @@ import type {
 const assertType = <TExpected>(actual: TExpected) => actual;
 
 const timePicker = document.createElement('vaadin-time-picker');
+assertType<LitElement>(timePicker);
 
 // Mixins
 assertType<ElementMixinClass>(timePicker);
@@ -74,6 +76,7 @@ assertType<TimePickerI18n>({});
 
 // Item
 const item = document.createElement('vaadin-time-picker-item');
+assertType<LitElement>(item);
 assertType<TimePickerItem>(item);
 
 // Item properties

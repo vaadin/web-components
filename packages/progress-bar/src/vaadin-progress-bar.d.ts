@@ -3,6 +3,7 @@
  * Copyright (c) 2017 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { ProgressMixin } from './vaadin-progress-mixin.js';
@@ -46,7 +47,7 @@ import { ProgressMixin } from './vaadin-progress-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  */
-declare class ProgressBar extends ProgressMixin(ThemableMixin(ElementMixin(HTMLElement))) {}
+declare class ProgressBar extends ProgressMixin(ThemableMixin(ElementMixin(LitElement))) {}
 
 declare global {
   interface HTMLElementTagNameMap {

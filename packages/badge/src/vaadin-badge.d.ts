@@ -3,6 +3,7 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 
@@ -52,7 +53,7 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * @slot - Default slot for the badge text content
  * @slot icon - Slot for an icon to place before the text
  */
-declare class Badge extends ElementMixin(ThemableMixin(HTMLElement)) {
+declare class Badge extends ElementMixin(ThemableMixin(LitElement)) {
   /**
    * The number to display in the badge.
    */
