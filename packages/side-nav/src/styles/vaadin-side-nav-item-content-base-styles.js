@@ -31,8 +31,7 @@ export const sideNavItemContentStyles = css`
     contain: layout;
   }
 
-  :host([current]) [part='content'],
-  :host(:where([mode^='icon'][has-prefix])[has-current-child]) [part='content'] {
+  :host(:is([current], [has-current-child])) [part='content'] {
     --vaadin-side-nav-item-background: var(--vaadin-background-container);
     --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
   }
@@ -174,8 +173,7 @@ export const sideNavItemContentStyles = css`
       border: 1px solid Canvas !important;
     }
 
-    :host([current]) [part='content'],
-    :host([mode^='icon'][has-prefix][has-current-child]) [part='content'] {
+    :host(:is([current], [has-current-child])) [part='content'] {
       color: Highlight !important;
       border-color: Highlight !important;
     }

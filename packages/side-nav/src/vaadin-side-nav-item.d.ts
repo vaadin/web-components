@@ -74,7 +74,7 @@ export type SideNavMode = 'icon-only' | 'icon-on-top';
  * `disabled`          | Set when the element is disabled.
  * `expanded`          | Set when the element is expanded.
  * `has-children`      | Set when the element has child items.
- * `has-current-child` | Set when a child item at any depth is current.
+ * `has-current-child` | Set in icon modes when a child item at any depth is current.
  * `has-prefix`        | Set when the element has content in the prefix slot.
  * `has-suffix`        | Set when the element has content in the suffix slot.
  * `has-tooltip`       | Set when the element has a slotted tooltip.

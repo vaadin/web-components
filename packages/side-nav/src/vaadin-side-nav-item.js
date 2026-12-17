@@ -71,7 +71,7 @@ import { SideNavItemTooltipMixin } from './vaadin-side-nav-item-tooltip-mixin.js
  * `disabled`          | Set when the element is disabled.
  * `expanded`          | Set when the element is expanded.
  * `has-children`      | Set when the element has child items.
- * `has-current-child` | Set when a child item at any depth is current.
+ * `has-current-child` | Set in icon modes when a child item at any depth is current.
  * `has-prefix`        | Set when the element has content in the prefix slot.
  * `has-suffix`        | Set when the element has content in the suffix slot.
  * `has-tooltip`       | Set when the element has a slotted tooltip.
@@ -216,6 +216,12 @@ class SideNavItem extends SideNavChildrenMixin(
       },
 
       /** @private */
+      __hasCurrentChild: {
+        type: Boolean,
+        value: false,
+      },
+
+      /** @private */
       __popoverOpened: {
         type: Boolean,
         value: false,
@@ -270,6 +276,8 @@ class SideNavItem extends SideNavChildrenMixin(
     if (props.has('_items')) {
       this.__updateHasCurrentChild();
     }
+
+    this.toggleAttribute('has-current-child', Boolean(this.__isPopoverParent && this.__hasCurrentChild));
 
     if (props.has('disabled') || props.has('_items')) {
       this._items.forEach((item) => {
@@ -493,9 +501,9 @@ class SideNavItem extends SideNavChildrenMixin(
 
   /** @private */
   __updateHasCurrentChild() {
-    const hasCurrentChild = this._items.some((item) => item.current || item.hasAttribute('has-current-child'));
-    if (hasCurrentChild !== this.hasAttribute('has-current-child')) {
-      this.toggleAttribute('has-current-child', hasCurrentChild);
+    const hasCurrentChild = this._items.some((item) => item.current || item.__hasCurrentChild);
+    if (hasCurrentChild !== this.__hasCurrentChild) {
+      this.__hasCurrentChild = hasCurrentChild;
       this.__getParentItem()?.__updateHasCurrentChild();
     }
   }

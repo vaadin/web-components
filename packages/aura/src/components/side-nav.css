@@ -23,7 +23,7 @@ vaadin-side-nav-item::part(popover-label) {
   transition: color 80ms;
 }
 
-vaadin-side-nav-item:not([disabled], [current])::part(content):active,
+vaadin-side-nav-item:not([disabled], [current], [has-current-child])::part(content):active,
 vaadin-side-nav-item:not([current])::part(popover-label):any-link:active {
   --vaadin-side-nav-item-background: var(--vaadin-background-container);
 }
@@ -33,15 +33,14 @@ vaadin-side-nav-item:not([current])::part(popover-label):any-link:active {
     --vaadin-side-nav-label-color: var(--vaadin-text-color);
   }
 
-  vaadin-side-nav-item:not([disabled], [current])::part(content):hover,
+  vaadin-side-nav-item:not([disabled], [current], [has-current-child])::part(content):hover,
   vaadin-side-nav-item:not([current])::part(popover-label):any-link:hover {
     --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
   }
 }
 
-vaadin-side-nav-item[current]::part(content),
-vaadin-side-nav-item[current]::part(popover-label),
-vaadin-side-nav-item[mode^='icon'][has-prefix][has-current-child]::part(content) {
+vaadin-side-nav-item:is([current], [has-current-child])::part(content),
+vaadin-side-nav-item[current]::part(popover-label) {
   transition: none;
   --vaadin-side-nav-item-background: var(--aura-surface-color) padding-box;
   --vaadin-side-nav-item-text-color: var(--aura-accent-text-color);
@@ -55,8 +54,7 @@ vaadin-side-nav-item::part(toggle-button) {
 
 /* Filled variant */
 
-vaadin-side-nav[theme~='filled'] > vaadin-side-nav-item[current]::part(content),
-vaadin-side-nav[theme~='filled'] > vaadin-side-nav-item[mode^='icon'][has-prefix][has-current-child]::part(content) {
+vaadin-side-nav[theme~='filled'] > vaadin-side-nav-item:is([current], [has-current-child])::part(content) {
   --vaadin-side-nav-item-background: var(--aura-accent-color) border-box;
   --vaadin-side-nav-item-text-color: var(--aura-accent-contrast-color);
   --vaadin-text-color: var(--vaadin-side-nav-item-text-color);
@@ -66,15 +64,12 @@ vaadin-side-nav[theme~='filled'] > vaadin-side-nav-item[mode^='icon'][has-prefix
   outline-offset: 2px;
 }
 
-vaadin-side-nav-item[current][disabled]::part(content),
-vaadin-side-nav-item[mode^='icon'][has-prefix][has-current-child][disabled]::part(content),
-vaadin-side-nav[theme~='filled'] > vaadin-side-nav-item[current][disabled]::part(content),
-vaadin-side-nav[theme~='filled']
-  > vaadin-side-nav-item[mode^='icon'][has-prefix][has-current-child][disabled]::part(content) {
+vaadin-side-nav-item:is([current], [has-current-child])[disabled]::part(content),
+vaadin-side-nav[theme~='filled'] > vaadin-side-nav-item:is([current], [has-current-child])[disabled]::part(content) {
   --vaadin-side-nav-item-text-color: var(--vaadin-text-color-disabled);
 }
 
-vaadin-side-nav-item:not([current], :where([mode^='icon'])[has-current-child]) > vaadin-icon[slot='prefix'] {
+vaadin-side-nav-item:not([current], [has-current-child]) > vaadin-icon[slot='prefix'] {
   opacity: 0.8;
 }
 
