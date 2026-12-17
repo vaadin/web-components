@@ -26,7 +26,7 @@ export const appSidebarStyles = css`
     display: none;
   }
 
-  /* The sticky parts take over the host padding as a border, so that they do not shift when scrolling starts */
+  /* The sticky parts take over the host padding as a border, so that the content does not show in it when scrolled */
   :host([has-header]) {
     padding-top: 0;
   }
