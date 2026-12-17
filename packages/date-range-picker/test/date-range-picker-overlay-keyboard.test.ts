@@ -98,6 +98,18 @@ describe('overlay keyboard', () => {
       expect(isSameDay(getFocusedDate(), new Date(2020, 2, 10))).to.be.true;
     });
 
+    it('should keep the focused date when the value is set while focus is in the calendar', async () => {
+      picker.value = '2020-03-10/2020-03-14';
+      startInput.focus();
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
+      await sendKeys({ press: 'PageDown' });
+      await untilOverlayRendered(picker);
+      picker.value = '2020-01-05/2020-01-20';
+      await untilOverlayRendered(picker);
+      expect(isSameDay(getFocusedDate(), new Date(2020, 3, 10))).to.be.true;
+    });
+
     it('should not open on ArrowDown when read-only', async () => {
       picker.readonly = true;
       await nextUpdate(picker);

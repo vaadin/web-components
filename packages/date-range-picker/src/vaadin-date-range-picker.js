@@ -547,15 +547,6 @@ class DateRangePicker extends I18nMixin(
       // Currently only supported for locales that start the week on Monday.
       this.toggleAttribute('week-numbers', !!this.showWeekNumbers && this.__effectiveI18n.firstDayOfWeek === 1);
     }
-
-    const activeDateChanged = props.has('__startText') || props.has('__endText') || props.has('__activeInput');
-    // When the overlay opens, the open handler sets the focused date itself after scrolling to the date without animation
-    if (this.opened && !props.has('opened') && activeDateChanged) {
-      const date = this.__activeInput === 'end' ? this.#displayedEndDate : this.#displayedStartDate;
-      if (date) {
-        this.#overlayContent.focusedDate = date;
-      }
-    }
   }
 
   /** @protected */
@@ -801,17 +792,27 @@ class DateRangePicker extends I18nMixin(
 
   #onStartInput(event) {
     this.__startText = event.target.value;
-    this.#openOnTyping(event.target);
+    this.#onTyping(event.target);
   }
 
   #onEndInput(event) {
     this.__endText = event.target.value;
-    this.#openOnTyping(event.target);
+    this.#onTyping(event.target);
   }
 
-  #openOnTyping(input) {
-    if (input.value) {
+  #onTyping(input) {
+    if (!input.value) {
+      return;
+    }
+
+    if (!this.opened) {
       this.open();
+      return;
+    }
+
+    const date = this.#parseDate(input.value);
+    if (date) {
+      this.#overlayContent.focusedDate = date;
     }
   }
 
@@ -926,7 +927,16 @@ class DateRangePicker extends I18nMixin(
   }
 
   #setActiveInput(input) {
-    this.__activeInput = input === this.#endInput ? 'end' : 'start';
+    const activeInput = input === this.#endInput ? 'end' : 'start';
+    if (activeInput === this.__activeInput) {
+      return;
+    }
+    this.__activeInput = activeInput;
+
+    const date = activeInput === 'end' ? this.#displayedEndDate : this.#displayedStartDate;
+    if (this.opened && date) {
+      this.#overlayContent.focusedDate = date;
+    }
   }
 
   #focusActiveInput() {
