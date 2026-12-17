@@ -10,6 +10,16 @@
     line-height: var(--lumo-line-height-xs);
   }
 
+  /* The icons are drawn by the configurator, so they get the size and color of Lumo field and button icons here */
+  ::slotted([slot='search-field']) {
+    --vaadin-icon-size: var(--vaadin-input-field-icon-size, var(--lumo-icon-size-m));
+    --vaadin-icon-color: var(--vaadin-input-field-icon-color, var(--lumo-contrast-60pct));
+  }
+
+  ::slotted([slot='sort-button']) {
+    --vaadin-icon-size: var(--lumo-icon-size-m);
+  }
+
   /* The tertiary button sets its own background, so the pressed look is set with its properties */
   ::slotted([slot='sort-button'][aria-pressed='true']) {
     --vaadin-button-tertiary-background: var(--lumo-primary-color-10pct);
