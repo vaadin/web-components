@@ -48,22 +48,6 @@ describe('side-nav', () => {
     });
   });
 
-  it('current disabled', async () => {
-    element = fixtureSync(
-      `
-      <vaadin-side-nav>
-        <vaadin-side-nav-item path="" disabled>
-          <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
-          <span>Inbox</span>
-        </vaadin-side-nav-item>
-      </vaadin-side-nav>
-      `,
-      div,
-    );
-    await nextRender();
-    await visualDiff(div, 'current-disabled');
-  });
-
   it('custom prefix', async () => {
     element = fixtureSync(
       `

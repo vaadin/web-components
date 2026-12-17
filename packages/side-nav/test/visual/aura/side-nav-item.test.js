@@ -55,6 +55,13 @@ describe('side-nav-item', () => {
       await nextRender();
       await visualDiff(div, 'disabled');
     });
+
+    it('current disabled', async () => {
+      element.setAttribute('current', '');
+      element.disabled = true;
+      await nextRender();
+      await visualDiff(div, 'current-disabled');
+    });
   });
 
   describe('icon-only', () => {
