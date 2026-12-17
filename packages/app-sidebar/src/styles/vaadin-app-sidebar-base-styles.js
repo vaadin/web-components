@@ -12,6 +12,8 @@ export const appSidebarStyles = css`
     flex-direction: column;
     box-sizing: border-box;
     height: 100%;
+    overflow-y: auto;
+    scrollbar-width: thin;
     padding-block: var(--vaadin-padding-s);
   }
 
@@ -24,29 +26,47 @@ export const appSidebarStyles = css`
     display: none;
   }
 
+  /* The sticky parts take over the host padding as a border, so that they do not shift when scrolling starts */
+  :host([has-header]) {
+    padding-top: 0;
+  }
+
+  :host([has-footer]) {
+    padding-bottom: 0;
+  }
+
+  [part~='header'],
+  [part~='footer'] {
+    position: sticky;
+    z-index: 1;
+    background: var(--vaadin-background-color);
+  }
+
   [part~='header'] {
+    top: 0;
     padding: var(--vaadin-app-sidebar-header-padding, var(--vaadin-padding-s));
+    border-top: var(--vaadin-padding-s) solid transparent;
+    border-bottom: var(--vaadin-app-sidebar-divider-width, 1px) solid transparent;
   }
 
   [part~='footer'] {
+    bottom: 0;
     padding: var(--vaadin-app-sidebar-footer-padding, var(--vaadin-padding-s));
+    border-top: var(--vaadin-app-sidebar-divider-width, 1px) solid transparent;
+    border-bottom: var(--vaadin-padding-s) solid transparent;
   }
 
   #content {
     flex: 1;
-    min-height: 0;
     box-sizing: border-box;
-    overflow-y: auto;
-    scrollbar-width: thin;
     padding: var(--vaadin-app-sidebar-content-padding, var(--vaadin-padding-s));
-    border-block: var(--vaadin-app-sidebar-divider-width, 1px) solid transparent;
   }
 
-  :host([overflow~='top']) #content {
-    border-top-color: var(--vaadin-app-sidebar-divider-color, var(--vaadin-border-color-secondary));
-  }
-
-  :host([overflow~='bottom']) #content {
+  :host([overflow~='top']) [part~='header'] {
     border-bottom-color: var(--vaadin-app-sidebar-divider-color, var(--vaadin-border-color-secondary));
+  }
+
+  :host([overflow~='bottom']) [part~='footer'] {
+    border-top-color: var(--vaadin-app-sidebar-divider-color, var(--vaadin-border-color-secondary));
   }
 `;

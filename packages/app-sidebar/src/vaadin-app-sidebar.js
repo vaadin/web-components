@@ -43,7 +43,7 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * Part name | Description
  * ----------|-------------
  * `header`  | The container for the header content.
- * `content` | The scrollable container for the main content.
+ * `content` | The container for the main content.
  * `footer`  | The container for the footer content.
  *
  * The following state attributes are available for styling:
@@ -98,7 +98,16 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
   ready() {
     super.ready();
 
-    this.addController(new OverflowController(this, this.$.content));
+    this.addController(new OverflowController(this));
+
+    // Keep focused content from being scrolled under the sticky header and footer
+    const header = this.shadowRoot.querySelector('[part~="header"]');
+    const footer = this.shadowRoot.querySelector('[part~="footer"]');
+    const resizeObserver = new ResizeObserver(() => {
+      this.style.scrollPaddingBlock = `${header.offsetHeight}px ${footer.offsetHeight}px`;
+    });
+    resizeObserver.observe(header);
+    resizeObserver.observe(footer);
   }
 
   #onSlotChange() {

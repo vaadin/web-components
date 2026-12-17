@@ -1,5 +1,6 @@
 import { expect } from '@vaadin/chai-plugins';
-import { fixtureSync, nextFrame, nextRender } from '@vaadin/testing-helpers';
+import { sendKeys } from '@vaadin/test-runner-commands';
+import { fixtureSync, nextFrame, nextRender, nextResize } from '@vaadin/testing-helpers';
 import './enable-feature-flag.js';
 import '../vaadin-app-sidebar.js';
 import type { AppSidebar } from '../vaadin-app-sidebar.js';
@@ -63,8 +64,6 @@ describe('vaadin-app-sidebar', () => {
   });
 
   describe('overflow', () => {
-    let content: HTMLElement;
-
     function addItems(count: number) {
       const items = Array.from({ length: count }, () => {
         const item = document.createElement('div');
@@ -77,7 +76,6 @@ describe('vaadin-app-sidebar', () => {
 
     beforeEach(async () => {
       sidebar.style.height = '300px';
-      content = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="content"]')!;
       await nextFrame();
     });
 
@@ -116,13 +114,82 @@ describe('vaadin-app-sidebar', () => {
       await nextFrame();
       await nextFrame();
 
-      content.scrollTop = 10;
-      content.dispatchEvent(new Event('scroll'));
+      sidebar.scrollTop = 10;
+      sidebar.dispatchEvent(new Event('scroll'));
       expect(sidebar.getAttribute('overflow')).to.equal('top bottom');
 
-      content.scrollTop = content.scrollHeight;
-      content.dispatchEvent(new Event('scroll'));
+      sidebar.scrollTop = sidebar.scrollHeight;
+      sidebar.dispatchEvent(new Event('scroll'));
       expect(sidebar.getAttribute('overflow')).to.equal('top');
+    });
+  });
+
+  describe('keyboard navigation', () => {
+    let header: HTMLElement, footer: HTMLElement;
+    let before: HTMLElement, target: HTMLElement, after: HTMLElement;
+
+    function createSpacer() {
+      const spacer = document.createElement('div');
+      spacer.style.height = '500px';
+      return spacer;
+    }
+
+    // Scroll so that the target is fully covered, next to the inner edge of the header
+    function scrollTargetUnderHeader() {
+      sidebar.scrollTop += target.getBoundingClientRect().bottom - header.getBoundingClientRect().bottom + 2;
+    }
+
+    // Scroll so that the target is fully covered, next to the inner edge of the footer
+    function scrollTargetUnderFooter() {
+      sidebar.scrollTop += target.getBoundingClientRect().top - footer.getBoundingClientRect().top - 2;
+    }
+
+    beforeEach(() => {
+      sidebar.style.height = '300px';
+      header = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="header"]')!;
+      footer = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="footer"]')!;
+
+      [before, target, after] = Array.from({ length: 3 }, () => {
+        const item = document.createElement('div');
+        item.tabIndex = 0;
+        item.textContent = 'Item';
+        return item;
+      });
+      sidebar.append(before, createSpacer(), target, createSpacer(), after);
+    });
+
+    it('should scroll the element focused under the header into view', async () => {
+      scrollTargetUnderHeader();
+      after.focus({ preventScroll: true });
+      await sendKeys({ press: 'Shift+Tab' });
+      expect(target.getBoundingClientRect().top).to.be.at.least(header.getBoundingClientRect().bottom - 1);
+    });
+
+    it('should scroll the element focused under the footer into view', async () => {
+      scrollTargetUnderFooter();
+      before.focus({ preventScroll: true });
+      await sendKeys({ press: 'Tab' });
+      expect(target.getBoundingClientRect().bottom).to.be.at.most(footer.getBoundingClientRect().top + 1);
+    });
+
+    it('should scroll the element focused under the resized header into view', async () => {
+      sidebar.querySelector<HTMLElement>('[slot="header"]')!.style.height = '100px';
+      await nextResize(header);
+
+      scrollTargetUnderHeader();
+      after.focus({ preventScroll: true });
+      await sendKeys({ press: 'Shift+Tab' });
+      expect(target.getBoundingClientRect().top).to.be.at.least(header.getBoundingClientRect().bottom - 1);
+    });
+
+    it('should scroll the element focused under the resized footer into view', async () => {
+      sidebar.querySelector<HTMLElement>('[slot="footer"]')!.style.height = '100px';
+      await nextResize(footer);
+
+      scrollTargetUnderFooter();
+      before.focus({ preventScroll: true });
+      await sendKeys({ press: 'Tab' });
+      expect(target.getBoundingClientRect().bottom).to.be.at.most(footer.getBoundingClientRect().top + 1);
     });
   });
 

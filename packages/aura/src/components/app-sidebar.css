@@ -1,3 +1,11 @@
+/* Same as the app background, so that the content scrolling under the sticky parts is not visible */
+vaadin-app-sidebar::part(header),
+vaadin-app-sidebar::part(footer) {
+  background: var(--aura-app-background);
+  background-size: 100vw 100vh;
+  background-attachment: fixed;
+}
+
 /* Side navs in different slots are already separated, only keep the spacing within a slot */
 vaadin-app-sidebar
   > vaadin-side-nav

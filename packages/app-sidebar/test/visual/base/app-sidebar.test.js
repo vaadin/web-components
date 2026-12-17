@@ -4,7 +4,7 @@ import '../../enable-feature-flag.js';
 import '../../../src/vaadin-app-sidebar.js';
 
 describe('app-sidebar', () => {
-  let div, element, content;
+  let div, element;
 
   function addItems(count) {
     for (let i = 1; i <= count; i++) {
@@ -30,7 +30,6 @@ describe('app-sidebar', () => {
       `,
       div,
     );
-    content = element.shadowRoot.querySelector('[part~="content"]');
     await nextRender();
   });
 
@@ -59,13 +58,13 @@ describe('app-sidebar', () => {
     });
 
     it('top and bottom', async () => {
-      content.scrollTop = 100;
+      element.scrollTop = 100;
       await nextFrame();
       await visualDiff(div, 'overflow-top-bottom');
     });
 
     it('top', async () => {
-      content.scrollTop = content.scrollHeight;
+      element.scrollTop = element.scrollHeight;
       await nextFrame();
       await visualDiff(div, 'overflow-top');
     });

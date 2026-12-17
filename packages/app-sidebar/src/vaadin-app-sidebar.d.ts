@@ -37,7 +37,7 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
  * Part name | Description
  * ----------|-------------
  * `header`  | The container for the header content.
- * `content` | The scrollable container for the main content.
+ * `content` | The container for the main content.
  * `footer`  | The container for the footer content.
  *
  * The following state attributes are available for styling:
