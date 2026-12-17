@@ -242,17 +242,18 @@ The delay counts all the elements in the layout, so header and footer elements b
 
 ## Styling
 
-| Custom CSS property                      | Description                                                                                                      | Default                          |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| `--vaadin-view-layout-background`        | The background of the layout. The header and the footer use it at 80% opacity when content scrolls under them.   | `var(--vaadin-background-color)` |
-| `--vaadin-view-layout-content-max-width` | The maximum width of the content column, excluding the gutters. Must be a length.                                | No limit                         |
-| `--vaadin-view-layout-gap`               | The space between the content elements                                                                           | `var(--vaadin-gap-l)`            |
-| `--vaadin-view-layout-padding-block`     | The vertical padding of the header, the content and the footer. Falls back to `--vaadin-scroller-padding-block`. | `var(--vaadin-padding-m)`        |
-| `--vaadin-view-layout-padding-inline`    | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`.   | `var(--vaadin-padding-l)`        |
-| `--vaadin-view-layout-title-color`       | The text color of the `view-layout-title` element                                                                | `var(--vaadin-text-color)`       |
-| `--vaadin-view-layout-title-font-size`   | The font size of the `view-layout-title` element                                                                 | `1.25rem`                        |
-| `--vaadin-view-layout-title-font-weight` | The font weight of the `view-layout-title` element                                                               | `600`                            |
-| `--vaadin-view-layout-title-line-height` | The line height of the `view-layout-title` element                                                               | `1.25`                           |
+| Custom CSS property                      | Description                                                                                                    | Default                                                                              |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `--vaadin-view-layout-background`        | The background of the layout. The header and the footer use it at 80% opacity when content scrolls under them. | `var(--vaadin-background-color)`                                                     |
+| `--vaadin-view-layout-bar-padding-block` | The vertical padding of the header and the footer                                                              | `var(--vaadin-padding-m)`                                                            |
+| `--vaadin-view-layout-content-max-width` | The maximum width of the content column, excluding the gutters. Must be a length.                              | No limit                                                                             |
+| `--vaadin-view-layout-gap`               | The space between the content elements                                                                         | `var(--vaadin-gap-l)`                                                                |
+| `--vaadin-view-layout-padding-block`     | The vertical padding of the content. Falls back to `--vaadin-scroller-padding-block`.                          | `var(--vaadin-padding-xl)`                                                           |
+| `--vaadin-view-layout-padding-inline`    | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`. | 3% of the layout width, from `var(--vaadin-padding-m)` to `var(--vaadin-padding-xl)` |
+| `--vaadin-view-layout-title-color`       | The text color of the `view-layout-title` element                                                              | `var(--vaadin-text-color)`                                                           |
+| `--vaadin-view-layout-title-font-size`   | The font size of the `view-layout-title` element                                                               | `1.25rem`                                                                            |
+| `--vaadin-view-layout-title-font-weight` | The font weight of the `view-layout-title` element                                                             | `600`                                                                                |
+| `--vaadin-view-layout-title-line-height` | The line height of the `view-layout-title` element                                                             | `1.25`                                                                               |
 
 The `header`, `content` and `footer` shadow parts are available for styling.
 

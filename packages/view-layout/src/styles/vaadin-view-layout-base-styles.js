@@ -34,10 +34,11 @@ registerCSSProperty({
 export const viewLayoutStyles = css`
   :host {
     /* The View Layout properties fall back to the Scroller padding properties. */
-    --vaadin-scroller-padding-block: var(--vaadin-padding-l);
+    --vaadin-scroller-padding-block: var(--vaadin-padding-xl);
     --vaadin-scroller-padding-inline: clamp(var(--vaadin-padding-m), 3cqw, var(--vaadin-padding-xl));
     --_gutter: var(--vaadin-view-layout-padding-inline, var(--vaadin-scroller-padding-inline));
     --_padding-block: var(--vaadin-view-layout-padding-block, var(--vaadin-scroller-padding-block));
+    --_bar-padding-block: var(--vaadin-view-layout-bar-padding-block, var(--vaadin-padding-m));
     --_content-max-width: var(--vaadin-view-layout-content-max-width, calc(infinity * 1px));
     /* The distance from the layout edge to the content column, and the space outside
        the gutters. Percentages resolve against the full layout width wherever these are used. */
@@ -134,7 +135,7 @@ export const viewLayoutStyles = css`
     z-index: 1;
     align-items: center;
     min-inline-size: 0;
-    padding-block: var(--_padding-block);
+    padding-block: var(--_bar-padding-block);
     background: color-mix(in srgb, var(--_bar-background) calc(var(--_progress) * 100%), transparent);
     -webkit-backdrop-filter: blur(calc(var(--_progress) * var(--_bar-blur)));
     backdrop-filter: blur(calc(var(--_progress) * var(--_bar-blur)));
@@ -165,7 +166,7 @@ export const viewLayoutStyles = css`
   [part~='header'],
   [part~='footer'] {
     flex-wrap: wrap;
-    gap: var(--_padding-block) var(--_slot-gap);
+    gap: var(--_bar-padding-block) var(--_slot-gap);
     /* Lets the spanning elements resolve the read-only properties against the layout width. */
     container-type: inline-size;
   }

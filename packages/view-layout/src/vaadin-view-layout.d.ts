@@ -137,13 +137,14 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  * Custom CSS property                        | Description
  * :------------------------------------------|:-------------
  * `--vaadin-view-layout-background`          | The background of the layout. The header and the footer use it at 80% opacity when content scrolls under them.
+ * `--vaadin-view-layout-bar-padding-block`   | The vertical padding of the header and the footer
  * `--vaadin-view-layout-column-gap`          | The space between the start and the end column of the two-column variant
  * `--vaadin-view-layout-content-max-width`   | The maximum width of the content column, excluding the gutters. Must be a length.
  * `--vaadin-view-layout-enter-duration`      | The duration of the entry animation of the content elements. The animation runs only when this is set.
  * `--vaadin-view-layout-enter-stagger`       | The delay between the entry animations of sibling elements
  * `--vaadin-view-layout-enter-translate`     | The `translate` value that the content elements slide in from
  * `--vaadin-view-layout-gap`                 | The space between the content elements
- * `--vaadin-view-layout-padding-block`       | The vertical padding of the header, the content and the footer. Falls back to `--vaadin-scroller-padding-block`.
+ * `--vaadin-view-layout-padding-block`       | The vertical padding of the content. Falls back to `--vaadin-scroller-padding-block`.
  * `--vaadin-view-layout-padding-inline`      | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`.
  * `--vaadin-view-layout-start-column-width` | The width of the start column of the two-column variant
  * `--vaadin-view-layout-title-color`         | The text color of the `view-layout-title` element
