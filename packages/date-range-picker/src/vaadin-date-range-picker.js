@@ -84,6 +84,7 @@ const DEFAULT_I18N = Object.freeze({
  * `focus-ring`         | Set when the element is keyboard focused
  * `readonly`           | Set when the element is readonly
  * `opened`             | Set when the overlay is opened
+ * `week-numbers`       | Set when week numbers are shown in the calendar
  *
  * The following custom CSS properties are available for styling:
  *
@@ -213,6 +214,17 @@ class DateRangePicker extends I18nMixin(
        */
       endPlaceholder: {
         type: String,
+      },
+
+      /**
+       * Set true to display ISO-8601 week numbers in the calendar. Notice that
+       * displaying week numbers is only supported when `i18n.firstDayOfWeek`
+       * is 1 (Monday).
+       * @attr {boolean} show-week-numbers
+       */
+      showWeekNumbers: {
+        type: Boolean,
+        value: false,
       },
 
       /** @private */
@@ -516,6 +528,11 @@ class DateRangePicker extends I18nMixin(
     if (props.has('value')) {
       this.toggleAttribute('has-value', !!this.value);
     }
+
+    if (props.has('showWeekNumbers') || props.has('__effectiveI18n')) {
+      // Currently only supported for locales that start the week on Monday.
+      this.toggleAttribute('week-numbers', this.showWeekNumbers && this.__effectiveI18n.firstDayOfWeek === 1);
+    }
   }
 
   /** @protected */
@@ -748,6 +765,7 @@ class DateRangePicker extends I18nMixin(
       <vaadin-date-range-picker-overlay-content
         slot="overlay"
         .i18n="${this.__effectiveI18n}"
+        .showWeekNumbers="${this.showWeekNumbers}"
         ?fullscreen="${this.__fullscreen}"
         @close="${this.#onOverlayContentClose}"
         @focus-input="${this.#onOverlayContentFocusInput}"

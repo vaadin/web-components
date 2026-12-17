@@ -112,6 +112,7 @@ export interface DateRangePickerEventMap extends HTMLElementEventMap, DateRangeP
  * `focus-ring`         | Set when the element is keyboard focused
  * `readonly`           | Set when the element is readonly
  * `opened`             | Set when the overlay is opened
+ * `week-numbers`       | Set when week numbers are shown in the calendar
  *
  * The following custom CSS properties are available for styling:
  *
@@ -205,6 +206,14 @@ declare class DateRangePicker extends FieldMixin(
    * @attr {string} end-placeholder
    */
   endPlaceholder: string | null | undefined;
+
+  /**
+   * Set true to display ISO-8601 week numbers in the calendar. Notice that
+   * displaying week numbers is only supported when `i18n.firstDayOfWeek`
+   * is 1 (Monday).
+   * @attr {boolean} show-week-numbers
+   */
+  showWeekNumbers: boolean;
 
   /**
    * The object used to localize this component. To change the default

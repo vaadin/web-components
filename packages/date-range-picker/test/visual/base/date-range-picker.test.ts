@@ -18,6 +18,12 @@ describe('date-range-picker', () => {
     element = fixtureSync('<vaadin-date-range-picker></vaadin-date-range-picker>', div);
   });
 
+  function fitOverlay() {
+    const overlay = getOverlayPart(element);
+    div.style.height = `${element.offsetHeight + overlay.offsetHeight}px`;
+    div.style.width = `${Math.max(element.offsetWidth, overlay.offsetWidth)}px`;
+  }
+
   afterEach(() => {
     // After tests which use sendKeys() the focus-utils.js -> isKeyboardActive is set to true.
     // Click once here on body to reset it so other tests are not affected by it.
@@ -117,10 +123,16 @@ describe('date-range-picker', () => {
 
           it('default', async () => {
             await openOverlay();
-            const overlay = getOverlayPart(element);
-            div.style.height = `${element.offsetHeight + overlay.offsetHeight}px`;
-            div.style.width = `${Math.max(element.offsetWidth, overlay.offsetWidth)}px`;
+            fitOverlay();
             await visualDiff(div, `${dir}-dropdown`);
+          });
+
+          it('week numbers', async () => {
+            element.showWeekNumbers = true;
+            element.i18n = { firstDayOfWeek: 1 };
+            await openOverlay();
+            fitOverlay();
+            await visualDiff(div, `${dir}-week-numbers`);
           });
 
           it('fullscreen', async () => {
