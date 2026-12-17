@@ -39,7 +39,7 @@ describe('side-nav', () => {
       await visualDiff(div, 'filled');
     });
 
-    it('disabled', async () => {
+    it('current disabled', async () => {
       const item = element.querySelector('vaadin-side-nav-item');
       item.setAttribute('current', '');
       item.disabled = true;
