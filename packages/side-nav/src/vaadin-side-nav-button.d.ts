@@ -65,8 +65,6 @@ import { SideNavItemTooltipMixin } from './vaadin-side-nav-item-tooltip-mixin.js
  * @slot prefix - A slot for content before the label (e.g. an icon).
  * @slot suffix - A slot for content after the label (e.g. a badge).
  * @slot tooltip - A `<vaadin-tooltip>` element.
- *
- * @attr {string} theme - The theme variants to apply to the component.
  */
 declare class SideNavButton extends SideNavItemTooltipMixin(DisabledMixin(ElementMixin(ThemableMixin(HTMLElement)))) {
   /**
