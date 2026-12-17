@@ -118,6 +118,70 @@ describe('side-nav-item', () => {
     });
   });
 
+  describe('has-current-child', () => {
+    let child, grandchild;
+
+    beforeEach(async () => {
+      item = fixtureSync(`
+        <vaadin-side-nav-item path="/parent" mode="icon-only">
+          <span slot="prefix"></span>
+          <vaadin-side-nav-item slot="children" path="/child">
+            <vaadin-side-nav-item slot="children" path=""></vaadin-side-nav-item>
+          </vaadin-side-nav-item>
+        </vaadin-side-nav-item>
+      `);
+      child = item.querySelector('vaadin-side-nav-item');
+      grandchild = child.firstElementChild;
+      await nextRender();
+    });
+
+    it('should only set has-current-child attribute on the item in icon mode', () => {
+      expect(item.hasAttribute('has-current-child')).to.be.true;
+      expect(child.hasAttribute('has-current-child')).to.be.false;
+      expect(grandchild.hasAttribute('has-current-child')).to.be.false;
+    });
+
+    it('should toggle has-current-child attribute when mode changes', async () => {
+      item.mode = null;
+      await nextRender();
+      expect(item.hasAttribute('has-current-child')).to.be.false;
+
+      item.mode = 'icon-on-top';
+      await nextRender();
+      expect(item.hasAttribute('has-current-child')).to.be.true;
+    });
+
+    it('should remove has-current-child attribute when the prefix is removed', async () => {
+      item.querySelector('[slot="prefix"]').remove();
+      await nextRender();
+      expect(item.hasAttribute('has-current-child')).to.be.false;
+    });
+
+    it('should remove has-current-child attribute when the child item is no longer current', async () => {
+      grandchild.path = '/grandchild';
+      await nextRender();
+      expect(item.hasAttribute('has-current-child')).to.be.false;
+    });
+
+    it('should remove has-current-child attribute when the current item is removed', async () => {
+      grandchild.remove();
+      await nextRender();
+      expect(item.hasAttribute('has-current-child')).to.be.false;
+    });
+
+    it('should set has-current-child attribute when the current item is added', async () => {
+      const newItem = document.createElement('vaadin-side-nav-item');
+      newItem.setAttribute('slot', 'children');
+      grandchild.path = '/grandchild';
+      await nextRender();
+
+      newItem.path = '';
+      item.appendChild(newItem);
+      await nextRender();
+      expect(item.hasAttribute('has-current-child')).to.be.true;
+    });
+  });
+
   describe('current', () => {
     describe('no path set initially', () => {
       beforeEach(async () => {

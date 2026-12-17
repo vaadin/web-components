@@ -62,15 +62,17 @@
         document.querySelector('vaadin-side-nav').mode = e.detail.value === 'default' ? null : e.detail.value;
       });
 
-      // Fake navigation: prevent actual navigation, update 'current' item manually
+      // Fake navigation: change the URL only while the items update their current state,
+      // then restore it so that a reload stays on this page
       document.querySelector('vaadin-side-nav').addEventListener('click', (e) => {
         const link = e.composedPath().find((el) => el.localName === 'a');
         if (link) {
           e.preventDefault();
           if (link.href) {
-            document.querySelectorAll('vaadin-side-nav-item').forEach((item) => item.removeAttribute('current'));
-            const navItem = e.composedPath().find((el) => el.localName === 'vaadin-side-nav-item');
-            navItem.setAttribute('current', '');
+            const pageUrl = window.location.href;
+            window.history.replaceState(null, '', link.href);
+            window.dispatchEvent(new CustomEvent('side-nav-location-changed'));
+            window.history.replaceState(null, '', pageUrl);
           }
         }
       });

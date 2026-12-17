@@ -41,7 +41,7 @@
     margin-inline: var(--lumo-space-s);
   }
 
-  :host([current]) [part='content'] {
+  :host(:is([current], [has-current-child])) [part='content'] {
     transition: none;
     --vaadin-side-nav-item-background: var(--lumo-primary-color-10pct);
     --vaadin-side-nav-item-text-color: var(--vaadin-selection-color-text, var(--lumo-primary-text-color));
@@ -78,7 +78,7 @@
     color: var(--lumo-disabled-text-color);
   }
 
-  :host([current]) slot[name='prefix']::slotted(:is(vaadin-icon, [class*='icon'])) {
+  :host(:is([current], [has-current-child])) slot[name='prefix']::slotted(:is(vaadin-icon, [class*='icon'])) {
     color: inherit;
   }
 
