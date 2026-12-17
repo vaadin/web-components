@@ -823,7 +823,9 @@ class DateRangePicker extends I18nMixin(
     // In fullscreen, a click opens the overlay without focusing the input
     if (this.__fullscreen) {
       event.preventDefault();
-      this.#setActiveInput(event.target);
+      if (!this.readonly) {
+        this.#setActiveInput(event.target);
+      }
     }
   }
 

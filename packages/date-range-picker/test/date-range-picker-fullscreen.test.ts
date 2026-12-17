@@ -96,6 +96,20 @@ describe('fullscreen', () => {
       });
     });
 
+    it('should focus the end date in the calendar on end input click', async () => {
+      picker.value = '2020-03-10/2020-03-14';
+      await sendMouseToElement({ type: 'click', element: endInput });
+      await untilOverlayRendered(picker);
+      expect(isSameDay(getFocusedDate(), new Date(2020, 2, 14))).to.be.true;
+    });
+
+    it('should not change the active input on end input click when read-only', async () => {
+      picker.readonly = true;
+      await nextUpdate(picker);
+      await sendMouseToElement({ type: 'click', element: endInput });
+      expect(picker.getAttribute('active-input')).to.equal('start');
+    });
+
     it('should not focus the input on mousedown', async () => {
       await sendMouseToElement({ type: 'move', element: startInput });
       await sendMouse({ type: 'down' });
