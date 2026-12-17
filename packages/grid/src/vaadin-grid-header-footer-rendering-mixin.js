@@ -127,6 +127,10 @@ export const HeaderFooterRenderingMixin = (superClass) =>
                 'last-header-row-cell': isLastRow,
                 'first-column-cell': isFirstCell,
                 'last-column-cell': isLastCell,
+                'frozen-cell': column.frozen,
+                'last-frozen-cell': column._lastFrozen,
+                'frozen-to-end-cell': column.frozenToEnd,
+                'first-frozen-to-end-cell': column._firstFrozenToEnd,
               };
 
               const customCellParts = isContentCell ? parsePartNames(column.headerPartName) : {};
@@ -142,6 +146,10 @@ export const HeaderFooterRenderingMixin = (superClass) =>
                   })}"
                   ?first-column="${isFirstCell}"
                   ?last-column="${isLastCell}"
+                  ?frozen="${column.frozen}"
+                  ?last-frozen="${column._lastFrozen}"
+                  ?frozen-to-end="${column.frozenToEnd}"
+                  ?first-frozen-to-end="${column._firstFrozenToEnd}"
                   @keydown="${this.__onCellKeyDown}"
                   @mousedown=${this.__onCellMouseDown}
                   @mouseenter=${this.__onCellMouseEnter}
@@ -210,6 +218,10 @@ export const HeaderFooterRenderingMixin = (superClass) =>
                 'last-footer-row-cell': isLastRow,
                 'first-column-cell': isFirstCell,
                 'last-column-cell': isLastCell,
+                'frozen-cell': column.frozen,
+                'last-frozen-cell': column._lastFrozen,
+                'frozen-to-end-cell': column.frozenToEnd,
+                'first-frozen-to-end-cell': column._firstFrozenToEnd,
               };
 
               const customCellParts = isContentCell ? parsePartNames(column.footerPartName) : {};
@@ -225,6 +237,10 @@ export const HeaderFooterRenderingMixin = (superClass) =>
                   })}"
                   ?first-column="${isFirstCell}"
                   ?last-column="${isLastCell}"
+                  ?frozen="${column.frozen}"
+                  ?last-frozen="${column._lastFrozen}"
+                  ?frozen-to-end="${column.frozenToEnd}"
+                  ?first-frozen-to-end="${column._firstFrozenToEnd}"
                   @keydown="${this.__onCellKeyDown}"
                   @mousedown=${this.__onCellMouseDown}
                   @mouseenter=${this.__onCellMouseEnter}
