@@ -98,8 +98,9 @@ export const headerLayoutStyles = css`
     gap: inherit;
   }
 
-  ::slotted([slot='title']),
-  ::slotted([slot='subtitle']) {
+  /* Headings and paragraphs lose the margins of the browser and the theme. Other elements
+     keep theirs, such as the negative margin of an avatar that offsets its focus ring. */
+  ::slotted(:is(h1, h2, h3, h4, h5, h6, p):is([slot='title'], [slot='subtitle'])) {
     margin: 0 !important;
   }
 

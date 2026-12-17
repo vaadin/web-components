@@ -51,7 +51,7 @@ const SLOT_STATE_ATTRIBUTES = {
  * the subtitle, for example. A heading in the title slot gets the title text styles of
  * the layout, and the other elements keep their own styles. The subtitle text styles
  * are inherited, so text elements get them, and components keep their own styles.
- * The title and the subtitle elements lose their margins.
+ * Headings and paragraphs in the title and the subtitle lose their margins.
  *
  * ```html
  * <vaadin-header-layout>

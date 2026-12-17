@@ -324,7 +324,7 @@ The package also includes Header Layout, which lays out the header of a view or 
 </vaadin-header-layout>
 ```
 
-The title and the subtitle get the text styles of the layout, and lose their margins. The suffix moves below the title and the subtitle when the layout doesn't have room for the prefix, the suffix and the minimum width of the title (12rem by default).
+The title and the subtitle get the text styles of the layout. Headings and paragraphs in them lose their margins. The suffix moves below the title and the subtitle when the layout doesn't have room for the prefix, the suffix and the minimum width of the title (12rem by default).
 
 The layout has no default slot. Place other content, such as details of the item, after the layout.
 
