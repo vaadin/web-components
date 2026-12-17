@@ -346,6 +346,21 @@ describe('side-nav-item', () => {
       expect(parentSpy.calledOnce).to.be.true;
     });
 
+    it('should not dispatch expanded-changed with false when item is initially current and expanded', async () => {
+      const wrapper = fixtureSync('<div></div>');
+      const parent = document.createElement('vaadin-side-nav-item');
+      parent.innerHTML = '<vaadin-side-nav-item slot="children"></vaadin-side-nav-item>';
+      parent.path = '';
+      parent.expanded = true;
+      const spy = sinon.spy();
+      parent.addEventListener('expanded-changed', spy);
+      wrapper.append(parent);
+      await nextRender();
+      expect(parent.current).to.be.true;
+      expect(spy.calledOnce).to.be.true;
+      expect(spy.firstCall.args[0].detail.value).to.be.true;
+    });
+
     describe('current item with children', () => {
       beforeEach(async () => {
         item = fixtureSync(`
