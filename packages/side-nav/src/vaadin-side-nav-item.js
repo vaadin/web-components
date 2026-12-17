@@ -222,6 +222,12 @@ class SideNavItem extends SideNavChildrenMixin(
       },
 
       /** @private */
+      __isPopoverParent: {
+        type: Boolean,
+        value: false,
+      },
+
+      /** @private */
       __popoverOpened: {
         type: Boolean,
         value: false,
@@ -266,10 +272,11 @@ class SideNavItem extends SideNavChildrenMixin(
    * @protected
    * @override
    */
-  updated(props) {
-    super.updated(props);
+  willUpdate(props) {
+    super.willUpdate(props);
 
-    if (props.has('path') || props.has('pathAliases') || props.has('matchNested')) {
+    // The first update is handled in `connectedCallback`, when child items are known
+    if (this.hasUpdated && (props.has('path') || props.has('pathAliases') || props.has('matchNested'))) {
       this.__updateCurrent();
     }
 
@@ -277,7 +284,19 @@ class SideNavItem extends SideNavChildrenMixin(
       this.__updateHasCurrentChild();
     }
 
-    this.toggleAttribute('has-current-child', Boolean(this.__isPopoverParent && this.__hasCurrentChild));
+    this.__isPopoverParent = Boolean(this.mode?.startsWith('icon') && this.__hasPrefix && this._items.length > 0);
+  }
+
+  /**
+   * @protected
+   * @override
+   */
+  updated(props) {
+    super.updated(props);
+
+    if (props.has('__isPopoverParent') || props.has('__hasCurrentChild')) {
+      this.toggleAttribute('has-current-child', this.__isPopoverParent && this.__hasCurrentChild);
+    }
 
     if (props.has('disabled') || props.has('_items')) {
       this._items.forEach((item) => {
@@ -423,11 +442,6 @@ class SideNavItem extends SideNavChildrenMixin(
     if (!this.__isPopoverParent) {
       this.__toggleExpanded();
     }
-  }
-
-  /** @private */
-  get __isPopoverParent() {
-    return this.mode?.startsWith('icon') && this.__hasPrefix && this._items.length > 0;
   }
 
   /** @private */
