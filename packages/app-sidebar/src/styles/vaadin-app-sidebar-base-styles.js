@@ -25,7 +25,6 @@ export const appSidebarStyles = css`
     display: none;
   }
 
-  /* With a header or footer, this spacing is part of its padding, so that the scrolled content does not show in it */
   :host(:not([has-header])) {
     padding-top: var(--vaadin-padding-s);
   }
