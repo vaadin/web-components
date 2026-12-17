@@ -84,7 +84,6 @@ const sideNavItem = css`
   [part='popover-label']:any-link {
     text-decoration: none;
     cursor: var(--vaadin-clickable-cursor);
-    outline: 0;
   }
 
   /* Child items in the popover start a new hierarchy */

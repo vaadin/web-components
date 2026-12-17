@@ -156,6 +156,15 @@ describe('side-nav-item', () => {
         await visualDiff(div, 'icon-only-popover-link');
       });
 
+      it('link focus-ring', async () => {
+        element.path = '/inbox';
+        await nextRender();
+        // Move focus to the popover, then to the link
+        await sendKeys({ press: 'Tab' });
+        await sendKeys({ press: 'Tab' });
+        await visualDiff(div, 'icon-only-popover-link-focus-ring');
+      });
+
       it('current', async () => {
         element.path = '';
         await nextRender();

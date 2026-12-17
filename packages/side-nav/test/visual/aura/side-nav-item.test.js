@@ -1,3 +1,4 @@
+import { sendKeys } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/aura/aura.css';
@@ -149,6 +150,15 @@ describe('side-nav-item', () => {
         element.path = '/inbox';
         await nextRender();
         await visualDiff(div, 'icon-only-popover-link');
+      });
+
+      it('link focus-ring', async () => {
+        element.path = '/inbox';
+        await nextRender();
+        // Move focus to the popover, then to the link
+        await sendKeys({ press: 'Tab' });
+        await sendKeys({ press: 'Tab' });
+        await visualDiff(div, 'icon-only-popover-link-focus-ring');
       });
 
       it('current', async () => {
