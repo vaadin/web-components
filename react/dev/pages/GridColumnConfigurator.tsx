@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Grid } from '../../../packages/react-components/src/Grid.js';
+import { Grid, type GridColumnVisibilityChangeEvent } from '../../../packages/react-components/src/Grid.js';
 import { GridColumn } from '../../../packages/react-components/src/GridColumn.js';
 import {
   GridColumnConfigurator,
@@ -32,19 +32,36 @@ const items: Person[] = Array.from({ length: 50 }, (_, i) => ({
 
 export default function () {
   const [listOrder, setListOrder] = useState<GridColumnConfiguratorListOrder>('actual');
+  // React sets `hidden` again on every render (e.g. when `listOrder` changes),
+  // so it must follow the visibility the user chose in the configurator.
+  const [hiddenColumns, setHiddenColumns] = useState<string[]>(['country']);
+
+  function updateHiddenColumns(event: GridColumnVisibilityChangeEvent<Person>) {
+    setHiddenColumns((previous) => {
+      const hidden = new Set(previous);
+      event.detail.columns.forEach((column) => {
+        if (column.hidden) {
+          hidden.add(column.path!);
+        } else {
+          hidden.delete(column.path!);
+        }
+      });
+      return [...hidden];
+    });
+  }
 
   return (
     <div style={{ display: 'flex', gap: '1rem', alignItems: 'start' }}>
-      <Grid<Person> id="grid" items={items} style={{ flex: 1 }}>
+      <Grid<Person> id="grid" items={items} style={{ flex: 1 }} onColumnVisibilityChange={updateHiddenColumns}>
         <GridColumnGroup header="Name">
-          <GridColumn<Person> path="firstName" header="First name" />
-          <GridColumn<Person> path="lastName" header="Last name" />
+          <GridColumn<Person> path="firstName" header="First name" hidden={hiddenColumns.includes('firstName')} />
+          <GridColumn<Person> path="lastName" header="Last name" hidden={hiddenColumns.includes('lastName')} />
         </GridColumnGroup>
         <GridColumn<Person> path="email" label="E-mail address" hidingDisabled />
         <GridColumnGroup header="Address">
-          <GridColumn<Person> path="street" />
-          <GridColumn<Person> path="city" />
-          <GridColumn<Person> path="country" hidden />
+          <GridColumn<Person> path="street" hidden={hiddenColumns.includes('street')} />
+          <GridColumn<Person> path="city" hidden={hiddenColumns.includes('city')} />
+          <GridColumn<Person> path="country" hidden={hiddenColumns.includes('country')} />
         </GridColumnGroup>
       </Grid>
 
