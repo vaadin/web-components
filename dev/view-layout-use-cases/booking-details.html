@@ -41,6 +41,15 @@
         margin-block-end: calc(var(--vaadin-view-layout-header-progress) * var(--header-shrink, 0px));
       }
 
+      /* The header of the booking, with its details below it. */
+      .item-header {
+        display: grid;
+        gap: var(--vaadin-gap-m);
+        /* In the View Layout header, fill the row and wrap the text, like a Header Layout. */
+        max-inline-size: none;
+        white-space: normal;
+      }
+
       .shrinking-header {
         --_progress: var(--vaadin-view-layout-header-progress, 0);
 
@@ -52,7 +61,7 @@
 
         [slot='subtitle'],
         [slot='overline'],
-        > :not([slot]) {
+        .details {
           max-block-size: calc((1 - var(--_progress)) * var(--_max-block-size, 1lh));
           opacity: calc(1 - var(--_progress));
           overflow: clip;
@@ -70,7 +79,7 @@
         }
 
         /* The details, and the space above them. */
-        > :not([slot]) {
+        .details {
           --_max-block-size: 4rem;
           margin-block-end: calc(var(--_progress) * var(--vaadin-gap-m) * -1);
         }
@@ -177,13 +186,15 @@
       </vaadin-button>
       <h2 slot="header" class="view-layout-title view-layout-header-reveal">BK-2041</h2>
 
-      <vaadin-header-layout id="booking-header" data-view-layout-span="content">
-        <span slot="overline" class="overline">Booking for Ada Lovelace · Created May 2, 2027</span>
-        <vaadin-icon slot="prefix" class="tile-icon" icon="vaadin:calendar"></vaadin-icon>
-        <h1 slot="title">BK-2041</h1>
-        <span slot="subtitle">Sea view room 204 · 2 adults</span>
-        <vaadin-button slot="suffix">Edit</vaadin-button>
-        <vaadin-button slot="suffix" theme="primary">Check in</vaadin-button>
+      <div id="booking-header" class="item-header" data-view-layout-span="content">
+        <vaadin-header-layout>
+          <span slot="overline" class="overline">Booking for Ada Lovelace · Created May 2, 2027</span>
+          <vaadin-icon slot="prefix" class="tile-icon" icon="vaadin:calendar"></vaadin-icon>
+          <h1 slot="title">BK-2041</h1>
+          <span slot="subtitle">Sea view room 204 · 2 adults</span>
+          <vaadin-button slot="suffix">Edit</vaadin-button>
+          <vaadin-button slot="suffix" theme="primary">Check in</vaadin-button>
+        </vaadin-header-layout>
         <dl class="details">
           <div>
             <dt>Status</dt>
@@ -206,7 +217,7 @@
             <dd>Direct</dd>
           </div>
         </dl>
-      </vaadin-header-layout>
+      </div>
 
       <vaadin-button slot="header-end" theme="primary" class="view-layout-header-reveal">Check in</vaadin-button>
 

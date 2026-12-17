@@ -282,7 +282,7 @@ The `has-header`, `has-header-end`, `has-footer` and `has-footer-end` attributes
 
 ## Header Layout
 
-The package also includes Header Layout, which lays out the header of a view or a section: a title and a subtitle, with elements before and after them, and other content above and below them. It's experimental too, and uses the same feature flag.
+The package also includes Header Layout, which lays out the header of a view or a section: a title and a subtitle, with elements before and after them, and content above them. It's experimental too, and uses the same feature flag.
 
 ```html
 <vaadin-header-layout>
@@ -300,7 +300,6 @@ The package also includes Header Layout, which lays out the header of a view or 
 | `title`    | The title, such as a heading                                    |
 | `subtitle` | Below the title                                                 |
 | `suffix`   | After the title and the subtitle, such as actions               |
-| (default)  | Below everything else, full width, such as details of the item  |
 
 ```html
 <vaadin-header-layout>
@@ -310,11 +309,12 @@ The package also includes Header Layout, which lays out the header of a view or 
   </vaadin-breadcrumbs>
   <h1 slot="title">Sea view room</h1>
   <vaadin-button slot="suffix">Book</vaadin-button>
-  <dl>…</dl>
 </vaadin-header-layout>
 ```
 
 The title and the subtitle get the text styles of the layout, and lose their margins. The suffix moves below the title and the subtitle when the layout doesn't have room for the prefix, the suffix and the minimum width of the title (12rem by default).
+
+The layout has no default slot. Place other content, such as details of the item, after the layout.
 
 ### Title size
 
@@ -336,20 +336,20 @@ The heading level of the title doesn't affect its size, so you can choose the le
 
 ### Styling Header Layout
 
-| Custom CSS property                           | Description                                                                         |
-| --------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `--vaadin-header-layout-gap`                  | The space between the prefix, the title and the suffix, and above the other content |
-| `--vaadin-header-layout-subtitle-color`       | The text color of the subtitle                                                      |
-| `--vaadin-header-layout-subtitle-font-size`   | The font size of the subtitle                                                       |
-| `--vaadin-header-layout-subtitle-font-weight` | The font weight of the subtitle                                                     |
-| `--vaadin-header-layout-subtitle-line-height` | The line height of the subtitle                                                     |
-| `--vaadin-header-layout-title-color`          | The text color of the title                                                         |
-| `--vaadin-header-layout-title-font-size`      | The font size of the title                                                          |
-| `--vaadin-header-layout-title-font-weight`    | The font weight of the title                                                        |
-| `--vaadin-header-layout-title-line-height`    | The line height of the title                                                        |
-| `--vaadin-header-layout-title-min-width`      | The minimum width of the title and the subtitle before the suffix moves below them  |
+| Custom CSS property                           | Description                                                                        |
+| --------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `--vaadin-header-layout-gap`                  | The space between the prefix, the title and the suffix                             |
+| `--vaadin-header-layout-subtitle-color`       | The text color of the subtitle                                                     |
+| `--vaadin-header-layout-subtitle-font-size`   | The font size of the subtitle                                                      |
+| `--vaadin-header-layout-subtitle-font-weight` | The font weight of the subtitle                                                    |
+| `--vaadin-header-layout-subtitle-line-height` | The line height of the subtitle                                                    |
+| `--vaadin-header-layout-title-color`          | The text color of the title                                                        |
+| `--vaadin-header-layout-title-font-size`      | The font size of the title                                                         |
+| `--vaadin-header-layout-title-font-weight`    | The font weight of the title                                                       |
+| `--vaadin-header-layout-title-line-height`    | The line height of the title                                                       |
+| `--vaadin-header-layout-title-min-width`      | The minimum width of the title and the subtitle before the suffix moves below them |
 
-The `has-overline`, `has-prefix`, `has-suffix` and `has-content` (default slot) attributes are set on the layout when the corresponding slot has content.
+The `has-overline`, `has-prefix` and `has-suffix` attributes are set on the layout when the corresponding slot has content.
 
 ## Contributing
 

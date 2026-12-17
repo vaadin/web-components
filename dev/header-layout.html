@@ -53,7 +53,7 @@
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(6em, 1fr));
         gap: var(--vaadin-gap-m) var(--vaadin-gap-xl);
-        margin: 0;
+        margin: var(--vaadin-gap-m) 0 0;
       }
 
       .details dt {
@@ -94,29 +94,29 @@
             <vaadin-icon icon="vaadin:plus" slot="prefix"></vaadin-icon>
             New standing order
           </vaadin-button>
-          <dl class="details">
-            <div>
-              <dt>Policy number</dt>
-              <dd>133465421</dd>
-            </div>
-            <div>
-              <dt>Status</dt>
-              <dd><vaadin-badge theme="success">Active</vaadin-badge></dd>
-            </div>
-            <div>
-              <dt>Start date</dt>
-              <dd>30/08/2024</dd>
-            </div>
-            <div>
-              <dt>Policy holder</dt>
-              <dd>Ada Lovelace</dd>
-            </div>
-            <div>
-              <dt>Premium</dt>
-              <dd>42,04 € / month</dd>
-            </div>
-          </dl>
         </vaadin-header-layout>
+        <dl class="details">
+          <div>
+            <dt>Policy number</dt>
+            <dd>133465421</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd><vaadin-badge theme="success">Active</vaadin-badge></dd>
+          </div>
+          <div>
+            <dt>Start date</dt>
+            <dd>30/08/2024</dd>
+          </div>
+          <div>
+            <dt>Policy holder</dt>
+            <dd>Ada Lovelace</dd>
+          </div>
+          <div>
+            <dt>Premium</dt>
+            <dd>42,04 € / month</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -131,25 +131,25 @@
             <vaadin-icon icon="vaadin:close-small" slot="prefix"></vaadin-icon>
             Close
           </vaadin-button>
-          <dl class="details">
-            <div>
-              <dt>Source system</dt>
-              <dd>GS400</dd>
-            </div>
-            <div>
-              <dt>Source system ID</dt>
-              <dd>100432</dd>
-            </div>
-            <div>
-              <dt>Similarity</dt>
-              <dd><vaadin-badge theme="success">88%</vaadin-badge></dd>
-            </div>
-            <div>
-              <dt>Accuracy</dt>
-              <dd><vaadin-badge theme="success">82%</vaadin-badge></dd>
-            </div>
-          </dl>
         </vaadin-header-layout>
+        <dl class="details">
+          <div>
+            <dt>Source system</dt>
+            <dd>GS400</dd>
+          </div>
+          <div>
+            <dt>Source system ID</dt>
+            <dd>100432</dd>
+          </div>
+          <div>
+            <dt>Similarity</dt>
+            <dd><vaadin-badge theme="success">88%</vaadin-badge></dd>
+          </div>
+          <div>
+            <dt>Accuracy</dt>
+            <dd><vaadin-badge theme="success">82%</vaadin-badge></dd>
+          </div>
+        </dl>
       </div>
     </section>
 

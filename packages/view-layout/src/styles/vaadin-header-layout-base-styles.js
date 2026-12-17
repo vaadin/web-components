@@ -28,8 +28,7 @@ export const headerLayoutStyles = css`
     display: none !important;
   }
 
-  slot[name='overline'],
-  slot:not([name]) {
+  slot[name='overline'] {
     display: block;
     min-inline-size: 0;
   }
@@ -37,17 +36,12 @@ export const headerLayoutStyles = css`
   /* The text wraps also where the layout inherits nowrap, such as in the View Layout
      header. Otherwise the title and the subtitle would run under the suffix. */
   slot[name='overline'],
-  slot:not([name]),
   .row {
     white-space: normal;
   }
 
   :host([has-overline]) slot[name='overline'] {
     padding-block-end: var(--vaadin-gap-s);
-  }
-
-  :host([has-content]) slot:not([name]) {
-    padding-block-start: var(--_gap);
   }
 
   /*

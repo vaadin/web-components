@@ -8,7 +8,7 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
 
 /**
  * `<vaadin-header-layout>` lays out the header of a view or a section: a title and a
- * subtitle, with elements before and after them, and other content above and below them.
+ * subtitle, with elements before and after them, and content above them.
  *
  * ```html
  * <vaadin-header-layout>
@@ -62,7 +62,6 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * Attribute      | Description
  * ---------------|-------------
- * `has-content`  | Set when the default slot has content
  * `has-overline` | Set when the `overline` slot has content
  * `has-prefix`   | Set when the `prefix` slot has content
  * `has-suffix`   | Set when the `suffix` slot has content
@@ -71,7 +70,7 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * Custom CSS property                            | Description
  * :----------------------------------------------|:-------------
- * `--vaadin-header-layout-gap`                   | The space between the prefix, the title and the suffix, and above the other content
+ * `--vaadin-header-layout-gap`                   | The space between the prefix, the title and the suffix
  * `--vaadin-header-layout-subtitle-color`        | The text color of the subtitle
  * `--vaadin-header-layout-subtitle-font-size`    | The font size of the subtitle
  * `--vaadin-header-layout-subtitle-font-weight`  | The font weight of the subtitle
@@ -84,7 +83,6 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
- * @slot - Other content, below the title, the subtitle, the prefix and the suffix
  * @slot overline - Content above the title, the prefix and the suffix, such as breadcrumbs
  * @slot prefix - Elements before the title, such as an avatar or an icon
  * @slot title - The title, such as a heading

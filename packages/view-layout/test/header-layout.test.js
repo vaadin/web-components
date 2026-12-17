@@ -28,7 +28,6 @@ describe('vaadin-header-layout', () => {
           <div slot="overline">Overline</div>
           <div slot="prefix">Prefix</div>
           <h1 slot="title">Title</h1>
-          <div id="content">Content</div>
           <div slot="subtitle">Subtitle</div>
           <div slot="suffix">Suffix</div>
         </vaadin-header-layout>
@@ -41,11 +40,6 @@ describe('vaadin-header-layout', () => {
         const child = layout.querySelector(`[slot="${name}"]`);
         expect(child.assignedSlot.name).to.equal(name);
       });
-    });
-
-    it('should render default slot content', () => {
-      const child = layout.querySelector('#content');
-      expect(child.assignedSlot.name).to.equal('');
     });
   });
 
@@ -67,29 +61,6 @@ describe('vaadin-header-layout', () => {
         await nextFrame();
         expect(layout.hasAttribute(`has-${name}`)).to.be.false;
       });
-    });
-
-    it('should toggle has-content attribute on default slot content', async () => {
-      const child = document.createElement('div');
-      layout.appendChild(child);
-      await nextFrame();
-      expect(layout.hasAttribute('has-content')).to.be.true;
-
-      child.remove();
-      await nextFrame();
-      expect(layout.hasAttribute('has-content')).to.be.false;
-    });
-
-    it('should not set has-content attribute for whitespace text', async () => {
-      layout.appendChild(document.createTextNode('\n  '));
-      await nextFrame();
-      expect(layout.hasAttribute('has-content')).to.be.false;
-    });
-
-    it('should set has-content attribute for non-whitespace text', async () => {
-      layout.appendChild(document.createTextNode('Text'));
-      await nextFrame();
-      expect(layout.hasAttribute('has-content')).to.be.true;
     });
 
     it('should set has-* attributes for initial slot content', async () => {
