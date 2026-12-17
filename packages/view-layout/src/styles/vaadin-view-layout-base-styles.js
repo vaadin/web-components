@@ -180,6 +180,19 @@ export const viewLayoutStyles = css`
     --_vaadin-view-layout-bar-inset: var(--vaadin-view-layout-content-inset);
   }
 
+  /* With the static-bars variant, the header and the footer scroll with the content.
+     Content never scrolls under them, so the progress properties stay at 0. */
+  :host([theme~='static-bars']) {
+    --vaadin-view-layout-header-progress: 0;
+    --vaadin-view-layout-footer-progress: 0;
+    animation: none;
+    scroll-padding-block: var(--_padding-block);
+  }
+
+  :host([theme~='static-bars']) :is([part~='header'], [part~='footer']) {
+    position: static;
+  }
+
   .main {
     display: contents;
   }

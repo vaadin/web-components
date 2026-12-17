@@ -210,6 +210,16 @@ Add the `view-layout-header-reveal` class to a header element to show it only wh
 
 Elements in the header and the footer that get keyboard focus, and elements scrolled into view with `scrollIntoView()`, stay clear of the sticky header and footer.
 
+With `theme="static-bars"`, the header and the footer scroll with the content instead of staying in place. Content never scrolls under them, so they don't change style, the progress properties stay at 0, and elements with the `view-layout-header-reveal` class stay hidden. When the content is shorter than the layout, the footer still stays at the bottom.
+
+```html
+<vaadin-view-layout theme="static-bars">
+  <h1 slot="header" class="view-layout-title">Hotel profile</h1>
+  …
+  <vaadin-button slot="footer-end" theme="primary">Save</vaadin-button>
+</vaadin-view-layout>
+```
+
 ### Drawer toggle
 
 When the layout is inside `<vaadin-app-layout>` and the drawer is an overlay, the layout adds a `<vaadin-drawer-toggle>` to the start of the `header` slot, so the App Layout doesn't need a navbar for it. The toggle is a light DOM element, so theme and application styles for `vaadin-drawer-toggle` apply to it.

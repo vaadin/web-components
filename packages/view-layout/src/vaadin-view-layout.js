@@ -85,14 +85,16 @@ const SLOT_STATE_ATTRIBUTES = {
  * for an element that scrolls its own content, such as `<vaadin-grid>`. The layout sets
  * its height. When the layout is too short, its `min-height` applies.
  *
- * The header and the footer stay in place when the content scrolls. A header or footer
+ * The header and the footer stay in place when the content scrolls. With
+ * `theme="static-bars"`, they scroll with the content instead. A header or footer
  * that has no content is hidden. When the content is shorter than the layout, the footer
  * stays at the bottom of the layout.
  *
  * When content scrolls under the header or the footer, it gets a semi-transparent
  * background, a backdrop blur and a border. The change follows the scroll position
  * over the first and the last 48 pixels of scrolling. Without support for scroll-driven
- * animations, and with reduced motion, the change is instant.
+ * animations, and with reduced motion, the change is instant. With `theme="static-bars"`,
+ * content never scrolls under them.
  *
  * Add the `view-layout-title` class to the title of the view in the header, such as a
  * heading, to give it the title text styles of the layout. The class works on any

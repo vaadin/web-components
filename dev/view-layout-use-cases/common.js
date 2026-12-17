@@ -99,6 +99,17 @@ const commonOptions = [
       toggleTheme(document.querySelector('vaadin-view-layout'), 'aligned-bars', !!value);
     },
   },
+  {
+    label: 'Header and footer scrolling',
+    values: [
+      ['', 'Sticky'],
+      ['static-bars', 'Scroll with the content'],
+    ],
+    value: '',
+    onChange(value) {
+      toggleTheme(document.querySelector('vaadin-view-layout'), 'static-bars', !!value);
+    },
+  },
 ];
 
 /**

@@ -146,6 +146,23 @@ describe('vaadin-view-layout', () => {
       expect(itemTop).to.be.closeTo(header.getBoundingClientRect().bottom + paddingBlock, 1);
     });
 
+    it('should not keep elements below the header with the static-bars variant', async () => {
+      layout.setAttribute('theme', 'static-bars');
+      await nextFrame();
+
+      items[10].scrollIntoView({ block: 'start' });
+      const itemTop = items[10].getBoundingClientRect().top;
+      expect(itemTop).to.be.closeTo(layout.getBoundingClientRect().top + paddingBlock, 1);
+    });
+
+    it('should scroll the header with the content with the static-bars variant', async () => {
+      layout.setAttribute('theme', 'static-bars');
+      await nextFrame();
+
+      layout.scrollTop = 200;
+      expect(header.getBoundingClientRect().bottom).to.be.below(layout.getBoundingClientRect().top);
+    });
+
     it('should update the scroll padding when the header content is removed', async () => {
       layout.querySelector('[slot="header"]').remove();
       await nextResize(header);
