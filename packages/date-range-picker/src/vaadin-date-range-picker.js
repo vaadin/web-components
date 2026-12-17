@@ -531,7 +531,7 @@ class DateRangePicker extends I18nMixin(
 
     if (props.has('showWeekNumbers') || props.has('__effectiveI18n')) {
       // Currently only supported for locales that start the week on Monday.
-      this.toggleAttribute('week-numbers', this.showWeekNumbers && this.__effectiveI18n.firstDayOfWeek === 1);
+      this.toggleAttribute('week-numbers', !!this.showWeekNumbers && this.__effectiveI18n.firstDayOfWeek === 1);
     }
   }
 
@@ -765,7 +765,7 @@ class DateRangePicker extends I18nMixin(
       <vaadin-date-range-picker-overlay-content
         slot="overlay"
         .i18n="${this.__effectiveI18n}"
-        .showWeekNumbers="${this.showWeekNumbers}"
+        .showWeekNumbers="${!!this.showWeekNumbers}"
         ?fullscreen="${this.__fullscreen}"
         @close="${this.#onOverlayContentClose}"
         @focus-input="${this.#onOverlayContentFocusInput}"

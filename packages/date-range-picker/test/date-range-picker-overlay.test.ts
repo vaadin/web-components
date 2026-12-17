@@ -424,6 +424,17 @@ describe('overlay', () => {
         expect(picker.hasAttribute('week-numbers')).to.be.false;
       });
 
+      it('should treat undefined showWeekNumbers as false', async () => {
+        picker.showWeekNumbers = undefined as unknown as boolean;
+        await open(picker);
+
+        expect(picker.hasAttribute('week-numbers')).to.be.false;
+        expect(getVisibleWeekNumbers()).to.be.empty;
+        const calendar = getOverlayContent(picker)!.querySelector('vaadin-month-calendar')!;
+        const weekdays = calendar.shadowRoot!.querySelectorAll('[part~="weekday"]:not(:empty)');
+        expect(weekdays).to.have.lengthOf(7);
+      });
+
       it('should fit the months with week numbers in the calendar', async () => {
         await open(picker);
         const initialItemHeight = getMonthScroller().itemHeight;
