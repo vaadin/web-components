@@ -1,12 +1,33 @@
 import { expect } from '@vaadin/chai-plugins';
-import { fire, fixtureSync, nextRender, nextUpdate, tabKeyDown } from '@vaadin/testing-helpers';
+import {
+  enterKeyDown,
+  fire,
+  fixtureSync,
+  mousedown,
+  nextRender,
+  nextUpdate,
+  tabKeyDown,
+} from '@vaadin/testing-helpers';
 import '../src/vaadin-side-nav-item.js';
+import { Popover } from '@vaadin/popover/src/vaadin-popover.js';
 import { Tooltip } from '@vaadin/tooltip/src/vaadin-tooltip.js';
 
 describe('side-nav-item mode', () => {
   let item;
 
+  function pointerClick(target) {
+    mousedown(target);
+    target.click();
+  }
+
+  function keyboardClick(target) {
+    enterKeyDown(target);
+    target.click();
+  }
+
   before(() => {
+    Popover.setDefaultHoverDelay(0);
+    Popover.setDefaultHideDelay(0);
     Tooltip.setDefaultFocusDelay(0);
     Tooltip.setDefaultHoverDelay(0);
     Tooltip.setDefaultHideDelay(0);
@@ -50,6 +71,69 @@ describe('side-nav-item mode', () => {
       item.disabled = true;
       await nextRender();
       toggle.click();
+      await nextRender();
+      expect(popover.opened).to.be.false;
+    });
+
+    it('should open popover on toggle button mouseenter and close on mouseleave', async () => {
+      fire(toggle, 'mouseenter');
+      await nextRender();
+      expect(popover.opened).to.be.true;
+
+      fire(toggle, 'mouseleave');
+      await nextRender();
+      expect(popover.opened).to.be.false;
+    });
+
+    it('should not open popover on toggle button mouseenter when disabled', async () => {
+      item.disabled = true;
+      await nextRender();
+      fire(toggle, 'mouseenter');
+      await nextRender();
+      expect(popover.opened).to.be.false;
+    });
+
+    it('should only close popover opened on mouseenter on second pointer click', async () => {
+      fire(toggle, 'mouseenter');
+      await nextRender();
+      pointerClick(toggle);
+      await nextRender();
+      expect(popover.opened).to.be.true;
+
+      pointerClick(toggle);
+      await nextRender();
+      expect(popover.opened).to.be.false;
+    });
+
+    it('should close popover opened on pointer click on next pointer click', async () => {
+      pointerClick(toggle);
+      await nextRender();
+      expect(popover.opened).to.be.true;
+
+      pointerClick(toggle);
+      await nextRender();
+      expect(popover.opened).to.be.false;
+    });
+
+    it('should not close popover opened on keyboard click on mouseleave', async () => {
+      keyboardClick(toggle);
+      await nextRender();
+      fire(toggle, 'mouseenter');
+      fire(toggle, 'mouseleave');
+      await nextRender();
+      expect(popover.opened).to.be.true;
+    });
+
+    it('should close popover on mouseleave when reopened on mouseenter after keyboard click', async () => {
+      keyboardClick(toggle);
+      await nextRender();
+      keyboardClick(toggle);
+      await nextRender();
+      fire(toggle, 'mouseenter');
+      await nextRender();
+      expect(popover.opened).to.be.true;
+
+      fire(toggle, 'mouseleave');
       await nextRender();
       expect(popover.opened).to.be.false;
     });

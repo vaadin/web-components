@@ -7,6 +7,7 @@ import '@vaadin/popover/src/vaadin-popover.js';
 import { html, LitElement, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
+import { isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
 import { screenReaderOnly } from '@vaadin/a11y-base/src/styles/sr-only-styles.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
@@ -21,6 +22,9 @@ import { sideNavItemContentStyles } from './styles/vaadin-side-nav-item-content-
 import { sharedChildrenStyles, sharedStyles } from './styles/vaadin-side-nav-shared-base-styles.js';
 import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
 import { SideNavItemTooltipMixin } from './vaadin-side-nav-item-tooltip-mixin.js';
+
+const POPOVER_TRIGGER = ['hover', 'click'];
+const POPOVER_KEYBOARD_TRIGGER = ['click'];
 
 /**
  * A navigation item to be used within `<vaadin-side-nav>`. Represents a navigation target.
@@ -162,8 +166,8 @@ class SideNavItem extends SideNavChildrenMixin(
        *   font. The suffix is visually hidden but stays in the accessibility tree.
        *
        * Both icon modes only apply to items with a prefix, and show the child
-       * items in a popover that opens on click. The popover shows the link
-       * to `path` above the child items.
+       * items in a popover that opens on hover and on click. The popover shows
+       * the link to `path` above the child items.
        */
       mode: {
         type: String,
@@ -242,6 +246,15 @@ class SideNavItem extends SideNavChildrenMixin(
       __popoverOpened: {
         type: Boolean,
         value: false,
+      },
+
+      /**
+       * Set to `pointer` or `keyboard` once the toggle button is clicked,
+       * not set while the popover is only opened on hover.
+       * @private
+       */
+      __popoverClickSource: {
+        type: String,
       },
     };
   }
@@ -340,6 +353,7 @@ class SideNavItem extends SideNavChildrenMixin(
                 position="end-top"
                 aria-labelledby="link"
                 exportparts="overlay, content: overlay-content"
+                .trigger="${this.__popoverTrigger}"
                 .opened="${this.__popoverOpened}"
                 @opened-changed="${this.__onPopoverOpenedChanged}"
                 @click="${this.__onPopoverContentClick}"
@@ -441,10 +455,26 @@ class SideNavItem extends SideNavChildrenMixin(
     // Prevent the event from being handled
     // by the content click listener below
     event.stopPropagation();
-    // The popover toggles itself on the button click
     if (!this.__isPopoverParent) {
       this.__toggleExpanded();
+      return;
     }
+    const source = isKeyboardActive() ? 'keyboard' : 'pointer';
+    // The popover toggles itself on the button click. Prevent
+    // the first pointer click from closing it when opened on hover.
+    if (this.__popoverOpened && !this.__popoverClickSource && source === 'pointer') {
+      event.stopImmediatePropagation();
+    }
+    this.__popoverClickSource = source;
+  }
+
+  /** @private */
+  get __popoverTrigger() {
+    if (this.disabled) {
+      return null;
+    }
+    // Do not close on mouse leave when opened with keyboard
+    return this.__popoverClickSource === 'keyboard' ? POPOVER_KEYBOARD_TRIGGER : POPOVER_TRIGGER;
   }
 
   /** @private */
@@ -453,6 +483,8 @@ class SideNavItem extends SideNavChildrenMixin(
     // Text updates in place do not fire slotchange
     if (this.__popoverOpened) {
       this.__updateLabelText();
+    } else {
+      this.__popoverClickSource = null;
     }
   }
 
