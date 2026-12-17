@@ -62,6 +62,7 @@ assertType<boolean>(picker.opened);
 assertType<boolean>(picker.autofocus);
 assertType<string | null | undefined>(picker.startPlaceholder);
 assertType<string | null | undefined>(picker.endPlaceholder);
+assertType<boolean>(picker.showWeekNumbers);
 
 // I18n
 assertType<DateRangePickerI18n>({});

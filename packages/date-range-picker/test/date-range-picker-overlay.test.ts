@@ -369,6 +369,89 @@ describe('overlay', () => {
       await nextUpdate(getOverlayContent(picker)!);
       expect(getButton('cancel-button').textContent).to.equal('Abbrechen');
     });
+
+    describe('week numbers', () => {
+      function getMonthScroller() {
+        return getOverlayContent(picker)!.querySelector<HTMLElement & { itemHeight: number }>('[slot="months"]')!;
+      }
+
+      function getVisibleWeekNumbers() {
+        const calendars = getOverlayContent(picker)!.querySelectorAll('vaadin-month-calendar');
+        return [...calendars]
+          .flatMap((calendar) => [...calendar.shadowRoot!.querySelectorAll<HTMLElement>('[part~="week-number"]')])
+          .filter((cell) => cell.checkVisibility());
+      }
+
+      it('should not show week numbers by default or when the week does not start on Monday', async () => {
+        await open(picker);
+        expect(getVisibleWeekNumbers()).to.be.empty;
+
+        picker.showWeekNumbers = true;
+        await nextUpdate(picker);
+        await nextRender();
+        expect(getVisibleWeekNumbers()).to.be.empty;
+      });
+
+      it('should show week numbers when the week starts on Monday', async () => {
+        picker.showWeekNumbers = true;
+        picker.i18n = { firstDayOfWeek: 1 };
+        await open(picker);
+        expect(getVisibleWeekNumbers()).to.not.be.empty;
+      });
+
+      it('should show week numbers when enabled while opened', async () => {
+        picker.i18n = { firstDayOfWeek: 1 };
+        await open(picker);
+
+        picker.showWeekNumbers = true;
+        await nextUpdate(picker);
+        await nextRender();
+
+        expect(getVisibleWeekNumbers()).to.not.be.empty;
+      });
+
+      it('should toggle week-numbers attribute on showWeekNumbers and i18n change', async () => {
+        picker.showWeekNumbers = true;
+        await nextUpdate(picker);
+        expect(picker.hasAttribute('week-numbers')).to.be.false;
+
+        picker.i18n = { firstDayOfWeek: 1 };
+        await nextUpdate(picker);
+        expect(picker.hasAttribute('week-numbers')).to.be.true;
+
+        picker.showWeekNumbers = false;
+        await nextUpdate(picker);
+        expect(picker.hasAttribute('week-numbers')).to.be.false;
+      });
+
+      it('should treat undefined showWeekNumbers as false', async () => {
+        picker.showWeekNumbers = undefined as unknown as boolean;
+        await open(picker);
+
+        expect(picker.hasAttribute('week-numbers')).to.be.false;
+        expect(getVisibleWeekNumbers()).to.be.empty;
+        const calendar = getOverlayContent(picker)!.querySelector('vaadin-month-calendar')!;
+        const weekdays = calendar.shadowRoot!.querySelectorAll('[part~="weekday"]:not(:empty)');
+        expect(weekdays).to.have.lengthOf(7);
+      });
+
+      it('should fit the months with week numbers in the calendar', async () => {
+        await open(picker);
+        const initialItemHeight = getMonthScroller().itemHeight;
+        picker.close();
+        await nextRender();
+
+        // Week numbers make the months taller, which changes the item height defined in CSS
+        picker.showWeekNumbers = true;
+        picker.i18n = { firstDayOfWeek: 1 };
+        await open(picker);
+
+        const scroller = getMonthScroller();
+        expect(scroller.itemHeight).to.be.above(initialItemHeight);
+        const wrapper = scroller.querySelector('div[slot]')!;
+        expect(wrapper.getBoundingClientRect().height).to.be.closeTo(scroller.itemHeight, 0.1);
+      });
+    });
   });
 
   describe('accessibility', () => {
