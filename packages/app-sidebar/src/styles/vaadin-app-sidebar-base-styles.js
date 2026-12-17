@@ -32,7 +32,7 @@ export const appSidebarStyles = css`
     padding: var(--vaadin-app-sidebar-footer-padding, var(--vaadin-padding-s));
   }
 
-  [part~='content'] {
+  #content {
     flex: 1;
     min-height: 0;
     box-sizing: border-box;
@@ -42,11 +42,11 @@ export const appSidebarStyles = css`
     border-block: var(--vaadin-app-sidebar-divider-width, 1px) solid transparent;
   }
 
-  :host([overflow~='top']) [part~='content'] {
+  :host([overflow~='top']) #content {
     border-top-color: var(--vaadin-app-sidebar-divider-color, var(--vaadin-border-color-secondary));
   }
 
-  :host([overflow~='bottom']) [part~='content'] {
+  :host([overflow~='bottom']) #content {
     border-bottom-color: var(--vaadin-app-sidebar-divider-color, var(--vaadin-border-color-secondary));
   }
 `;
