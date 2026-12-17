@@ -60,6 +60,14 @@ describe('vaadin-month-calendar', () => {
       await expect(monthCalendar).shadowDom.to.equalSnapshot();
     });
 
+    it('range', async () => {
+      monthCalendar.rangeStart = new Date(2016, 1, 10);
+      monthCalendar.rangeEnd = new Date(2016, 1, 14);
+      monthCalendar.activeRangeEnd = 'end';
+      await nextUpdate(monthCalendar);
+      await expect(monthCalendar).shadowDom.to.equalSnapshot();
+    });
+
     describe('date metadata', () => {
       let controller;
 

@@ -2,7 +2,10 @@
 export const snapshots = {};
 
 snapshots["vaadin-date-range-picker host default"] = 
-`<vaadin-date-range-picker role="group">
+`<vaadin-date-range-picker
+  active-input="start"
+  role="group"
+>
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
@@ -38,6 +41,7 @@ snapshots["vaadin-date-range-picker host default"] =
 
 snapshots["vaadin-date-range-picker host label"] = 
 `<vaadin-date-range-picker
+  active-input="start"
   aria-labelledby="label-vaadin-date-range-picker-0"
   has-label=""
   role="group"
@@ -78,6 +82,7 @@ snapshots["vaadin-date-range-picker host label"] =
 
 snapshots["vaadin-date-range-picker host helper"] = 
 `<vaadin-date-range-picker
+  active-input="start"
   aria-describedby="helper-vaadin-date-range-picker-1"
   has-helper=""
   role="group"
@@ -123,6 +128,7 @@ snapshots["vaadin-date-range-picker host helper"] =
 
 snapshots["vaadin-date-range-picker host error"] = 
 `<vaadin-date-range-picker
+  active-input="start"
   aria-describedby="error-message-vaadin-date-range-picker-2"
   has-error-message=""
   invalid=""
@@ -163,6 +169,7 @@ snapshots["vaadin-date-range-picker host error"] =
 
 snapshots["vaadin-date-range-picker host required"] = 
 `<vaadin-date-range-picker
+  active-input="start"
   aria-required="true"
   required=""
   role="group"
@@ -204,6 +211,7 @@ snapshots["vaadin-date-range-picker host required"] =
 
 snapshots["vaadin-date-range-picker host accessibleDescriptionRef"] = 
 `<vaadin-date-range-picker
+  active-input="start"
   aria-describedby="accessible-description-ref-0"
   role="group"
 >
@@ -242,6 +250,7 @@ snapshots["vaadin-date-range-picker host accessibleDescriptionRef"] =
 
 snapshots["vaadin-date-range-picker host disabled"] = 
 `<vaadin-date-range-picker
+  active-input="start"
   aria-disabled="true"
   disabled=""
   role="group"
@@ -283,6 +292,7 @@ snapshots["vaadin-date-range-picker host disabled"] =
 
 snapshots["vaadin-date-range-picker host readonly"] = 
 `<vaadin-date-range-picker
+  active-input="start"
   readonly=""
   role="group"
 >
@@ -322,7 +332,10 @@ snapshots["vaadin-date-range-picker host readonly"] =
 /* end snapshot vaadin-date-range-picker host readonly */
 
 snapshots["vaadin-date-range-picker host placeholders"] = 
-`<vaadin-date-range-picker role="group">
+`<vaadin-date-range-picker
+  active-input="start"
+  role="group"
+>
   <input
     aria-expanded="false"
     aria-haspopup="dialog"
@@ -360,6 +373,7 @@ snapshots["vaadin-date-range-picker host placeholders"] =
 
 snapshots["vaadin-date-range-picker host opened default"] = 
 `<vaadin-date-range-picker
+  active-input="start"
   focused=""
   opened=""
   role="group"

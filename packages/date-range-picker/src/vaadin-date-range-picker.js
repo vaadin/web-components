@@ -85,6 +85,7 @@ const DEFAULT_I18N = Object.freeze({
  * `readonly`           | Set when the element is readonly
  * `opened`             | Set when the overlay is opened
  * `week-numbers`       | Set when week numbers are shown in the calendar
+ * `active-input`       | The end of the range being edited: `start` or `end`. Resets to `start` when the field has no focus
  *
  * The following custom CSS properties are available for styling:
  *
@@ -242,6 +243,15 @@ class DateRangePicker extends I18nMixin(
       },
 
       /** @private */
+      __activeInput: {
+        type: String,
+        value: 'start',
+        attribute: 'active-input',
+        reflectToAttribute: true,
+        sync: true,
+      },
+
+      /** @private */
       __fullscreen: {
         type: Boolean,
         value: false,
@@ -350,12 +360,6 @@ class DateRangePicker extends I18nMixin(
 
   #endInput;
 
-  /**
-   * The input that was focused last. Focus goes to it when the overlay
-   * opens, and returns to it when the overlay closes.
-   */
-  #activeInput;
-
   #overlayContentRendered = false;
 
   #focusOverlayOnOpen = false;
@@ -373,6 +377,12 @@ class DateRangePicker extends I18nMixin(
   #endDate = null;
 
   #committedValue = '';
+
+  /** @type {Date | null} */
+  #displayedStartDate = null;
+
+  /** @type {Date | null} */
+  #displayedEndDate = null;
 
   /** @protected */
   render() {
@@ -487,6 +497,11 @@ class DateRangePicker extends I18nMixin(
       this.__startText = this.#formatDate(this.#startDate);
       this.__endText = this.#formatDate(this.#endDate);
     }
+
+    if (props.has('__startText') || props.has('__endText') || props.has('__effectiveI18n')) {
+      this.#displayedStartDate = this.#parseDate(this.__startText);
+      this.#displayedEndDate = this.#parseDate(this.__endText);
+    }
   }
 
   /** @protected */
@@ -495,7 +510,6 @@ class DateRangePicker extends I18nMixin(
 
     this.#startInput = this.querySelector('[slot="start-input"]');
     this.#endInput = this.querySelector('[slot="end-input"]');
-    this.#activeInput = this.#startInput;
 
     if (!this.hasAttribute('role')) {
       this.setAttribute('role', 'group');
@@ -641,7 +655,7 @@ class DateRangePicker extends I18nMixin(
     this.#keepFocusRing = focused && isKeyboardActive();
 
     if (wasFocused && !focused) {
-      this.#activeInput = this.#startInput;
+      this.__activeInput = 'start';
       this.#commitInputValues('blur');
     }
   }
@@ -766,6 +780,9 @@ class DateRangePicker extends I18nMixin(
         slot="overlay"
         .i18n="${this.__effectiveI18n}"
         .showWeekNumbers="${!!this.showWeekNumbers}"
+        .rangeStart="${this.#displayedStartDate}"
+        .rangeEnd="${this.#displayedEndDate}"
+        .activeRangeEnd="${this.__activeInput}"
         ?fullscreen="${this.__fullscreen}"
         @close="${this.#onOverlayContentClose}"
         @focus-input="${this.#onOverlayContentFocusInput}"
@@ -775,29 +792,41 @@ class DateRangePicker extends I18nMixin(
 
   #onStartInput(event) {
     this.__startText = event.target.value;
-    this.#openOnTyping(event.target);
+    this.#onTyping(event.target);
   }
 
   #onEndInput(event) {
     this.__endText = event.target.value;
-    this.#openOnTyping(event.target);
+    this.#onTyping(event.target);
   }
 
-  #openOnTyping(input) {
-    if (input.value) {
+  #onTyping(input) {
+    if (!input.value) {
+      return;
+    }
+
+    if (!this.opened) {
       this.open();
+      return;
+    }
+
+    const date = this.#parseDate(input.value);
+    if (date) {
+      this.#overlayContent.focusedDate = date;
     }
   }
 
   #onInputFocus(event) {
-    this.#activeInput = event.target;
+    this.#setActiveInput(event.target);
   }
 
   #onInputMouseDown(event) {
     // In fullscreen, a click opens the overlay without focusing the input
     if (this.__fullscreen) {
       event.preventDefault();
-      this.#activeInput = event.target;
+      if (!this.readonly) {
+        this.#setActiveInput(event.target);
+      }
     }
   }
 
@@ -840,10 +869,14 @@ class DateRangePicker extends I18nMixin(
     const content = this.#overlayContent;
     content.reset();
 
-    // Shows the current month, and makes today the date that receives focus
-    const today = new Date();
-    content.initialPosition = today;
-    content.focusedDate = today;
+    const [activeDate, otherDate] =
+      this.__activeInput === 'end'
+        ? [this.#displayedEndDate, this.#displayedStartDate]
+        : [this.#displayedStartDate, this.#displayedEndDate];
+    const date = activeDate || otherDate || new Date();
+    content.initialPosition = date;
+    content.scrollToDate(date);
+    content.focusedDate = date;
 
     if (this.#focusOverlayOnOpen || this.__fullscreen) {
       this.#focusOverlayOnOpen = false;
@@ -893,9 +926,23 @@ class DateRangePicker extends I18nMixin(
     input.select();
   }
 
+  #setActiveInput(input) {
+    const activeInput = input === this.#endInput ? 'end' : 'start';
+    if (activeInput === this.__activeInput) {
+      return;
+    }
+    this.__activeInput = activeInput;
+
+    const date = activeInput === 'end' ? this.#displayedEndDate : this.#displayedStartDate;
+    if (this.opened && date) {
+      this.#overlayContent.focusedDate = date;
+    }
+  }
+
   #focusActiveInput() {
-    if (this.#canFocusInputs() && !isElementFocused(this.#activeInput)) {
-      this.#activeInput.focus({ focusVisible: isKeyboardActive() });
+    const input = this.__activeInput === 'end' ? this.#endInput : this.#startInput;
+    if (this.#canFocusInputs() && !isElementFocused(input)) {
+      input.focus({ focusVisible: isKeyboardActive() });
     }
   }
 

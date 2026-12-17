@@ -5,7 +5,7 @@ import sinon from 'sinon';
 import './enable-feature-flag.js';
 import '../vaadin-date-range-picker.js';
 import type { DateRangePicker } from '../vaadin-date-range-picker.js';
-import { getFocusedDate, getOverlayContent, isSameDay, untilOverlayRendered } from './helpers.js';
+import { getFocusedDate, getOverlayContent, isSameDay, open, setInputValue, untilOverlayRendered } from './helpers.js';
 
 describe('overlay keyboard', () => {
   let wrapper: HTMLElement;
@@ -52,12 +52,62 @@ describe('overlay keyboard', () => {
 
       it(`should focus today in the calendar on ${key} when already opened`, async () => {
         startInput.focus();
-        await sendKeys({ type: '1' });
-        await untilOverlayRendered(picker);
+        await open(picker);
         await sendKeys({ press: key });
         await untilOverlayRendered(picker);
         expect(isSameDay(getFocusedDate(), new Date())).to.be.true;
       });
+    });
+
+    it('should focus the date of the active input when opened with ArrowDown', async () => {
+      picker.value = '2020-03-10/2020-04-15';
+      endInput.focus();
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
+      expect(isSameDay(getFocusedDate(), new Date(2020, 3, 15))).to.be.true;
+    });
+
+    it('should focus the typed date on ArrowDown when already opened', async () => {
+      startInput.focus();
+      await open(picker);
+      setInputValue(startInput, '3/12/2020');
+      await untilOverlayRendered(picker);
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
+      expect(isSameDay(getFocusedDate(), new Date(2020, 2, 12))).to.be.true;
+    });
+
+    it('should focus the date of the other input on ArrowDown after focusing it while opened', async () => {
+      picker.value = '2020-03-10/2020-03-14';
+      startInput.focus();
+      await open(picker);
+      endInput.focus();
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
+      expect(isSameDay(getFocusedDate(), new Date(2020, 2, 14))).to.be.true;
+    });
+
+    it('should keep the focused date on ArrowDown after focusing an empty input while opened', async () => {
+      picker.value = '2020-03-10/2020-03-14';
+      setInputValue(endInput, '');
+      startInput.focus();
+      await open(picker);
+      endInput.focus();
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
+      expect(isSameDay(getFocusedDate(), new Date(2020, 2, 10))).to.be.true;
+    });
+
+    it('should keep the focused date when the value is set while focus is in the calendar', async () => {
+      picker.value = '2020-03-10/2020-03-14';
+      startInput.focus();
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
+      await sendKeys({ press: 'PageDown' });
+      await untilOverlayRendered(picker);
+      picker.value = '2020-01-05/2020-01-20';
+      await untilOverlayRendered(picker);
+      expect(isSameDay(getFocusedDate(), new Date(2020, 3, 10))).to.be.true;
     });
 
     it('should not open on ArrowDown when read-only', async () => {
@@ -104,9 +154,9 @@ describe('overlay keyboard', () => {
 
   describe('Tab', () => {
     beforeEach(async () => {
+      picker.value = '2020-03-10/2020-03-14';
       startInput.focus();
-      await sendKeys({ type: '1' });
-      await untilOverlayRendered(picker);
+      await open(picker);
     });
 
     it('should move focus from the start input to the end input on Tab', async () => {
@@ -118,7 +168,7 @@ describe('overlay keyboard', () => {
       await sendKeys({ press: 'Tab' });
       await sendKeys({ press: 'Tab' });
       await untilOverlayRendered(picker);
-      expect(isSameDay(getFocusedDate(), new Date())).to.be.true;
+      expect(isSameDay(getFocusedDate(), new Date(2020, 2, 14))).to.be.true;
     });
 
     it('should move focus from the start input to the Cancel button on Shift+Tab', async () => {
@@ -136,7 +186,7 @@ describe('overlay keyboard', () => {
       await sendKeys({ press: 'Shift+Tab' });
       await sendKeys({ press: 'Tab' });
       expect(startInput.selectionStart).to.equal(0);
-      expect(startInput.selectionEnd).to.equal(1);
+      expect(startInput.selectionEnd).to.equal(startInput.value.length);
     });
 
     it('should move focus from the calendar to the end input on Shift+Tab', async () => {

@@ -46,6 +46,30 @@ export const MonthCalendarMixin = (superClass) =>
         },
 
         /**
+         * A `Date` object for the first date of the displayed range.
+         */
+        rangeStart: {
+          type: Object,
+          sync: true,
+        },
+
+        /**
+         * A `Date` object for the last date of the displayed range.
+         */
+        rangeEnd: {
+          type: Object,
+          sync: true,
+        },
+
+        /**
+         * The end of the displayed range that is marked as active: `start` or `end`.
+         */
+        activeRangeEnd: {
+          type: String,
+          sync: true,
+        },
+
+        /**
          * Set true to display ISO-8601 week numbers in the calendar. Notice that
          * displaying week numbers is only supported when `i18n.firstDayOfWeek`
          * is 1 (Monday).
@@ -375,6 +399,25 @@ export const MonthCalendarMixin = (superClass) =>
         result.push('selected');
       }
 
+      const isRangeStart = dateEquals(date, this.rangeStart);
+      const isRangeEnd = dateEquals(date, this.rangeEnd);
+
+      if (isRangeStart) {
+        result.push('range-start');
+      }
+
+      if (isRangeEnd) {
+        result.push('range-end');
+      }
+
+      if (this.__isDayInRange(date)) {
+        result.push('in-range');
+      }
+
+      if ((isRangeStart && this.activeRangeEnd === 'start') || (isRangeEnd && this.activeRangeEnd === 'end')) {
+        result.push('active-range-end');
+      }
+
       if (this._isToday(date)) {
         result.push('today');
       }
@@ -402,8 +445,17 @@ export const MonthCalendarMixin = (superClass) =>
     }
 
     /** @private */
+    __isDayInRange(date) {
+      if (!date || !this.rangeStart || !this.rangeEnd) {
+        return false;
+      }
+      return date >= normalizeDate(this.rangeStart) && date <= normalizeDate(this.rangeEnd);
+    }
+
+    /** @private */
     __computeDayAriaSelected(date, selectedDate) {
-      return String(this.__isDaySelected(date, selectedDate));
+      const isRangeEnd = dateEquals(date, this.rangeStart) || dateEquals(date, this.rangeEnd);
+      return String(this.__isDaySelected(date, selectedDate) || isRangeEnd);
     }
 
     /**

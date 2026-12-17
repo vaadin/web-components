@@ -112,19 +112,55 @@ export const monthCalendarStyles = css`
     color: var(--vaadin-date-picker-date-today-color, var(--vaadin-text-color));
   }
 
-  [part~='selected'] {
+  [part~='range-start']::after,
+  [part~='range-end']::after {
+    background: color-mix(
+      in srgb,
+      var(--vaadin-date-picker-date-selected-background, var(--vaadin-text-color)) 35%,
+      var(--vaadin-background-color)
+    );
+    outline-offset: 1px;
+  }
+
+  [part~='selected'],
+  [part~='active-range-end'] {
     color: var(--vaadin-date-picker-date-selected-color, var(--vaadin-background-color));
   }
 
-  [part~='selected']::after {
+  [part~='selected']::after,
+  [part~='active-range-end']::after {
     background: var(--vaadin-date-picker-date-selected-background, var(--vaadin-text-color));
     outline-offset: 1px;
+  }
+
+  [part~='in-range']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: color-mix(
+      in srgb,
+      var(--vaadin-date-picker-date-selected-background, var(--vaadin-text-color)) 12%,
+      transparent
+    );
+  }
+
+  [part~='in-range'][part~='range-start']::before {
+    inset-inline-start: 50%;
+  }
+
+  [part~='in-range'][part~='range-end']::before {
+    inset-inline-end: 50%;
   }
 
   [disabled] {
     cursor: var(--vaadin-disabled-cursor);
     color: var(--vaadin-date-picker-date-disabled-color, var(--vaadin-text-color-disabled));
     opacity: 0.7;
+  }
+
+  [part~='in-range'][disabled] {
+    opacity: 1;
   }
 
   [hidden] {
@@ -140,11 +176,22 @@ export const monthCalendarStyles = css`
       font-weight: 600;
     }
 
-    [part~='selected'] {
+    [part~='selected'],
+    [part~='active-range-end'] {
       forced-color-adjust: none;
       --vaadin-date-picker-date-selected-color: SelectedItemText;
       color: SelectedItemText !important;
       --vaadin-date-picker-date-selected-background: SelectedItem;
+    }
+
+    [part~='in-range']::before {
+      border-block: 1px solid CanvasText;
+    }
+
+    [part~='range-start']:not([part~='active-range-end'])::after,
+    [part~='range-end']:not([part~='active-range-end'])::after {
+      background: Canvas;
+      border: 1px solid CanvasText;
     }
 
     [disabled] {

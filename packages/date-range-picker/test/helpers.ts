@@ -46,6 +46,11 @@ export async function open(picker: DateRangePicker): Promise<void> {
   await untilOverlayRendered(picker);
 }
 
+export function setInputValue(input: HTMLInputElement, value: string): void {
+  input.value = value;
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
 /**
  * The date that has DOM focus in the calendar, or `undefined` when focus is elsewhere.
  */
@@ -72,4 +77,21 @@ export function isSameDay(date: Date | undefined, other: Date): boolean {
     date.getMonth() === other.getMonth() &&
     date.getDate() === other.getDate()
   );
+}
+
+/**
+ * The cell of the given date in the calendar, or `undefined` when no rendered month has it.
+ */
+export function getDateCell(picker: DateRangePicker, date: Date): HTMLElement | undefined {
+  return [...getOverlayContent(picker)!.querySelectorAll('vaadin-month-calendar')]
+    .flatMap((calendar) => [...calendar.shadowRoot!.querySelectorAll<DateCell>('[part~="date"]')])
+    .find((cell) => isSameDay(cell.date, date));
+}
+
+/**
+ * The part names that the given date has for the displayed range.
+ */
+export function getRangeParts(picker: DateRangePicker, date: Date): string[] {
+  const parts = getDateCell(picker, date)!.getAttribute('part')!.split(' ');
+  return parts.filter((part) => ['range-start', 'range-end', 'in-range', 'active-range-end'].includes(part));
 }
