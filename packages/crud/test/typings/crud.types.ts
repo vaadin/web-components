@@ -1,4 +1,5 @@
 import '../../vaadin-crud.js';
+import type { LitElement } from 'lit';
 import type {
   Crud,
   CrudCancelEvent,
@@ -28,6 +29,7 @@ const genericCrud = document.createElement('vaadin-crud');
 assertType<Crud>(genericCrud);
 
 const crud = genericCrud as Crud<User>;
+assertType<LitElement>(crud);
 
 crud.addEventListener('editor-opened-changed', (event) => {
   assertType<CrudEditorOpenedChangedEvent>(event);

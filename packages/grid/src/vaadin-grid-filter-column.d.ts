@@ -3,6 +3,7 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import type { GridDefaultItem } from './vaadin-grid.js';
 import type { GridColumn, GridColumnMixin } from './vaadin-grid-column.js';
 import type { GridFilterColumnMixinClass } from './vaadin-grid-filter-column-mixin.js';
@@ -22,7 +23,7 @@ export * from './vaadin-grid-filter-column-mixin.js';
  *    ...
  * ```
  */
-declare class GridFilterColumn<TItem = GridDefaultItem> extends HTMLElement {
+declare class GridFilterColumn<TItem = GridDefaultItem> extends LitElement {
   hidden: boolean;
 }
 

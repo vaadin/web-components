@@ -8,6 +8,7 @@
  * See https://vaadin.com/commercial-license-and-service-terms for the full
  * license.
  */
+import { LitElement } from 'lit';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { GridDefaultItem } from '@vaadin/grid/src/vaadin-grid.js';
 import type { ThemableMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
@@ -185,7 +186,7 @@ export * from './vaadin-crud-mixin.js';
  * @fires {CustomEvent} save - Fired when user wants to save a new or an existing item. If the default is prevented, no action is performed: the items array is not modified and the dialog is not closed.
  * @fires {CustomEvent} cancel - Fired when user discards edition. If the default is prevented, no action is performed; the listener is responsible for closing the dialog and resetting the item and grid.
  */
-declare class Crud<Item = GridDefaultItem> extends HTMLElement {
+declare class Crud<Item = GridDefaultItem> extends LitElement {
   addEventListener<K extends keyof CrudEventMap<Item>>(
     type: K,
     listener: (this: Crud<Item>, ev: CrudEventMap<Item>[K]) => void,

@@ -1,3 +1,4 @@
+import type { LitElement } from 'lit';
 import type { DelegateFocusMixinClass } from '@vaadin/a11y-base/src/delegate-focus-mixin.js';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import type { FocusMixinClass } from '@vaadin/a11y-base/src/focus-mixin.js';
@@ -47,6 +48,7 @@ const genericComboBox = document.createElement('vaadin-multi-select-combo-box');
 assertType<MultiSelectComboBox>(genericComboBox);
 
 const narrowedComboBox = genericComboBox as MultiSelectComboBox<TestComboBoxItem>;
+assertType<LitElement>(narrowedComboBox);
 
 // Events
 narrowedComboBox.addEventListener('change', (event) => {
@@ -142,6 +144,7 @@ const genericItem = document.createElement('vaadin-multi-select-combo-box-item')
 assertType<MultiSelectComboBoxItem>(genericItem);
 
 const narrowedItem = genericItem as MultiSelectComboBoxItem<TestComboBoxItem>;
+assertType<LitElement>(narrowedItem);
 
 // Item properties
 assertType<TestComboBoxItem>(narrowedItem.item);

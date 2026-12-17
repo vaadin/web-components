@@ -1,3 +1,4 @@
+import type { LitElement } from 'lit';
 import type {
   Grid,
   GridActiveItemChangedEvent,
@@ -28,6 +29,7 @@ const genericGrid = document.createElement('vaadin-grid-pro');
 assertType<GridPro>(genericGrid);
 
 const narrowedGrid = genericGrid as GridPro<TestGridItem>;
+assertType<LitElement>(narrowedGrid);
 assertType<Grid<TestGridItem>>(narrowedGrid);
 assertType<InlineEditingMixinClass>(narrowedGrid);
 
@@ -95,6 +97,7 @@ const genericEditColumn = document.createElement('vaadin-grid-pro-edit-column');
 assertType<GridProEditColumn>(genericEditColumn);
 
 const narrowedEditColumn = genericEditColumn as GridProEditColumn<TestGridItem>;
+assertType<LitElement>(narrowedEditColumn);
 assertType<GridColumn<TestGridItem>>(narrowedEditColumn);
 
 assertType<string | null | undefined>(narrowedEditColumn.path);

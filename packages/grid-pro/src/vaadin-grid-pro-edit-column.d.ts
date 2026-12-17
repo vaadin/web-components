@@ -8,6 +8,7 @@
  * See https://vaadin.com/commercial-license-and-service-terms for the full
  * license.
  */
+import { LitElement } from 'lit';
 import type { GridDefaultItem } from '@vaadin/grid/src/vaadin-grid.js';
 import type { GridColumn, GridColumnMixin } from '@vaadin/grid/src/vaadin-grid-column.js';
 import type { GridProEditColumnMixinClass } from './vaadin-grid-pro-edit-column-mixin.js';
@@ -29,7 +30,7 @@ export * from './vaadin-grid-pro-edit-column-mixin.js';
  *    ...
  * ```
  */
-declare class GridProEditColumn<TItem = GridDefaultItem> extends HTMLElement {
+declare class GridProEditColumn<TItem = GridDefaultItem> extends LitElement {
   hidden: boolean;
 }
 

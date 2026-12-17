@@ -3,6 +3,7 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { I18nMixinClass } from '@vaadin/component-base/src/i18n-mixin.js';
@@ -316,7 +317,7 @@ export interface GridI18n {
  * @fires {CustomEvent} size-changed - Fired when the `size` property changes.
  * @fires {CustomEvent} item-toggle - Fired when the user selects or deselects an item through the selection column.
  */
-declare class Grid<TItem = GridDefaultItem> extends HTMLElement {
+declare class Grid<TItem = GridDefaultItem> extends LitElement {
   /**
    * Sets the default multi-sort priority to use for all grid instances.
    * This method should be called before creating any grid instances.

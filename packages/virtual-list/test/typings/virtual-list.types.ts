@@ -1,4 +1,5 @@
 import '../../vaadin-virtual-list.js';
+import type { LitElement } from 'lit';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { ThemableMixinClass } from '@vaadin/vaadin-themable-mixin';
 import type { VirtualList, VirtualListItemModel, VirtualListRenderer } from '../../vaadin-virtual-list.js';
@@ -19,6 +20,7 @@ interface TestVirtualListItem {
 }
 
 const virtualList = genericVirtualList as VirtualList<TestVirtualListItem>;
+assertType<LitElement>(virtualList);
 
 assertType<VirtualList<TestVirtualListItem>>(virtualList);
 

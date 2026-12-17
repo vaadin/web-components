@@ -10,6 +10,7 @@
  */
 import './vaadin-dashboard-widget.js';
 import './vaadin-dashboard-section.js';
+import { LitElement } from 'lit';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import type { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin';
@@ -235,7 +236,7 @@ export interface DashboardI18n {
  * @fires {CustomEvent} dashboard-item-resize-mode-changed - Fired when an item resize mode changed
  */
 declare class Dashboard<TItem extends DashboardItem = DashboardItem> extends DashboardLayoutMixin(
-  I18nMixin<typeof HTMLElement, DashboardI18n>(ElementMixin(ThemableMixin(HTMLElement))),
+  I18nMixin<typeof LitElement, DashboardI18n>(ElementMixin(ThemableMixin(LitElement))),
 ) {
   /**
    * An array containing the items of the dashboard

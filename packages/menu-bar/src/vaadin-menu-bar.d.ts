@@ -3,6 +3,7 @@
  * Copyright (c) 2019 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { ThemableMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
@@ -83,7 +84,7 @@ export interface MenuBarEventMap<TItem extends MenuBarItem = MenuBarItem>
  * @slot tooltip - A `<vaadin-tooltip>` element for the menu item tooltips.
  * @fires {CustomEvent} item-selected - Fired when a submenu item or menu bar button without children is clicked.
  */
-declare class MenuBar<TItem extends MenuBarItem = MenuBarItem> extends HTMLElement {
+declare class MenuBar<TItem extends MenuBarItem = MenuBarItem> extends LitElement {
   addEventListener<K extends keyof MenuBarEventMap<TItem>>(
     type: K,
     listener: (this: MenuBar<TItem>, ev: MenuBarEventMap<TItem>[K]) => void,

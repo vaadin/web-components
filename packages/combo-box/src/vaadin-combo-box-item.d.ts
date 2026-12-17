@@ -3,6 +3,7 @@
  * Copyright (c) 2015 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import type { DirMixinClass } from '@vaadin/component-base/src/dir-mixin.js';
 import type { ThemableMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import type { ComboBox } from './vaadin-combo-box.js';
@@ -29,7 +30,7 @@ import type { ComboBoxDefaultItem, ComboBoxItemMixinClass } from './vaadin-combo
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  */
-declare class ComboBoxItem extends HTMLElement {}
+declare class ComboBoxItem extends LitElement {}
 
 interface ComboBoxItem<TItem = ComboBoxDefaultItem>
   extends ComboBoxItemMixinClass<TItem, ComboBox>, DirMixinClass, ThemableMixinClass {}

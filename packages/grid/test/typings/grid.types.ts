@@ -1,3 +1,4 @@
+import type { LitElement } from 'lit';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { I18nMixinClass } from '@vaadin/component-base/src/i18n-mixin.js';
@@ -73,6 +74,7 @@ const genericGrid = document.createElement('vaadin-grid');
 assertType<Grid>(genericGrid);
 
 const narrowedGrid = genericGrid as Grid<TestGridItem>;
+assertType<LitElement>(narrowedGrid);
 assertType<DisabledMixinClass>(narrowedGrid);
 assertType<ElementMixinClass>(narrowedGrid);
 assertType<I18nMixinClass<GridI18n>>(narrowedGrid);
@@ -252,6 +254,7 @@ genericColumn.footerRenderer = (root, column) => {
 };
 
 const narrowedColumn = genericColumn as GridColumn<TestGridItem>;
+assertType<LitElement>(narrowedColumn);
 assertType<HTMLElement>(narrowedColumn);
 assertType<ColumnBaseMixinClass<TestGridItem, GridColumn>>(narrowedColumn);
 
@@ -274,6 +277,7 @@ const genericColumnGroup = document.createElement('vaadin-grid-column-group');
 assertType<GridColumnGroup>(genericColumnGroup);
 
 const narrowedColumnGroup = genericColumnGroup as GridColumnGroup<TestGridItem>;
+assertType<LitElement>(narrowedColumnGroup);
 assertType<HTMLElement>(narrowedColumnGroup);
 assertType<ColumnBaseMixinClass<TestGridItem, GridColumnGroup>>(narrowedColumnGroup);
 assertType<string | null | undefined>(narrowedColumnGroup.headerPartName);
@@ -301,6 +305,7 @@ const genericFilterColumn = document.createElement('vaadin-grid-filter-column');
 assertType<GridFilterColumn>(genericFilterColumn);
 
 const narrowedFilterColumn = genericFilterColumn as GridFilterColumn<TestGridItem>;
+assertType<LitElement>(narrowedFilterColumn);
 assertType<GridColumn<TestGridItem>>(narrowedFilterColumn);
 assertType<string | null | undefined>(narrowedFilterColumn.header);
 assertType<string | null | undefined>(narrowedFilterColumn.path);
@@ -310,6 +315,7 @@ const genericSelectionColumn = document.createElement('vaadin-grid-selection-col
 assertType<GridSelectionColumn>(genericSelectionColumn);
 
 const narrowedSelectionColumn = genericSelectionColumn as GridSelectionColumn<TestGridItem>;
+assertType<LitElement>(narrowedSelectionColumn);
 assertType<GridColumn<TestGridItem>>(narrowedSelectionColumn);
 assertType<GridSelectionColumnBaseMixinClass<TestGridItem>>(narrowedSelectionColumn);
 
@@ -328,6 +334,7 @@ const genericSortColumn = document.createElement('vaadin-grid-sort-column');
 assertType<GridSortColumn>(genericSortColumn);
 
 const narrowedSortColumn = genericSortColumn as GridSortColumn<TestGridItem>;
+assertType<LitElement>(narrowedSortColumn);
 assertType<GridColumn<TestGridItem>>(narrowedSortColumn);
 assertType<string | null | undefined>(narrowedSortColumn.path);
 assertType<GridSorterDirection | null | undefined>(narrowedSortColumn.direction);
@@ -360,6 +367,7 @@ const genericTreeColumn = document.createElement('vaadin-grid-tree-column');
 assertType<GridTreeColumn>(genericTreeColumn);
 
 const narrowedTreeColumn = genericTreeColumn as GridTreeColumn<TestGridItem>;
+assertType<LitElement>(narrowedTreeColumn);
 assertType<GridColumn<TestGridItem>>(narrowedTreeColumn);
 assertType<string | null | undefined>(narrowedTreeColumn.path);
 

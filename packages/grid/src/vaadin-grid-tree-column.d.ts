@@ -3,6 +3,7 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import type { GridDefaultItem } from './vaadin-grid.js';
 import type { GridColumn, GridColumnMixin } from './vaadin-grid-column.js';
 import type { GridTreeColumnMixinClass } from './vaadin-grid-tree-column-mixin.js';
@@ -20,7 +21,7 @@ import type { GridTreeColumnMixinClass } from './vaadin-grid-tree-column-mixin.j
  *    ...
  * ```
  */
-declare class GridTreeColumn<TItem = GridDefaultItem> extends HTMLElement {
+declare class GridTreeColumn<TItem = GridDefaultItem> extends LitElement {
   hidden: boolean;
 }
 

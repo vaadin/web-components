@@ -3,6 +3,7 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
+import { LitElement } from 'lit';
 import type { GridDefaultItem } from './vaadin-grid.js';
 import type { GridColumnMixin } from './vaadin-grid-column.js';
 import type { GridColumn } from './vaadin-grid-column.js';
@@ -37,7 +38,7 @@ export * from './vaadin-grid-selection-column-mixin.js';
  *
  * @fires {CustomEvent} select-all-changed - Fired when the `selectAll` property changes.
  */
-declare class GridSelectionColumn<TItem = GridDefaultItem> extends HTMLElement {
+declare class GridSelectionColumn<TItem = GridDefaultItem> extends LitElement {
   hidden: boolean;
 }
 

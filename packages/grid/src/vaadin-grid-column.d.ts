@@ -4,6 +4,7 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 
+import { LitElement } from 'lit';
 import type { GridDefaultItem } from './vaadin-grid.js';
 import type {
   GridBodyRenderer as GridMixinBodyRenderer,
@@ -22,7 +23,7 @@ export type GridHeaderFooterRenderer<TItem = GridDefaultItem> = GridMixinHeaderF
  * See [`<vaadin-grid>`](#/elements/vaadin-grid) documentation for instructions on how
  * to configure the `<vaadin-grid-column>`.
  */
-declare class GridColumn<TItem = GridDefaultItem> extends HTMLElement {
+declare class GridColumn<TItem = GridDefaultItem> extends LitElement {
   hidden: boolean;
 }
 

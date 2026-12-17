@@ -162,6 +162,7 @@ const genericItem = document.createElement('vaadin-combo-box-item');
 assertType<ComboBoxItem>(genericItem);
 
 const narrowedItem = genericItem as ComboBoxItem<TestComboBoxItem>;
+assertType<LitElement>(narrowedItem);
 
 // Item properties
 assertType<TestComboBoxItem>(narrowedItem.item);

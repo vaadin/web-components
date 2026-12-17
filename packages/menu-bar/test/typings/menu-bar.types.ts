@@ -1,4 +1,5 @@
 import '../../vaadin-menu-bar.js';
+import type { LitElement } from 'lit';
 import type { FocusMixinClass } from '@vaadin/a11y-base/src/focus-mixin.js';
 import type { ListMixinClass } from '@vaadin/a11y-base/src/list-mixin.js';
 import type { DirMixinClass } from '@vaadin/component-base/src/dir-mixin.js';
@@ -60,6 +61,7 @@ interface ItemData {
 }
 
 const narrowedMenu = menu as MenuBar<MenuItem<ItemData>>;
+assertType<LitElement>(narrowedMenu);
 
 assertType<ItemData>(narrowedMenu.items[0]);
 assertType<ItemData>(narrowedMenu.items[0].children![0]);
