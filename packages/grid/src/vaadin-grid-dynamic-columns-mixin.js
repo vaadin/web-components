@@ -46,13 +46,19 @@ export const DynamicColumnsMixin = (superClass) =>
          * configurator then changes no column: the configurator fires the
          * internal `column-configurator-visibility-change` event on the
          * grid, with `detail.changes` as an array of `{ key, hidden }`
-         * objects for the column entries that changed, and the list is
-         * expected to be set again with the resulting state.
+         * objects for the column entries that changed, and `detail.id`, a
+         * number that is higher for each event of the grid. The list is
+         * expected to be set again with the resulting state and the id of
+         * the last handled event. Until then, configurators show the
+         * changes of the events that the list does not include.
          *
          * The value is an object with the following properties:
-         * - `revision`: a number that changes with every new value, so that
-         *   a new value replaces the state that the configurator displays
-         *   after a user change, even when the entries are unchanged.
+         * - `revision`: a number that changes with every new value.
+         * - `lastChangeId`: the `detail.id` of the last
+         *   `column-configurator-visibility-change` event that the value
+         *   includes, or 0 when there is none. A value replaces the changes
+         *   of the events up to that id, even when it sets another state,
+         *   and keeps showing the changes of later events.
          * - `items`: the entries in list order. A column entry has `key`,
          *   the `_flowId` of the column, `name`, and the `hidden` and
          *   `hidingDisabled` flags. A column group entry has `key`, unique
@@ -60,7 +66,7 @@ export const DynamicColumnsMixin = (superClass) =>
          *   and the `children` entries. Names are shown as given.
          *
          * Internal API for the Vaadin Flow integration.
-         * @type {{ revision: number, items: !Array<!Object> } | undefined}
+         * @type {{ revision: number, lastChangeId: number, items: !Array<!Object> } | undefined}
          * @protected
          */
         _columnConfiguratorItems: {

@@ -19,11 +19,12 @@ interface ServerItem {
 }
 
 type TestGrid = Grid & {
-  _columnConfiguratorItems?: { revision: number; items: ServerItem[] };
+  _columnConfiguratorItems?: { revision: number; lastChangeId: number; items: ServerItem[] };
   _setColumnsHidden(columns: GridColumn[], hidden: boolean): void;
+  requestUpdate(): void;
 };
 
-type VisibilityChangeEvent = CustomEvent<{ changes: Array<{ key: string; hidden: boolean }> }>;
+type VisibilityChangeEvent = CustomEvent<{ id: number; changes: Array<{ key: string; hidden: boolean }> }>;
 
 function createItems(): ServerItem[] {
   return [
@@ -46,14 +47,23 @@ describe('list provided by the grid', () => {
   let revision: number;
   let spy: sinon.SinonSpy;
 
-  async function setServerItems(items: ServerItem[]) {
-    revision += 1;
-    grid._columnConfiguratorItems = { revision, items };
-    await update(grid);
-  }
-
   function getChanges(call: sinon.SinonSpyCall) {
     return (call.args[0] as VisibilityChangeEvent).detail.changes;
+  }
+
+  function getChangeId(call: sinon.SinonSpyCall) {
+    return (call.args[0] as VisibilityChangeEvent).detail.id;
+  }
+
+  /** The id of the last event fired, as the server would have handled it */
+  function getLastChangeId() {
+    return spy.lastCall ? getChangeId(spy.lastCall) : 0;
+  }
+
+  async function setServerItems(items: ServerItem[], lastChangeId = getLastChangeId()) {
+    revision += 1;
+    grid._columnConfiguratorItems = { revision, lastChangeId, items };
+    await update(grid);
   }
 
   beforeEach(async () => {
@@ -120,7 +130,7 @@ describe('list provided by the grid', () => {
 
     it('should list the items of a grid that gets the list before the configurator targets it', async () => {
       const otherGrid = fixtureSync('<vaadin-grid></vaadin-grid>') as TestGrid;
-      otherGrid._columnConfiguratorItems = { revision: 1, items: createItems() };
+      otherGrid._columnConfiguratorItems = { revision: 1, lastChangeId: 0, items: createItems() };
       configurator.target = otherGrid;
       await update(otherGrid);
       expect(getLabelTree(configurator)).to.eql(['Name', ['First name', 'Last name'], 'Email', 'Id']);
@@ -161,6 +171,12 @@ describe('list provided by the grid', () => {
       toggle(getCheckbox(configurator, 'Email'));
       expect(spy).to.be.calledOnce;
       expect(getChanges(spy.firstCall)).to.eql([{ key: '3', hidden: true }]);
+    });
+
+    it('should fire the events with increasing ids', () => {
+      toggle(getCheckbox(configurator, 'Email'));
+      toggle(getCheckbox(configurator, 'First name'));
+      expect(getChangeId(spy.secondCall)).to.be.above(getChangeId(spy.firstCall));
     });
 
     it('should not bubble the event', () => {
@@ -239,6 +255,49 @@ describe('list provided by the grid', () => {
       expect(getCheckbox(configurator, 'Email').checked).to.be.true;
     });
 
+    it('should update the list when the grid gets a new revision of the same list object', async () => {
+      toggle(getCheckbox(configurator, 'Email'));
+      await update(grid);
+      const list = grid._columnConfiguratorItems!;
+      list.revision += 1;
+      list.lastChangeId = getLastChangeId();
+      list.items = createItems();
+      grid.requestUpdate();
+      await update(grid);
+      expect(getCheckbox(configurator, 'Email').checked).to.be.true;
+    });
+
+    it('should keep showing a change that a new list does not include yet', async () => {
+      toggle(getCheckbox(configurator, 'Email'));
+      await update(grid);
+      await setServerItems(createItems(), 0);
+      expect(getCheckbox(configurator, 'Email').checked).to.be.false;
+    });
+
+    it('should keep showing a later change when the grid gets the list for an earlier one', async () => {
+      toggle(getCheckbox(configurator, 'Email'));
+      const emailChangeId = getChangeId(spy.lastCall);
+      toggle(getCheckbox(configurator, 'First name'));
+      await update(grid);
+      const items = createItems();
+      items[1].hidden = true;
+      await setServerItems(items, emailChangeId);
+      expect(getCheckbox(configurator, 'Email').checked).to.be.false;
+      expect(getCheckbox(configurator, 'First name').checked).to.be.false;
+    });
+
+    it('should report the next change of a column based on its later change', async () => {
+      toggle(getCheckbox(configurator, 'Email'));
+      const emailChangeId = getChangeId(spy.lastCall);
+      toggle(getCheckbox(configurator, 'First name'));
+      await update(grid);
+      const items = createItems();
+      items[1].hidden = true;
+      await setServerItems(items, emailChangeId);
+      toggle(getCheckbox(configurator, 'First name'));
+      expect(getChanges(spy.lastCall)).to.eql([{ key: '1', hidden: false }]);
+    });
+
     it('should show the state of a new list that confirms the change', async () => {
       toggle(getCheckbox(configurator, 'Email'));
       await update(grid);
@@ -257,6 +316,38 @@ describe('list provided by the grid', () => {
       await update(grid);
       expect(spy).to.be.not.called;
       expect(getCheckbox(configurator, 'Email').checked).to.be.true;
+    });
+  });
+
+  describe('several configurators', () => {
+    let otherConfigurator: GridColumnConfigurator;
+
+    beforeEach(async () => {
+      otherConfigurator = fixtureSync('<vaadin-grid-column-configurator></vaadin-grid-column-configurator>');
+      otherConfigurator.target = grid;
+      await update(grid);
+    });
+
+    it('should show a change in the other configurators at once', async () => {
+      toggle(getCheckbox(configurator, 'Email'));
+      await update(grid);
+      expect(getCheckbox(otherConfigurator, 'Email').checked).to.be.false;
+    });
+
+    it('should report the next change in another configurator based on the shown state', async () => {
+      toggle(getCheckbox(configurator, 'Email'));
+      await update(grid);
+      toggle(getCheckbox(otherConfigurator, 'Email'));
+      expect(spy).to.be.calledTwice;
+      expect(getChanges(spy.secondCall)).to.eql([{ key: '3', hidden: false }]);
+    });
+
+    it('should show the state of a new list in all configurators', async () => {
+      toggle(getCheckbox(configurator, 'Email'));
+      await update(grid);
+      await setServerItems(createItems());
+      expect(getCheckbox(configurator, 'Email').checked).to.be.true;
+      expect(getCheckbox(otherConfigurator, 'Email').checked).to.be.true;
     });
   });
 
