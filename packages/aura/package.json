@@ -1,6 +1,6 @@
 {
   "name": "@vaadin/aura",
-  "version": "25.1.14",
+  "version": "25.1.15",
   "publishConfig": {
     "access": "public"
   },
