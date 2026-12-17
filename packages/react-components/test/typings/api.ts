@@ -240,6 +240,7 @@ type PopoverProps = typeof popoverProps;
 assertOmitted<HTMLAttributes<PopoverElement>, PopoverProps>('style');
 assertOmitted<HTMLAttributes<PopoverElement>, PopoverProps>('contentEditable');
 assertOmitted<HTMLAttributes<PopoverElement>, PopoverProps>('onClick');
+assertOmitted<LitElement, PopoverProps>('requestUpdate');
 
 const tabSheetProps = React.createElement(TabSheet, {}).props;
 type TabSheetProps = typeof tabSheetProps;

@@ -1,3 +1,4 @@
+import type { LitElement } from 'lit';
 import type { DelegateFocusMixinClass } from '@vaadin/a11y-base/src/delegate-focus-mixin.js';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import type { FocusMixinClass } from '@vaadin/a11y-base/src/focus-mixin.js';
@@ -22,7 +23,6 @@ import type { ComboBoxItemsMixinClass } from '../../src/vaadin-combo-box-items-m
 import type { ComboBoxMixinClass } from '../../src/vaadin-combo-box-mixin';
 import { ComboBoxPlaceholder } from '../../src/vaadin-combo-box-placeholder';
 import type {
-  ComboBox,
   ComboBoxChangeEvent,
   ComboBoxCustomValueSetEvent,
   ComboBoxFilterChangedEvent,
@@ -33,6 +33,7 @@ import type {
   ComboBoxValidatedEvent,
   ComboBoxValueChangedEvent,
 } from '../../vaadin-combo-box';
+import { ComboBox } from '../../vaadin-combo-box';
 
 interface TestComboBoxItem {
   testProperty: string;
@@ -144,6 +145,17 @@ assertType<LabelMixinClass>(narrowedComboBox);
 assertType<PatternMixinClass>(narrowedComboBox);
 assertType<ValidateMixinClass>(narrowedComboBox);
 assertType<ThemableMixinClass>(narrowedComboBox);
+
+// Lit API
+assertType<LitElement>(narrowedComboBox);
+assertType<Promise<boolean>>(narrowedComboBox.updateComplete);
+
+class CustomComboBox<TItem> extends ComboBox<TItem> {
+  override connectedCallback() {
+    super.connectedCallback();
+  }
+}
+assertType<ComboBox<TestComboBoxItem>>(new CustomComboBox<TestComboBoxItem>());
 
 // Item
 const genericItem = document.createElement('vaadin-combo-box-item');

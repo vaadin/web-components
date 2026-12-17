@@ -4,6 +4,7 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import { createComponent as _createComponent, type EventName } from '@lit/react';
+import type { LitElement } from 'lit';
 import type React from 'react';
 import type { RefAttributes } from 'react';
 import type { ThemePropertyMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-theme-property-mixin.js';
@@ -49,10 +50,10 @@ type EventListeners<R extends EventNames> = {
   [K in keyof R]?: R[K] extends EventName ? (e: R[K]['__eventType']) => void : (e: Event) => void;
 };
 
-// Props derived from custom element class. Currently has limitations of making
-// all properties optional and also surfaces life cycle methods in autocomplete.
+// Props derived from custom element class, without the API inherited from LitElement.
+// Currently has a limitation of making all properties optional.
 // TODO: LoginOverlay has "autofocus" property, so we add it back manually.
-type ElementProps<I> = Partial<Omit<I, keyof HTMLElement>> & { autofocus?: boolean };
+type ElementProps<I> = Partial<Omit<I, keyof LitElement>> & { autofocus?: boolean };
 
 // Acceptable props to the React component.
 type ComponentProps<I, E extends EventNames = {}> = Omit<

@@ -1,3 +1,4 @@
+import type { LitElement, PropertyValues } from 'lit';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { ThemePropertyMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-theme-property-mixin.js';
 import type { PopoverPositionMixinClass } from '../../src/vaadin-popover-position-mixin.js';
@@ -55,3 +56,17 @@ popover.addEventListener('closed', (event) => {
 assertType<(delay: number) => void>(Popover.setDefaultFocusDelay);
 assertType<(delay: number) => void>(Popover.setDefaultHideDelay);
 assertType<(delay: number) => void>(Popover.setDefaultHoverDelay);
+
+// Lit API
+assertType<LitElement>(popover);
+assertType<Promise<boolean>>(popover.updateComplete);
+
+// @ts-expect-error lifecycle methods are protected
+popover.updated(new Map());
+
+class CustomPopover extends Popover {
+  protected override updated(props: PropertyValues) {
+    super.updated(props);
+  }
+}
+assertType<Popover>(new CustomPopover());
