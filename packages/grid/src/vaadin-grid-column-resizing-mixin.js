@@ -98,9 +98,11 @@ export const ColumnResizingMixin = (superClass) =>
           cell._column.flexGrow = 0;
         });
 
-        // Flush the scheduled header/footer render to apply the new widths
+        // Flush the scheduled renders to apply the new widths
         // to the cells before measuring the layout below
         this.__renderHeaderFooterDebouncer?.flush();
+        this.__renderBodyDebouncer?.flush();
+        this.__renderSizerDebouncer?.flush();
 
         const cellFrozenToEnd = this._frozenToEndCells[0];
 
