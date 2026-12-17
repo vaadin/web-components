@@ -11,7 +11,7 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  *
  * ```html
  * <vaadin-view-layout>
- *   <vaadin-button slot="header-start" theme="tertiary icon" aria-label="Back">
+ *   <vaadin-button slot="header" theme="tertiary icon" aria-label="Back">
  *     <vaadin-icon icon="vaadin:arrow-left"></vaadin-icon>
  *   </vaadin-button>
  *   <h2 slot="header">Booking details</h2>
@@ -24,14 +24,14 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  * ```
  *
  * The content is centered in a column with an optional maximum width, and the layout
- * adds a gutter on both sides of it. Elements in the `header` and `footer` slots are
- * aligned with the content column. Elements in the start and end slots are placed at
- * the layout edges, inside the gutter. When they need more space, they push the middle
- * slot aside, so it no longer aligns with the content column. The header and footer
- * content stays on one line. When the layout is too narrow, the start slot, the end slot
- * and each element in the middle slot share the space equally, and their content
- * truncates. The elements don't grow wider than their content, except Header Layout,
- * which fills the space.
+ * adds a gutter on both sides of it. The header and the footer have two slots each:
+ * `header` and `footer` at the start, and `header-end` and `footer-end` at the end.
+ * The header and the footer span the layout width, and the gutter separates their content
+ * from the layout edges. With `theme="aligned-bars"`, their content aligns with the
+ * content column instead. The header and footer content stays on one line. When the
+ * layout is too narrow, the end slot and each element in the start slots share the space
+ * equally, and their content truncates. The elements don't grow wider than their content,
+ * except Header Layout, which fills the space.
  *
  * An element with the `data-view-layout-span` attribute in the `header` or the `footer`
  * slot takes a row of its own and spans the layout width, or the content column and the
@@ -92,9 +92,9 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  * before that. Without support for scroll-driven animations, it's always visible.
  *
  * When the layout is inside `<vaadin-app-layout>` and the drawer is an overlay, the layout
- * adds a `<vaadin-drawer-toggle>` to the `header-start` slot. Content in the `header-start`
- * slot, such as a back button, replaces the toggle, and so does a drawer toggle anywhere
- * else in the layout.
+ * adds a `<vaadin-drawer-toggle>` to the start of the `header` slot. A button at the start
+ * of the `header` slot, such as a back button, replaces the toggle, and so does a drawer
+ * toggle anywhere else in the layout.
  *
  * Set `--vaadin-view-layout-enter-duration` to make the content elements fade and slide
  * in when the layout appears. Elements inside them can join the animation with the
@@ -120,17 +120,15 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  *
  * The following state attributes are available for styling:
  *
- * Attribute          | Description
- * -------------------|-------------
- * `focus-ring`       | Set when the element is focused using the keyboard.
- * `focused`          | Set when the element is focused.
- * `has-header-start` | Set when the `header-start` slot has content.
- * `has-header`       | Set when the `header` slot has content.
- * `has-header-end`   | Set when the `header-end` slot has content.
- * `has-footer-start` | Set when the `footer-start` slot has content.
- * `has-footer`       | Set when the `footer` slot has content.
- * `has-footer-end`   | Set when the `footer-end` slot has content.
- * `overflow`         | Set to `top`, `bottom`, `start`, `end`, all of them, or none.
+ * Attribute        | Description
+ * -----------------|-------------
+ * `focus-ring`     | Set when the element is focused using the keyboard.
+ * `focused`        | Set when the element is focused.
+ * `has-header`     | Set when the `header` slot has content.
+ * `has-header-end` | Set when the `header-end` slot has content.
+ * `has-footer`     | Set when the `footer` slot has content.
+ * `has-footer-end` | Set when the `footer-end` slot has content.
+ * `overflow`       | Set to `top`, `bottom`, `start`, `end`, all of them, or none.
  *
  * The following custom CSS properties are available for styling:
  *

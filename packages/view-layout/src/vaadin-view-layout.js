@@ -11,10 +11,8 @@ import { DrawerToggleController } from './drawer-toggle-controller.js';
 import { viewLayoutStyles } from './styles/vaadin-view-layout-base-styles.js';
 
 const SLOT_STATE_ATTRIBUTES = {
-  'header-start': 'has-header-start',
   header: 'has-header',
   'header-end': 'has-header-end',
-  'footer-start': 'has-footer-start',
   footer: 'has-footer',
   'footer-end': 'has-footer-end',
 };
@@ -25,7 +23,7 @@ const SLOT_STATE_ATTRIBUTES = {
  *
  * ```html
  * <vaadin-view-layout>
- *   <vaadin-button slot="header-start" theme="tertiary icon" aria-label="Back">
+ *   <vaadin-button slot="header" theme="tertiary icon" aria-label="Back">
  *     <vaadin-icon icon="vaadin:arrow-left"></vaadin-icon>
  *   </vaadin-button>
  *   <h2 slot="header">Booking details</h2>
@@ -38,14 +36,14 @@ const SLOT_STATE_ATTRIBUTES = {
  * ```
  *
  * The content is centered in a column with an optional maximum width, and the layout
- * adds a gutter on both sides of it. Elements in the `header` and `footer` slots are
- * aligned with the content column. Elements in the start and end slots are placed at
- * the layout edges, inside the gutter. When they need more space, they push the middle
- * slot aside, so it no longer aligns with the content column. The header and footer
- * content stays on one line. When the layout is too narrow, the start slot, the end slot
- * and each element in the middle slot share the space equally, and their content
- * truncates. The elements don't grow wider than their content, except Header Layout,
- * which fills the space.
+ * adds a gutter on both sides of it. The header and the footer have two slots each:
+ * `header` and `footer` at the start, and `header-end` and `footer-end` at the end.
+ * The header and the footer span the layout width, and the gutter separates their content
+ * from the layout edges. With `theme="aligned-bars"`, their content aligns with the
+ * content column instead. The header and footer content stays on one line. When the
+ * layout is too narrow, the end slot and each element in the start slots share the space
+ * equally, and their content truncates. The elements don't grow wider than their content,
+ * except Header Layout, which fills the space.
  *
  * An element with the `data-view-layout-span` attribute in the `header` or the `footer`
  * slot takes a row of its own and spans the layout width, or the content column and the
@@ -106,9 +104,9 @@ const SLOT_STATE_ATTRIBUTES = {
  * before that. Without support for scroll-driven animations, it's always visible.
  *
  * When the layout is inside `<vaadin-app-layout>` and the drawer is an overlay, the layout
- * adds a `<vaadin-drawer-toggle>` to the `header-start` slot. Content in the `header-start`
- * slot, such as a back button, replaces the toggle, and so does a drawer toggle anywhere
- * else in the layout.
+ * adds a `<vaadin-drawer-toggle>` to the start of the `header` slot. A button at the start
+ * of the `header` slot, such as a back button, replaces the toggle, and so does a drawer
+ * toggle anywhere else in the layout.
  *
  * Set `--vaadin-view-layout-enter-duration` to make the content elements fade and slide
  * in when the layout appears. Elements inside them can join the animation with the
@@ -134,17 +132,15 @@ const SLOT_STATE_ATTRIBUTES = {
  *
  * The following state attributes are available for styling:
  *
- * Attribute          | Description
- * -------------------|-------------
- * `focus-ring`       | Set when the element is focused using the keyboard.
- * `focused`          | Set when the element is focused.
- * `has-header-start` | Set when the `header-start` slot has content.
- * `has-header`       | Set when the `header` slot has content.
- * `has-header-end`   | Set when the `header-end` slot has content.
- * `has-footer-start` | Set when the `footer-start` slot has content.
- * `has-footer`       | Set when the `footer` slot has content.
- * `has-footer-end`   | Set when the `footer-end` slot has content.
- * `overflow`         | Set to `top`, `bottom`, `start`, `end`, all of them, or none.
+ * Attribute        | Description
+ * -----------------|-------------
+ * `focus-ring`     | Set when the element is focused using the keyboard.
+ * `focused`        | Set when the element is focused.
+ * `has-header`     | Set when the `header` slot has content.
+ * `has-header-end` | Set when the `header-end` slot has content.
+ * `has-footer`     | Set when the `footer` slot has content.
+ * `has-footer-end` | Set when the `footer-end` slot has content.
+ * `overflow`       | Set to `top`, `bottom`, `start`, `end`, all of them, or none.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -185,12 +181,10 @@ const SLOT_STATE_ATTRIBUTES = {
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The content of the view
- * @slot header-start - Elements at the start edge of the header, such as a back button. Inside an App Layout with the drawer as an overlay, a drawer toggle by default.
- * @slot header - Elements in the header, aligned with the content column, such as a heading
- * @slot header-end - Elements at the end edge of the header, such as actions
- * @slot footer-start - Elements at the start edge of the footer
- * @slot footer - Elements in the footer, aligned with the content column
- * @slot footer-end - Elements at the end edge of the footer, such as actions
+ * @slot header - Elements at the start of the header, such as a back button and a heading. Inside an App Layout with the drawer as an overlay, a drawer toggle goes first.
+ * @slot header-end - Elements at the end of the header, such as actions
+ * @slot footer - Elements at the start of the footer
+ * @slot footer-end - Elements at the end of the footer, such as actions
  *
  * @customElement vaadin-view-layout
  * @extends Scroller
@@ -258,8 +252,8 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
               }
 
               /* Without other ${bar} elements, the empty shared row leaves no gap. */
-              ${tag}:not(:has(> ${other}))::part(${bar}) {
-                row-gap: 0;
+              ${tag}:not(:has(> ${other})) {
+                --_vaadin-view-layout-${bar}-row-gap: 0px;
               }
 
               /* A full-width span in the first or the last row sits flush against the edge. */
@@ -327,9 +321,10 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
   render() {
     return html`
       <div part="header">
-        <slot name="header-start" class="start" @slotchange="${this.#onSlotChange}"></slot>
-        <slot name="header" class="middle" @slotchange="${this.#onSlotChange}"></slot>
-        <slot name="header-end" class="end" @slotchange="${this.#onSlotChange}"></slot>
+        <div class="bar">
+          <slot name="header" class="main" @slotchange="${this.#onSlotChange}"></slot>
+          <slot name="header-end" class="end" @slotchange="${this.#onSlotChange}"></slot>
+        </div>
       </div>
 
       <div part="content">
@@ -337,9 +332,10 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
       </div>
 
       <div part="footer">
-        <slot name="footer-start" class="start" @slotchange="${this.#onSlotChange}"></slot>
-        <slot name="footer" class="middle" @slotchange="${this.#onSlotChange}"></slot>
-        <slot name="footer-end" class="end" @slotchange="${this.#onSlotChange}"></slot>
+        <div class="bar">
+          <slot name="footer" class="main" @slotchange="${this.#onSlotChange}"></slot>
+          <slot name="footer-end" class="end" @slotchange="${this.#onSlotChange}"></slot>
+        </div>
       </div>
     `;
   }

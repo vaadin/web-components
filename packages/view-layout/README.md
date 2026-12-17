@@ -11,7 +11,7 @@ A scrollable layout for a view, with a sticky header and footer. View Layout ali
 
 ```html
 <vaadin-view-layout>
-  <vaadin-button slot="header-start" theme="tertiary icon" aria-label="Back">
+  <vaadin-button slot="header" theme="tertiary icon" aria-label="Back">
     <vaadin-icon icon="vaadin:arrow-left"></vaadin-icon>
   </vaadin-button>
   <h2 slot="header">Booking details</h2>
@@ -131,7 +131,7 @@ When the only content element has the `data-view-layout-fill` attribute, it fill
 
 ```html
 <vaadin-view-layout>
-  <h2 slot="header-start">Bookings</h2>
+  <h2 slot="header">Bookings</h2>
   <vaadin-text-field slot="header-end" placeholder="Search"></vaadin-text-field>
   <vaadin-grid data-view-layout-fill>…</vaadin-grid>
 </vaadin-view-layout>
@@ -141,15 +141,24 @@ The layout sets the height of the fill element. When the layout is too short, th
 
 ### Header and footer
 
-The header and the footer have three slots each:
+The header and the footer have two slots each:
 
-| Slot                           | Placement                                                        |
-| ------------------------------ | ---------------------------------------------------------------- |
-| `header-start`, `footer-start` | At the start edge of the layout, separated from it by the gutter |
-| `header`, `footer`             | Aligned with the content column                                  |
-| `header-end`, `footer-end`     | At the end edge of the layout, separated from it by the gutter   |
+| Slot                       | Placement                                         |
+| -------------------------- | ------------------------------------------------- |
+| `header`, `footer`         | At the start, such as a back button and a heading |
+| `header-end`, `footer-end` | At the end, such as actions                       |
 
-Content in the start and end slots can push the middle slot aside, so it no longer aligns with the content column. When the layout is too narrow for all the content, the start slot, the end slot and each element in the middle slot share the space equally, and their content truncates. The elements don't grow wider than their content, except Header Layout, which fills the space. The header and footer content never wraps to a new line.
+The header and the footer span the layout width, and the gutter separates their content from the layout edges. When the layout is too narrow for all the content, the end slot and each element in the start slots share the space equally, and their content truncates. The elements don't grow wider than their content, except Header Layout, which fills the space. The header and footer content never wraps to a new line.
+
+With `theme="aligned-bars"`, the header and footer content aligns with the content column instead, so it follows `--vaadin-view-layout-content-max-width`.
+
+```html
+<vaadin-view-layout theme="aligned-bars" style="--vaadin-view-layout-content-max-width: 60rem">
+  <h2 slot="header">Booking details</h2>
+  <vaadin-button slot="header-end">Edit</vaadin-button>
+  …
+</vaadin-view-layout>
+```
 
 An element with the `data-view-layout-span` attribute in the `header` or the `footer` slot takes a row of its own, and spans the layout width, or the content column and the gutters with `data-view-layout-span="gutter"`. It goes above the other header or footer elements, or below them when it comes after any of them in the DOM. A full-width span in the first or the last row sits flush against the edge of the header or the footer.
 
@@ -175,7 +184,7 @@ Elements in the layout can follow the same change with two read-only properties,
 | `--vaadin-view-layout-footer-progress` | Content scrolls under the footer |
 
 ```css
-.logo[slot='header-start'] {
+.logo[slot='header'] {
   scale: calc(1 - 0.2 * var(--vaadin-view-layout-header-progress));
 }
 ```
@@ -203,7 +212,7 @@ Elements in the header and the footer that get keyboard focus, and elements scro
 
 ### Drawer toggle
 
-When the layout is inside `<vaadin-app-layout>` and the drawer is an overlay, the layout adds a `<vaadin-drawer-toggle>` to the `header-start` slot, so the App Layout doesn't need a navbar for it. The toggle is a light DOM element, so theme and application styles for `vaadin-drawer-toggle` apply to it.
+When the layout is inside `<vaadin-app-layout>` and the drawer is an overlay, the layout adds a `<vaadin-drawer-toggle>` to the start of the `header` slot, so the App Layout doesn't need a navbar for it. The toggle is a light DOM element, so theme and application styles for `vaadin-drawer-toggle` apply to it.
 
 ```html
 <vaadin-app-layout>
@@ -216,7 +225,7 @@ When the layout is inside `<vaadin-app-layout>` and the drawer is an overlay, th
 </vaadin-app-layout>
 ```
 
-Content in the `header-start` slot, such as a back button, replaces the toggle. So does a drawer toggle anywhere else in the layout, for example before the breadcrumbs of a Header Layout. A toggle that you add yourself is always visible, so remove it when the drawer isn't an overlay, based on the `overlay` property of the App Layout.
+A button at the start of the `header` slot, such as a back button, replaces the toggle. The buttons are `<vaadin-button>`, `<vaadin-menu-bar>` and `<button>` elements. So does a drawer toggle anywhere else in the layout, for example before the breadcrumbs of a Header Layout. A toggle that you add yourself is always visible, so remove it when the drawer isn't an overlay, based on the `overlay` property of the App Layout.
 
 ### Entry animation
 
@@ -257,7 +266,7 @@ The delay counts all the elements in the layout, so header and footer elements b
 
 The `header`, `content` and `footer` shadow parts are available for styling.
 
-The `has-header-start`, `has-header`, `has-header-end`, `has-footer-start`, `has-footer` and `has-footer-end` attributes are set on the layout when the corresponding slot has content.
+The `has-header`, `has-header-end`, `has-footer` and `has-footer-end` attributes are set on the layout when the corresponding slot has content.
 
 ## Header Layout
 

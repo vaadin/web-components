@@ -71,6 +71,36 @@ function renderAppLayout() {
   updateToggles();
 }
 
+/** Adds or removes a theme variant of the element, keeping its other variants. */
+export function toggleTheme(element, variant, force) {
+  const variants = new Set((element.getAttribute('theme') ?? '').split(' ').filter(Boolean));
+  if (force) {
+    variants.add(variant);
+  } else {
+    variants.delete(variant);
+  }
+  if (variants.size) {
+    element.setAttribute('theme', [...variants].join(' '));
+  } else {
+    element.removeAttribute('theme');
+  }
+}
+
+/** Options that every use case has, after its own options. */
+const commonOptions = [
+  {
+    label: 'Header and footer',
+    values: [
+      ['', 'Inset by the gutter'],
+      ['aligned-bars', 'Aligned with the content column'],
+    ],
+    value: '',
+    onChange(value) {
+      toggleTheme(document.querySelector('vaadin-view-layout'), 'aligned-bars', !!value);
+    },
+  },
+];
+
 /**
  * Adds a panel of options next to the theme switcher. Each option is a select:
  * `{ label, values: [[value, text], …], value, onChange(value) }`.
@@ -78,7 +108,7 @@ function renderAppLayout() {
 export function addOptions(options) {
   const panel = document.createElement('form');
   panel.className = 'use-case-options';
-  options.forEach(({ label, values, value, onChange }) => {
+  [...options, ...commonOptions].forEach(({ label, values, value, onChange }) => {
     const field = document.createElement('label');
     field.textContent = label;
     const select = document.createElement('select');

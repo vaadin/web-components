@@ -4,7 +4,11 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import '@vaadin/app-layout/src/vaadin-drawer-toggle.js';
-import { SlotController } from '@vaadin/component-base/src/slot-controller.js';
+
+/**
+ * The elements that count as a button at the start of the header, which replaces the toggle.
+ */
+const BUTTON_SELECTOR = ':is(vaadin-button, vaadin-drawer-toggle, vaadin-menu-bar, button)';
 
 /**
  * Find the closest App Layout around the node, also across shadow roots.
@@ -24,25 +28,34 @@ function findAppLayout(node) {
 }
 
 /**
- * A controller that adds a drawer toggle to the `header-start` slot of the View Layout
- * when the layout is inside an App Layout with the drawer as an overlay. The toggle is
- * the default content of the slot: other content in the slot replaces it, and so does
+ * A controller that adds a drawer toggle to the start of the `header` slot of the View
+ * Layout when the layout is inside an App Layout with the drawer as an overlay. A button
+ * at the start of the header, such as a back button, replaces the toggle, and so does
  * a drawer toggle anywhere else in the layout.
  */
-export class DrawerToggleController extends SlotController {
+export class DrawerToggleController {
   /** @type {HTMLElement | undefined} */
   #appLayout;
+
+  /** @type {HTMLElement | undefined} */
+  #toggle;
+
+  /** @type {HTMLSlotElement | undefined} */
+  #slot;
 
   // Wait for other listeners, which may add or remove a drawer toggle of their own.
   #onOverlayChanged = () => queueMicrotask(() => this.update());
 
+  #onSlotChange = () => this.update();
+
+  /** @param {HTMLElement} host */
   constructor(host) {
-    // Don't provide a tag name, as the toggle is created only when needed.
-    super(host, 'header-start', null, { multiple: true });
+    this.host = host;
   }
 
   hostConnected() {
-    super.hostConnected();
+    this.#slot ??= this.host.shadowRoot.querySelector('slot[name="header"]');
+    this.#slot.addEventListener('slotchange', this.#onSlotChange);
 
     this.#appLayout = findAppLayout(this.host);
     this.#appLayout?.addEventListener('overlay-changed', this.#onOverlayChanged);
@@ -50,61 +63,51 @@ export class DrawerToggleController extends SlotController {
   }
 
   hostDisconnected() {
+    this.#slot.removeEventListener('slotchange', this.#onSlotChange);
     this.#appLayout?.removeEventListener('overlay-changed', this.#onOverlayChanged);
     this.#appLayout = undefined;
   }
 
   /**
-   * Add or remove the default drawer toggle based on the App Layout and the slot content.
+   * Add or remove the drawer toggle based on the App Layout and the header content.
    */
   update() {
-    const show = !!this.#appLayout?.overlay && !this.#hasOtherContent();
-    const node = this.defaultNode;
+    const show = !!this.#appLayout?.overlay && !this.#hasOtherButton();
+    const toggle = this.#toggle;
 
-    if (show && !node?.isConnected) {
+    if (show && !toggle?.isConnected) {
       this.#attachToggle();
-    } else if (!show && node?.isConnected) {
-      node.remove();
+    } else if (!show && toggle?.isConnected) {
+      toggle.remove();
     }
   }
 
   /**
-   * Override method inherited from `SlotController` to restore the default
-   * drawer toggle when other content leaves the slot.
-   *
-   * @param {Node} _node
-   * @protected
-   * @override
-   */
-  teardownNode(_node) {
-    this.update();
-  }
-
-  /**
-   * Whether the slot has other content, or the layout has another drawer toggle.
+   * Whether the header starts with another button, or the layout has another drawer toggle.
    * @return {boolean}
    */
-  #hasOtherContent() {
-    const isOther = (node) => node !== this.defaultNode;
-    return (
-      this.getSlotChildren().some(isOther) || [...this.host.querySelectorAll('vaadin-drawer-toggle')].some(isOther)
+  #hasOtherButton() {
+    const isOther = (node) => node !== this.#toggle;
+    if ([...this.host.querySelectorAll('vaadin-drawer-toggle')].some(isOther)) {
+      return true;
+    }
+
+    const first = [...this.host.children].find(
+      (node) => node.slot === 'header' && isOther(node) && !node.hidden && !node.hasAttribute('data-view-layout-span'),
     );
+    return !!first?.matches(BUTTON_SELECTOR);
   }
 
   /**
-   * Add the default drawer toggle as the first child of the layout, so that it
-   * precedes the other header elements in the DOM, like a header start element would.
+   * Add the drawer toggle as the first child of the layout, so that it precedes the
+   * other header elements.
    */
   #attachToggle() {
-    if (!this.defaultNode) {
-      this.defaultNode = document.createElement('vaadin-drawer-toggle');
-      this.defaultNode.setAttribute('slot', this.slotName);
+    if (!this.#toggle) {
+      this.#toggle = document.createElement('vaadin-drawer-toggle');
+      this.#toggle.slot = 'header';
     }
 
-    const node = this.defaultNode;
-    this.node = node;
-    this.nodes = [node];
-    this.host.prepend(node);
-    this.initNode(node);
+    this.host.prepend(this.#toggle);
   }
 }

@@ -89,7 +89,7 @@
       import '@vaadin/text-field';
       import '@vaadin/view-layout';
       import '@vaadin/view-layout/vaadin-header-layout.js';
-      import { addOptions, href } from './common.js';
+      import { addOptions, href, toggleTheme } from './common.js';
 
       const layout = document.querySelector('vaadin-view-layout');
       const header = document.querySelector('#booking-header');
@@ -139,11 +139,7 @@
           ],
           value: 'two-column',
           onChange(value) {
-            if (value) {
-              layout.setAttribute('theme', value);
-            } else {
-              layout.removeAttribute('theme');
-            }
+            toggleTheme(layout, 'two-column', !!value);
           },
         },
         {
@@ -176,7 +172,7 @@
   </head>
   <body>
     <vaadin-view-layout theme="two-column" style="--vaadin-view-layout-content-max-width: 60rem">
-      <vaadin-button id="back" slot="header-start" theme="tertiary icon" aria-label="Back to bookings">
+      <vaadin-button id="back" slot="header" theme="tertiary icon" aria-label="Back to bookings">
         <vaadin-icon icon="vaadin:arrow-left"></vaadin-icon>
       </vaadin-button>
       <h2 slot="header" class="view-layout-title view-layout-header-reveal">BK-2041</h2>
@@ -259,7 +255,7 @@
         value="Late check-in, around 23:00. Celebrating an anniversary, so a bottle of sparkling wine in the room on arrival."
       ></vaadin-text-area>
 
-      <span slot="footer-start" class="overline">Last changed by Grace Hopper on May 4</span>
+      <span slot="footer" class="overline">Last changed by Grace Hopper on May 4</span>
       <vaadin-button slot="footer-end">Cancel</vaadin-button>
       <vaadin-button slot="footer-end" theme="primary">Save</vaadin-button>
     </vaadin-view-layout>

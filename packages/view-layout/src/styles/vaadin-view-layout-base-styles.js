@@ -13,6 +13,7 @@ import { registerCSSProperty } from '@vaadin/component-base/src/css-utils.js';
   '--vaadin-view-layout-content-inset',
   '--vaadin-view-layout-gutter',
   '--_vaadin-view-layout-outer-inset',
+  '--_vaadin-view-layout-bar-inset',
   '--_vaadin-view-layout-two-column',
 ].forEach((name) => {
   registerCSSProperty({ name, syntax: '<length>', inherits: true, initialValue: '0px' });
@@ -40,10 +41,9 @@ export const viewLayoutStyles = css`
     --_padding-block: var(--vaadin-view-layout-padding-block, var(--vaadin-scroller-padding-block));
     --_bar-padding-block: var(--vaadin-view-layout-bar-padding-block, var(--vaadin-padding-m));
     --_content-max-width: var(--vaadin-view-layout-content-max-width, calc(infinity * 1px));
-    /* The distance from the layout edge to the content column, and the space outside
-       the gutters. Percentages resolve against the full layout width wherever these are used. */
-    --_inset: max(var(--_gutter), (100% - var(--_content-max-width)) / 2);
-    --_outer-inset: max(0px, var(--_inset) - var(--_gutter));
+    /* The space outside the gutters. The percentage resolves against the full layout
+       width where this is used. */
+    --_outer-inset: max(0px, (100% - var(--_content-max-width)) / 2 - var(--_gutter));
     --_slot-gap: var(--vaadin-gap-s);
     --_focus-ring-width: var(--vaadin-focus-ring-width);
     --_focus-ring-color: var(--vaadin-focus-ring-color);
@@ -133,16 +133,18 @@ export const viewLayoutStyles = css`
     display: none;
     position: sticky;
     z-index: 1;
-    align-items: center;
     min-inline-size: 0;
     padding-block: var(--_bar-padding-block);
     background: color-mix(in srgb, var(--_bar-background) calc(var(--_progress) * 100%), transparent);
     -webkit-backdrop-filter: blur(calc(var(--_progress) * var(--_bar-blur)));
     backdrop-filter: blur(calc(var(--_progress) * var(--_bar-blur)));
+    /* Lets the bar elements resolve the read-only properties against the layout width. */
+    container-type: inline-size;
   }
 
   [part~='header'] {
     --_progress: var(--vaadin-view-layout-header-progress);
+    --_row-gap: var(--_vaadin-view-layout-header-row-gap, var(--_bar-padding-block));
     grid-row: 1;
     inset-block-start: 0;
     border-block-end: 1px solid color-mix(in srgb, var(--_bar-border-color) calc(var(--_progress) * 100%), transparent);
@@ -150,95 +152,85 @@ export const viewLayoutStyles = css`
 
   [part~='footer'] {
     --_progress: var(--vaadin-view-layout-footer-progress);
+    --_row-gap: var(--_vaadin-view-layout-footer-row-gap, var(--_bar-padding-block));
     grid-row: 3;
     inset-block-end: 0;
     border-block-start: 1px solid
       color-mix(in srgb, var(--_bar-border-color) calc(var(--_progress) * 100%), transparent);
   }
 
-  :host(:is([has-header-start], [has-header], [has-header-end])) [part~='header'],
-  :host(:is([has-footer-start], [has-footer], [has-footer-end])) [part~='footer'] {
-    display: flex;
+  :host(:is([has-header], [has-header-end])) [part~='header'],
+  :host(:is([has-footer], [has-footer-end])) [part~='footer'] {
+    display: block;
   }
 
-  /* The start slot, the middle slot elements and the end slot share a row. Spanning
-     middle slot elements wrap to rows of their own, above or below the shared row. */
-  [part~='header'],
-  [part~='footer'] {
+  /* The bar elements and the end slot share a row. Spanning elements wrap to rows of
+     their own, above or below the shared row. The bar is inset by the gutter, or with
+     the aligned-bars variant, by the distance to the content column. */
+  .bar {
+    --_vaadin-view-layout-bar-inset: var(--vaadin-view-layout-gutter);
+    display: flex;
     flex-wrap: wrap;
-    gap: var(--_bar-padding-block) var(--_slot-gap);
-    /* Lets the spanning elements resolve the read-only properties against the layout width. */
-    container-type: inline-size;
-  }
-
-  .start,
-  .end {
-    display: flex;
     align-items: center;
-    gap: var(--_slot-gap);
-    box-sizing: border-box;
-    /* The items of the shared row grow from zero, so they never wrap, and share the row
-       equally. They don't grow wider than their content. The start and end slots reserve at
-       least the space beside the content column, which keeps the middle slot elements
-       aligned with the content until the start or end content pushes them aside. */
-    flex: 1 1 0;
-    max-inline-size: max-content;
-    min-inline-size: calc(var(--_inset) - var(--_slot-gap));
+    gap: var(--_row-gap) var(--_slot-gap);
+    padding-inline: var(--_vaadin-view-layout-bar-inset);
   }
 
-  .middle {
+  :host([theme~='aligned-bars']) .bar {
+    --_vaadin-view-layout-bar-inset: var(--vaadin-view-layout-content-inset);
+  }
+
+  .main {
     display: contents;
   }
 
-  .start {
-    padding-inline-start: var(--_gutter);
+  /* The items of the shared row grow from zero, so they never wrap, and share the row
+     equally. They don't grow wider than their content. */
+  .main::slotted(:not([data-view-layout-span])),
+  .end {
+    flex: 1 1 0;
+    max-inline-size: max-content;
+    min-inline-size: 0;
   }
 
   .end {
+    display: flex;
+    align-items: center;
     justify-content: flex-end;
+    gap: var(--_slot-gap);
     margin-inline-start: auto;
-    padding-inline-end: var(--_gutter);
-  }
-
-  /* An empty start or end slot cancels the gap next to it. */
-  :host(:not([has-header-start])) slot[name='header-start'],
-  :host(:not([has-footer-start])) slot[name='footer-start'] {
-    min-inline-size: var(--_inset);
-    margin-inline-end: calc(var(--_slot-gap) * -1);
   }
 
   :host(:not([has-header-end])) slot[name='header-end'],
   :host(:not([has-footer-end])) slot[name='footer-end'] {
-    min-inline-size: var(--_inset);
-    margin-inline-start: calc(var(--_slot-gap) * -1);
-  }
-
-  .middle::slotted(:not([data-view-layout-span])) {
-    flex: 1 1 0;
-    max-inline-size: max-content;
+    display: none;
   }
 
   /* A Header Layout fills the space, so that its suffix is at the end. */
-  .middle::slotted(vaadin-header-layout:not([data-view-layout-span])) {
+  .main::slotted(vaadin-header-layout:not([data-view-layout-span])) {
     max-inline-size: none;
   }
 
-  /* A spanning middle slot element takes a row of its own. The layout places it above or
-     below the shared row, based on its position among the other elements. */
-  .middle::slotted([data-view-layout-span]) {
-    flex: 1 1 calc(100% - 2 * var(--_span-inset));
-    margin-inline: var(--_span-inset);
+  /* A spanning bar element takes a row of its own. The layout places it above or below
+     the shared row, based on its position among the other elements. The margins extend
+     it from the bar inset to the span inset. Without a maximum width, the negative margins
+     can't make it narrow enough to share a row with other elements. */
+  .main::slotted([data-view-layout-span]) {
+    --_margin: calc(var(--_span-inset) - var(--_vaadin-view-layout-bar-inset));
+    flex: 1 1 calc(100% - 2 * var(--_margin));
+    max-inline-size: none;
+    margin-inline: var(--_margin);
   }
 
-  .middle::slotted([data-view-layout-span='']) {
+  .main::slotted([data-view-layout-span='']) {
     --_span-inset: 0px;
   }
 
-  .middle::slotted([data-view-layout-span='gutter']) {
+  .main::slotted([data-view-layout-span='gutter']) {
     --_span-inset: var(--_vaadin-view-layout-outer-inset);
   }
 
-  .middle::slotted([data-view-layout-span='content']) {
+  .main::slotted([data-view-layout-span='content']) {
     --_span-inset: var(--vaadin-view-layout-content-inset);
   }
 
@@ -287,7 +279,7 @@ export const viewLayoutStyles = css`
   }
 
   [part~='content'] > slot,
-  .middle {
+  .bar {
     --vaadin-view-layout-gutter: var(--_gutter);
     --vaadin-view-layout-content-inset: max(var(--_gutter), (100cqi - var(--_content-max-width)) / 2);
     --_vaadin-view-layout-outer-inset: max(0px, var(--vaadin-view-layout-content-inset) - var(--_gutter));
@@ -359,7 +351,7 @@ export const viewLayoutStyles = css`
 
   /* A span that reaches the layout edges sits flush against them. The important
      declarations override the styles of the element and of its theme. */
-  :is(slot:not([name]), .middle)::slotted([data-view-layout-span='']) {
+  :is(slot:not([name]), .main)::slotted([data-view-layout-span='']) {
     border-inline-width: 0 !important;
     border-radius: 0 !important;
   }
@@ -367,14 +359,14 @@ export const viewLayoutStyles = css`
   /* A spanning Grid uses the gutter as the outer padding of its first and last column.
      A gutter span keeps its inline borders when it doesn't reach the layout edges, so
      the padding leaves them out to keep the cell content aligned with the content column. */
-  :is(slot:not([name]), .middle)::slotted(
+  :is(slot:not([name]), .main)::slotted(
     :is(vaadin-grid, vaadin-grid-pro):is([data-view-layout-span=''], [data-view-layout-span='gutter'])
   ) {
     --_vaadin-grid-edge-padding-inline: var(--vaadin-view-layout-gutter);
   }
 
   @container not style(--_vaadin-view-layout-outer-inset: 0px) {
-    :is(slot:not([name]), .middle)::slotted(
+    :is(slot:not([name]), .main)::slotted(
       :is(vaadin-grid, vaadin-grid-pro)[data-view-layout-span='gutter']:not([theme~='no-border'])
     ) {
       --_vaadin-grid-edge-padding-inline: calc(var(--vaadin-view-layout-gutter) - var(--vaadin-grid-border-width, 1px));
@@ -395,14 +387,14 @@ export const viewLayoutStyles = css`
   }
 
   /* Spanning horizontal Tabs align the first tab with the content column. */
-  :is(slot:not([name]), .middle)::slotted(vaadin-tabs[data-view-layout-span='']:not([orientation='vertical'])) {
+  :is(slot:not([name]), .main)::slotted(vaadin-tabs[data-view-layout-span='']:not([orientation='vertical'])) {
     --_vaadin-tabs-inset-inline: var(--vaadin-view-layout-content-inset);
   }
 
   /* A gutter span extends the Tabs from the content column into the gutter by the overhang,
      which is the whole gutter by default. A theme can set a smaller overhang on the Tabs,
      such as the padding of a tab strip with a background. */
-  :is(slot:not([name]), .middle)::slotted(vaadin-tabs[data-view-layout-span='gutter']:not([orientation='vertical'])) {
+  :is(slot:not([name]), .main)::slotted(vaadin-tabs[data-view-layout-span='gutter']:not([orientation='vertical'])) {
     --_overhang: var(--_vaadin-tabs-gutter-overhang, var(--vaadin-view-layout-gutter));
     --_vaadin-tabs-inset-inline: var(--_overhang);
   }
@@ -414,13 +406,13 @@ export const viewLayoutStyles = css`
     max-inline-size: none;
   }
 
-  .middle::slotted(vaadin-tabs[data-view-layout-span='gutter']:not([orientation='vertical'])) {
+  .main::slotted(vaadin-tabs[data-view-layout-span='gutter']:not([orientation='vertical'])) {
     --_span-inset: calc(var(--vaadin-view-layout-content-inset) - var(--_overhang));
   }
 
   /* Tabs handle their own edges, as their overhang can leave them short of the layout edges. */
   @container style(--_vaadin-view-layout-outer-inset: 0px) {
-    :is(slot:not([name]), .middle)::slotted([data-view-layout-span='gutter']:not(vaadin-tabs)) {
+    :is(slot:not([name]), .main)::slotted([data-view-layout-span='gutter']:not(vaadin-tabs)) {
       border-inline-width: 0 !important;
       border-radius: 0 !important;
     }

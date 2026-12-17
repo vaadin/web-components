@@ -30,11 +30,9 @@ describe('vaadin-view-layout', () => {
     beforeEach(async () => {
       layout = fixtureSync(`
         <vaadin-view-layout>
-          <div slot="header-start">Header start</div>
           <div slot="header">Header</div>
           <div slot="header-end">Header end</div>
           <div id="content">Content</div>
-          <div slot="footer-start">Footer start</div>
           <div slot="footer">Footer</div>
           <div slot="footer-end">Footer end</div>
         </vaadin-view-layout>
@@ -42,19 +40,19 @@ describe('vaadin-view-layout', () => {
       await nextRender();
     });
 
-    ['header-start', 'header', 'header-end'].forEach((name) => {
+    ['header', 'header-end'].forEach((name) => {
       it(`should render ${name} slot content in the header part`, () => {
         const child = layout.querySelector(`[slot="${name}"]`);
         expect(child.assignedSlot.name).to.equal(name);
-        expect(child.assignedSlot.parentElement.getAttribute('part')).to.equal('header');
+        expect(child.assignedSlot.closest('[part]').getAttribute('part')).to.equal('header');
       });
     });
 
-    ['footer-start', 'footer', 'footer-end'].forEach((name) => {
+    ['footer', 'footer-end'].forEach((name) => {
       it(`should render ${name} slot content in the footer part`, () => {
         const child = layout.querySelector(`[slot="${name}"]`);
         expect(child.assignedSlot.name).to.equal(name);
-        expect(child.assignedSlot.parentElement.getAttribute('part')).to.equal('footer');
+        expect(child.assignedSlot.closest('[part]').getAttribute('part')).to.equal('footer');
       });
     });
 
@@ -71,7 +69,7 @@ describe('vaadin-view-layout', () => {
       await nextRender();
     });
 
-    ['header-start', 'header', 'header-end', 'footer-start', 'footer', 'footer-end'].forEach((name) => {
+    ['header', 'header-end', 'footer', 'footer-end'].forEach((name) => {
       it(`should toggle has-${name} attribute on ${name} slot content`, async () => {
         const child = document.createElement('div');
         child.slot = name;
@@ -104,7 +102,7 @@ describe('vaadin-view-layout', () => {
       await nextRender();
       expect(layout.hasAttribute('has-header')).to.be.true;
       expect(layout.hasAttribute('has-footer-end')).to.be.true;
-      expect(layout.hasAttribute('has-header-start')).to.be.false;
+      expect(layout.hasAttribute('has-header-end')).to.be.false;
     });
   });
 

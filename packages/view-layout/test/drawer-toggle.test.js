@@ -49,15 +49,14 @@ describe('drawer toggle', () => {
 
     it('should not add a drawer toggle when the drawer is not an overlay', () => {
       expect(getToggle()).to.be.null;
-      expect(layout.hasAttribute('has-header-start')).to.be.false;
     });
 
-    it('should add a drawer toggle to the header start slot when the drawer becomes an overlay', async () => {
+    it('should add a drawer toggle to the header slot when the drawer becomes an overlay', async () => {
       await setOverlay(true);
       const toggle = getToggle();
       expect(toggle).to.be.ok;
-      expect(toggle.slot).to.equal('header-start');
-      expect(layout.hasAttribute('has-header-start')).to.be.true;
+      expect(toggle.slot).to.equal('header');
+      expect(toggle.assignedSlot.name).to.equal('header');
     });
 
     it('should add the drawer toggle as the first child', async () => {
@@ -69,7 +68,6 @@ describe('drawer toggle', () => {
       await setOverlay(true);
       await setOverlay(false);
       expect(getToggle()).to.be.null;
-      expect(layout.hasAttribute('has-header-start')).to.be.false;
     });
 
     it('should reuse the same drawer toggle', async () => {
@@ -96,37 +94,70 @@ describe('drawer toggle', () => {
       layout.remove();
     });
 
-    describe('header start content', () => {
+    describe('header start button', () => {
       let button;
 
       beforeEach(() => {
         button = document.createElement('button');
-        button.slot = 'header-start';
+        button.slot = 'header';
         button.textContent = 'Back';
       });
 
-      it('should not add a drawer toggle when the header start slot has content', async () => {
-        layout.append(button);
+      it('should not add a drawer toggle when the header starts with a button', async () => {
+        layout.prepend(button);
         await nextFrame();
         await setOverlay(true);
         expect(getToggle()).to.be.null;
       });
 
-      it('should remove the drawer toggle when content is added to the header start slot', async () => {
+      it('should not add a drawer toggle when the header starts with a Vaadin button', async () => {
+        const vaadinButton = document.createElement('vaadin-button');
+        vaadinButton.slot = 'header';
+        layout.prepend(vaadinButton);
+        await nextFrame();
         await setOverlay(true);
+        expect(getToggle()).to.be.null;
+      });
+
+      it('should add a drawer toggle when a button comes after other header content', async () => {
         layout.append(button);
+        await nextFrame();
+        await setOverlay(true);
+        expect(getToggle()).to.be.ok;
+      });
+
+      it('should add a drawer toggle when the button is in the header-end slot', async () => {
+        button.slot = 'header-end';
+        layout.prepend(button);
+        await nextFrame();
+        await setOverlay(true);
+        expect(getToggle()).to.be.ok;
+      });
+
+      it('should add a drawer toggle when the header starts with a hidden button', async () => {
+        button.hidden = true;
+        layout.prepend(button);
+        await nextFrame();
+        await setOverlay(true);
+        expect(getToggle()).to.be.ok;
+      });
+
+      it('should remove the drawer toggle when a button is added to the start of the header', async () => {
+        await setOverlay(true);
+        layout.prepend(button);
         await nextFrame();
         expect(getToggle()).to.be.null;
         expect(button.assignedSlot).to.be.ok;
       });
 
-      it('should restore the drawer toggle when the header start content is removed', async () => {
-        layout.append(button);
+      it('should restore the drawer toggle when the header start button is removed', async () => {
+        layout.prepend(button);
         await nextFrame();
         await setOverlay(true);
         button.remove();
         await nextFrame();
         expect(getToggle()).to.be.ok;
+        expect(layout.firstElementChild).to.equal(getToggle());
       });
     });
 

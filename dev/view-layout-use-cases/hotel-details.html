@@ -40,7 +40,7 @@
       import '@vaadin/text-field';
       import '@vaadin/view-layout';
       import '@vaadin/view-layout/vaadin-header-layout.js';
-      import { addOptions } from './common.js';
+      import { addOptions, toggleTheme } from './common.js';
 
       const layout = document.querySelector('vaadin-view-layout');
       document.querySelector('vaadin-checkbox-group').value = ['reports', 'emails'];
@@ -54,11 +54,7 @@
           ],
           value: 'two-column',
           onChange(value) {
-            if (value) {
-              layout.setAttribute('theme', value);
-            } else {
-              layout.removeAttribute('theme');
-            }
+            toggleTheme(layout, 'two-column', !!value);
           },
         },
         {
