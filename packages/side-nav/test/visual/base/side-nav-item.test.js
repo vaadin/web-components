@@ -156,6 +156,13 @@ describe('side-nav-item', () => {
         await visualDiff(div, 'icon-only-popover-link');
       });
 
+      it('link focus', async () => {
+        element.path = '/inbox';
+        await nextRender();
+        element.shadowRoot.querySelector('[part="popover-label"]').focus();
+        await visualDiff(div, 'icon-only-popover-link-focus');
+      });
+
       it('current', async () => {
         element.path = '';
         await nextRender();
