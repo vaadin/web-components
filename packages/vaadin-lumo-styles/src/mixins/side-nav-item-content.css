@@ -42,7 +42,7 @@
   }
 
   :host([current]) [part='content'],
-  :host([mode^='icon'][has-prefix][has-current-child]) [part='content'] {
+  :host(:where([mode^='icon'][has-prefix])[has-current-child]) [part='content'] {
     transition: none;
     --vaadin-side-nav-item-background: var(--lumo-primary-color-10pct);
     --vaadin-side-nav-item-text-color: var(--vaadin-selection-color-text, var(--lumo-primary-text-color));

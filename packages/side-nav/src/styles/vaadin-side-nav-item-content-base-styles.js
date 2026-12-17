@@ -32,7 +32,7 @@ export const sideNavItemContentStyles = css`
   }
 
   :host([current]) [part='content'],
-  :host([mode^='icon'][has-prefix][has-current-child]) [part='content'] {
+  :host(:where([mode^='icon'][has-prefix])[has-current-child]) [part='content'] {
     --vaadin-side-nav-item-background: var(--vaadin-background-container);
     --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
   }

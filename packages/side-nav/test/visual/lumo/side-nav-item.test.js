@@ -220,13 +220,24 @@ describe('side-nav-item', () => {
       await visualDiff(div, 'icon-on-top-children');
     });
 
-    it('has-current-child', async () => {
-      const child = document.createElement('vaadin-side-nav-item');
-      child.setAttribute('slot', 'children');
-      child.path = '';
-      element.appendChild(child);
-      await nextRender();
-      await visualDiff(div, 'icon-on-top-has-current-child');
+    describe('has-current-child', () => {
+      beforeEach(async () => {
+        const child = document.createElement('vaadin-side-nav-item');
+        child.setAttribute('slot', 'children');
+        child.path = '';
+        element.appendChild(child);
+        await nextRender();
+      });
+
+      it('basic', async () => {
+        await visualDiff(div, 'icon-on-top-has-current-child');
+      });
+
+      it('disabled', async () => {
+        element.disabled = true;
+        await nextRender();
+        await visualDiff(div, 'icon-on-top-has-current-child-disabled');
+      });
     });
 
     it('popover', async () => {
