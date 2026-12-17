@@ -87,5 +87,13 @@ describe('vaadin-switch', () => {
       const { y } = middleOfNode(label);
       expect(document.elementFromPoint(x, y)).to.equal(label);
     });
+
+    it('should cover the space below the content when the switch is taller', () => {
+      element.style.height = '100px';
+      const { bottom } = element.getBoundingClientRect();
+      const part = element.shadowRoot!.querySelector('[part="switch"]')!;
+      expect(document.elementFromPoint(middleOfNode(part).x, bottom - 5)).to.equal(input);
+      expect(document.elementFromPoint(middleOfNode(label).x, bottom - 5)).to.equal(label);
+    });
   });
 });
