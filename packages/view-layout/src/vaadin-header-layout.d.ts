@@ -80,6 +80,7 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * ---------------|-------------
  * `has-overline` | Set when the `overline` slot has content
  * `has-prefix`   | Set when the `prefix` slot has content
+ * `has-subtitle` | Set when the `subtitle` slot has content
  * `has-suffix`   | Set when the `suffix` slot has content
  *
  * The following custom CSS properties are available for styling:

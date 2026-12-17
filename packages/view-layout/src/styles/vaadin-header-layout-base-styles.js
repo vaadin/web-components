@@ -72,7 +72,10 @@ export const headerLayoutStyles = css`
     min-inline-size: 0;
   }
 
+  /* An empty subtitle would add the gap below the title, and the prefix and the suffix
+     would no longer be centered with the title. */
   :host(:not([has-prefix])) slot[name='prefix'],
+  :host(:not([has-subtitle])) slot[name='subtitle'],
   :host(:not([has-suffix])) slot[name='suffix'] {
     display: none;
   }

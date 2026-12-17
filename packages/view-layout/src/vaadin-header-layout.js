@@ -15,6 +15,7 @@ import { headerLayoutStyles } from './styles/vaadin-header-layout-base-styles.js
 const SLOT_STATE_ATTRIBUTES = {
   overline: 'has-overline',
   prefix: 'has-prefix',
+  subtitle: 'has-subtitle',
   suffix: 'has-suffix',
 };
 
@@ -92,6 +93,7 @@ const SLOT_STATE_ATTRIBUTES = {
  * ---------------|-------------
  * `has-overline` | Set when the `overline` slot has content
  * `has-prefix`   | Set when the `prefix` slot has content
+ * `has-subtitle` | Set when the `subtitle` slot has content
  * `has-suffix`   | Set when the `suffix` slot has content
  *
  * The following custom CSS properties are available for styling:
@@ -166,7 +168,7 @@ class HeaderLayout extends SlotStylesMixin(ElementMixin(ThemableMixin(PolylitMix
         <slot name="prefix" @slotchange="${this.#onSlotChange}"></slot>
         <div class="text">
           <slot name="title"></slot>
-          <slot name="subtitle"></slot>
+          <slot name="subtitle" @slotchange="${this.#onSlotChange}"></slot>
         </div>
         <slot name="suffix" @slotchange="${this.#onSlotChange}"></slot>
       </div>

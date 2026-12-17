@@ -372,7 +372,7 @@ The heading level of the title doesn't affect its size, so you can choose the le
 | `--vaadin-header-layout-title-line-height`    | The line height of the title                                                       |
 | `--vaadin-header-layout-title-min-width`      | The minimum width of the title and the subtitle before the suffix moves below them |
 
-The `has-overline`, `has-prefix` and `has-suffix` attributes are set on the layout when the corresponding slot has content.
+The `has-overline`, `has-prefix`, `has-subtitle` and `has-suffix` attributes are set on the layout when the corresponding slot has content.
 
 ## Contributing
 

@@ -49,7 +49,7 @@ describe('vaadin-header-layout', () => {
       await nextRender();
     });
 
-    ['overline', 'prefix', 'suffix'].forEach((name) => {
+    ['overline', 'prefix', 'subtitle', 'suffix'].forEach((name) => {
       it(`should toggle has-${name} attribute on ${name} slot content`, async () => {
         const child = document.createElement('div');
         child.slot = name;
