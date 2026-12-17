@@ -222,20 +222,23 @@ With `theme="static-bars"`, the header and the footer scroll with the content in
 
 ### Drawer toggle
 
-When the layout is inside `<vaadin-app-layout>` and the drawer is an overlay, the layout adds a `<vaadin-drawer-toggle>` to the start of the `header` slot, so the App Layout doesn't need a navbar for it. The toggle is a light DOM element, so theme and application styles for `vaadin-drawer-toggle` apply to it.
+Inside `<vaadin-app-layout>` without a navbar, place a `<vaadin-drawer-toggle>` at the start of the `header` slot, or next to the breadcrumbs or the title of a Header Layout. Views that start with a back button usually don't need one.
 
-```html
-<vaadin-app-layout>
-  <vaadin-side-nav slot="drawer">…</vaadin-side-nav>
-  <vaadin-view-layout>
-    <!-- On small screens, a drawer toggle is added before the heading -->
-    <h2 slot="header">Guests</h2>
-    …
-  </vaadin-view-layout>
-</vaadin-app-layout>
+The toggle is always visible, so add it only when the drawer is an overlay, based on the `overlay` property of the App Layout. Remove it from the DOM rather than hiding it, so that it doesn't keep the header, or the slot of a Header Layout, marked as having content.
+
+```js
+const toggle = document.createElement('vaadin-drawer-toggle');
+toggle.slot = 'header';
+toggle.ariaLabel = 'Menu';
+
+appLayout.addEventListener('overlay-changed', (event) => {
+  if (event.detail.value) {
+    viewLayout.prepend(toggle);
+  } else {
+    toggle.remove();
+  }
+});
 ```
-
-A button at the start of the `header` slot, such as a back button, replaces the toggle. The buttons are `<vaadin-button>`, `<vaadin-menu-bar>` and `<button>` elements. So does a drawer toggle anywhere else in the layout, for example before the breadcrumbs of a Header Layout. A toggle that you add yourself is always visible, so remove it when the drawer isn't an overlay, based on the `overlay` property of the App Layout.
 
 ### Entry animation
 

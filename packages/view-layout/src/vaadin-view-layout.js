@@ -7,7 +7,6 @@ import { html } from 'lit';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { SlotStylesMixin } from '@vaadin/component-base/src/slot-styles-mixin.js';
 import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
-import { DrawerToggleController } from './drawer-toggle-controller.js';
 import { viewLayoutStyles } from './styles/vaadin-view-layout-base-styles.js';
 
 const SLOT_STATE_ATTRIBUTES = {
@@ -105,11 +104,6 @@ const SLOT_STATE_ATTRIBUTES = {
  * in the content. The element fades in with the header background, and it's hidden
  * before that. Without support for scroll-driven animations, it's always visible.
  *
- * When the layout is inside `<vaadin-app-layout>` and the drawer is an overlay, the layout
- * adds a `<vaadin-drawer-toggle>` to the start of the `header` slot. A button at the start
- * of the `header` slot, such as a back button, replaces the toggle, and so does a drawer
- * toggle anywhere else in the layout.
- *
  * Set `--vaadin-view-layout-enter-duration` to make the content elements fade and slide
  * in when the layout appears. Elements inside them can join the animation with the
  * `view-layout-enter` class. The animation replaces the own animation of the element,
@@ -183,7 +177,7 @@ const SLOT_STATE_ATTRIBUTES = {
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The content of the view
- * @slot header - Elements at the start of the header, such as a back button and a heading. Inside an App Layout with the drawer as an overlay, a drawer toggle goes first.
+ * @slot header - Elements at the start of the header, such as a back button and a heading
  * @slot header-end - Elements at the end of the header, such as actions
  * @slot footer - Elements at the start of the footer
  * @slot footer-end - Elements at the end of the footer, such as actions
@@ -340,13 +334,6 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
         </div>
       </div>
     `;
-  }
-
-  /** @protected */
-  ready() {
-    super.ready();
-
-    this.addController(new DrawerToggleController(this));
   }
 
   /** @protected */

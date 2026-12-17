@@ -24,8 +24,7 @@ export function href(path) {
 
 /**
  * Wraps the view layout of the page in an App Layout with the navigation in the drawer.
- * There is no navbar. The View Layout shows a drawer toggle in its header when the drawer is
- * an overlay. Views that place the toggle elsewhere get the same behavior from this function.
+ * There is no navbar, so the views place a drawer toggle in their header.
  */
 function renderAppLayout() {
   const layout = document.createElement('vaadin-app-layout');
@@ -51,9 +50,9 @@ function renderAppLayout() {
   layout.append(document.querySelector('vaadin-view-layout'));
   document.body.prepend(layout);
 
-  // Drawer toggles placed by the views are only in the DOM when the drawer is an overlay. Hiding
+  // The drawer toggles of the views are only in the DOM when the drawer is an overlay. Hiding
   // them with CSS would leave their slots marked as having content, which keeps the space for them.
-  const toggles = [...layout.querySelectorAll('vaadin-drawer-toggle:not(vaadin-view-layout > *)')].map((toggle) => {
+  const toggles = [...layout.querySelectorAll('vaadin-drawer-toggle')].map((toggle) => {
     const placeholder = document.createComment('drawer toggle');
     toggle.before(placeholder);
     return { toggle, placeholder };

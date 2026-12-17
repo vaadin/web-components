@@ -93,11 +93,6 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  * in the content. The element fades in with the header background, and it's hidden
  * before that. Without support for scroll-driven animations, it's always visible.
  *
- * When the layout is inside `<vaadin-app-layout>` and the drawer is an overlay, the layout
- * adds a `<vaadin-drawer-toggle>` to the start of the `header` slot. A button at the start
- * of the `header` slot, such as a back button, replaces the toggle, and so does a drawer
- * toggle anywhere else in the layout.
- *
  * Set `--vaadin-view-layout-enter-duration` to make the content elements fade and slide
  * in when the layout appears. Elements inside them can join the animation with the
  * `view-layout-enter` class. The animation replaces the own animation of the element,
