@@ -60,8 +60,12 @@ vaadin-side-nav[theme~='filled'] > vaadin-side-nav-item[current]::part(content) 
   --vaadin-text-color: var(--vaadin-side-nav-item-text-color);
   --vaadin-text-color-secondary: color-mix(in srgb, var(--aura-accent-contrast-color) 70%, transparent);
   --vaadin-text-color-disabled: color-mix(in srgb, var(--aura-accent-contrast-color) 50%, transparent);
-  --vaadin-icon-color: var(--aura-accent-contrast-color);
+  --vaadin-icon-color: var(--vaadin-side-nav-item-text-color);
   outline-offset: 2px;
+}
+
+vaadin-side-nav vaadin-side-nav-item[current][disabled]::part(content) {
+  --vaadin-side-nav-item-text-color: var(--vaadin-text-color-disabled);
 }
 
 vaadin-side-nav-item:not([current]) > vaadin-icon[slot='prefix'] {

@@ -38,6 +38,30 @@ describe('side-nav', () => {
       document.querySelector('vaadin-side-nav-item').setAttribute('current', '');
       await visualDiff(div, 'filled');
     });
+
+    it('disabled', async () => {
+      const item = element.querySelector('vaadin-side-nav-item');
+      item.setAttribute('current', '');
+      item.disabled = true;
+      await nextRender();
+      await visualDiff(div, 'filled-disabled');
+    });
+  });
+
+  it('current disabled', async () => {
+    element = fixtureSync(
+      `
+      <vaadin-side-nav>
+        <vaadin-side-nav-item path="" disabled>
+          <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
+          <span>Inbox</span>
+        </vaadin-side-nav-item>
+      </vaadin-side-nav>
+      `,
+      div,
+    );
+    await nextRender();
+    await visualDiff(div, 'current-disabled');
   });
 
   it('custom prefix', async () => {
