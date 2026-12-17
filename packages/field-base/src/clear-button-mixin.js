@@ -65,7 +65,9 @@ export const ClearButtonMixin = (superclass) =>
      * @protected
      */
     _onClearButtonMouseDown(event) {
-      if (this._shouldKeepFocusOnClearMousedown()) {
+      // On non-touch devices, always prevent the default action so that
+      // the browser does not move focus to body after the input is focused.
+      if (!isTouch || this._shouldKeepFocusOnClearMousedown()) {
         event.preventDefault();
       }
 
@@ -109,9 +111,10 @@ export const ClearButtonMixin = (superclass) =>
 
     /**
      * Whether to keep focus inside the field on clear button
-     * mousedown. By default, if the field has focus, it gets
-     * preserved using `preventDefault()` on mousedown event
-     * in order to avoid blur and change events.
+     * mousedown on touch devices. By default, if the field has
+     * focus, it gets preserved using `preventDefault()` on mousedown
+     * event in order to avoid blur and change events. On other
+     * devices, focus always moves to the input.
      *
      * @protected
      * @return {boolean}

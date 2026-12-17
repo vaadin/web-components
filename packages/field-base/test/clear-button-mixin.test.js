@@ -1,4 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
+import { resetMouse, sendMouseToElement } from '@vaadin/test-runner-commands';
 import {
   defineLit,
   escKeyDown,
@@ -49,6 +50,10 @@ describe('ClearButtonMixin', () => {
       clearButton = element.clearElement;
     });
 
+    afterEach(async () => {
+      await resetMouse();
+    });
+
     it('should clear the field value on clear button click', async () => {
       clearButton.click();
       await nextUpdate(element);
@@ -67,10 +72,39 @@ describe('ClearButtonMixin', () => {
       expect(spy.calledOnce).to.be.true;
     });
 
-    it('should not prevent default on clear button mousedown if input is not focused', () => {
+    (!isTouch ? it : it.skip)('should prevent default on clear button mousedown if input is not focused', () => {
+      const event = new CustomEvent('mousedown', { cancelable: true });
+      clearButton.dispatchEvent(event);
+      expect(event.defaultPrevented).to.be.true;
+    });
+
+    (isTouch ? it : it.skip)('should not prevent default on clear button mousedown if input is not focused', () => {
       const event = new CustomEvent('mousedown', { cancelable: true });
       clearButton.dispatchEvent(event);
       expect(event.defaultPrevented).to.be.false;
+    });
+
+    (!isTouch ? it : it.skip)('should focus the input on clear button mouse click when unfocused', async () => {
+      const inputSpy = sinon.spy();
+      const changeSpy = sinon.spy();
+      input.addEventListener('input', inputSpy);
+      input.addEventListener('change', changeSpy);
+      await sendMouseToElement({ type: 'click', element: clearButton });
+      expect(input.value).to.equal('');
+      expect(document.activeElement).to.equal(input);
+      expect(inputSpy).to.be.calledOnce;
+      expect(changeSpy).to.be.calledOnce;
+    });
+
+    (!isTouch ? it : it.skip)('should not blur the input on clear button mouse click if input is focused', async () => {
+      input.focus();
+      const spy = sinon.spy();
+      input.addEventListener('blur', spy);
+      input.addEventListener('focusout', spy);
+      await sendMouseToElement({ type: 'click', element: clearButton });
+      expect(input.value).to.equal('');
+      expect(document.activeElement).to.equal(input);
+      expect(spy).to.not.be.called;
     });
 
     it('should prevent default on clear button mousedown if input is focused', () => {

@@ -3,6 +3,7 @@ import { sendKeys } from '@vaadin/test-runner-commands';
 import { click, fixtureSync, keyboardEventFor, nextRender, oneEvent, tap } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../src/vaadin-date-picker.js';
+import { isTouch } from '@vaadin/component-base/src/browser-utils.js';
 import { createDate, parseDate } from '../src/vaadin-date-picker-helper.js';
 import { getCalendars, getWeekDayCells, open, touchTap, untilOverlayRendered } from './helpers.js';
 
@@ -395,7 +396,14 @@ describe('clear button', () => {
     expect(datePicker.opened).to.be.not.ok;
   });
 
-  it('should not prevent default on clear button mousedown if input is not focused', () => {
+  (!isTouch ? it : it.skip)('should prevent default on clear button mousedown if input is not focused', () => {
+    datePicker.value = '2001-01-01';
+    const event = new CustomEvent('mousedown', { cancelable: true });
+    clearButton.dispatchEvent(event);
+    expect(event.defaultPrevented).to.be.true;
+  });
+
+  (isTouch ? it : it.skip)('should not prevent default on clear button mousedown if input is not focused', () => {
     datePicker.value = '2001-01-01';
     const event = new CustomEvent('mousedown', { cancelable: true });
     clearButton.dispatchEvent(event);
