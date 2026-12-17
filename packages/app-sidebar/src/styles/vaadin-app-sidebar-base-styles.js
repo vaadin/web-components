@@ -14,7 +14,6 @@ export const appSidebarStyles = css`
     height: 100%;
     overflow-y: auto;
     scrollbar-width: thin;
-    padding-block: var(--vaadin-padding-s);
   }
 
   :host([hidden]) {
@@ -26,13 +25,13 @@ export const appSidebarStyles = css`
     display: none;
   }
 
-  /* The sticky parts take over the host padding as a border, so that the content does not show in it when scrolled */
-  :host([has-header]) {
-    padding-top: 0;
+  /* With a header or footer, this spacing is part of its padding, so that the scrolled content does not show in it */
+  :host(:not([has-header])) {
+    padding-top: var(--vaadin-padding-s);
   }
 
-  :host([has-footer]) {
-    padding-bottom: 0;
+  :host(:not([has-footer])) {
+    padding-bottom: var(--vaadin-padding-s);
   }
 
   [part~='header'],
@@ -44,16 +43,20 @@ export const appSidebarStyles = css`
 
   [part~='header'] {
     top: 0;
-    padding: var(--vaadin-app-sidebar-header-padding, var(--vaadin-padding-s));
-    border-top: var(--vaadin-padding-s) solid transparent;
+    padding: var(
+      --vaadin-app-sidebar-header-padding,
+      calc(var(--vaadin-padding-s) * 2) var(--vaadin-padding-s) var(--vaadin-padding-s)
+    );
     border-bottom: var(--vaadin-app-sidebar-divider-width, 1px) solid transparent;
   }
 
   [part~='footer'] {
     bottom: 0;
-    padding: var(--vaadin-app-sidebar-footer-padding, var(--vaadin-padding-s));
+    padding: var(
+      --vaadin-app-sidebar-footer-padding,
+      var(--vaadin-padding-s) var(--vaadin-padding-s) calc(var(--vaadin-padding-s) * 2)
+    );
     border-top: var(--vaadin-app-sidebar-divider-width, 1px) solid transparent;
-    border-bottom: var(--vaadin-padding-s) solid transparent;
   }
 
   #content {
