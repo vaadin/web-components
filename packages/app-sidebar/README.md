@@ -1,13 +1,23 @@
 # @vaadin/app-sidebar
 
-A web component for an application sidebar.
+A web component for an application sidebar, with a header, a scrollable navigation area and a footer.
 
 > ⚠️&nbsp; App Sidebar is experimental. Its API may change in minor versions. To use it, enable the `appSidebarComponent` feature flag.
 
 [![npm version](https://badgen.net/npm/v/@vaadin/app-sidebar)](https://www.npmjs.com/package/@vaadin/app-sidebar)
 
 ```html
-<vaadin-app-sidebar></vaadin-app-sidebar>
+<vaadin-app-sidebar>
+  <div slot="header">My App</div>
+
+  <vaadin-side-nav>
+    <vaadin-side-nav-item path="/">Home</vaadin-side-nav-item>
+  </vaadin-side-nav>
+
+  <vaadin-side-nav slot="footer">
+    <vaadin-side-nav-item path="/support">Support</vaadin-side-nav-item>
+  </vaadin-side-nav>
+</vaadin-app-sidebar>
 ```
 
 ## Installation

@@ -4,18 +4,120 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>App Sidebar</title>
-    <script type="module" src="./common.js"></script>
     <script>
-      window.Vaadin = window.Vaadin || {};
-      window.Vaadin.featureFlags = window.Vaadin.featureFlags || {};
+      window.Vaadin ??= {};
+      window.Vaadin.featureFlags ??= {};
       window.Vaadin.featureFlags.appSidebarComponent = true;
     </script>
+    <script type="module" src="./common.js"></script>
     <script type="module">
+      import '@vaadin/badge';
+      import '@vaadin/icon';
+      import '@vaadin/icons';
       import '@vaadin/app-sidebar';
+      import '@vaadin/side-nav';
+
+      // Fake navigation: prevent actual navigation, update 'current' item manually
+      document.querySelector('vaadin-app-sidebar').addEventListener('click', (e) => {
+        const link = e.composedPath().find((el) => el.localName === 'a');
+        if (link && link.href) {
+          e.preventDefault();
+          document.querySelectorAll('vaadin-side-nav-item').forEach((item) => item.removeAttribute('current'));
+          e.composedPath()
+            .find((el) => el.localName === 'vaadin-side-nav-item')
+            .setAttribute('current', '');
+        }
+      });
     </script>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      .app-header {
+        display: flex;
+        align-items: center;
+        gap: var(--vaadin-gap-s);
+        font-weight: 600;
+        font-size: 1.125rem;
+      }
+
+      .app-logo {
+        display: grid;
+        place-items: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: var(--vaadin-radius-m);
+        background: var(--vaadin-text-color);
+        color: var(--vaadin-background-color);
+        --vaadin-icon-size: 1rem;
+        /* Center the logo with the side nav item icons (1.25rem) */
+        margin-inline-start: calc(
+          var(--vaadin-padding-inline-container) + var(--vaadin-side-nav-item-border-width) - (1.75rem - 1.25rem) / 2
+        );
+      }
+
+      vaadin-app-sidebar {
+        width: 16rem;
+        height: 100vh;
+      }
+    </style>
   </head>
 
   <body>
-    <vaadin-app-sidebar></vaadin-app-sidebar>
+    <vaadin-app-sidebar>
+      <div slot="header" class="app-header">
+        <span class="app-logo">
+          <vaadin-icon src="./assets/lucide-icons/users.svg"></vaadin-icon>
+        </span>
+        HR App
+      </div>
+
+      <vaadin-side-nav>
+        <vaadin-side-nav-item path="/home">
+          <vaadin-icon src="./assets/lucide-icons/home.svg" slot="prefix"></vaadin-icon>
+          Home
+          <vaadin-side-nav-item slot="children" path="/home/dashboard">Dashboard</vaadin-side-nav-item>
+          <vaadin-side-nav-item slot="children" path="/home/announcements">Announcements</vaadin-side-nav-item>
+        </vaadin-side-nav-item>
+        <vaadin-side-nav-item path="/people" expanded current>
+          <vaadin-icon src="./assets/lucide-icons/users.svg" slot="prefix"></vaadin-icon>
+          People
+          <vaadin-side-nav-item slot="children" path="/people/directory">Directory</vaadin-side-nav-item>
+          <vaadin-side-nav-item slot="children" path="/people/org-chart">Org Chart</vaadin-side-nav-item>
+          <vaadin-side-nav-item slot="children" path="/people/time-off">Time Off</vaadin-side-nav-item>
+          <vaadin-side-nav-item slot="children" path="/people/onboarding">Onboarding</vaadin-side-nav-item>
+          <vaadin-side-nav-item slot="children" path="/people/benefits">Benefits</vaadin-side-nav-item>
+          <vaadin-side-nav-item slot="children" path="/people/compensation">Compensation</vaadin-side-nav-item>
+        </vaadin-side-nav-item>
+        <vaadin-side-nav-item path="/calendar" expanded>
+          <vaadin-icon src="./assets/lucide-icons/calendar.svg" slot="prefix"></vaadin-icon>
+          Calendar
+          <vaadin-badge slot="suffix" number="2" aria-label="(2 new events)"></vaadin-badge>
+          <vaadin-side-nav-item slot="children" path="/calendar/schedule">Schedule</vaadin-side-nav-item>
+          <vaadin-side-nav-item slot="children" path="/calendar/holidays">Holidays</vaadin-side-nav-item>
+          <vaadin-side-nav-item slot="children" path="/calendar/events">Events</vaadin-side-nav-item>
+        </vaadin-side-nav-item>
+      </vaadin-side-nav>
+
+      <vaadin-side-nav slot="footer">
+        <vaadin-side-nav-item path="/support">
+          <vaadin-icon src="./assets/lucide-icons/life-buoy.svg" slot="prefix"></vaadin-icon>
+          Support
+          <vaadin-side-nav-item slot="children" path="/support/help">Help Center</vaadin-side-nav-item>
+          <vaadin-side-nav-item slot="children" path="/support/contact">Contact Us</vaadin-side-nav-item>
+        </vaadin-side-nav-item>
+        <vaadin-side-nav-item path="/notifications">
+          <vaadin-icon src="./assets/lucide-icons/bell.svg" slot="prefix"></vaadin-icon>
+          Notifications
+          <vaadin-badge slot="suffix" theme="filled error" number="99" aria-label="(99 unread)"></vaadin-badge>
+        </vaadin-side-nav-item>
+        <vaadin-side-nav-item path="/profile">
+          <vaadin-icon icon="vaadin:user" slot="prefix"></vaadin-icon>
+          Olivia
+          <vaadin-badge slot="suffix" theme="dot success" aria-label="(online)"></vaadin-badge>
+        </vaadin-side-nav-item>
+      </vaadin-side-nav>
+    </vaadin-app-sidebar>
   </body>
 </html>

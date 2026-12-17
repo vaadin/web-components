@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
+import { fixtureSync, nextFrame, nextRender } from '@vaadin/testing-helpers';
 import './enable-feature-flag.js';
 import '../vaadin-app-sidebar.js';
 import type { AppSidebar } from '../vaadin-app-sidebar.js';
@@ -8,7 +8,13 @@ describe('vaadin-app-sidebar', () => {
   let sidebar: AppSidebar;
 
   beforeEach(async () => {
-    sidebar = fixtureSync('<vaadin-app-sidebar></vaadin-app-sidebar>');
+    sidebar = fixtureSync(`
+      <vaadin-app-sidebar>
+        <div slot="header">Header</div>
+        <div>Content</div>
+        <div slot="footer">Footer</div>
+      </vaadin-app-sidebar>
+    `);
     await nextRender();
   });
 
@@ -25,6 +31,118 @@ describe('vaadin-app-sidebar', () => {
 
     it('should have a valid static "is" getter', () => {
       expect((customElements.get(tagName) as any).is).to.equal(tagName);
+    });
+  });
+
+  describe('state attributes', () => {
+    it('should toggle has-header attribute on header slot content', async () => {
+      expect(sidebar.hasAttribute('has-header')).to.be.true;
+
+      const header = sidebar.querySelector('[slot="header"]')!;
+      header.remove();
+      await nextFrame();
+      expect(sidebar.hasAttribute('has-header')).to.be.false;
+
+      sidebar.appendChild(header);
+      await nextFrame();
+      expect(sidebar.hasAttribute('has-header')).to.be.true;
+    });
+
+    it('should toggle has-footer attribute on footer slot content', async () => {
+      expect(sidebar.hasAttribute('has-footer')).to.be.true;
+
+      const footer = sidebar.querySelector('[slot="footer"]')!;
+      footer.remove();
+      await nextFrame();
+      expect(sidebar.hasAttribute('has-footer')).to.be.false;
+
+      sidebar.appendChild(footer);
+      await nextFrame();
+      expect(sidebar.hasAttribute('has-footer')).to.be.true;
+    });
+  });
+
+  describe('overflow', () => {
+    let content: HTMLElement;
+
+    function addItems(count: number) {
+      const items = Array.from({ length: count }, () => {
+        const item = document.createElement('div');
+        item.textContent = 'Item';
+        item.className = 'item';
+        return item;
+      });
+      sidebar.append(...items);
+    }
+
+    beforeEach(async () => {
+      sidebar.style.height = '300px';
+      content = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="content"]')!;
+      await nextFrame();
+    });
+
+    it('should not set overflow attribute when content fits', () => {
+      expect(sidebar.hasAttribute('overflow')).to.be.false;
+    });
+
+    it('should set overflow attribute to bottom when content is added', async () => {
+      addItems(50);
+      await nextFrame();
+      await nextFrame();
+      expect(sidebar.getAttribute('overflow')).to.equal('bottom');
+    });
+
+    it('should remove overflow attribute when content is removed', async () => {
+      addItems(50);
+      await nextFrame();
+      await nextFrame();
+
+      sidebar.querySelectorAll('.item').forEach((item) => item.remove());
+      await nextFrame();
+      await nextFrame();
+      expect(sidebar.hasAttribute('overflow')).to.be.false;
+    });
+
+    it('should update overflow attribute when content grows', async () => {
+      const item = sidebar.querySelector<HTMLElement>(':scope > :not([slot])')!;
+      item.style.height = '1000px';
+      await nextFrame();
+      await nextFrame();
+      expect(sidebar.getAttribute('overflow')).to.equal('bottom');
+    });
+
+    it('should update overflow attribute on scroll', async () => {
+      addItems(50);
+      await nextFrame();
+      await nextFrame();
+
+      content.scrollTop = 10;
+      content.dispatchEvent(new Event('scroll'));
+      expect(sidebar.getAttribute('overflow')).to.equal('top bottom');
+
+      content.scrollTop = content.scrollHeight;
+      content.dispatchEvent(new Event('scroll'));
+      expect(sidebar.getAttribute('overflow')).to.equal('top');
+    });
+  });
+
+  describe('header and footer', () => {
+    it('should hide header part when there is no header content', async () => {
+      const header = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="header"]')!;
+      expect(getComputedStyle(header).display).to.not.equal('none');
+
+      sidebar.querySelector('[slot="header"]')!.remove();
+      await nextFrame();
+      expect(getComputedStyle(header).display).to.equal('none');
+    });
+
+    it('should hide footer part when there is no footer content', async () => {
+      const footer = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="footer"]')!;
+      expect(getComputedStyle(footer).display).to.not.equal('none');
+
+      sidebar.querySelector('[slot="footer"]')!.remove();
+      await nextFrame();
+      expect(getComputedStyle(footer).display).to.equal('none');
     });
   });
 });

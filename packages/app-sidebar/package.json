@@ -4,7 +4,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "description": "Web component for an application sidebar",
+  "description": "Web component for an application sidebar with a header, scrollable navigation and a footer",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
