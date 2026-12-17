@@ -1,4 +1,5 @@
 import '../../vaadin-tabsheet.js';
+import type { LitElement } from 'lit';
 import type { DelegateStateMixinClass } from '@vaadin/component-base/src/delegate-state-mixin.js';
 import type { Tab } from '@vaadin/tabs/src/vaadin-tab.js';
 import type { ThemableMixinClass } from '@vaadin/vaadin-themable-mixin';
@@ -8,6 +9,8 @@ import type { TabSheetItemsChangedEvent, TabSheetSelectedChangedEvent } from '..
 const tabsheet = document.createElement('vaadin-tabsheet');
 
 const assertType = <TExpected>(actual: TExpected) => actual;
+
+assertType<LitElement>(tabsheet);
 
 assertType<ThemePropertyMixinClass>(tabsheet);
 assertType<DelegateStateMixinClass>(tabsheet);

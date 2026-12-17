@@ -79,7 +79,7 @@ export interface TabSheetEventMap extends HTMLElementEventMap, TabSheetCustomEve
  * @fires {CustomEvent} items-changed - Fired when the `items` property changes.
  * @fires {CustomEvent} selected-changed - Fired when the `selected` property changes.
  */
-declare class TabSheet extends ThemableMixin(TabSheetMixin<Tab>(ElementMixin(LitElement))) {
+declare class TabSheet extends ThemableMixin(TabSheetMixin<Tab, typeof LitElement>(ElementMixin(LitElement))) {
   addEventListener<K extends keyof TabSheetEventMap>(
     type: K,
     listener: (this: TabSheet, ev: TabSheetEventMap[K]) => void,
