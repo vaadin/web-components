@@ -38,6 +38,14 @@ describe('side-nav', () => {
       document.querySelector('vaadin-side-nav-item').setAttribute('current', '');
       await visualDiff(div, 'filled');
     });
+
+    it('current disabled', async () => {
+      const item = element.querySelector('vaadin-side-nav-item');
+      item.setAttribute('current', '');
+      item.disabled = true;
+      await nextRender();
+      await visualDiff(div, 'filled-disabled');
+    });
   });
 
   it('custom prefix', async () => {

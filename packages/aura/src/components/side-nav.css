@@ -64,6 +64,11 @@ vaadin-side-nav[theme~='filled'] > vaadin-side-nav-item[current]::part(content) 
   outline-offset: 2px;
 }
 
+vaadin-side-nav-item[current][disabled]::part(content),
+vaadin-side-nav[theme~='filled'] > vaadin-side-nav-item[current][disabled]::part(content) {
+  --vaadin-side-nav-item-text-color: var(--vaadin-text-color-disabled);
+}
+
 vaadin-side-nav-item:not([current]) > vaadin-icon[slot='prefix'] {
   opacity: 0.8;
 }
