@@ -15,6 +15,8 @@ export const headerLayoutStyles = css`
     --_title-font-size-medium: 1.5rem;
     --_title-font-size-large: 1.75rem;
     --_title-font-size: var(--_title-font-size-medium);
+    /* Set by the slot styles when the prefix has only hidden drawer toggles. */
+    --_vaadin-header-layout-prefix-display: flex;
 
     display: block;
     /* Fill the row also inside a flex layout, such as the View Layout header. */
@@ -67,6 +69,7 @@ export const headerLayoutStyles = css`
   }
 
   slot[name='prefix'] {
+    display: var(--_vaadin-header-layout-prefix-display);
     flex: none;
   }
 

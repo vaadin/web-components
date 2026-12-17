@@ -86,8 +86,9 @@ const SLOT_STATE_ATTRIBUTES = {
  *
  * The header and the footer stay in place when the content scrolls. With
  * `theme="static-bars"`, they scroll with the content instead. A header or footer
- * that has no content is hidden. When the content is shorter than the layout, the footer
- * stays at the bottom of the layout.
+ * that has no content is hidden, and so is one that has only drawer toggles with
+ * `theme="overlay-only"` while they are hidden. When the content is shorter than the
+ * layout, the footer stays at the bottom of the layout.
  *
  * When content scrolls under the header or the footer, it gets a semi-transparent
  * background, a backdrop blur and a border. The change follows the scroll position
@@ -205,6 +206,7 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
   get slotStyles() {
     const tag = this.localName;
     const content = ":is(:not([slot]), [slot=''])";
+    const hiddenToggle = "vaadin-drawer-toggle[theme~='overlay-only']";
 
     // A full-width first content element, such as a hero image, sits flush under the header,
     // and a full-width last content element sits flush above the footer.
@@ -245,6 +247,13 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
 
               :where(${tag} > ${other} ~ ${span}) {
                 order: 1;
+              }
+
+              /* A ${bar} with only overlay-only drawer toggles is hidden when they are. */
+              @container not style(--vaadin-app-layout-drawer-overlay: true) {
+                ${tag}:not(:has(> [slot^='${bar}']:not(${hiddenToggle})))::part(${bar}) {
+                  display: none;
+                }
               }
 
               /* Without other ${bar} elements, the empty shared row leaves no gap. */

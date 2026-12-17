@@ -47,6 +47,9 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * The suffix moves below the title and the subtitle when the layout doesn't have room for
  * the prefix, the suffix and the minimum width of the title.
  *
+ * A prefix that has only drawer toggles with `theme="overlay-only"` is hidden while they
+ * are, so that it leaves no gap before the title.
+ *
  * This component is experimental. Enable it with the `viewLayoutComponent` feature flag:
  *
  * ```js

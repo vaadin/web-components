@@ -7,6 +7,7 @@ import { html, LitElement } from 'lit';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
+import { SlotStylesMixin } from '@vaadin/component-base/src/slot-styles-mixin.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { headerLayoutStyles } from './styles/vaadin-header-layout-base-styles.js';
@@ -59,6 +60,9 @@ const SLOT_STATE_ATTRIBUTES = {
  * The suffix moves below the title and the subtitle when the layout doesn't have room for
  * the prefix, the suffix and the minimum width of the title.
  *
+ * A prefix that has only drawer toggles with `theme="overlay-only"` is hidden while they
+ * are, so that it leaves no gap before the title.
+ *
  * This component is experimental. Enable it with the `viewLayoutComponent` feature flag:
  *
  * ```js
@@ -105,7 +109,7 @@ const SLOT_STATE_ATTRIBUTES = {
  * @mixes ElementMixin
  * @mixes ThemableMixin
  */
-class HeaderLayout extends ElementMixin(ThemableMixin(PolylitMixin(LumoInjectionMixin(LitElement)))) {
+class HeaderLayout extends SlotStylesMixin(ElementMixin(ThemableMixin(PolylitMixin(LumoInjectionMixin(LitElement))))) {
   static get is() {
     return 'vaadin-header-layout';
   }
@@ -120,6 +124,25 @@ class HeaderLayout extends ElementMixin(ThemableMixin(PolylitMixin(LumoInjection
 
   static get lumoInjector() {
     return { ...super.lumoInjector, includeBaseStyles: true };
+  }
+
+  /** @protected */
+  get slotStyles() {
+    const tag = this.localName;
+    const hiddenToggle = "vaadin-drawer-toggle[theme~='overlay-only']";
+
+    // A prefix with only overlay-only drawer toggles is hidden when they are, so that
+    // it leaves no gap before the title.
+    return [
+      ...super.slotStyles,
+      `
+        @container not style(--vaadin-app-layout-drawer-overlay: true) {
+          ${tag}:not(:has(> [slot='prefix']:not(${hiddenToggle}))) {
+            --_vaadin-header-layout-prefix-display: none;
+          }
+        }
+      `,
+    ];
   }
 
   /** @protected */

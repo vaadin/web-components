@@ -75,8 +75,9 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  *
  * The header and the footer stay in place when the content scrolls. With
  * `theme="static-bars"`, they scroll with the content instead. A header or footer
- * that has no content is hidden. When the content is shorter than the layout, the footer
- * stays at the bottom of the layout.
+ * that has no content is hidden, and so is one that has only drawer toggles with
+ * `theme="overlay-only"` while they are hidden. When the content is shorter than the
+ * layout, the footer stays at the bottom of the layout.
  *
  * When content scrolls under the header or the footer, it gets a semi-transparent
  * background, a backdrop blur and a border. The change follows the scroll position

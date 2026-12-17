@@ -222,23 +222,22 @@ With `theme="static-bars"`, the header and the footer scroll with the content in
 
 ### Drawer toggle
 
-Inside `<vaadin-app-layout>` without a navbar, place a `<vaadin-drawer-toggle>` at the start of the `header` slot, or next to the breadcrumbs or the title of a Header Layout. Views that start with a back button usually don't need one.
+Inside `<vaadin-app-layout>` without a navbar, place a `<vaadin-drawer-toggle>` at the start of the `header` slot, or in a Header Layout, for example as its prefix or before its breadcrumbs. Views that start with a back button usually don't need one.
 
-The toggle is always visible, so add it only when the drawer is an overlay, based on the `overlay` property of the App Layout. Remove it from the DOM rather than hiding it, so that it doesn't keep the header, or the slot of a Header Layout, marked as having content.
+With `theme="overlay-only"`, the toggle is visible only when the drawer is an overlay, without any code of your own:
 
-```js
-const toggle = document.createElement('vaadin-drawer-toggle');
-toggle.slot = 'header';
-toggle.ariaLabel = 'Menu';
-
-appLayout.addEventListener('overlay-changed', (event) => {
-  if (event.detail.value) {
-    viewLayout.prepend(toggle);
-  } else {
-    toggle.remove();
-  }
-});
+```html
+<vaadin-app-layout>
+  <vaadin-side-nav slot="drawer">…</vaadin-side-nav>
+  <vaadin-view-layout>
+    <vaadin-drawer-toggle slot="header" theme="overlay-only" aria-label="Menu"></vaadin-drawer-toggle>
+    <h2 slot="header">Guests</h2>
+    …
+  </vaadin-view-layout>
+</vaadin-app-layout>
 ```
+
+The hidden toggle takes no space. A header or a footer that has only such toggles is hidden with them, and so is a Header Layout prefix, so that it leaves no gap before the title. The toggle follows the `--vaadin-app-layout-drawer-overlay` property of the App Layout, which it inherits, also inside shadow roots. Without support for container style queries, the toggle is always visible.
 
 ### Entry animation
 
