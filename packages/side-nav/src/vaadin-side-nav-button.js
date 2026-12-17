@@ -84,6 +84,10 @@ class SideNavButton extends SideNavItemTooltipMixin(
     return 'vaadin-side-nav-button';
   }
 
+  static get shadowRootOptions() {
+    return { ...LitElement.shadowRootOptions, delegatesFocus: true };
+  }
+
   static get properties() {
     return {
       /**
@@ -112,11 +116,6 @@ class SideNavButton extends SideNavItemTooltipMixin(
         type: Object,
       },
     };
-  }
-
-  /** @protected */
-  static get shadowRootOptions() {
-    return { ...LitElement.shadowRootOptions, delegatesFocus: true };
   }
 
   static get styles() {
