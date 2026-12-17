@@ -88,9 +88,9 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
   /** @protected */
   render() {
     return html`
-      <div part="header"><slot name="header" @slotchange="${this.#onSlotChange}"></slot></div>
+      <div id="header" part="header"><slot name="header" @slotchange="${this.#onSlotChange}"></slot></div>
       <div id="content" part="content"><slot></slot></div>
-      <div part="footer"><slot name="footer" @slotchange="${this.#onSlotChange}"></slot></div>
+      <div id="footer" part="footer"><slot name="footer" @slotchange="${this.#onSlotChange}"></slot></div>
     `;
   }
 
@@ -101,8 +101,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     this.addController(new OverflowController(this));
 
     // Keep focused content from being scrolled under the sticky header and footer
-    const header = this.shadowRoot.querySelector('[part~="header"]');
-    const footer = this.shadowRoot.querySelector('[part~="footer"]');
+    const { header, footer } = this.$;
     const resizeObserver = new ResizeObserver(() => {
       this.style.scrollPaddingBlock = `${header.offsetHeight}px ${footer.offsetHeight}px`;
     });
