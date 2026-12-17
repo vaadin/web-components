@@ -38,6 +38,13 @@
     isolation: isolate;
   }
 
+  /* Stretch the container to the host height when there is nothing below the label */
+  :host(:not([has-helper], [has-error-message])) {
+    display: inline-grid;
+    grid-template: none;
+    align-items: normal;
+  }
+
   [part='checkbox'],
   [part='radio'],
   [part='switch'],

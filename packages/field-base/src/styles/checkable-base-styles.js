@@ -112,6 +112,12 @@ export const checkable = (part, propName = part) => css`
     z-index: -1;
   }
 
+  /* Cover the full host height when there is nothing below the label */
+  :host(:not([has-helper], [has-error-message])) ::slotted(input),
+  :host(:not([has-helper], [has-error-message])) ::slotted(label)::after {
+    grid-row: auto;
+  }
+
   /* Control container (checkbox, radio button) */
   [part='${unsafeCSS(part)}'] {
     background: var(--vaadin-${unsafeCSS(propName)}-background, var(--vaadin-background-color));

@@ -339,6 +339,14 @@ describe('checkbox', () => {
         });
       });
 
+      it('should cover the space below the content when the checkbox is taller', () => {
+        checkbox.style.height = '100px';
+        const { bottom } = checkbox.getBoundingClientRect();
+        const part = checkbox.shadowRoot.querySelector('[part="checkbox"]');
+        expect(document.elementFromPoint(middleOfNode(part).x, bottom - 5)).to.equal(input);
+        expect(document.elementFromPoint(middleOfNode(label).x, bottom - 5)).to.equal(label);
+      });
+
       it('should not cover the label link with the label click area', () => {
         const { x, y } = middleOfNode(link);
         expect(document.elementFromPoint(x, y)).to.equal(link);
@@ -421,9 +429,9 @@ describe('checkbox', () => {
     describe('empty space', () => {
       let part;
 
-      // Expect a click in the first row at the given horizontal position to hit the input
-      function expectInputClickable(x) {
-        expect(document.elementFromPoint(x, middleOfNode(part).y)).to.equal(input);
+      // Expect a click at the given position, in the first row by default, to hit the input
+      function expectInputClickable(x, y = middleOfNode(part).y) {
+        expect(document.elementFromPoint(x, y)).to.equal(input);
       }
 
       beforeEach(() => {
@@ -440,6 +448,12 @@ describe('checkbox', () => {
         checkbox.setAttribute('theme', 'reverse');
         const x = (checkbox.getBoundingClientRect().left + part.getBoundingClientRect().left) / 2;
         expectInputClickable(x);
+      });
+
+      it('should cover the empty space below the checkbox part with the input', () => {
+        checkbox.style.height = '100px';
+        const { x } = middleOfNode(checkbox);
+        expectInputClickable(x, checkbox.getBoundingClientRect().bottom - 5);
       });
 
       [
