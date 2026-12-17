@@ -1,4 +1,6 @@
 /* Side navs in different slots are already separated, only keep the spacing within a slot */
-vaadin-app-sidebar > vaadin-side-nav:is(:nth-child(1 of :not([slot])), :nth-child(1 of [slot='footer'])) {
+vaadin-app-sidebar
+  > vaadin-side-nav
+  + vaadin-side-nav:where(:nth-child(1 of :not([slot])), :nth-child(1 of [slot='footer'])) {
   margin-top: 0;
 }
