@@ -20,6 +20,11 @@
     --vaadin-icon-size: var(--lumo-icon-size-m);
   }
 
+  /* Like the breadcrumbs icons, so the glyph is about as big as the Lumo icons */
+  ::slotted(:is([slot='search-field'], [slot='sort-button'])) {
+    --vaadin-icon-visual-size: 75%;
+  }
+
   /* The tertiary button sets its own background, so the pressed look is set with its properties */
   ::slotted([slot='sort-button'][aria-pressed='true']) {
     --vaadin-button-tertiary-background: var(--lumo-primary-color-10pct);
