@@ -32,7 +32,7 @@ describe('app-sidebar', () => {
     });
   });
 
-  describe('logo and title', () => {
+  describe('title and icon logo', () => {
     beforeEach(async () => {
       sidebar = fixtureSync(
         `
@@ -52,19 +52,35 @@ describe('app-sidebar', () => {
     });
 
     it('default', async () => {
-      await visualDiff(div, 'logo-title');
+      await visualDiff(div, 'title-icon-logo');
     });
+  });
 
-    it('img logo', async () => {
-      const img = document.createElement('img');
-      img.slot = 'logo';
-      img.src = `data:image/svg+xml,${encodeURIComponent(
+  describe('title and img logo', () => {
+    beforeEach(async () => {
+      const src = `data:image/svg+xml,${encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" rx="40" fill="teal" /></svg>',
       )}`;
-      sidebar.querySelector('[slot="logo"]').replaceWith(img);
-      await img.decode();
+      sidebar = fixtureSync(
+        `
+          <vaadin-app-sidebar header-title="App name">
+            <img slot="logo" src="${src}" />
+            <vaadin-side-nav>
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
+                Item
+              </vaadin-side-nav-item>
+            </vaadin-side-nav>
+          </vaadin-app-sidebar>
+        `,
+        div,
+      );
+      await sidebar.querySelector('img').decode();
       await nextRender();
-      await visualDiff(div, 'logo-title-img');
+    });
+
+    it('default', async () => {
+      await visualDiff(div, 'title-img-logo');
     });
   });
 
