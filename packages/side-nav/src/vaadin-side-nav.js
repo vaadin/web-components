@@ -6,6 +6,7 @@
 import './vaadin-side-nav-item.js';
 import { html, LitElement, nothing } from 'lit';
 import { FocusMixin } from '@vaadin/a11y-base/src/focus-mixin.js';
+import { screenReaderOnly } from '@vaadin/a11y-base/src/styles/sr-only-styles.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
@@ -14,6 +15,7 @@ import { generateUniqueId } from '@vaadin/component-base/src/unique-id-utils.js'
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { sideNavSlotStyles, sideNavStyles } from './styles/vaadin-side-nav-base-styles.js';
+import { sharedChildrenStyles, sharedStyles } from './styles/vaadin-side-nav-shared-base-styles.js';
 import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
 
 /**
@@ -89,7 +91,7 @@ class SideNav extends SideNavChildrenMixin(
   }
 
   static get styles() {
-    return sideNavStyles;
+    return [sharedStyles, sharedChildrenStyles, sideNavStyles, screenReaderOnly];
   }
 
   static get lumoInjector() {

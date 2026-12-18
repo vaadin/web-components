@@ -5,11 +5,8 @@
  */
 import '@vaadin/component-base/src/styles/style-props.js';
 import { css } from 'lit';
-import { screenReaderOnly } from '@vaadin/a11y-base/src/styles/sr-only-styles.js';
-import { sideNavItemContentStyles } from './vaadin-side-nav-item-content-base-styles.js';
-import { sharedChildrenStyles, sharedStyles } from './vaadin-side-nav-shared-base-styles.js';
 
-const sideNavItem = css`
+export const sideNavItemStyles = css`
   :host([current]) [part='popover-label'] {
     --vaadin-side-nav-item-background: var(--vaadin-background-container);
     --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
@@ -99,11 +96,3 @@ const sideNavItem = css`
     }
   }
 `;
-
-export const sideNavItemStyles = [
-  sharedStyles,
-  sharedChildrenStyles,
-  screenReaderOnly,
-  sideNavItemContentStyles,
-  sideNavItem,
-];

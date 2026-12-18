@@ -7,6 +7,7 @@ import '@vaadin/popover/src/vaadin-popover.js';
 import { html, LitElement, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
+import { screenReaderOnly } from '@vaadin/a11y-base/src/styles/sr-only-styles.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
@@ -16,6 +17,8 @@ import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import { location } from './location.js';
 import { sideNavItemStyles } from './styles/vaadin-side-nav-item-base-styles.js';
+import { sideNavItemContentStyles } from './styles/vaadin-side-nav-item-content-base-styles.js';
+import { sharedChildrenStyles, sharedStyles } from './styles/vaadin-side-nav-shared-base-styles.js';
 import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
 import { SideNavItemTooltipMixin } from './vaadin-side-nav-item-tooltip-mixin.js';
 
@@ -113,7 +116,7 @@ class SideNavItem extends SideNavChildrenMixin(
   }
 
   static get styles() {
-    return sideNavItemStyles;
+    return [sharedStyles, sharedChildrenStyles, sideNavItemContentStyles, sideNavItemStyles, screenReaderOnly];
   }
 
   static get lumoInjector() {
