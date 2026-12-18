@@ -133,6 +133,24 @@ describe('vaadin-icon - icon fonts', () => {
       expect(icon.classList.contains('icon-before')).to.be.true;
     });
 
+    it('should not restore the icon class when class attribute is removed on a clone', async () => {
+      icon = fixtureSync('<vaadin-icon icon-class="my-icon-font icon-before"></vaadin-icon>');
+      await nextFrame();
+      const clone = icon.cloneNode(true);
+      clone.removeAttribute('class');
+      expect(clone.hasAttribute('class')).to.be.false;
+    });
+
+    it('should restore the icon class when class attribute is changed on a detached icon', async () => {
+      icon = fixtureSync('<vaadin-icon icon-class="my-icon-font icon-before"></vaadin-icon>');
+      await nextFrame();
+      icon.remove();
+      icon.className = 'foo';
+      expect(icon.classList.contains('foo')).to.be.true;
+      expect(icon.classList.contains('my-icon-font')).to.be.true;
+      expect(icon.classList.contains('icon-before')).to.be.true;
+    });
+
     it('should reflect icon class as an attribute', async () => {
       icon = fixtureSync('<vaadin-icon></vaadin-icon>');
       await nextFrame();
