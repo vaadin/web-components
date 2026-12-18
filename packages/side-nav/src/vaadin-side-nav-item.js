@@ -112,6 +112,14 @@ class SideNavItem extends SideNavChildrenMixin(
     return 'vaadin-side-nav-item';
   }
 
+  static get styles() {
+    return sideNavItemStyles;
+  }
+
+  static get lumoInjector() {
+    return { ...super.lumoInjector, includeBaseStyles: true };
+  }
+
   static get properties() {
     return {
       /**
@@ -233,14 +241,6 @@ class SideNavItem extends SideNavChildrenMixin(
         value: false,
       },
     };
-  }
-
-  static get styles() {
-    return sideNavItemStyles;
-  }
-
-  static get lumoInjector() {
-    return { ...super.lumoInjector, includeBaseStyles: true };
   }
 
   constructor() {

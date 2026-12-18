@@ -88,6 +88,14 @@ class SideNav extends SideNavChildrenMixin(
     return 'vaadin-side-nav';
   }
 
+  static get styles() {
+    return sideNavStyles;
+  }
+
+  static get lumoInjector() {
+    return { ...super.lumoInjector, includeBaseStyles: true };
+  }
+
   static get shadowRootOptions() {
     return { ...LitElement.shadowRootOptions, delegatesFocus: true };
   }
@@ -185,14 +193,6 @@ class SideNav extends SideNavChildrenMixin(
         value: false,
       },
     };
-  }
-
-  static get styles() {
-    return sideNavStyles;
-  }
-
-  static get lumoInjector() {
-    return { ...super.lumoInjector, includeBaseStyles: true };
   }
 
   /** @protected */
