@@ -113,7 +113,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
       <div part="header">
         <slot name="header" @slotchange="${this.#onSlotChange}">
           <div part="brand">
-            <slot name="logo" @slotchange="${this.#onSlotChange}"></slot>
+            <div id="logo" hidden><slot name="logo" @slotchange="${this.#onSlotChange}"></slot></div>
             <slot name="title" @slotchange="${this.#onSlotChange}">${this.headerTitle}</slot>
           </div>
         </slot>
@@ -141,6 +141,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
 
   #onSlotChange() {
     this.#updateHasHeader();
+    this.$.logo.hidden = !this.querySelector(':scope > [slot="logo"]');
     this.toggleAttribute('has-footer', !!this.querySelector(':scope > [slot="footer"]'));
   }
 

@@ -34,12 +34,6 @@
         margin: 0;
       }
 
-      /* Same size as the side nav item icons */
-      .app-logo {
-        width: var(--vaadin-icon-size, var(--lumo-icon-size-m, 1lh));
-        height: var(--vaadin-icon-size, var(--lumo-icon-size-m, 1lh));
-      }
-
       .app-name {
         font-size: 1.125rem;
         font-weight: 600;
@@ -54,7 +48,7 @@
 
   <body>
     <vaadin-app-sidebar>
-      <svg slot="logo" class="app-logo" viewBox="0 0 28 28" aria-hidden="true">
+      <svg slot="logo" viewBox="0 0 28 28" aria-hidden="true">
         <rect width="28" height="28" rx="6" style="fill: var(--aura-accent-color, var(--vaadin-text-color))" />
         <g
           transform="translate(6 6) scale(0.6667)"
