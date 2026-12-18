@@ -23,6 +23,10 @@ class Button extends ButtonMixin(ElementMixin(PolylitMixin(LumoInjectionMixin(Li
     return buttonStyles;
   }
 
+  static get lumoInjector() {
+    return { ...super.lumoInjector, includeBaseStyles: true };
+  }
+
   static get properties() {
     return {
       disabled: {
@@ -55,6 +59,12 @@ The static members:
 - **`static get styles()`** — the base styles imported from
   `./styles/vaadin-{name}-base-styles.js`. See [Theming](theming.md) for
   authoring them.
+- **`static get lumoInjector()`** — configures how `LumoInjectionMixin`
+  applies the component's Lumo styles. Return
+  `{ ...super.lumoInjector, includeBaseStyles: true }` so that Lumo builds on
+  top of the base styles instead of replacing them. New components must do
+  this — see [Lumo using base styles](theming.md#lumo-using-base-styles).
+  The real `vaadin-button` predates this and doesn't set it yet.
 - **`static get properties()`** — the reactive properties, see
   [Properties](#properties) below.
 - **`render()`** — the shadow DOM template, marked `/** @protected */`. See
