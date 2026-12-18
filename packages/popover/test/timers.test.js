@@ -97,6 +97,32 @@ describe('timers', () => {
       expect(overlay.opened).to.be.true;
     });
 
+    it('should close the overlay on second click during hover delay', async () => {
+      popover.trigger = ['hover', 'click'];
+      await nextUpdate(popover);
+
+      mouseenter(target);
+      target.click();
+      await nextUpdate(popover);
+      target.click();
+      await nextUpdate(popover);
+      expect(overlay.opened).to.be.false;
+    });
+
+    it('should not reopen the overlay after Esc during hover delay', async () => {
+      popover.trigger = ['hover', 'click'];
+      await nextUpdate(popover);
+
+      mouseenter(target);
+      target.click();
+      await nextUpdate(popover);
+      esc(target);
+      await nextUpdate(popover);
+
+      await aTimeout(5);
+      expect(overlay.opened).to.be.false;
+    });
+
     it('should not open the overlay after mouseleave during hover delay', async () => {
       mouseenter(target);
       await nextUpdate(popover);

@@ -109,6 +109,7 @@ class PopoverOpenedStateController {
   /** @private */
   __showPopover() {
     this.__abortClose();
+    this.__abortOpen();
     this.__setOpened(true);
   }
 
