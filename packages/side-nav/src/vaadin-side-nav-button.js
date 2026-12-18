@@ -88,6 +88,23 @@ class SideNavButton extends SideNavItemTooltipMixin(
     return { ...LitElement.shadowRootOptions, delegatesFocus: true };
   }
 
+  static get styles() {
+    return [
+      sharedStyles,
+      screenReaderOnly,
+      sideNavItemContentStyles,
+      css`
+        :host([disabled]) {
+          pointer-events: none;
+        }
+      `,
+    ];
+  }
+
+  static get lumoInjector() {
+    return { ...super.lumoInjector, includeBaseStyles: true };
+  }
+
   static get properties() {
     return {
       /**
@@ -116,23 +133,6 @@ class SideNavButton extends SideNavItemTooltipMixin(
         type: Object,
       },
     };
-  }
-
-  static get styles() {
-    return [
-      sharedStyles,
-      screenReaderOnly,
-      sideNavItemContentStyles,
-      css`
-        :host([disabled]) {
-          pointer-events: none;
-        }
-      `,
-    ];
-  }
-
-  static get lumoInjector() {
-    return { ...super.lumoInjector, includeBaseStyles: true };
   }
 
   /**
