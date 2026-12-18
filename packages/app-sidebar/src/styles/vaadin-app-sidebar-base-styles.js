@@ -35,13 +35,9 @@ export const appSidebarStyles = css`
   [part~='brand'] {
     --_icon-size: var(--vaadin-icon-size, 1lh);
     --_logo-size: calc(var(--_icon-size) * 1.4);
-    --_logo-overflow: calc((var(--_logo-size) - var(--_icon-size)) / 2);
     display: flex;
     align-items: center;
-    gap: var(
-      --vaadin-app-sidebar-brand-gap,
-      calc(var(--vaadin-side-nav-item-gap, var(--vaadin-gap-s)) + var(--_logo-overflow))
-    );
+    gap: var(--vaadin-app-sidebar-brand-gap, var(--vaadin-side-nav-item-gap, var(--vaadin-gap-s)));
     padding: var(
       --vaadin-app-sidebar-brand-padding-inline,
       var(--vaadin-side-nav-item-padding, 0 var(--vaadin-padding-inline-container))
@@ -49,24 +45,11 @@ export const appSidebarStyles = css`
     padding-block: 0;
   }
 
-  /* Takes the space of a side nav item icon, the logo overflows it by --_logo-overflow on all sides */
-  #logo {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: var(--_icon-size);
-    height: var(--_icon-size);
-  }
-
-  #logo[hidden] {
-    display: none;
-  }
-
   ::slotted([slot='logo']) {
     flex: none;
     width: var(--_logo-size);
     height: var(--_logo-size);
+    margin-inline-start: calc((var(--_icon-size) - var(--_logo-size)) / 2);
   }
 
   #content {
