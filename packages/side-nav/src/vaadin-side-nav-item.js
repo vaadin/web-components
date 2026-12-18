@@ -25,6 +25,8 @@ import { SideNavItemTooltipMixin } from './vaadin-side-nav-item-tooltip-mixin.js
 const POPOVER_HOVER_TRIGGER = ['hover', 'click'];
 const POPOVER_CLICK_TRIGGER = ['click'];
 
+const openedPopoverItems = new Set();
+
 /**
  * A navigation item to be used within `<vaadin-side-nav>`. Represents a navigation target.
  * Not intended to be used separately.
@@ -473,8 +475,14 @@ class SideNavItem extends SideNavChildrenMixin(
     // Text updates in place do not fire slotchange
     if (this.__popoverOpened) {
       this.__updateLabelText();
+      // Only keep one popover opened at a time
+      openedPopoverItems.forEach((item) => {
+        item.__popoverOpened = false;
+      });
+      openedPopoverItems.add(this);
     } else {
       this.__popoverTrigger = POPOVER_HOVER_TRIGGER;
+      openedPopoverItems.delete(this);
     }
   }
 

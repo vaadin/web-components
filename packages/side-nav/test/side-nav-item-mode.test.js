@@ -128,6 +128,23 @@ describe('side-nav-item mode', () => {
       expect(popover.opened).to.be.false;
     });
 
+    it('should close popover when popover of another item opens', async () => {
+      const other = fixtureSync(`
+        <vaadin-side-nav-item mode="icon-only">
+          Other
+          <span slot="prefix"></span>
+          <vaadin-side-nav-item slot="children">Child</vaadin-side-nav-item>
+        </vaadin-side-nav-item>
+      `);
+      await nextRender();
+      toggle.click();
+      await nextRender();
+      fire(other.shadowRoot.querySelector('button'), 'mouseenter');
+      await nextRender();
+      expect(other.shadowRoot.querySelector('vaadin-popover').opened).to.be.true;
+      expect(popover.opened).to.be.false;
+    });
+
     it('should close popover when focus moves outside the item', async () => {
       const outside = document.createElement('button');
       item.after(outside);
