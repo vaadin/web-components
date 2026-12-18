@@ -64,8 +64,6 @@ import { MessageListMixin } from './vaadin-message-list-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
- * @slot - The `<vaadin-message>` elements rendered from the `items` property.
- * @slot typing-indicator - The `<vaadin-message>` element rendered as the typing indicator.
  * @fires {CustomEvent} attachment-click - Fired when an attachment is clicked.
  *
  * @attr {string} theme - The theme variants to apply to the component.

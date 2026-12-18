@@ -71,8 +71,6 @@ export { UploadFileListI18n };
  * `--vaadin-upload-file-warning-color`         |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
- *
- * @slot - The `<li>` elements wrapping the `<vaadin-upload-file>` items.
  */
 declare class UploadFileList extends UploadFileListMixin(ThemableMixin(HTMLElement)) {}
 
