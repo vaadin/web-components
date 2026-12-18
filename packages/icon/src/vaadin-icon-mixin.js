@@ -176,6 +176,7 @@ export const IconMixin = (superClass) =>
     connectedCallback() {
       super.connectedCallback();
       Iconset.attachedIcons.add(this);
+      this.__ensureIconClasses();
     }
 
     /** @protected */
@@ -289,8 +290,15 @@ export const IconMixin = (superClass) =>
     attributeChangedCallback(name, oldValue, newValue) {
       super.attributeChangedCallback(name, oldValue, newValue);
 
-      // Make sure class list always contains all the font class names
-      if (name === 'class' && this.__iconClasses.some((className) => !this.classList.contains(className))) {
+      // Make sure class list always contains all the font class names while connected
+      if (name === 'class' && this.isConnected) {
+        this.__ensureIconClasses();
+      }
+    }
+
+    /** @private */
+    __ensureIconClasses() {
+      if (this.__iconClasses.some((className) => !this.classList.contains(className))) {
         this.classList.add(...this.__iconClasses);
       }
     }
