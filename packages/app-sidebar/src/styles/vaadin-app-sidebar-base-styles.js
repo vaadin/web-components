@@ -38,11 +38,7 @@ export const appSidebarStyles = css`
     display: flex;
     align-items: center;
     gap: var(--vaadin-app-sidebar-brand-gap, var(--vaadin-side-nav-item-gap, var(--vaadin-gap-s)));
-    padding: var(
-      --vaadin-app-sidebar-brand-padding-inline,
-      var(--vaadin-side-nav-item-padding, 0 var(--vaadin-padding-inline-container))
-    );
-    padding-block: 0;
+    padding: var(--vaadin-app-sidebar-brand-padding, 0 var(--vaadin-padding-inline-container));
   }
 
   ::slotted([slot='logo']) {
