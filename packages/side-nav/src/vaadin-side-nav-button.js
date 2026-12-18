@@ -140,19 +140,14 @@ class SideNavButton extends SideNavItemTooltipMixin(
     return this.$?.button;
   }
 
-  /** @protected */
-  ready() {
-    super.ready();
-
-    this.ariaTarget = this.$.button;
-  }
-
   /**
    * @protected
    * @override
    */
   firstUpdated() {
     super.firstUpdated();
+
+    this.ariaTarget = this.$.button;
 
     // By default, if the user hasn't provided a custom role,
     // the role attribute is set to "listitem".
