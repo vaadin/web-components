@@ -240,7 +240,7 @@ export const viewLayoutStyles = css`
   }
 
   .main::slotted([data-view-layout-span='gutter']) {
-    --_span-inset: var(--_vaadin-view-layout-outer-inset);
+    --_span-inset: calc(var(--vaadin-view-layout-content-inset) - var(--_vaadin-view-layout-gutter-extend));
   }
 
   .main::slotted([data-view-layout-span='content']) {
@@ -274,14 +274,21 @@ export const viewLayoutStyles = css`
     }
   }
 
+  /* Each gutter is split in two at the edge of a gutter span. The span stays in the content
+     column while the space outside the gutters is at least a gutter wide, and extends
+     gradually into the gutters as that space runs out, until it reaches the layout edges. */
   [part~='content'] {
+    --_gutter-span-inset: min(var(--_gutter), var(--_outer-inset));
+    --_gutter-span-extend: max(0px, var(--_gutter) - var(--_outer-inset));
     display: grid;
     grid-row: 2;
     grid-template-columns:
       [full-start] var(--_outer-inset)
-      [gutter-start] var(--_gutter)
+      [gutter-start] var(--_gutter-span-inset)
+      [gutter-span-start] var(--_gutter-span-extend)
       [content-start] minmax(0, 1fr)
-      [content-end] var(--_gutter)
+      [content-end] var(--_gutter-span-extend)
+      [gutter-span-end] var(--_gutter-span-inset)
       [gutter-end] var(--_outer-inset)
       [full-end];
     align-content: start;
@@ -296,6 +303,9 @@ export const viewLayoutStyles = css`
     --vaadin-view-layout-gutter: var(--_gutter);
     --vaadin-view-layout-content-inset: max(var(--_gutter), (100cqi - var(--_content-max-width)) / 2);
     --_vaadin-view-layout-outer-inset: max(0px, var(--vaadin-view-layout-content-inset) - var(--_gutter));
+    /* How far a gutter span extends from the content column into the gutters, for the
+       header and footer spans and for Tabs. */
+    --_vaadin-view-layout-gutter-extend: max(0px, var(--_gutter) - var(--_vaadin-view-layout-outer-inset));
   }
 
   slot:not([name])::slotted(*) {
@@ -307,11 +317,13 @@ export const viewLayoutStyles = css`
   :host([theme~='two-column']) [part~='content'] {
     grid-template-columns:
       [full-start] var(--_outer-inset)
-      [gutter-start] var(--_gutter)
+      [gutter-start] var(--_gutter-span-inset)
+      [gutter-span-start] var(--_gutter-span-extend)
       [content-start start-start] minmax(0, var(--_start-column-width))
       [start-end] var(--_column-gap)
       [end-start] minmax(0, 1fr)
-      [end-end content-end] var(--_gutter)
+      [end-end content-end] var(--_gutter-span-extend)
+      [gutter-span-end] var(--_gutter-span-inset)
       [gutter-end] var(--_outer-inset)
       [full-end];
   }
@@ -355,7 +367,7 @@ export const viewLayoutStyles = css`
   }
 
   slot:not([name])::slotted([data-view-layout-span='gutter']) {
-    grid-column: gutter;
+    grid-column: gutter-span;
   }
 
   slot:not([name])::slotted([data-view-layout-span='']) {
@@ -369,21 +381,12 @@ export const viewLayoutStyles = css`
     border-radius: 0 !important;
   }
 
-  /* A spanning Grid uses the gutter as the outer padding of its first and last column.
-     A gutter span keeps its inline borders when it doesn't reach the layout edges, so
-     the padding leaves them out to keep the cell content aligned with the content column. */
+  /* A spanning Grid uses the gutter as the outer padding of its first and last column. When
+     it reaches the layout edges, the cell content aligns with the content column. */
   :is(slot:not([name]), .main)::slotted(
     :is(vaadin-grid, vaadin-grid-pro):is([data-view-layout-span=''], [data-view-layout-span='gutter'])
   ) {
     --_vaadin-grid-edge-padding-inline: var(--vaadin-view-layout-gutter);
-  }
-
-  @container not style(--_vaadin-view-layout-outer-inset: 0px) {
-    :is(slot:not([name]), .main)::slotted(
-      :is(vaadin-grid, vaadin-grid-pro)[data-view-layout-span='gutter']:not([theme~='no-border'])
-    ) {
-      --_vaadin-grid-edge-padding-inline: calc(var(--vaadin-view-layout-gutter) - var(--vaadin-grid-border-width, 1px));
-    }
   }
 
   /* Horizontal Tabs in the content column keep the width of their tabs, instead of
@@ -404,17 +407,22 @@ export const viewLayoutStyles = css`
     --_vaadin-tabs-inset-inline: var(--vaadin-view-layout-content-inset);
   }
 
-  /* A gutter span extends the Tabs from the content column into the gutter by the overhang,
-     which is the whole gutter by default. A theme can set a smaller overhang on the Tabs,
-     such as the padding of a tab strip with a background. */
+  /* A gutter span extends the Tabs like other gutter spans, but at least by their padding and
+     border, so that the first tab aligns with the content column, and at most to the layout
+     edges. */
   :is(slot:not([name]), .main)::slotted(vaadin-tabs[data-view-layout-span='gutter']:not([orientation='vertical'])) {
-    --_overhang: var(--_vaadin-tabs-gutter-overhang, var(--vaadin-view-layout-gutter));
+    --_overhang: min(
+      var(--vaadin-view-layout-content-inset),
+      max(
+        var(--_vaadin-view-layout-gutter-extend),
+        var(--vaadin-tabs-padding, 0px) + var(--vaadin-tabs-border-width, 0px)
+      )
+    );
     --_vaadin-tabs-inset-inline: var(--_overhang);
   }
 
   slot:not([name])::slotted(vaadin-tabs[data-view-layout-span='gutter']:not([orientation='vertical'])) {
-    grid-column: content;
-    margin-inline: calc(var(--_overhang) * -1);
+    margin-inline: calc((var(--_overhang) - var(--_vaadin-view-layout-gutter-extend)) * -1);
     /* Overrides the max-width of the Tabs, which would keep them in the content column. */
     max-inline-size: none;
   }
@@ -423,9 +431,9 @@ export const viewLayoutStyles = css`
     --_span-inset: calc(var(--vaadin-view-layout-content-inset) - var(--_overhang));
   }
 
-  /* Tabs handle their own edges, as their overhang can leave them short of the layout edges. */
+  /* A gutter span reaches the layout edges when there's no space outside the gutters. */
   @container style(--_vaadin-view-layout-outer-inset: 0px) {
-    :is(slot:not([name]), .main)::slotted([data-view-layout-span='gutter']:not(vaadin-tabs)) {
+    :is(slot:not([name]), .main)::slotted([data-view-layout-span='gutter']) {
       border-inline-width: 0 !important;
       border-radius: 0 !important;
     }

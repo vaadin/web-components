@@ -8,9 +8,6 @@
 }
 
 vaadin-tabs {
-  /* In a View Layout gutter span, the tab strip extends into the gutter only by its padding
-     and border, so the first tab aligns with the content column. */
-  --_vaadin-tabs-gutter-overhang: calc(var(--vaadin-tabs-padding) + var(--vaadin-tabs-border-width, 0px));
   --aura-surface-level: -0.5;
   --aura-surface-opacity: 0.3;
   background: var(--vaadin-tabs-background, var(--vaadin-background-container));

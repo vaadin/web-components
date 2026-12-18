@@ -60,18 +60,20 @@ vaadin-view-layout {
 
 A direct content element can span wider than the content column with the `data-view-layout-span` attribute:
 
-| Value      | Span                                                       | Inline borders and rounded corners                |
-| ---------- | ---------------------------------------------------------- | ------------------------------------------------- |
-| (no value) | The full layout width                                      | Removed                                           |
-| `gutter`   | The content column and the gutters on both sides of it     | Removed when the element reaches the layout edges |
-| `content`  | The content column, both columns in the two-column variant | Kept                                              |
+| Value      | Span                                                                              | Inline borders and rounded corners                |
+| ---------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
+| (no value) | The full layout width                                                             | Removed                                           |
+| `gutter`   | The content column, extending into the gutters as the space outside them runs out | Removed when the element reaches the layout edges |
+| `content`  | The content column, both columns in the two-column variant                        | Kept                                              |
 
 A full-width span as the first content element, such as a hero image, also sits flush under the header. As the last content element, it sits flush above the footer.
 
+A gutter span is for a bordered element, such as a grid or a card, that sits in the content column on a wide layout and fills the width on a narrow one. While the space outside the gutters is at least a gutter wide, the element stays in the content column. As that space runs out, the element extends gradually into the gutters, until it reaches the layout edges when the layout is no wider than the maximum content width and the gutters.
+
 Some components adjust to a span:
 
-- `<vaadin-grid>` uses the gutter width as the outer padding of its first and last column.
-- Horizontal `<vaadin-tabs>` align the first tab with the content column, and the tab strip extends into the gutter. With Lumo, the text of the first tab aligns with the content column. With Aura, a gutter span extends the tab strip only by its padding, so it's barely wider than the content column. Without the attribute, horizontal tabs keep the width of their tabs instead of stretching to the content column, and the tab strip padding extends into the gutter, so the first tab aligns with the content column.
+- `<vaadin-grid>` uses the gutter width as the outer padding of its first and last column, so the cell content aligns with the content column when the grid reaches the layout edges.
+- Horizontal `<vaadin-tabs>` align the first tab with the content column. A gutter span extends the tab strip at least by its padding. Without the attribute, horizontal tabs keep the width of their tabs instead of stretching to the content column, and the tab strip padding extends into the gutter, so the first tab aligns with the content column.
 
 ```html
 <vaadin-view-layout>
@@ -160,7 +162,7 @@ With `theme="aligned-bars"`, the header and footer content aligns with the conte
 </vaadin-view-layout>
 ```
 
-An element with the `data-view-layout-span` attribute in the `header` or the `footer` slot takes a row of its own, and spans the layout width, or the content column and the gutters with `data-view-layout-span="gutter"`. It goes above the other header or footer elements, or below them when it comes after any of them in the DOM. A full-width span in the first or the last row sits flush against the edge of the header or the footer.
+An element with the `data-view-layout-span` attribute in the `header` or the `footer` slot takes a row of its own, and spans the layout width, or extends from the content column into the gutters like a content element with `data-view-layout-span="gutter"`. It goes above the other header or footer elements, or below them when it comes after any of them in the DOM. A full-width span in the first or the last row sits flush against the edge of the header or the footer.
 
 ```html
 <vaadin-view-layout>
