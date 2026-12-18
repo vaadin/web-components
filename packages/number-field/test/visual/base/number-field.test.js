@@ -51,6 +51,14 @@ describe('number-field', () => {
       await visualDiff(div, 'state-label-aside');
     });
 
+    it('label aside step buttons', async () => {
+      element.setAttribute('theme', 'label-aside');
+      element.label = 'Label';
+      element.value = 10;
+      element.stepButtonsVisible = true;
+      await visualDiff(div, 'state-label-aside-step-buttons');
+    });
+
     describe('focus', () => {
       afterEach(async () => {
         await resetMouse();
