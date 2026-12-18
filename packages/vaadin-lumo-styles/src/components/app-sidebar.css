@@ -10,7 +10,6 @@
       --vaadin-app-sidebar-brand-gap,
       calc(var(--vaadin-side-nav-item-gap, var(--lumo-space-xs)) + var(--lumo-space-s))
     );
-    padding: var(--vaadin-app-sidebar-brand-padding-inline, var(--vaadin-side-nav-item-padding, 0 var(--lumo-space-s)));
-    padding-block: 0;
+    padding: var(--vaadin-app-sidebar-brand-padding, 0 var(--lumo-space-s));
   }
 }
