@@ -36,25 +36,41 @@ describe('grid column configurator with special columns', () => {
     await update(grid);
   }
 
-  describe('grid pro', () => {
+  /** Sets up a grid with a column of the given tag, followed by an email column. */
+  async function setupWithColumn(gridTag: string, columnTag: string) {
+    await setup(
+      gridTag,
+      `
+        <${columnTag} path="name"></${columnTag}>
+        <vaadin-grid-column path="email"></vaadin-grid-column>
+      `,
+    );
+  }
+
+  [
+    { gridTag: 'vaadin-grid-pro', columnTag: 'vaadin-grid-pro-edit-column' },
+    { gridTag: 'vaadin-grid', columnTag: 'vaadin-grid-tree-column' },
+  ].forEach(({ gridTag, columnTag }) => {
+    describe(columnTag, () => {
+      beforeEach(async () => {
+        await setupWithColumn(gridTag, columnTag);
+      });
+
+      it('should list the column', () => {
+        expect(getLabels(configurator)).to.eql(['Name', 'Email']);
+      });
+
+      it('should hide the column when the user unchecks its checkbox', async () => {
+        toggle(getCheckbox(configurator, 'Name'));
+        await update(grid);
+        expect(grid.querySelector<GridColumn>(columnTag)!.hidden).to.be.true;
+      });
+    });
+  });
+
+  describe('grid pro editing', () => {
     beforeEach(async () => {
-      await setup(
-        'vaadin-grid-pro',
-        `
-          <vaadin-grid-pro-edit-column path="name"></vaadin-grid-pro-edit-column>
-          <vaadin-grid-column path="email"></vaadin-grid-column>
-        `,
-      );
-    });
-
-    it('should list the edit columns', () => {
-      expect(getLabels(configurator)).to.eql(['Name', 'Email']);
-    });
-
-    it('should hide an edit column when the user unchecks its checkbox', async () => {
-      toggle(getCheckbox(configurator, 'Name'));
-      await update(grid);
-      expect(grid.querySelector<GridColumn>('[path="name"]')!.hidden).to.be.true;
+      await setupWithColumn('vaadin-grid-pro', 'vaadin-grid-pro-edit-column');
     });
 
     it('should stop editing when the user hides the edited column', async () => {
@@ -63,28 +79,6 @@ describe('grid column configurator with special columns', () => {
       toggle(getCheckbox(configurator, 'Name'));
       await update(grid);
       expect(grid.querySelector('vaadin-grid-pro-edit-text-field')).to.be.null;
-    });
-  });
-
-  describe('tree column', () => {
-    beforeEach(async () => {
-      await setup(
-        'vaadin-grid',
-        `
-          <vaadin-grid-tree-column path="name"></vaadin-grid-tree-column>
-          <vaadin-grid-column path="email"></vaadin-grid-column>
-        `,
-      );
-    });
-
-    it('should list the tree column', () => {
-      expect(getLabels(configurator)).to.eql(['Name', 'Email']);
-    });
-
-    it('should hide the tree column when the user unchecks its checkbox', async () => {
-      toggle(getCheckbox(configurator, 'Name'));
-      await update(grid);
-      expect(grid.querySelector<GridColumn>('vaadin-grid-tree-column')!.hidden).to.be.true;
     });
   });
 
