@@ -34,10 +34,7 @@ export const appSidebarStyles = css`
 
   @layer {
     [part~='brand'] {
-      padding: var(
-        --vaadin-side-nav-item-padding,
-        var(--vaadin-padding-block-container) var(--vaadin-padding-inline-container)
-      );
+      padding: var(--vaadin-side-nav-item-padding, 0 var(--vaadin-padding-inline-container));
       padding-block: 0;
     }
   }
