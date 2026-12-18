@@ -116,4 +116,20 @@ describe('number-field', () => {
       expect(numberField.hasAttribute('focused')).to.be.true;
     });
   });
+
+  describe('label aside', () => {
+    beforeEach(async () => {
+      numberField = fixtureSync(`
+        <vaadin-number-field label="Label" theme="label-aside" step-buttons-visible></vaadin-number-field>
+      `);
+      await nextRender();
+    });
+
+    it('should align the label with the input text when step buttons are visible', () => {
+      const label = numberField.shadowRoot.querySelector('[part="label"]');
+      const labelRect = label.getBoundingClientRect();
+      const inputRect = numberField.inputElement.getBoundingClientRect();
+      expect(labelRect.bottom).to.be.closeTo(inputRect.bottom, 1);
+    });
+  });
 });
