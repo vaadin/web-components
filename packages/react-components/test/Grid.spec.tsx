@@ -219,6 +219,57 @@ describe('Grid', () => {
       expect(nameFooterCell).to.have.text('Name Footer');
       expect(groupFooterCell).to.have.text('Group Footer');
     });
+
+    describe('label', () => {
+      it('should set a string header as the label', async () => {
+        await render(
+          <Grid<Item> items={items}>
+            <GridColumnGroup header="Person">
+              <GridColumn<Item> path="name" header="Name" />
+              <GridColumn<Item> path="surname" />
+            </GridColumnGroup>
+          </Grid>,
+        );
+
+        const group = await findByQuerySelector('vaadin-grid-column-group');
+        const [nameColumn, surnameColumn] = document.querySelectorAll('vaadin-grid-column');
+        expect(group.label).to.equal('Person');
+        expect(nameColumn.label).to.equal('Name');
+        expect(surnameColumn.label).to.be.undefined;
+      });
+
+      it('should prefer the label over a string header', async () => {
+        await render(
+          <Grid<Item> items={items}>
+            <GridColumnGroup header="Person" label="People">
+              <GridColumn<Item> path="name" header="Name" label="First name" />
+              <GridColumn<Item> path="surname" />
+            </GridColumnGroup>
+          </Grid>,
+        );
+
+        const group = await findByQuerySelector('vaadin-grid-column-group');
+        const nameColumn = document.querySelector('vaadin-grid-column')!;
+        expect(group.label).to.equal('People');
+        expect(nameColumn.label).to.equal('First name');
+      });
+
+      it('should not set a header component as the label', async () => {
+        await render(
+          <Grid<Item> items={items}>
+            <GridColumnGroup header={<i>Person</i>}>
+              <GridColumn<Item> path="name" header={<b>Name</b>} />
+              <GridColumn<Item> path="surname" />
+            </GridColumnGroup>
+          </Grid>,
+        );
+
+        const group = await findByQuerySelector('vaadin-grid-column-group');
+        const nameColumn = document.querySelector('vaadin-grid-column')!;
+        expect(group.label).to.be.undefined;
+        expect(nameColumn.label).to.be.undefined;
+      });
+    });
   });
 
   describe('GridFilterColumn', () => {
@@ -395,6 +446,17 @@ describe('Grid', () => {
       expect(treeHeaderCell).to.have.text('Name');
       expect(nameHeaderCell).to.have.text('Name');
       expect(treeFooterCell).to.have.text('Name Footer');
+    });
+
+    it('should set a string header as the label', async () => {
+      await render(
+        <Grid<TreeItem> dataProvider={dataProvider}>
+          <GridTreeColumn path="name" header="Name" />
+        </Grid>,
+      );
+
+      const column = await findByQuerySelector('vaadin-grid-tree-column');
+      expect(column.label).to.equal('Name');
     });
   });
 });

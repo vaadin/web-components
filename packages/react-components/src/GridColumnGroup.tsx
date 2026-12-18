@@ -53,7 +53,14 @@ function GridColumnGroup(
   });
 
   return (
-    <_GridColumnGroup {...props} footerRenderer={footerRenderer} headerRenderer={headerRenderer} ref={ref}>
+    <_GridColumnGroup
+      {...props}
+      footerRenderer={footerRenderer}
+      headerRenderer={headerRenderer}
+      // The header is rendered with a renderer, so a string header is also set as the label
+      label={props.label ?? (typeof header === 'string' ? header : undefined)}
+      ref={ref}
+    >
       {headerPortals}
       {footerPortals}
       {children}

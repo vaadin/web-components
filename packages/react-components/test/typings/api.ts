@@ -74,6 +74,8 @@ const gridColumnProps = React.createElement(GridColumn, {}).props;
 type GridColumnProps = typeof gridColumnProps;
 assertType<GridColumnElement['hidden'] | undefined>(gridColumnProps.hidden);
 assertType<GridColumnElement['autoWidth'] | undefined>(gridColumnProps.autoWidth);
+assertType<GridColumnElement['label'] | undefined>(gridColumnProps.label);
+assertType<GridColumnElement['hidingDisabled'] | undefined>(gridColumnProps.hidingDisabled);
 assertType<HTMLAttributes<GridColumnElement>['id']>(gridColumnProps.id);
 assertType<RefAttributes<GridColumnElement>['ref']>(gridColumnProps.ref);
 assertType<HTMLAttributes<GridColumnElement>['className']>(gridColumnProps.className);
@@ -90,6 +92,7 @@ assertOmitted<HTMLElement, GridColumnProps>('ariaLabel');
 const gridColumnGroupProps = React.createElement(GridColumnGroup, {}).props;
 
 assertType<DOMAttributes<GridColumnGroupElement>['children'] | undefined>(gridColumnGroupProps.children);
+assertType<GridColumnGroupElement['label'] | undefined>(gridColumnGroupProps.label);
 
 assertOmitted<GridColumnProps, GridColumnGroupElement>('renderer');
 

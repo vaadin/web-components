@@ -48,6 +48,7 @@
     "@vaadin/field-highlighter": "25.5.0-alpha1",
     "@vaadin/form-layout": "25.5.0-alpha1",
     "@vaadin/grid": "25.5.0-alpha1",
+    "@vaadin/grid-column-configurator": "25.5.0-alpha1",
     "@vaadin/horizontal-layout": "25.5.0-alpha1",
     "@vaadin/icon": "25.5.0-alpha1",
     "@vaadin/icons": "25.5.0-alpha1",
@@ -260,6 +261,10 @@
     "./GridColumn.js": {
       "types": "./GridColumn.d.ts",
       "default": "./GridColumn.js"
+    },
+    "./GridColumnConfigurator.js": {
+      "types": "./GridColumnConfigurator.d.ts",
+      "default": "./GridColumnConfigurator.js"
     },
     "./GridColumnGroup.js": {
       "types": "./GridColumnGroup.d.ts",
@@ -506,6 +511,7 @@
     "./FormRow": "./FormRow.js",
     "./Grid": "./Grid.js",
     "./GridColumn": "./GridColumn.js",
+    "./GridColumnConfigurator": "./GridColumnConfigurator.js",
     "./GridColumnGroup": "./GridColumnGroup.js",
     "./GridFilter": "./GridFilter.js",
     "./GridFilterColumn": "./GridFilterColumn.js",

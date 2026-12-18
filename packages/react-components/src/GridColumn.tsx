@@ -74,6 +74,8 @@ function GridColumn<TItem = GridDefaultItem>(
       {...props}
       footerRenderer={footerRenderer}
       headerRenderer={headerRenderer}
+      // The header is rendered with a renderer, so a string header is also set as the label
+      label={props.label ?? (typeof header === 'string' ? header : undefined)}
       ref={ref}
       renderer={bodyRenderer}
     >
