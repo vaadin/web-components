@@ -55,7 +55,8 @@ describe('app-sidebar', () => {
 
     it('overflow top', async () => {
       div.style.height = '200px';
-      sidebar.scrollTop = sidebar.scrollHeight;
+      const scroller = sidebar.shadowRoot.querySelector('[part~="content"]');
+      scroller.scrollTop = scroller.scrollHeight;
       await nextRender();
       await visualDiff(div, 'header-footer-overflow-top');
     });

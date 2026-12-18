@@ -2,16 +2,13 @@
 export const snapshots = {};
 
 snapshots["vaadin-app-sidebar host default"] = 
-`<vaadin-app-sidebar style="scroll-padding-block: 0px;">
+`<vaadin-app-sidebar>
 </vaadin-app-sidebar>
 `;
 /* end snapshot vaadin-app-sidebar host default */
 
 snapshots["vaadin-app-sidebar host header"] = 
-`<vaadin-app-sidebar
-  has-header=""
-  style="scroll-padding-block: 0px;"
->
+`<vaadin-app-sidebar has-header="">
   <div slot="header">
     Header
   </div>
@@ -20,10 +17,7 @@ snapshots["vaadin-app-sidebar host header"] =
 /* end snapshot vaadin-app-sidebar host header */
 
 snapshots["vaadin-app-sidebar host footer"] = 
-`<vaadin-app-sidebar
-  has-footer=""
-  style="scroll-padding-block: 0px;"
->
+`<vaadin-app-sidebar has-footer="">
   <div slot="footer">
     Footer
   </div>
@@ -42,6 +36,7 @@ snapshots["vaadin-app-sidebar shadow default"] =
 <div
   id="content"
   part="content"
+  style="--_header-height: 0px; --_footer-height: 0px;"
 >
   <slot>
   </slot>

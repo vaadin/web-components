@@ -64,6 +64,8 @@ describe('vaadin-app-sidebar', () => {
   });
 
   describe('overflow', () => {
+    let content: HTMLElement;
+
     function addItems(count: number) {
       const items = Array.from({ length: count }, () => {
         const item = document.createElement('div');
@@ -76,6 +78,7 @@ describe('vaadin-app-sidebar', () => {
 
     beforeEach(async () => {
       sidebar.style.height = '300px';
+      content = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="content"]')!;
       await nextFrame();
     });
 
@@ -114,18 +117,18 @@ describe('vaadin-app-sidebar', () => {
       await nextFrame();
       await nextFrame();
 
-      sidebar.scrollTop = 10;
-      sidebar.dispatchEvent(new Event('scroll'));
+      content.scrollTop = 10;
+      content.dispatchEvent(new Event('scroll'));
       expect(sidebar.getAttribute('overflow')).to.equal('top bottom');
 
-      sidebar.scrollTop = sidebar.scrollHeight;
-      sidebar.dispatchEvent(new Event('scroll'));
+      content.scrollTop = content.scrollHeight;
+      content.dispatchEvent(new Event('scroll'));
       expect(sidebar.getAttribute('overflow')).to.equal('top');
     });
   });
 
   describe('keyboard navigation', () => {
-    let header: HTMLElement, footer: HTMLElement;
+    let header: HTMLElement, footer: HTMLElement, content: HTMLElement;
     let before: HTMLElement, target: HTMLElement, after: HTMLElement;
 
     function createSpacer() {
@@ -136,18 +139,19 @@ describe('vaadin-app-sidebar', () => {
 
     // Scroll so that the target is fully covered, next to the inner edge of the header
     function scrollTargetUnderHeader() {
-      sidebar.scrollTop += target.getBoundingClientRect().bottom - header.getBoundingClientRect().bottom + 2;
+      content.scrollTop += target.getBoundingClientRect().bottom - header.getBoundingClientRect().bottom + 2;
     }
 
     // Scroll so that the target is fully covered, next to the inner edge of the footer
     function scrollTargetUnderFooter() {
-      sidebar.scrollTop += target.getBoundingClientRect().top - footer.getBoundingClientRect().top - 2;
+      content.scrollTop += target.getBoundingClientRect().top - footer.getBoundingClientRect().top - 2;
     }
 
     beforeEach(() => {
       sidebar.style.height = '300px';
       header = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="header"]')!;
       footer = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="footer"]')!;
+      content = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="content"]')!;
 
       [before, target, after] = Array.from({ length: 3 }, () => {
         const item = document.createElement('div');

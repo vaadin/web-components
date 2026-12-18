@@ -12,8 +12,6 @@ export const appSidebarStyles = css`
     flex-direction: column;
     box-sizing: border-box;
     height: 100%;
-    overflow-y: auto;
-    scrollbar-width: thin;
   }
 
   :host([hidden]) {
@@ -35,13 +33,10 @@ export const appSidebarStyles = css`
 
   [part~='header'],
   [part~='footer'] {
-    position: sticky;
     z-index: 1;
-    background: var(--vaadin-background-color);
   }
 
   [part~='header'] {
-    top: 0;
     padding: var(
       --vaadin-app-sidebar-header-padding,
       calc(var(--vaadin-padding-s) * 2) var(--vaadin-padding-s) var(--vaadin-padding-s)
@@ -50,7 +45,6 @@ export const appSidebarStyles = css`
   }
 
   [part~='footer'] {
-    bottom: 0;
     padding: var(
       --vaadin-app-sidebar-footer-padding,
       var(--vaadin-padding-s) var(--vaadin-padding-s) calc(var(--vaadin-padding-s) * 2)
@@ -60,8 +54,45 @@ export const appSidebarStyles = css`
 
   #content {
     flex: 1;
+    min-height: 0;
     box-sizing: border-box;
+    overflow-y: auto;
+    scrollbar-width: thin;
     padding: var(--vaadin-app-sidebar-content-padding, var(--vaadin-padding-s));
+
+    /* Extend under the header and footer, so that the scrollbar spans the whole sidebar */
+    margin-block: calc(var(--_header-height) * -1) calc(var(--_footer-height) * -1);
+    scroll-padding-block: var(--_header-height) var(--_footer-height);
+
+    /* Hide the content under the header and footer. The second layer keeps the scrollbar visible. */
+    mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    mask-repeat: no-repeat;
+    mask-position:
+      0 var(--_header-height),
+      100% 0;
+    mask-size:
+      100% calc(100% - var(--_header-height) - var(--_footer-height)),
+      12px 100%;
+  }
+
+  :host([dir='rtl']) #content {
+    mask-position:
+      0 var(--_header-height),
+      0 0;
+  }
+
+  #content::before,
+  #content::after {
+    content: '';
+    display: block;
+  }
+
+  #content::before {
+    height: var(--_header-height);
+  }
+
+  #content::after {
+    height: var(--_footer-height);
   }
 
   :host([overflow~='top']) [part~='header'] {
