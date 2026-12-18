@@ -20,6 +20,12 @@
     padding: 0;
   }
 
+  /* Use a text baseline instead of the decrease button's icon. */
+  :host(:is([theme~='label-aside'], [data-form-layout-has-labels-aside])) [part='input-field']::before {
+    content: '\2003' / '';
+    width: 0;
+  }
+
   [part~='decrease-button'],
   [part~='increase-button'] {
     cursor: pointer;
