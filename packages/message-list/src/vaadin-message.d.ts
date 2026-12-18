@@ -97,6 +97,8 @@ export type MessageEventMap = HTMLElementEventMap & {
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The message text.
+ * @slot avatar - A custom avatar element that replaces the default `<vaadin-avatar>`.
  * @fires {CustomEvent} attachment-click - Fired when an attachment is clicked.
  */
 declare class Message extends MessageMixin(ThemableMixin(ElementMixin(HTMLElement))) {

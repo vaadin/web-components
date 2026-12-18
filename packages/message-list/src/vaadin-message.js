@@ -97,6 +97,8 @@ import { MessageMixin } from './vaadin-message-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The message text.
+ * @slot avatar - A custom avatar element that replaces the default `<vaadin-avatar>`.
  * @fires {CustomEvent} attachment-click - Fired when an attachment is clicked.
  *
  * @attr {string} theme - The theme variants to apply to the component.

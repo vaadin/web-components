@@ -47,6 +47,8 @@ export { AvatarI18n } from './vaadin-avatar-mixin.js';
  * `has-tooltip`     | Set when the element has a slotted tooltip.
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  */
 declare class Avatar extends AvatarMixin(ElementMixin(ThemableMixin(HTMLElement))) {}
 
