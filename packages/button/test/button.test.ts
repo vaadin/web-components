@@ -215,25 +215,17 @@ describe('vaadin-button', () => {
 
     const getPart = (name: string) => button.shadowRoot!.querySelector<HTMLElement>(`[part~="${name}"]`);
 
-    it('should toggle loading attribute on loadingIndicator change', () => {
+    it('should toggle loading and has-loading-text attributes on loadingIndicator change', () => {
       button.loadingIndicator = '';
       expect(button.hasAttribute('loading')).to.be.true;
+      expect(button.hasAttribute('has-loading-text')).to.be.false;
 
       button.loadingIndicator = 'Saving';
       expect(button.hasAttribute('loading')).to.be.true;
+      expect(button.hasAttribute('has-loading-text')).to.be.true;
 
       button.loadingIndicator = null;
       expect(button.hasAttribute('loading')).to.be.false;
-    });
-
-    it('should toggle has-loading-text attribute on loadingIndicator change', () => {
-      button.loadingIndicator = 'Saving';
-      expect(button.hasAttribute('has-loading-text')).to.be.true;
-
-      button.loadingIndicator = '';
-      expect(button.hasAttribute('has-loading-text')).to.be.false;
-
-      button.loadingIndicator = null;
       expect(button.hasAttribute('has-loading-text')).to.be.false;
     });
 
@@ -250,20 +242,28 @@ describe('vaadin-button', () => {
 
       button.loadingIndicator = '';
       expect(getComputedStyle(getPart('loader')!).display).to.not.equal('none');
-    });
 
-    it('should not show the spinner when loadingSpinnerHidden is set', () => {
-      button.loadingSpinnerHidden = true;
-      button.loadingIndicator = 'Saving';
+      button.loadingIndicator = null;
       expect(getPart('loader')).to.be.null;
-      expect(getPart('loading-text')!.textContent).to.equal('Saving');
     });
 
-    it('should keep the content in the layout without a loading text', () => {
+    it('should toggle the spinner on loadingSpinnerHidden change while loading', () => {
+      button.loadingIndicator = 'Saving';
+
+      button.loadingSpinnerHidden = true;
+      expect(getPart('loader')).to.be.null;
+
+      button.loadingSpinnerHidden = false;
+      expect(getPart('loader')).to.be.ok;
+    });
+
+    it('should keep the content in the layout, but invisible, without a loading text', () => {
       const { width } = button.getBoundingClientRect();
       button.loadingIndicator = '';
-      expect(getComputedStyle(getPart('label')!).display).to.not.equal('none');
       expect(button.getBoundingClientRect().width).to.equal(width);
+      expect(getComputedStyle(getPart('label')!).display).to.not.equal('none');
+      expect(getComputedStyle(getPart('label')!).opacity).to.equal('0');
+      expect(getComputedStyle(button.querySelector('[slot="prefix"]')!).opacity).to.equal('0');
     });
 
     it('should hide the content and show the loading text with a loading text', () => {
@@ -279,6 +279,15 @@ describe('vaadin-button', () => {
       button.loadingIndicator = null;
       expect(getPart('loading-text')).to.be.null;
       expect(getComputedStyle(getPart('label')!).display).to.not.equal('none');
+      expect(getComputedStyle(getPart('label')!).opacity).to.equal('1');
+    });
+
+    it('should not prevent clicks in the loading state', () => {
+      const spy = sinon.spy();
+      button.addEventListener('click', spy);
+      button.loadingIndicator = '';
+      button.click();
+      expect(spy).to.be.calledOnce;
     });
   });
 });

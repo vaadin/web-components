@@ -106,18 +106,6 @@ snapshots["vaadin-button shadow default"] =
 `;
 /* end snapshot vaadin-button shadow default */
 
-snapshots["vaadin-button host loading"] = 
-`<vaadin-button
-  has-loading-text=""
-  loading=""
-  role="button"
-  tabindex="0"
->
-  Confirm
-</vaadin-button>
-`;
-/* end snapshot vaadin-button host loading */
-
 snapshots["vaadin-button shadow loading"] = 
 `<div
   class="vaadin-button-container"
@@ -220,4 +208,16 @@ snapshots["vaadin-button shadow loading with text and hidden spinner"] =
 </div>
 `;
 /* end snapshot vaadin-button shadow loading with text and hidden spinner */
+
+snapshots["vaadin-button host loading with text"] = 
+`<vaadin-button
+  has-loading-text=""
+  loading=""
+  role="button"
+  tabindex="0"
+>
+  Confirm
+</vaadin-button>
+`;
+/* end snapshot vaadin-button host loading with text */
 

@@ -46,7 +46,7 @@ describe('vaadin-button', () => {
       await expect(button).dom.to.equalSnapshot();
     });
 
-    it('loading', async () => {
+    it('loading with text', async () => {
       button.loadingIndicator = 'Confirming';
       await expect(button).dom.to.equalSnapshot();
     });

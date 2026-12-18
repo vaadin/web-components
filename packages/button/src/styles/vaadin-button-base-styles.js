@@ -73,7 +73,7 @@ export const buttonStyles = css`
   }
 
   /* Without a loading text, the content is kept invisible to preserve the button size and accessible name */
-  :host([loading]:not([has-loading-text])) [part='label'],
+  :host([loading]:not([has-loading-text])) [part~='label'],
   :host([loading]:not([has-loading-text])) ::slotted(:is([slot='prefix'], [slot='suffix'])) {
     opacity: 0;
   }
@@ -84,11 +84,11 @@ export const buttonStyles = css`
     margin: auto;
   }
 
-  :host([has-loading-text]) :is([part='prefix'], [part='label'], [part='suffix']) {
+  :host([has-loading-text]) :is([part~='prefix'], [part~='label'], [part~='suffix']) {
     display: none;
   }
 
-  [part='loading-text'] {
+  [part~='loading-text'] {
     overflow: hidden;
     text-overflow: ellipsis;
   }

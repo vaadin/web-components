@@ -251,11 +251,11 @@ Note, to make it work, the form fields should have the same "::before" pseudo-el
 
   /* Loading state */
 
-  [part='loader'] {
+  [part~='loader'] {
     border-color: transparent transparent currentColor currentColor;
   }
 
-  [part='loading-text'] {
+  [part~='loading-text'] {
     line-height: var(--lumo-line-height-xs);
     white-space: var(--vaadin-button-label-wrap, nowrap);
     overflow: hidden;
@@ -263,22 +263,22 @@ Note, to make it work, the form fields should have the same "::before" pseudo-el
     padding: calc(var(--lumo-button-size) / 6) 0;
   }
 
-  :host([has-loading-text]) [part='loader'] {
+  :host([has-loading-text]) [part~='loader'] {
     margin-inline: -0.25em 0.5em;
   }
 
   /* Without a loading text, the content is kept invisible to preserve the button size and accessible name */
-  :host([loading]:not([has-loading-text])) :is([part='prefix'], [part='label'], [part='suffix']) {
+  :host([loading]:not([has-loading-text])) :is([part~='prefix'], [part~='label'], [part~='suffix']) {
     opacity: 0;
   }
 
-  :host([loading]:not([has-loading-text])) [part='loader'] {
+  :host([loading]:not([has-loading-text])) [part~='loader'] {
     position: absolute;
     inset: 0;
     margin: auto;
   }
 
-  :host([has-loading-text]) :is([part='prefix'], [part='label'], [part='suffix']) {
+  :host([has-loading-text]) :is([part~='prefix'], [part~='label'], [part~='suffix']) {
     display: none;
   }
 

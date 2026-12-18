@@ -85,6 +85,8 @@ declare class Button extends ButtonMixin(ElementMixin(ThemableMixin(HTMLElement)
    * the button resizes to fit the loading text. The loading text also
    * becomes the accessible name, unless the button has an `aria-label`.
    *
+   * Set `loadingSpinnerHidden` to not show the spinner.
+   *
    * The loading state does not prevent the button from being clicked.
    * Set `disabled` as well to prevent repeated clicks while loading.
    *
@@ -106,7 +108,8 @@ declare class Button extends ButtonMixin(ElementMixin(ThemableMixin(HTMLElement)
   /**
    * When true, the spinner is not shown in the loading state.
    * Use it together with a loading text in `loadingIndicator`
-   * to show only the loading text.
+   * to show only the loading text. Without a loading text, the
+   * button then appears empty in the loading state.
    *
    * @attr {boolean} loading-spinner-hidden
    */
