@@ -63,6 +63,10 @@ import { TabSheetMixin } from './vaadin-tabsheet-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The panels, each with a `tab` attribute that matches the `id` of a `<vaadin-tab>`.
+ * @slot prefix - The content before the tabs.
+ * @slot tabs - A `<vaadin-tabs>` element with the tabs.
+ * @slot suffix - The content after the tabs.
  * @fires {CustomEvent} items-changed - Fired when the `items` property changes.
  * @fires {CustomEvent} selected-changed - Fired when the `selected` property changes.
  *
