@@ -57,6 +57,7 @@ export * from './vaadin-grid-tree-toggle-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The label content of the toggle.
  * @fires {CustomEvent} expanded-changed - Fired when the `expanded` property changes.
  */
 declare class GridTreeToggle extends GridTreeToggleMixin(ThemableMixin(DirMixin(HTMLElement))) {

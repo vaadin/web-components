@@ -45,6 +45,7 @@ export * from './vaadin-grid-sorter-mixin.js';
  * -------------|---------------------------
  * `direction`  | Sort direction of a sorter
  *
+ * @slot - The label content of the sorter.
  * @fires {CustomEvent} direction-changed - Fired when the `direction` property changes.
  * @fires {CustomEvent} sorter-changed - Fired when the `path` or `direction` property changes.
  */
