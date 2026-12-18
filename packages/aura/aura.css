@@ -27,6 +27,7 @@
 @import './src/components/dashboard.css';
 @import './src/components/dialog.css';
 @import './src/components/grid.css';
+@import './src/components/grid-column-configurator.css';
 @import './src/components/login.css';
 @import './src/components/markdown.css';
 @import './src/components/master-detail-layout.css';

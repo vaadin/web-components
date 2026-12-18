@@ -1,0 +1,23 @@
+/**
+ * @license
+ * Copyright (c) 2026 - 2026 Vaadin Ltd.
+ * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
+ */
+@import '../src/components/grid-column-configurator.css';
+
+:root,
+:host {
+  --_lumo-vaadin-grid-column-configurator-inject: 1;
+  --_lumo-vaadin-grid-column-configurator-inject-modules: lumo_components_grid-column-configurator;
+}
+
+:where(:root),
+:where(:host) {
+  /* Lumo checkboxes have vertical label padding, like in a vertical checkbox group */
+  --vaadin-grid-column-configurator-gap: var(
+    --lumo-space-xs
+  );
+  --vaadin-grid-column-configurator-overflow-indicator-color: var(
+    --lumo-contrast-10pct
+  );
+}
