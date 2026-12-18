@@ -56,6 +56,8 @@ export interface BreadcrumbsI18n {
  * | `--vaadin-breadcrumbs-text-color`          |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The `<vaadin-breadcrumbs-item>` elements of the trail.
  */
 declare class Breadcrumbs extends ResizeMixin(
   KeyboardDirectionMixin(ElementMixin(I18nMixin<typeof HTMLElement, BreadcrumbsI18n>(HTMLElement))),

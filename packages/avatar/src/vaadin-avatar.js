@@ -54,6 +54,7 @@ import { AvatarMixin } from './vaadin-avatar-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-avatar
  * @extends HTMLElement

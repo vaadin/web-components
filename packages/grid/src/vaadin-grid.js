@@ -282,6 +282,8 @@ const DEFAULT_I18N = {
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot empty-state - The content to display when the grid has no items.
+ * @slot tooltip - A `<vaadin-tooltip>` element for the cell tooltips.
  * @fires {CustomEvent} active-item-changed - Fired when the `activeItem` property changes.
  * @fires {CustomEvent} cell-activate - Fired when the cell is activated with click or keyboard.
  * @fires {CustomEvent} cell-focus - Fired when a cell is focused with click or keyboard navigation. Use the `context` property to read event details.

@@ -50,6 +50,8 @@ import { breadcrumbsItemStyles } from './styles/vaadin-breadcrumbs-item-base-sty
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The text content of the item.
+ * @slot prefix - The content before the item text, such as an icon.
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-breadcrumbs-item
  * @extends HTMLElement

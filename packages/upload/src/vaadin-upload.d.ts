@@ -198,6 +198,11 @@ export interface UploadEventMap extends HTMLElementEventMap, UploadCustomEventMa
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - Additional content, placed after the file list.
+ * @slot add-button - A custom button that opens the file dialog, replacing the default one.
+ * @slot drop-label-icon - A custom icon for the drop label, replacing the default one.
+ * @slot drop-label - A custom drop label, replacing the default one.
+ * @slot file-list - A custom file list element that replaces the default `<vaadin-upload-file-list>`.
  * @fires {CustomEvent} file-reject - Fired when a file cannot be added to the queue due to a constraint: file size, file type, or maxFiles.
  * @fires {CustomEvent} file-remove - Fired when a file is removed from the list.
  * @fires {CustomEvent} files-changed - Fired when the `files` property changes.

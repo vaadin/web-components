@@ -35,6 +35,7 @@ import { GridFilterElementMixin } from './vaadin-grid-filter-element-mixin.js';
  * };
  * ```
  *
+ * @slot - A custom filter field that replaces the default `<vaadin-text-field>`. The filter reads its `value` on `input` events.
  * @fires {CustomEvent} value-changed - Fired when the `value` property changes.
  *
  * @attr {string} theme - The theme variants to apply to the component.

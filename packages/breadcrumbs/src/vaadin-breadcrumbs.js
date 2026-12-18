@@ -67,6 +67,7 @@ const DEFAULT_I18N = {
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The `<vaadin-breadcrumbs-item>` elements of the trail.
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-breadcrumbs
  * @extends HTMLElement

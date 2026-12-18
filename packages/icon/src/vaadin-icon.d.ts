@@ -64,6 +64,8 @@ import { IconMixin } from './vaadin-icon-mixin.js';
  * `has-tooltip`  | Set when the icon has a slotted tooltip
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  */
 declare class Icon extends ThemableMixin(ElementMixin(IconMixin(HTMLElement))) {}
 

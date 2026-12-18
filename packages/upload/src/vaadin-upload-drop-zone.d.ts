@@ -40,6 +40,8 @@ import type { UploadManager } from './vaadin-upload-manager.js';
  * `max-files-reached`| Set when the manager has reached maxFiles
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The content of the drop zone.
  */
 declare class UploadDropZone extends HTMLElement {
   /**
