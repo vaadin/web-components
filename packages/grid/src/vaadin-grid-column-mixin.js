@@ -296,9 +296,8 @@ export const ColumnBaseMixin = (superClass) =>
       super();
 
       /**
-       * A stable unique id assigned once per column instance. Used to build
-       * cell content slot names that stay stable across re-renders, so lit
-       * keeps the cell content elements when other columns change.
+       * A stable key for Lit's repeat directive so cells can be reused
+       * when other columns change.
        *
        * @protected
        */

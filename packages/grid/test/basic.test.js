@@ -441,11 +441,46 @@ describe('empty state', () => {
     expect(itemsBodyVisible()).to.be.true;
   });
 
+  it('should not reassign unchanged public slots when adding cells', async () => {
+    const assignEmptyState = sinon.spy(grid.$.emptystateslot, 'assign');
+    const assignTooltip = sinon.spy(grid.shadowRoot.querySelector('slot[name="tooltip"]'), 'assign');
+
+    grid.items = [{ name: 'foo' }];
+    await nextFrame();
+
+    expect(getBodyCellContent(grid, 0, 0).textContent).to.equal('foo');
+    expect(assignEmptyState).not.to.be.called;
+    expect(assignTooltip).not.to.be.called;
+  });
+
+  it('should update the empty state slot when its children are reordered', async () => {
+    const first = getEmptyState();
+    const second = first.cloneNode(true);
+    grid.appendChild(second);
+    await nextFrame();
+    expect(grid.$.emptystateslot.assignedNodes()[0]).to.equal(first);
+
+    grid.insertBefore(second, first);
+    await nextFrame();
+    expect(grid.$.emptystateslot.assignedNodes()[0]).to.equal(second);
+  });
+
   it('should not show empty state when empty state content is not defined', async () => {
     grid.removeChild(getEmptyState());
     await nextFrame();
     expect(emptyStateVisible()).to.be.false;
     expect(itemsBodyVisible()).to.be.true;
+  });
+
+  it('should update the empty state when the slot attribute changes', async () => {
+    const content = getEmptyState();
+    content.removeAttribute('slot');
+    await nextFrame();
+    expect(itemsBodyVisible()).to.be.true;
+
+    content.slot = 'empty-state';
+    await nextFrame();
+    expect(emptyStateVisible()).to.be.true;
   });
 
   it('should not throw on empty state click', () => {
