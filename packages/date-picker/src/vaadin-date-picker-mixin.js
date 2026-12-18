@@ -1278,6 +1278,9 @@ export const DatePickerMixin = (subclass) =>
       }
 
       if (this.opened) {
+        // Do not trigger global listeners: the Enter key is consumed
+        // by closing the overlay.
+        event.stopPropagation();
         // Closing will implicitly select parsed or focused date
         this.close();
       } else {

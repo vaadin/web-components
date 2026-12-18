@@ -18,6 +18,16 @@ describe('keyboard navigation', () => {
         input.focus();
       });
 
+      it('should not propagate Enter keydown to document when closing the overlay', async () => {
+        await open(datePicker);
+        const spy = sinon.spy();
+        document.addEventListener('keydown', spy);
+        await sendKeys({ press: 'Enter' });
+        document.removeEventListener('keydown', spy);
+        expect(datePicker.opened).to.be.false;
+        expect(spy.called).to.be.false;
+      });
+
       it('should be focused on today if no value / initial position is set', async () => {
         const today = new Date();
         await open(datePicker);
