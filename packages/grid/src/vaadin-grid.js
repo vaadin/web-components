@@ -367,7 +367,14 @@ class Grid extends GridMixin(I18nMixin(ElementMixin(ThemableMixin(PolylitMixin(L
     // are assigned separately by CellContentDirective.
     const slots = this.shadowRoot.querySelectorAll('slot[name]');
     const assignSlots = () => {
-      slots.forEach((slot) => slot.assign(...this.querySelectorAll(`:scope > [slot="${slot.name}"]`)));
+      slots.forEach((slot) => {
+        const nodes = this.querySelectorAll(`:scope > [slot="${slot.name}"]`);
+        const assigned = slot.assignedNodes();
+        // Even an unchanged assignment invalidates the entire grid in WebKit.
+        if (assigned.length !== nodes.length || assigned.some((node, i) => node !== nodes[i])) {
+          slot.assign(...nodes);
+        }
+      });
     };
     assignSlots();
 
