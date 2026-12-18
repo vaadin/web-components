@@ -97,7 +97,7 @@ function filterItems(items, filter) {
     return items;
   }
   return items.flatMap((item) => {
-    if (item.name.toLowerCase().includes(filter)) {
+    if ((item.name ?? '').toLowerCase().includes(filter)) {
       return [item];
     }
     const children = item.children ? filterItems(item.children, filter) : [];
@@ -105,9 +105,43 @@ function filterItems(items, filter) {
   });
 }
 
+/**
+ * Returns a copy of the items in which the leaf items with a key in the map
+ * have the `hidden` state that the map holds for that key.
+ */
+function setItemsHidden(items, hiddenByKey) {
+  return items.map((item) => {
+    if (item.children) {
+      return { ...item, children: setItemsHidden(item.children, hiddenByKey) };
+    }
+    return hiddenByKey.has(item.key) ? { ...item, hidden: hiddenByKey.get(item.key) } : item;
+  });
+}
+
+/**
+ * The visibility changes that configurators have reported for the list that
+ * a grid provides, and that the provider of the list has not handled yet,
+ * by grid. They are kept per grid, so that all configurators that target the
+ * grid show them.
+ *
+ * Each value has `pending`, a map from item key to the `{ id, hidden }`
+ * change, and `lastId`, the id of the last reported change event.
+ * @type {WeakMap<HTMLElement, { pending: Map<string, { id: number, hidden: boolean }>, lastId: number }>}
+ */
+const pendingChangesByGrid = new WeakMap();
+
+function getPendingChanges(grid) {
+  let state = pendingChangesByGrid.get(grid);
+  if (!state) {
+    state = { pending: new Map(), lastId: 0 };
+    pendingChangesByGrid.set(grid, state);
+  }
+  return state;
+}
+
 function sortItems(items) {
   return [...items]
-    .sort((a, b) => a.name.localeCompare(b.name))
+    .sort((a, b) => (a.name ?? '').localeCompare(b.name ?? ''))
     .map((item) => (item.children ? { ...item, children: sortItems(item.children) } : item));
 }
 
@@ -273,6 +307,12 @@ export const GridColumnConfiguratorMixin = (superClass) =>
     /** @type {Debouncer | undefined} */
     #announceDebouncer;
 
+    /** The `_columnConfiguratorItems` value of the grid when last observed. */
+    #observedServerList;
+
+    /** The `revision` of `#observedServerList` when last observed. */
+    #observedServerRevision;
+
     #titleId = `vaadin-grid-column-configurator-title-${generateUniqueId()}`;
 
     /** Set on connect, since the `for` id is looked up in the root node. */
@@ -286,9 +326,18 @@ export const GridColumnConfiguratorMixin = (superClass) =>
 
     // Reactive controllers added to the grid and its columns, so that the
     // list updates when columns are added, removed, hidden or reordered.
+    // Another configurator that targets the same grid has changed the list
+    #onServerVisibilityChange = () => this.requestUpdate();
+
     #gridController = {
       hostUpdated: () => {
-        if (this.#observedGrid?._columnTree !== this.#columnTree) {
+        const grid = this.#observedGrid;
+        const serverList = grid?._columnConfiguratorItems;
+        if (
+          serverList !== this.#observedServerList ||
+          serverList?.revision !== this.#observedServerRevision ||
+          (!serverList && grid?._columnTree !== this.#columnTree)
+        ) {
           this.requestUpdate();
         }
       },
@@ -443,11 +492,18 @@ export const GridColumnConfiguratorMixin = (superClass) =>
       const grid = this.isConnected ? this.target : null;
       if (grid !== this.#observedGrid) {
         this.#observedGrid?.removeController?.(this.#gridController);
+        this.#observedGrid?.removeEventListener(
+          'column-configurator-visibility-change',
+          this.#onServerVisibilityChange,
+        );
         grid?.addController?.(this.#gridController);
+        grid?.addEventListener('column-configurator-visibility-change', this.#onServerVisibilityChange);
         this.#observedGrid = grid;
       }
 
-      const columns = new Set(grid?._columnTree?.flat());
+      // The columns are not observed while the grid provides the list
+      const serverList = grid?._columnConfiguratorItems;
+      const columns = new Set(serverList ? [] : grid?._columnTree?.flat());
       this.#observedColumns.forEach((column) => {
         if (!columns.has(column)) {
           column.removeController(this.#columnController);
@@ -460,6 +516,8 @@ export const GridColumnConfiguratorMixin = (superClass) =>
       });
       this.#observedColumns = columns;
       this.#columnTree = grid?._columnTree;
+      this.#observedServerList = serverList;
+      this.#observedServerRevision = serverList?.revision;
     }
 
     /**
@@ -468,11 +526,11 @@ export const GridColumnConfiguratorMixin = (superClass) =>
      *
      * Each item has a `key`, a `name`, the `children` items for a group,
      * and for a column the `hidden` and `hidingDisabled` flags. Items read
-     * from the grid also have the `column` they stand for.
+     * from the grid columns also have the `column` they stand for.
      * @private
      */
     #getItems() {
-      const items = this.#getColumnItems(this.target);
+      const items = this.#getServerItems() ?? this.#getColumnItems(this.target);
       if (items.some(hasUnnamedItem)) {
         issueWarning(
           `<${this.localName}> lists a column or column group that has no name. ` +
@@ -480,6 +538,35 @@ export const GridColumnConfiguratorMixin = (superClass) =>
         );
       }
       return items;
+    }
+
+    /**
+     * Returns the items of the list that the grid provides with its
+     * `_columnConfiguratorItems` property, used by Vaadin Flow, or undefined
+     * when the grid provides no list. The items show the changes that the
+     * user has made in any configurator of the grid and that the list does
+     * not include yet: those reported with an id above its `lastChangeId`.
+     * @private
+     */
+    #getServerItems() {
+      const grid = this.target;
+      const serverList = grid?._columnConfiguratorItems;
+      if (!serverList) {
+        return undefined;
+      }
+      const items = Array.isArray(serverList.items) ? serverList.items : [];
+      const { pending } = getPendingChanges(grid);
+      const handledId = serverList.lastChangeId ?? 0;
+      pending.forEach((change, key) => {
+        if (change.id <= handledId) {
+          pending.delete(key);
+        }
+      });
+      if (pending.size === 0) {
+        return items;
+      }
+      const hiddenByKey = new Map([...pending].map(([key, change]) => [key, change.hidden]));
+      return setItemsHidden(items, hiddenByKey);
     }
 
     /**
@@ -673,15 +760,46 @@ export const GridColumnConfiguratorMixin = (superClass) =>
      * `hidden` state. The columns are changed through the grid, with one call
      * for all columns that get the same state, so that the grid updates once
      * and fires one `column-visibility-change` event.
+     *
+     * When the grid provides the list, no column is changed. The changes are
+     * shown at once in all configurators of the grid, and reported to the
+     * provider of the list with one event on the grid. They are shown until
+     * the grid gets a list whose `lastChangeId` is the id of that event or
+     * later, which has the state that the provider has set.
      * @private
      */
     #applyVisibilityChanges(changes) {
+      if (this.#getServerItems()) {
+        this.#applyServerVisibilityChanges(changes);
+        return;
+      }
+
       [true, false].forEach((hidden) => {
         const columns = changes.filter((change) => change.hidden === hidden).map((change) => change.item.column);
         if (columns.length > 0) {
           this.target._setColumnsHidden(columns, hidden);
         }
       });
+    }
+
+    /** @private */
+    #applyServerVisibilityChanges(changes) {
+      if (changes.length === 0) {
+        return;
+      }
+      const state = getPendingChanges(this.target);
+      state.lastId += 1;
+      const id = state.lastId;
+      changes.forEach(({ item, hidden }) => state.pending.set(item.key, { id, hidden }));
+      /** @internal to not document it in CEM */
+      this.target.dispatchEvent(
+        new CustomEvent('column-configurator-visibility-change', {
+          detail: {
+            id,
+            changes: changes.map(({ item, hidden }) => ({ key: item.key, hidden })),
+          },
+        }),
+      );
     }
 
     /** @private */
