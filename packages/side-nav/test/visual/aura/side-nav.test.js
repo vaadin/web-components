@@ -98,7 +98,6 @@ describe('side-nav', () => {
       element = fixtureSync(
         `
           <vaadin-side-nav mode="icon-only" style="width: fit-content">
-            <span slot="label">Messages</span>
             <vaadin-side-nav-item path="/inbox">
               <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
               <span>Inbox</span>
@@ -119,6 +118,7 @@ describe('side-nav', () => {
     });
 
     it('collapsible', async () => {
+      element.insertAdjacentHTML('afterbegin', '<span slot="label">Messages</span>');
       element.collapsible = true;
       await nextRender();
       await visualDiff(div, 'icon-only-collapsible');
@@ -130,7 +130,6 @@ describe('side-nav', () => {
       element = fixtureSync(
         `
           <vaadin-side-nav mode="icon-on-top" style="width: fit-content">
-            <span slot="label">Messages</span>
             <vaadin-side-nav-item path="/inbox">
               <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
               <span>Inbox</span>
@@ -151,6 +150,7 @@ describe('side-nav', () => {
     });
 
     it('collapsible', async () => {
+      element.insertAdjacentHTML('afterbegin', '<span slot="label">Messages</span>');
       element.collapsible = true;
       await nextRender();
       await visualDiff(div, 'icon-on-top-collapsible');
