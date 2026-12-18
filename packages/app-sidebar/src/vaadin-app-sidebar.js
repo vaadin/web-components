@@ -98,19 +98,17 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
   ready() {
     super.ready();
 
-    const { header, footer, content } = this.$;
-
-    this.addController(new OverflowController(this, content));
+    this.addController(new OverflowController(this, this.$.content));
 
     // The content extends under the header and footer, and needs their heights for that
     const resizeObserver = new ResizeObserver((entries) => {
       entries.forEach(({ target, borderBoxSize }) => {
-        const name = target === header ? '--_header-height' : '--_footer-height';
-        content.style.setProperty(name, `${borderBoxSize[0].blockSize}px`);
+        const name = target === this.$.header ? '--_header-height' : '--_footer-height';
+        this.$.content.style.setProperty(name, `${borderBoxSize[0].blockSize}px`);
       });
     });
-    resizeObserver.observe(header);
-    resizeObserver.observe(footer);
+    resizeObserver.observe(this.$.header);
+    resizeObserver.observe(this.$.footer);
   }
 
   #onSlotChange() {
