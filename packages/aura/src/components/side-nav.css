@@ -11,6 +11,11 @@ vaadin-side-nav + vaadin-side-nav {
   margin-top: var(--vaadin-gap-l);
 }
 
+/* The divider line already separates side navs */
+vaadin-side-nav + vaadin-side-nav[mode^='icon']:not([collapsible]):has(> [slot='label']) {
+  margin-top: 0;
+}
+
 vaadin-side-nav::part(label) {
   gap: var(--vaadin-gap-xs);
   transition: color 80ms;
