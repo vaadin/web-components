@@ -6,10 +6,7 @@
 @media lumo_components_app-sidebar {
   [part~='brand'] {
     --_icon-size: var(--vaadin-icon-size, var(--lumo-icon-size-m));
-    gap: var(
-      --vaadin-app-sidebar-brand-gap,
-      calc(var(--vaadin-side-nav-item-gap, var(--lumo-space-xs)) + var(--lumo-space-s))
-    );
+    gap: var(--vaadin-app-sidebar-brand-gap, calc(var(--lumo-space-xs) + var(--lumo-space-s)));
     padding: var(--vaadin-app-sidebar-brand-padding, 0 var(--lumo-space-s));
   }
 }
