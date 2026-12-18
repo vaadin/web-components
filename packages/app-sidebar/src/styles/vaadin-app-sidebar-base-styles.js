@@ -46,6 +46,7 @@ export const appSidebarStyles = css`
     align-items: center;
     gap: var(--vaadin-app-sidebar-brand-gap, var(--vaadin-side-nav-item-gap, var(--vaadin-gap-s)));
     padding: var(--vaadin-app-sidebar-brand-padding, revert-layer);
+    border-inline: var(--vaadin-side-nav-item-border-width, 0) solid transparent;
   }
 
   ::slotted([slot='logo']) {
