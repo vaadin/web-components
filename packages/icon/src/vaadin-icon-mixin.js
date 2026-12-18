@@ -289,8 +289,13 @@ export const IconMixin = (superClass) =>
     attributeChangedCallback(name, oldValue, newValue) {
       super.attributeChangedCallback(name, oldValue, newValue);
 
-      // Make sure class list always contains all the font class names
-      if (name === 'class' && this.__iconClasses.some((className) => !this.classList.contains(className))) {
+      // Make sure class list always contains all the font class names.
+      // Skip before the first update to let a detached clone drop its class.
+      if (
+        name === 'class' &&
+        this.hasUpdated &&
+        this.__iconClasses.some((className) => !this.classList.contains(className))
+      ) {
         this.classList.add(...this.__iconClasses);
       }
     }
