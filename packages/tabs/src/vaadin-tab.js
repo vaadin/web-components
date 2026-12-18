@@ -49,6 +49,8 @@ import { tabStyles } from './styles/vaadin-tab-base-styles.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The label content of the tab.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-tab
  * @extends HTMLElement

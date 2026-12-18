@@ -42,6 +42,9 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * | `--vaadin-tab-text-color`    |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The label content of the tab.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  */
 declare class Tab extends ElementMixin(ThemableMixin(ItemMixin(HTMLElement))) {}
 

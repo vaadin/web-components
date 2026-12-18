@@ -42,6 +42,9 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
  * | `--vaadin-breadcrumbs-item-gap`            |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The text content of the item.
+ * @slot prefix - The content before the item text, such as an icon.
  */
 declare class BreadcrumbsItem extends FocusMixin(DisabledMixin(ElementMixin(HTMLElement))) {
   /**

@@ -68,6 +68,8 @@ export type MessageListEventMap = HTMLElementEventMap & {
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The `<vaadin-message>` elements rendered from the `items` property.
+ * @slot typing-indicator - The `<vaadin-message>` element rendered as the typing indicator.
  * @fires {CustomEvent} attachment-click - Fired when an attachment is clicked.
  */
 declare class MessageList extends SlotStylesMixin(MessageListMixin(ThemableMixin(ElementMixin(HTMLElement)))) {

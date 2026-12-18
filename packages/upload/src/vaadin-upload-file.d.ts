@@ -97,6 +97,7 @@ export interface UploadFileEventMap extends HTMLElementEventMap, UploadFileCusto
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot progress - A custom progress element that replaces the default `<vaadin-progress-bar>`.
  * @fires {CustomEvent} file-abort - Fired when the abort button is pressed to request aborting the upload of this file.
  * @fires {CustomEvent} file-retry - Fired when the retry button is pressed to request retrying the upload of this file.
  * @fires {CustomEvent} file-start - Fired when the start button is pressed to request starting the upload of this file.
