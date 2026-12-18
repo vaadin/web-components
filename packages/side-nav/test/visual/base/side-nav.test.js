@@ -108,6 +108,31 @@ describe('side-nav', () => {
     });
   });
 
+  it('icon-only divider', async () => {
+    fixtureSync(
+      `
+        <div style="width: fit-content">
+          <vaadin-side-nav mode="icon-only">
+            <vaadin-side-nav-item path="/inbox">
+              <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
+              <span>Inbox</span>
+            </vaadin-side-nav-item>
+          </vaadin-side-nav>
+          <vaadin-side-nav mode="icon-only">
+            <span slot="label">Reports</span>
+            <vaadin-side-nav-item path="/chart">
+              <vaadin-icon icon="vaadin:chart" slot="prefix"></vaadin-icon>
+              <span>Chart</span>
+            </vaadin-side-nav-item>
+          </vaadin-side-nav>
+        </div>
+      `,
+      div,
+    );
+    await nextRender();
+    await visualDiff(div, 'icon-only-divider');
+  });
+
   describe('icon-on-top', () => {
     beforeEach(async () => {
       element = fixtureSync(

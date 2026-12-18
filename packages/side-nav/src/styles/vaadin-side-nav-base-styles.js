@@ -55,7 +55,17 @@ const sideNav = css`
   }
 
   :host([mode^='icon']:not([collapsible])) [part='label'] {
+    padding-block: var(--vaadin-padding-s);
+  }
+
+  :host([mode^='icon']:not([collapsible])) [part='label'] slot {
     display: none;
+  }
+
+  :host([mode^='icon']:not([collapsible])) [part='label']::before {
+    content: '';
+    flex: 1;
+    border-top: 1px solid var(--vaadin-border-color-secondary);
   }
 `;
 
