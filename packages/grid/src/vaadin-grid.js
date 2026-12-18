@@ -308,6 +308,12 @@ class Grid extends GridMixin(I18nMixin(ElementMixin(ThemableMixin(PolylitMixin(L
     return 'vaadin-grid';
   }
 
+  static get shadowRootOptions() {
+    // WebKit recomputes named slot assignments for the entire grid on each
+    // cell content insertion or removal, making bulk column changes quadratic.
+    return { ...super.shadowRootOptions, slotAssignment: 'manual' };
+  }
+
   static get styles() {
     return [gridStyles, screenReaderOnly];
   }
@@ -351,6 +357,28 @@ class Grid extends GridMixin(I18nMixin(ElementMixin(ThemableMixin(PolylitMixin(L
 
   set i18n(value) {
     super.i18n = value;
+  }
+
+  /** @protected */
+  firstUpdated() {
+    super.firstUpdated();
+
+    // Capture the public slots before the grid renders any cells. Cell slots
+    // are assigned separately by CellContentDirective.
+    const slots = this.shadowRoot.querySelectorAll('slot[name]');
+    const assignSlots = () => {
+      slots.forEach((slot) => slot.assign(...this.querySelectorAll(`:scope > [slot="${slot.name}"]`)));
+    };
+    assignSlots();
+
+    // Observe slot attributes separately to avoid tracking child list changes
+    // inside every cell when its renderer updates.
+    new MutationObserver(assignSlots).observe(this, { childList: true });
+    new MutationObserver((mutations) => {
+      if (mutations.some(({ target }) => target.parentNode === this)) {
+        assignSlots();
+      }
+    }).observe(this, { attributeFilter: ['slot'], subtree: true });
   }
 
   /** @protected */

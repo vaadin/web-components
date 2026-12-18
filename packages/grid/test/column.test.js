@@ -531,6 +531,21 @@ describe('column', () => {
 
         expect(content.parentElement).to.be.null;
       });
+
+      it(`should reuse the ${sectionName} cell slot assignment when showing a hidden column`, () => {
+        const slot = content.assignedSlot;
+        const assign = sinon.spy(slot, 'assign');
+
+        column.hidden = true;
+        flushGrid(grid);
+        expect(content.parentElement).to.be.null;
+
+        column.hidden = false;
+        flushGrid(grid);
+        expect(content.parentElement).to.equal(grid);
+        expect(content.assignedSlot).to.equal(slot);
+        expect(assign).not.to.be.called;
+      });
     });
 
     it('should keep the cell content when the grid is detached', async () => {
