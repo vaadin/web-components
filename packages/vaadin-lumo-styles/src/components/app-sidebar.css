@@ -8,7 +8,7 @@
     --_icon-size: var(--vaadin-icon-size, var(--lumo-icon-size-m));
     gap: var(
       --vaadin-app-sidebar-brand-gap,
-      calc(var(--vaadin-side-nav-item-gap, var(--lumo-space-xs)) + var(--lumo-space-s) + var(--_logo-overflow))
+      calc(var(--vaadin-side-nav-item-gap, var(--lumo-space-xs)) + var(--lumo-space-s))
     );
     padding: var(--vaadin-app-sidebar-brand-padding-inline, var(--vaadin-side-nav-item-padding, 0 var(--lumo-space-s)));
     padding-block: 0;
