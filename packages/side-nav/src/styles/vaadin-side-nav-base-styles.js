@@ -64,7 +64,7 @@ export const sideNavSlotStyles = css`
     --_icon-indent: calc(var(--_icon-indent-2, 0) + 1);
   }
 
-  :where(vaadin-side-nav-item[has-prefix])::part(content) {
+  :where(:is(vaadin-side-nav-item, vaadin-side-nav-button)[has-prefix])::part(content) {
     --_icon-indent: calc(var(--_icon-indent-2) - 1);
   }
 

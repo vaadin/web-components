@@ -75,7 +75,7 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
- * @slot - The `<vaadin-side-nav-item>` elements of the navigation.
+ * @slot - The `<vaadin-side-nav-item>` and `<vaadin-side-nav-button>` elements of the navigation.
  * @slot label - The label (text) inside the side nav.
  * @fires {CustomEvent} collapsed-changed - Fired when the `collapsed` property changes.
  *
@@ -124,12 +124,12 @@ class SideNav extends SideNavChildrenMixin(
       },
 
       /**
-       * The display mode of the root items. When not set, the items show
+       * The display mode of the root items and buttons. When not set, they show
        * the prefix, the label and the suffix. Supported values:
-       * - `icon-only`: the items only show the prefix. The label shows as
+       * - `icon-only`: they only show the prefix. The label shows as
        *   a tooltip on hover and keyboard focus. The side nav label is visually
        *   hidden, and only the toggle button stays visible.
-       * - `icon-on-top`: the items show the label under the prefix, in a smaller
+       * - `icon-on-top`: they show the label under the prefix, in a smaller
        *   font. The side nav label is visually hidden, and only the toggle button
        *   stays visible.
        *

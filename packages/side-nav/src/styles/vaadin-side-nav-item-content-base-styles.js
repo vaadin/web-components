@@ -44,7 +44,7 @@ export const sideNavItemContentStyles = css`
     --vaadin-side-nav-item-text-color: var(--vaadin-text-color-disabled);
   }
 
-  [part='link'] {
+  :is([part='link'], [part='button']) {
     flex: auto;
     min-width: 0;
     display: flex;
@@ -85,7 +85,7 @@ export const sideNavItemContentStyles = css`
     margin-inline-start: calc(var(--_gap) * -1);
   }
 
-  :host([mode='icon-only'][has-prefix]) [part='link'] {
+  :host([mode='icon-only'][has-prefix]) :is([part='link'], [part='button']) {
     flex: none;
     gap: 0;
   }
@@ -103,7 +103,7 @@ export const sideNavItemContentStyles = css`
     padding: var(--vaadin-side-nav-item-padding, var(--vaadin-padding-xs) 0.125rem);
   }
 
-  :host([mode='icon-on-top'][has-prefix]) [part='link'] {
+  :host([mode='icon-on-top'][has-prefix]) :is([part='link'], [part='button']) {
     flex-direction: column;
     gap: var(--vaadin-side-nav-item-gap, 0.125rem);
   }
@@ -123,7 +123,7 @@ export const sideNavItemContentStyles = css`
     overflow: hidden;
   }
 
-  :host([mode^='icon'][has-prefix]) [part='link'] {
+  :host([mode^='icon'][has-prefix]) :is([part='link'], [part='button']) {
     position: relative;
   }
 

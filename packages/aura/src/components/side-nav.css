@@ -17,13 +17,15 @@ vaadin-side-nav::part(label) {
 }
 
 vaadin-side-nav-item::part(content),
-vaadin-side-nav-item::part(popover-label) {
+vaadin-side-nav-item::part(popover-label),
+vaadin-side-nav-button::part(content) {
   --aura-surface-level: 4;
   --aura-surface-opacity: 0.5;
   transition: color 80ms;
 }
 
 vaadin-side-nav-item:not([disabled], [current], [has-current-child])::part(content):active,
+vaadin-side-nav-button:not([disabled])::part(content):active,
 vaadin-side-nav-item:not([current])::part(popover-label):any-link:active {
   --vaadin-side-nav-item-background: var(--vaadin-background-container);
 }
@@ -34,6 +36,7 @@ vaadin-side-nav-item:not([current])::part(popover-label):any-link:active {
   }
 
   vaadin-side-nav-item:not([disabled], [current], [has-current-child])::part(content):hover,
+  vaadin-side-nav-button:not([disabled])::part(content):hover,
   vaadin-side-nav-item:not([current])::part(popover-label):any-link:hover {
     --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
   }
@@ -69,10 +72,11 @@ vaadin-side-nav[theme~='filled'] > vaadin-side-nav-item:is([current], [has-curre
   --vaadin-side-nav-item-text-color: var(--vaadin-text-color-disabled);
 }
 
-vaadin-side-nav-item:not([current], [has-current-child]) > vaadin-icon[slot='prefix'] {
+vaadin-side-nav-item:not([current], [has-current-child]) > vaadin-icon[slot='prefix'],
+vaadin-side-nav-button > vaadin-icon[slot='prefix'] {
   opacity: 0.8;
 }
 
-vaadin-side-nav-item[mode^='icon'][has-prefix] > vaadin-badge[slot='suffix'] {
+:is(vaadin-side-nav-item, vaadin-side-nav-button)[mode^='icon'][has-prefix] > vaadin-badge[slot='suffix'] {
   --aura-surface-opacity: 1;
 }
