@@ -410,6 +410,8 @@ export const GridMixin = (superClass) =>
       this._debouncerHiddenChanged?.cancel();
       this.__renderBodyDebouncer?.cancel();
 
+      this.#removeHiddenColumnsCellContent();
+
       iterateChildren(this.$.items, (row) => {
         this.__renderBodyRow(row, { runRenderers: true });
       });
@@ -524,5 +526,21 @@ export const GridMixin = (superClass) =>
       }
 
       this.__minHeightStyleSheet.replaceSync(`:host { --_grid-min-height: ${minHeight}px; }`);
+    }
+
+    /**
+     * Removes the cell content elements of hidden columns from the light DOM
+     * in one go, before the render detaches their cells. Otherwise each cell
+     * removes its content as it is detached. When a slot is removed, the
+     * browser goes through the light DOM children of the grid to find one
+     * assigned to it, so with many columns hidden at once, removing the
+     * contents first keeps the cost of each detached cell low.
+     */
+    #removeHiddenColumnsCellContent() {
+      new Set(this._columnTree.flat()).forEach((column) => {
+        if (column.hidden) {
+          column._allCells.forEach((cell) => cell._content?.remove());
+        }
+      });
     }
   };
