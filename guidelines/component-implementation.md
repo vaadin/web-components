@@ -64,6 +64,7 @@ The static members:
   `{ ...super.lumoInjector, includeBaseStyles: true }` so that Lumo builds on
   top of the base styles instead of replacing them. New components must do
   this — see [Lumo using base styles](theming.md#lumo-using-base-styles).
+  The real `vaadin-button` predates this and doesn't set it yet.
 - **`static get properties()`** — the reactive properties, see
   [Properties](#properties) below.
 - **`render()`** — the shadow DOM template, marked `/** @protected */`. See

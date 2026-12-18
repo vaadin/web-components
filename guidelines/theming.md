@@ -131,10 +131,10 @@ static get lumoInjector() {
 ```
 
 The base styles then stay in place and Lumo is applied after them. The Lumo
-CSS only needs to override the base styles' custom properties
-(`--vaadin-{name}-*`) and add what is Lumo-specific, not repeat the layout.
-New components must use this. Legacy components without it carry a full
-copy of their styles in Lumo.
+CSS only re-declares properties with Lumo fallbacks for the base styles'
+custom properties, as in the example above, and adds Lumo-specific rules. It
+does not repeat the layout. New components must use this. Legacy components
+without it (e.g. `vaadin-button`) carry a full copy of their styles in Lumo.
 
 See the
 [Lumo injector docs](../packages/vaadin-themable-mixin/LUMO_INJECTOR.md#configuration)
