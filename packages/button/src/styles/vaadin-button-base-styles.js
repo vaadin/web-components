@@ -67,6 +67,32 @@ export const buttonStyles = css`
     border-color: transparent;
   }
 
+  :host([loading]) {
+    position: relative;
+    --vaadin-spinner-color: currentColor;
+  }
+
+  /* Without a loading text, the content is kept invisible to preserve the button size and accessible name */
+  :host([loading]:not([has-loading-text])) [part='label'],
+  :host([loading]:not([has-loading-text])) ::slotted(:is([slot='prefix'], [slot='suffix'])) {
+    opacity: 0;
+  }
+
+  :host([loading]:not([has-loading-text])) [part~='loader'] {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+
+  :host([has-loading-text]) :is([part='prefix'], [part='label'], [part='suffix']) {
+    display: none;
+  }
+
+  [part='loading-text'] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   :host([disabled]) {
     pointer-events: var(--_vaadin-button-disabled-pointer-events, none);
     cursor: var(--vaadin-disabled-cursor);

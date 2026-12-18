@@ -45,10 +45,31 @@ describe('vaadin-button', () => {
       mousedown(button);
       await expect(button).dom.to.equalSnapshot();
     });
+
+    it('loading', async () => {
+      button.loadingIndicator = 'Confirming';
+      await expect(button).dom.to.equalSnapshot();
+    });
   });
 
   describe('shadow', () => {
     it('default', async () => {
+      await expect(button).shadowDom.to.equalSnapshot();
+    });
+
+    it('loading', async () => {
+      button.loadingIndicator = '';
+      await expect(button).shadowDom.to.equalSnapshot();
+    });
+
+    it('loading with text', async () => {
+      button.loadingIndicator = 'Confirming';
+      await expect(button).shadowDom.to.equalSnapshot();
+    });
+
+    it('loading with text and hidden spinner', async () => {
+      button.loadingSpinnerHidden = true;
+      button.loadingIndicator = 'Confirming';
       await expect(button).shadowDom.to.equalSnapshot();
     });
   });

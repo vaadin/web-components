@@ -106,3 +106,118 @@ snapshots["vaadin-button shadow default"] =
 `;
 /* end snapshot vaadin-button shadow default */
 
+snapshots["vaadin-button host loading"] = 
+`<vaadin-button
+  has-loading-text=""
+  loading=""
+  role="button"
+  tabindex="0"
+>
+  Confirm
+</vaadin-button>
+`;
+/* end snapshot vaadin-button host loading */
+
+snapshots["vaadin-button shadow loading"] = 
+`<div
+  class="vaadin-button-container"
+  role="presentation"
+>
+  <span
+    aria-hidden="true"
+    part="prefix"
+  >
+    <slot name="prefix">
+    </slot>
+  </span>
+  <span part="label">
+    <slot>
+    </slot>
+  </span>
+  <span
+    aria-hidden="true"
+    part="suffix"
+  >
+    <slot name="suffix">
+    </slot>
+  </span>
+  <span
+    aria-hidden="true"
+    part="loader"
+  >
+  </span>
+  <slot name="tooltip">
+  </slot>
+</div>
+`;
+/* end snapshot vaadin-button shadow loading */
+
+snapshots["vaadin-button shadow loading with text"] = 
+`<div
+  class="vaadin-button-container"
+  role="presentation"
+>
+  <span
+    aria-hidden="true"
+    part="prefix"
+  >
+    <slot name="prefix">
+    </slot>
+  </span>
+  <span part="label">
+    <slot>
+    </slot>
+  </span>
+  <span
+    aria-hidden="true"
+    part="suffix"
+  >
+    <slot name="suffix">
+    </slot>
+  </span>
+  <span
+    aria-hidden="true"
+    part="loader"
+  >
+  </span>
+  <span part="loading-text">
+    Confirming
+  </span>
+  <slot name="tooltip">
+  </slot>
+</div>
+`;
+/* end snapshot vaadin-button shadow loading with text */
+
+snapshots["vaadin-button shadow loading with text and hidden spinner"] = 
+`<div
+  class="vaadin-button-container"
+  role="presentation"
+>
+  <span
+    aria-hidden="true"
+    part="prefix"
+  >
+    <slot name="prefix">
+    </slot>
+  </span>
+  <span part="label">
+    <slot>
+    </slot>
+  </span>
+  <span
+    aria-hidden="true"
+    part="suffix"
+  >
+    <slot name="suffix">
+    </slot>
+  </span>
+  <span part="loading-text">
+    Confirming
+  </span>
+  <slot name="tooltip">
+  </slot>
+</div>
+`;
+/* end snapshot vaadin-button shadow loading with text and hidden spinner */
+

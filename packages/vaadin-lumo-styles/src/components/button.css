@@ -249,6 +249,39 @@ Note, to make it work, the form fields should have the same "::before" pseudo-el
     color: var(--lumo-base-color);
   }
 
+  /* Loading state */
+
+  [part='loader'] {
+    border-color: transparent transparent currentColor currentColor;
+  }
+
+  [part='loading-text'] {
+    line-height: var(--lumo-line-height-xs);
+    white-space: var(--vaadin-button-label-wrap, nowrap);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: calc(var(--lumo-button-size) / 6) 0;
+  }
+
+  :host([has-loading-text]) [part='loader'] {
+    margin-inline: -0.25em 0.5em;
+  }
+
+  /* Without a loading text, the content is kept invisible to preserve the button size and accessible name */
+  :host([loading]:not([has-loading-text])) :is([part='prefix'], [part='label'], [part='suffix']) {
+    opacity: 0;
+  }
+
+  :host([loading]:not([has-loading-text])) [part='loader'] {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+
+  :host([has-loading-text]) :is([part='prefix'], [part='label'], [part='suffix']) {
+    display: none;
+  }
+
   /* Disabled state. Keep selectors after other color variants. */
 
   :host([disabled]) {

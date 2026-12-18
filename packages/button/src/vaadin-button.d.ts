@@ -18,21 +18,25 @@ import { ButtonMixin } from './vaadin-button-mixin.js';
  *
  * The following shadow DOM parts are available for styling:
  *
- * Part name | Description
- * ----------|-------------
- * `label`   | The label (text) inside the button.
- * `prefix`  | A slot for content before the label (e.g. an icon).
- * `suffix`  | A slot for content after the label (e.g. an icon).
+ * Part name      | Description
+ * ---------------|-------------
+ * `label`        | The label (text) inside the button.
+ * `prefix`       | A slot for content before the label (e.g. an icon).
+ * `suffix`       | A slot for content after the label (e.g. an icon).
+ * `loader`       | The spinner shown in the loading state.
+ * `loading-text` | The loading text shown in the loading state.
  *
  * The following state attributes are available for styling:
  *
- * Attribute      | Description
- * ---------------|-------------
- * `active`       | Set when the button is pressed down, either with mouse, touch or the keyboard
- * `disabled`     | Set when the button is disabled
- * `focus-ring`   | Set when the button is focused using the keyboard
- * `focused`      | Set when the button is focused
- * `has-tooltip`  | Set when the button has a slotted tooltip
+ * Attribute          | Description
+ * -------------------|-------------
+ * `active`           | Set when the button is pressed down, either with mouse, touch or the keyboard
+ * `disabled`         | Set when the button is disabled
+ * `focus-ring`       | Set when the button is focused using the keyboard
+ * `focused`          | Set when the button is focused
+ * `has-tooltip`      | Set when the button has a slotted tooltip
+ * `loading`          | Set when the button is in the loading state
+ * `has-loading-text` | Set when the button is in the loading state and shows a loading text
  *
  * The following custom CSS properties are available for styling:
  *
@@ -72,6 +76,41 @@ declare class Button extends ButtonMixin(ElementMixin(ThemableMixin(HTMLElement)
    * ```
    */
   disabled: boolean;
+
+  /**
+   * When set, the button is in the loading state. In the loading state,
+   * the button shows a spinner instead of its content, while keeping its
+   * size. When the value is a non-empty string, the button shows the
+   * spinner and the string as loading text in place of its content. Then
+   * the button resizes to fit the loading text. The loading text also
+   * becomes the accessible name, unless the button has an `aria-label`.
+   *
+   * The loading state does not prevent the button from being clicked.
+   * Set `disabled` as well to prevent repeated clicks while loading.
+   *
+   * ```html
+   * <!-- Spinner only -->
+   * <vaadin-button loading-indicator disabled>Save</vaadin-button>
+   *
+   * <!-- Spinner and loading text -->
+   * <vaadin-button loading-indicator="Saving…" disabled>Save</vaadin-button>
+   * ```
+   *
+   * Set the property to `null`, or remove the attribute, to leave the
+   * loading state.
+   *
+   * @attr {string} loading-indicator
+   */
+  loadingIndicator: string | null | undefined;
+
+  /**
+   * When true, the spinner is not shown in the loading state.
+   * Use it together with a loading text in `loadingIndicator`
+   * to show only the loading text.
+   *
+   * @attr {boolean} loading-spinner-hidden
+   */
+  loadingSpinnerHidden: boolean;
 }
 
 declare global {

@@ -206,4 +206,79 @@ describe('vaadin-button', () => {
       expect(document.activeElement).to.equal(lastGlobalFocusable);
     });
   });
+
+  describe('loading indicator', () => {
+    beforeEach(async () => {
+      button = fixtureSync('<vaadin-button><span slot="prefix">+</span>Save</vaadin-button>');
+      await nextRender();
+    });
+
+    const getPart = (name: string) => button.shadowRoot!.querySelector<HTMLElement>(`[part~="${name}"]`);
+
+    it('should toggle loading attribute on loadingIndicator change', () => {
+      button.loadingIndicator = '';
+      expect(button.hasAttribute('loading')).to.be.true;
+
+      button.loadingIndicator = 'Saving';
+      expect(button.hasAttribute('loading')).to.be.true;
+
+      button.loadingIndicator = null;
+      expect(button.hasAttribute('loading')).to.be.false;
+    });
+
+    it('should toggle has-loading-text attribute on loadingIndicator change', () => {
+      button.loadingIndicator = 'Saving';
+      expect(button.hasAttribute('has-loading-text')).to.be.true;
+
+      button.loadingIndicator = '';
+      expect(button.hasAttribute('has-loading-text')).to.be.false;
+
+      button.loadingIndicator = null;
+      expect(button.hasAttribute('has-loading-text')).to.be.false;
+    });
+
+    it('should enter and leave the loading state with the loading-indicator attribute', () => {
+      button.setAttribute('loading-indicator', '');
+      expect(button.hasAttribute('loading')).to.be.true;
+
+      button.removeAttribute('loading-indicator');
+      expect(button.hasAttribute('loading')).to.be.false;
+    });
+
+    it('should only show the spinner in the loading state', () => {
+      expect(getPart('loader')).to.be.null;
+
+      button.loadingIndicator = '';
+      expect(getComputedStyle(getPart('loader')!).display).to.not.equal('none');
+    });
+
+    it('should not show the spinner when loadingSpinnerHidden is set', () => {
+      button.loadingSpinnerHidden = true;
+      button.loadingIndicator = 'Saving';
+      expect(getPart('loader')).to.be.null;
+      expect(getPart('loading-text')!.textContent).to.equal('Saving');
+    });
+
+    it('should keep the content in the layout without a loading text', () => {
+      const { width } = button.getBoundingClientRect();
+      button.loadingIndicator = '';
+      expect(getComputedStyle(getPart('label')!).display).to.not.equal('none');
+      expect(button.getBoundingClientRect().width).to.equal(width);
+    });
+
+    it('should hide the content and show the loading text with a loading text', () => {
+      button.loadingIndicator = 'Saving, please wait';
+      ['prefix', 'label', 'suffix'].forEach((part) => {
+        expect(getComputedStyle(getPart(part)!).display).to.equal('none');
+      });
+      expect(getPart('loading-text')!.textContent).to.equal('Saving, please wait');
+    });
+
+    it('should show the content again when leaving the loading state', () => {
+      button.loadingIndicator = 'Saving';
+      button.loadingIndicator = null;
+      expect(getPart('loading-text')).to.be.null;
+      expect(getComputedStyle(getPart('label')!).display).to.not.equal('none');
+    });
+  });
 });
