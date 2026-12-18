@@ -13,14 +13,16 @@ export const numberFieldStyles = css`
 
   [part~='decrease-button']::before {
     mask-image: var(--_vaadin-icon-minus);
-    /* Give the input container a text baseline, as the decrease button is its first item */
-    content: '\\2003' / '';
-    display: flex;
-    align-items: center;
   }
 
   [part~='increase-button']::before {
     mask-image: var(--_vaadin-icon-plus);
+  }
+
+  :host(:is([theme~='label-aside'], [data-form-layout-has-labels-aside])) [part='input-field']::before {
+    content: '\\2003' / '';
+    width: 0;
+    margin-inline-end: calc(var(--vaadin-input-field-gap, var(--vaadin-gap-s)) * -1);
   }
 
   :host([dir='rtl']) [part='input-field'] {
