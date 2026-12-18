@@ -48,6 +48,9 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * | `--vaadin-icon-size`             |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - Custom content, such as an icon, that replaces the default toggle icon.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  */
 declare class DrawerToggle extends ButtonMixin(DirMixin(ThemableMixin(HTMLElement))) {
   ariaLabel: string;

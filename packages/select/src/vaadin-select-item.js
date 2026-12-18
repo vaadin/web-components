@@ -47,6 +47,7 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The content of the item.
  * @prop {string} label - String that can be set to visually represent the selected item in `vaadin-select`.
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-select-item
