@@ -57,6 +57,14 @@ function isSelectionColumn(column) {
   return !!column._hasVaadinGridSelectionColumnBaseMixin;
 }
 
+/**
+ * Returns the child columns (or column groups) of the grid or of the given
+ * column group in visual order, hidden ones included.
+ */
+function getChildColumnsInOrder(grid, parent) {
+  return [...grid._getChildColumns(parent)].sort((a, b) => (a._order || 0) - (b._order || 0));
+}
+
 function hasUnnamedItem(item) {
   return !item.name || (item.children || []).some(hasUnnamedItem);
 }
@@ -481,11 +489,10 @@ export const GridColumnConfiguratorMixin = (superClass) =>
      * @private
      */
     #getColumnItems(parent) {
-      if (!this.target?._getChildColumnsInOrder) {
+      if (!this.target?._getChildColumns) {
         return [];
       }
-      return this.target
-        ._getChildColumnsInOrder(parent)
+      return getChildColumnsInOrder(this.target, parent)
         .filter((column) => !isSelectionColumn(column))
         .map((column) => this.#getColumnItem(column))
         .filter(Boolean);
