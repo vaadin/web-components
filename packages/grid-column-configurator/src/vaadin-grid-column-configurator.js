@@ -34,6 +34,10 @@ import { GridColumnConfiguratorMixin } from './vaadin-grid-column-configurator-m
  * is listed in its place. The user cannot show or hide a column that has
  * `hidingDisabled` set.
  *
+ * Each column checkbox is a Tab stop. The Up and Down arrow keys move
+ * focus to the previous and next column checkbox, and Home and End to the
+ * first and last one.
+ *
  * Application content with `slot="footer"` is shown below the list.
  *
  * The component is experimental and its API may change. To use it, enable

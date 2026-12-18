@@ -77,13 +77,16 @@ export const gridColumnConfiguratorStyles = css`
   }
 
   [part~='list'] {
+    /* Room for the focus ring of the checkboxes, which the scrolling list would clip */
+    --_focus-ring-space: calc(var(--vaadin-focus-ring-width, 2px) + 2px);
     display: flex;
     flex-direction: column;
     gap: var(--_gap);
     flex: 1 1 auto;
     min-height: 0;
-    margin: 0;
-    padding: 0;
+    margin: calc(var(--_focus-ring-space) * -1);
+    padding: var(--_focus-ring-space);
+    scroll-padding-block: var(--_focus-ring-space);
     overflow: auto;
     list-style: none;
     border-top: 1px solid transparent;
@@ -94,6 +97,18 @@ export const gridColumnConfiguratorStyles = css`
       --vaadin-grid-column-configurator-overflow-indicator-color,
       var(--vaadin-border-color-secondary)
     );
+  }
+
+  @media (forced-colors: active) {
+    /* Forced colors replace the transparent color of the overflow indicator */
+    :host(:not([overflow~='top'])) [part~='list'] {
+      border-top-color: Canvas;
+    }
+
+    ::slotted([slot='sort-button'][aria-pressed='true']) {
+      background: Highlight;
+      color: HighlightText;
+    }
   }
 `;
 

@@ -170,10 +170,7 @@ snapshots["vaadin-grid-column-configurator host default"] =
 /* end snapshot vaadin-grid-column-configurator host default */
 
 snapshots["vaadin-grid-column-configurator host title hidden"] = 
-`<vaadin-grid-column-configurator
-  for="grid"
-  overflow="bottom"
->
+`<vaadin-grid-column-configurator for="grid">
   <vaadin-checkbox
     has-label=""
     has-value=""
@@ -333,10 +330,7 @@ snapshots["vaadin-grid-column-configurator host title hidden"] =
 /* end snapshot vaadin-grid-column-configurator host title hidden */
 
 snapshots["vaadin-grid-column-configurator host heading level"] = 
-`<vaadin-grid-column-configurator
-  for="grid"
-  overflow="bottom"
->
+`<vaadin-grid-column-configurator for="grid">
   <div
     aria-level="2"
     id="vaadin-grid-column-configurator-title-4"
@@ -504,10 +498,7 @@ snapshots["vaadin-grid-column-configurator host heading level"] =
 /* end snapshot vaadin-grid-column-configurator host heading level */
 
 snapshots["vaadin-grid-column-configurator host all columns checkbox hidden"] = 
-`<vaadin-grid-column-configurator
-  for="grid"
-  overflow="bottom"
->
+`<vaadin-grid-column-configurator for="grid">
   <div
     aria-level="3"
     id="vaadin-grid-column-configurator-title-4"
@@ -646,10 +637,7 @@ snapshots["vaadin-grid-column-configurator host all columns checkbox hidden"] =
 /* end snapshot vaadin-grid-column-configurator host all columns checkbox hidden */
 
 snapshots["vaadin-grid-column-configurator host search field visible"] = 
-`<vaadin-grid-column-configurator
-  for="grid"
-  overflow="bottom"
->
+`<vaadin-grid-column-configurator for="grid">
   <div
     aria-level="3"
     id="vaadin-grid-column-configurator-title-4"
@@ -847,7 +835,6 @@ snapshots["vaadin-grid-column-configurator host search field visible"] =
 snapshots["vaadin-grid-column-configurator host search field visible with title hidden"] = 
 `<vaadin-grid-column-configurator
   for="grid"
-  overflow="bottom"
   search-expanded=""
 >
   <vaadin-text-field
@@ -1037,10 +1024,7 @@ snapshots["vaadin-grid-column-configurator host search field visible with title 
 /* end snapshot vaadin-grid-column-configurator host search field visible with title hidden */
 
 snapshots["vaadin-grid-column-configurator host sort button visible"] = 
-`<vaadin-grid-column-configurator
-  for="grid"
-  overflow="bottom"
->
+`<vaadin-grid-column-configurator for="grid">
   <div
     aria-level="3"
     id="vaadin-grid-column-configurator-title-4"
@@ -1233,10 +1217,7 @@ snapshots["vaadin-grid-column-configurator host sort button visible"] =
 /* end snapshot vaadin-grid-column-configurator host sort button visible */
 
 snapshots["vaadin-grid-column-configurator host list order alphabetic"] = 
-`<vaadin-grid-column-configurator
-  for="grid"
-  overflow="bottom"
->
+`<vaadin-grid-column-configurator for="grid">
   <div
     aria-level="3"
     id="vaadin-grid-column-configurator-title-4"

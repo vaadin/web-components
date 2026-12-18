@@ -4,6 +4,7 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import type { Constructor } from '@open-wc/dedupe-mixin';
+import type { KeyboardDirectionMixinClass } from '@vaadin/a11y-base/src/keyboard-direction-mixin.js';
 import type { I18nMixinClass } from '@vaadin/component-base/src/i18n-mixin.js';
 import type { SlotStylesMixinClass } from '@vaadin/component-base/src/slot-styles-mixin.js';
 
@@ -26,6 +27,7 @@ export declare function GridColumnConfiguratorMixin<T extends Constructor<HTMLEl
   base: T,
 ): Constructor<GridColumnConfiguratorMixinClass> &
   Constructor<I18nMixinClass<GridColumnConfiguratorI18n>> &
+  Constructor<KeyboardDirectionMixinClass> &
   Constructor<SlotStylesMixinClass> &
   T;
 
