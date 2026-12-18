@@ -448,6 +448,17 @@ describe('empty state', () => {
     expect(itemsBodyVisible()).to.be.true;
   });
 
+  it('should update the empty state when the slot attribute changes', async () => {
+    const content = getEmptyState();
+    content.removeAttribute('slot');
+    await nextFrame();
+    expect(itemsBodyVisible()).to.be.true;
+
+    content.slot = 'empty-state';
+    await nextFrame();
+    expect(emptyStateVisible()).to.be.true;
+  });
+
   it('should not throw on empty state click', () => {
     expect(() => getEmptyState().click()).not.to.throw();
   });
