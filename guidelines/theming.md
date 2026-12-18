@@ -35,7 +35,7 @@ Aura package (packages/aura/)
 - **Base** styles ship inside the component package; every component has
   them. They define structure (layout, sizing, state attributes) using CSS
   custom properties that Lumo and Aura override.
-- **Lumo** styles live in `packages/vaadin-lumo-styles/`. Some legacy
+- **Lumo** styles live in `packages/vaadin-lumo-styles/`. Some older
   components do not yet build on top of base styles — new components must
   (see [Lumo using base styles](#lumo-using-base-styles)).
 - **Aura** is built on top of base styles by overriding the same custom
@@ -133,7 +133,7 @@ static get lumoInjector() {
 The base styles then stay in place and Lumo is applied after them. The Lumo
 CSS only re-declares properties with Lumo fallbacks for the base styles'
 custom properties, as in the example above, and adds Lumo-specific rules. It
-does not repeat the layout. New components must use this. Legacy components
+does not repeat the layout. New components must use this. Older components
 without it (e.g. `vaadin-button`) carry a full copy of their styles in Lumo.
 
 See the
