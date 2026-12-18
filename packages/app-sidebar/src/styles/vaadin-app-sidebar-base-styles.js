@@ -49,6 +49,7 @@ export const appSidebarStyles = css`
     flex: none;
     width: var(--_logo-size);
     height: var(--_logo-size);
+    object-fit: contain;
     margin-inline-start: calc((var(--_icon-size) - var(--_logo-size)) / 2);
   }
 

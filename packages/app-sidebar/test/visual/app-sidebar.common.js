@@ -59,7 +59,7 @@ describe('app-sidebar', () => {
   describe('title and img logo', () => {
     beforeEach(async () => {
       const src = `data:image/svg+xml,${encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" rx="40" fill="teal" /></svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect width="200" height="100" rx="40" fill="teal" /></svg>',
       )}`;
       sidebar = fixtureSync(
         `
