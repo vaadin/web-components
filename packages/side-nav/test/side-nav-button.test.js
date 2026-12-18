@@ -167,6 +167,15 @@ describe('side-nav-button', () => {
       expect(tooltip.text).to.equal('Label');
     });
 
+    it('should show the label in a slotted tooltip on mouseenter when disabled', async () => {
+      button.disabled = true;
+      await nextRender();
+      const tooltip = button.querySelector('vaadin-tooltip[slot="tooltip"]');
+      const { x, y } = content.getBoundingClientRect();
+      await sendMouse({ type: 'move', position: [Math.ceil(x) + 2, Math.ceil(y) + 2] });
+      expect(tooltip.opened).to.be.true;
+    });
+
     it('should remove the tooltip when the button has no prefix', async () => {
       button.querySelector('[slot="prefix"]').remove();
       await nextRender();
