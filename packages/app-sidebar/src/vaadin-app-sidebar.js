@@ -103,8 +103,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     // The content extends under the header and footer, and needs their heights for that
     const resizeObserver = new ResizeObserver((entries) => {
       entries.forEach(({ target, borderBoxSize }) => {
-        const name = target === this.$.header ? '--_header-height' : '--_footer-height';
-        this.$.content.style.setProperty(name, `${borderBoxSize[0].blockSize}px`);
+        this.$.content.style.setProperty(`--_${target.id}-height`, `${borderBoxSize[0].blockSize}px`);
       });
     });
     resizeObserver.observe(this.$.header);
