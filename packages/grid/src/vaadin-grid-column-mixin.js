@@ -264,7 +264,7 @@ export const ColumnBaseMixin = (superClass) =>
         '_onFooterRendererOrBindingChanged(_footerRenderer, _footerCell)',
         '_resizableChanged(resizable)',
         '_reorderStatusChanged(_reorderStatus, _headerCell, _footerCell, _cells)',
-        '_hiddenChanged(hidden, _headerCell, _footerCell, _cells)',
+        '_hiddenChanged(hidden)',
         '_rowHeaderChanged(rowHeader, _cells)',
         '__headerFooterPartNameChanged(headerPartName, footerPartName)',
       ];

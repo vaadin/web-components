@@ -135,16 +135,13 @@ export const sideNavItemContentStyles = css`
 
   :host([mode^='icon'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
     inset-block-start: -0.375rem;
+    inset-inline-end: -0.5rem;
     scale: 0.75;
-    transform-origin: top left;
-  }
-
-  :host([mode^='icon'][has-prefix][dir='rtl']) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
     transform-origin: top right;
   }
 
-  :host([mode='icon-only'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
-    inset-inline: calc(100% - 0.375rem) auto;
+  :host([mode^='icon'][has-prefix][dir='rtl']) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
+    transform-origin: top left;
   }
 
   :host([mode^='icon'][has-prefix])
@@ -166,6 +163,10 @@ export const sideNavItemContentStyles = css`
 
   :host([mode='icon-on-top'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge) {
     inset-inline: calc(50% + 0.25rem) auto;
+  }
+
+  :host([mode='icon-on-top'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
+    inset-inline: auto calc(50% - 1.125rem);
   }
 
   @media (forced-colors: active) {
