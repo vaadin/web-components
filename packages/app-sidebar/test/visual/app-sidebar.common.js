@@ -54,6 +54,18 @@ describe('app-sidebar', () => {
     it('default', async () => {
       await visualDiff(div, 'logo-title');
     });
+
+    it('img logo', async () => {
+      const img = document.createElement('img');
+      img.slot = 'logo';
+      img.src = `data:image/svg+xml,${encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" rx="40" fill="teal" /></svg>',
+      )}`;
+      sidebar.querySelector('[slot="logo"]').replaceWith(img);
+      await img.decode();
+      await nextRender();
+      await visualDiff(div, 'logo-title-img');
+    });
   });
 
   describe('header and footer', () => {
