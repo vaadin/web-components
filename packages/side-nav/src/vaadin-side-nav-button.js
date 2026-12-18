@@ -3,7 +3,7 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { css, html, LitElement } from 'lit';
+import { html, LitElement } from 'lit';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import { screenReaderOnly } from '@vaadin/a11y-base/src/styles/sr-only-styles.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
@@ -89,16 +89,7 @@ class SideNavButton extends SideNavItemTooltipMixin(
   }
 
   static get styles() {
-    return [
-      sharedStyles,
-      screenReaderOnly,
-      sideNavItemContentStyles,
-      css`
-        :host([disabled]) {
-          pointer-events: none;
-        }
-      `,
-    ];
+    return [sharedStyles, sideNavItemContentStyles, screenReaderOnly];
   }
 
   static get lumoInjector() {
@@ -133,6 +124,12 @@ class SideNavButton extends SideNavItemTooltipMixin(
         type: Object,
       },
     };
+  }
+
+  constructor() {
+    super();
+
+    this.addEventListener('click', this.__onClick.bind(this), true);
   }
 
   /**
@@ -188,6 +185,13 @@ class SideNavButton extends SideNavItemTooltipMixin(
       </div>
       <slot name="tooltip" ${slotContent(this.__renderLabelTooltip())}></slot>
     `;
+  }
+
+  /** @private */
+  __onClick(event) {
+    if (this.disabled) {
+      event.stopImmediatePropagation();
+    }
   }
 }
 
