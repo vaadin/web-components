@@ -29,8 +29,13 @@ snapshots["vaadin-app-sidebar shadow default"] =
 `<div part="header">
   <slot name="header">
     <div part="brand">
-      <slot name="logo">
-      </slot>
+      <div
+        hidden=""
+        id="logo"
+      >
+        <slot name="logo">
+        </slot>
+      </div>
       <slot name="title">
       </slot>
     </div>
@@ -54,8 +59,13 @@ snapshots["vaadin-app-sidebar shadow header title"] =
 `<div part="header">
   <slot name="header">
     <div part="brand">
-      <slot name="logo">
-      </slot>
+      <div
+        hidden=""
+        id="logo"
+      >
+        <slot name="logo">
+        </slot>
+      </div>
       <slot name="title">
         My App
       </slot>
