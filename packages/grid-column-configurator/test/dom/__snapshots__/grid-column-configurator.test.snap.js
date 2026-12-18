@@ -1,0 +1,1543 @@
+/* @web/test-runner snapshot v1 */
+export const snapshots = {};
+
+snapshots["vaadin-grid-column-configurator host default"] = 
+`<vaadin-grid-column-configurator for="grid">
+  <div
+    aria-level="3"
+    id="vaadin-grid-column-configurator-title-4"
+    role="heading"
+    slot="title"
+  >
+    Columns
+  </div>
+  <vaadin-checkbox
+    has-label=""
+    has-value=""
+    indeterminate=""
+    label="All columns"
+    slot="toggle-all"
+  >
+    <label
+      for="input-vaadin-checkbox-20"
+      id="label-vaadin-checkbox-5"
+      slot="label"
+    >
+      All columns
+    </label>
+    <div
+      hidden=""
+      id="error-message-vaadin-checkbox-7"
+      slot="error-message"
+    >
+    </div>
+    <input
+      aria-labelledby="label-vaadin-checkbox-5"
+      id="input-vaadin-checkbox-20"
+      slot="input"
+      tabindex="0"
+      type="checkbox"
+      value="on"
+    >
+  </vaadin-checkbox>
+  <li>
+    <vaadin-checkbox
+      has-label=""
+      has-value=""
+      label="Name"
+    >
+      <label
+        for="input-vaadin-checkbox-21"
+        id="label-vaadin-checkbox-8"
+        slot="label"
+      >
+        Name
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-10"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-8"
+        id="input-vaadin-checkbox-21"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+    <ol
+      aria-label="Name"
+      role="list"
+    >
+      <li>
+        <vaadin-checkbox
+          aria-disabled="true"
+          checked=""
+          disabled=""
+          has-label=""
+          has-value=""
+          label="First name"
+        >
+          <label
+            for="input-vaadin-checkbox-22"
+            id="label-vaadin-checkbox-11"
+            slot="label"
+          >
+            First name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-13"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-11"
+            disabled=""
+            id="input-vaadin-checkbox-22"
+            slot="input"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+      <li>
+        <vaadin-checkbox
+          has-label=""
+          has-value=""
+          label="Last name"
+        >
+          <label
+            for="input-vaadin-checkbox-23"
+            id="label-vaadin-checkbox-14"
+            slot="label"
+          >
+            Last name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-16"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-14"
+            id="input-vaadin-checkbox-23"
+            slot="input"
+            tabindex="0"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <vaadin-checkbox
+      checked=""
+      has-label=""
+      has-value=""
+      label="Email"
+    >
+      <label
+        for="input-vaadin-checkbox-24"
+        id="label-vaadin-checkbox-17"
+        slot="label"
+      >
+        Email
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-19"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-17"
+        id="input-vaadin-checkbox-24"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+  </li>
+</vaadin-grid-column-configurator>
+`;
+/* end snapshot vaadin-grid-column-configurator host default */
+
+snapshots["vaadin-grid-column-configurator host title hidden"] = 
+`<vaadin-grid-column-configurator
+  for="grid"
+  overflow="bottom"
+>
+  <vaadin-checkbox
+    has-label=""
+    has-value=""
+    indeterminate=""
+    label="All columns"
+    slot="toggle-all"
+  >
+    <label
+      for="input-vaadin-checkbox-20"
+      id="label-vaadin-checkbox-5"
+      slot="label"
+    >
+      All columns
+    </label>
+    <div
+      hidden=""
+      id="error-message-vaadin-checkbox-7"
+      slot="error-message"
+    >
+    </div>
+    <input
+      aria-labelledby="label-vaadin-checkbox-5"
+      id="input-vaadin-checkbox-20"
+      slot="input"
+      tabindex="0"
+      type="checkbox"
+      value="on"
+    >
+  </vaadin-checkbox>
+  <li>
+    <vaadin-checkbox
+      has-label=""
+      has-value=""
+      label="Name"
+    >
+      <label
+        for="input-vaadin-checkbox-21"
+        id="label-vaadin-checkbox-8"
+        slot="label"
+      >
+        Name
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-10"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-8"
+        id="input-vaadin-checkbox-21"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+    <ol
+      aria-label="Name"
+      role="list"
+    >
+      <li>
+        <vaadin-checkbox
+          aria-disabled="true"
+          checked=""
+          disabled=""
+          has-label=""
+          has-value=""
+          label="First name"
+        >
+          <label
+            for="input-vaadin-checkbox-22"
+            id="label-vaadin-checkbox-11"
+            slot="label"
+          >
+            First name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-13"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-11"
+            disabled=""
+            id="input-vaadin-checkbox-22"
+            slot="input"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+      <li>
+        <vaadin-checkbox
+          has-label=""
+          has-value=""
+          label="Last name"
+        >
+          <label
+            for="input-vaadin-checkbox-23"
+            id="label-vaadin-checkbox-14"
+            slot="label"
+          >
+            Last name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-16"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-14"
+            id="input-vaadin-checkbox-23"
+            slot="input"
+            tabindex="0"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <vaadin-checkbox
+      checked=""
+      has-label=""
+      has-value=""
+      label="Email"
+    >
+      <label
+        for="input-vaadin-checkbox-24"
+        id="label-vaadin-checkbox-17"
+        slot="label"
+      >
+        Email
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-19"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-17"
+        id="input-vaadin-checkbox-24"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+  </li>
+</vaadin-grid-column-configurator>
+`;
+/* end snapshot vaadin-grid-column-configurator host title hidden */
+
+snapshots["vaadin-grid-column-configurator host heading level"] = 
+`<vaadin-grid-column-configurator
+  for="grid"
+  overflow="bottom"
+>
+  <div
+    aria-level="2"
+    id="vaadin-grid-column-configurator-title-4"
+    role="heading"
+    slot="title"
+  >
+    Columns
+  </div>
+  <vaadin-checkbox
+    has-label=""
+    has-value=""
+    indeterminate=""
+    label="All columns"
+    slot="toggle-all"
+  >
+    <label
+      for="input-vaadin-checkbox-20"
+      id="label-vaadin-checkbox-5"
+      slot="label"
+    >
+      All columns
+    </label>
+    <div
+      hidden=""
+      id="error-message-vaadin-checkbox-7"
+      slot="error-message"
+    >
+    </div>
+    <input
+      aria-labelledby="label-vaadin-checkbox-5"
+      id="input-vaadin-checkbox-20"
+      slot="input"
+      tabindex="0"
+      type="checkbox"
+      value="on"
+    >
+  </vaadin-checkbox>
+  <li>
+    <vaadin-checkbox
+      has-label=""
+      has-value=""
+      label="Name"
+    >
+      <label
+        for="input-vaadin-checkbox-21"
+        id="label-vaadin-checkbox-8"
+        slot="label"
+      >
+        Name
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-10"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-8"
+        id="input-vaadin-checkbox-21"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+    <ol
+      aria-label="Name"
+      role="list"
+    >
+      <li>
+        <vaadin-checkbox
+          aria-disabled="true"
+          checked=""
+          disabled=""
+          has-label=""
+          has-value=""
+          label="First name"
+        >
+          <label
+            for="input-vaadin-checkbox-22"
+            id="label-vaadin-checkbox-11"
+            slot="label"
+          >
+            First name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-13"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-11"
+            disabled=""
+            id="input-vaadin-checkbox-22"
+            slot="input"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+      <li>
+        <vaadin-checkbox
+          has-label=""
+          has-value=""
+          label="Last name"
+        >
+          <label
+            for="input-vaadin-checkbox-23"
+            id="label-vaadin-checkbox-14"
+            slot="label"
+          >
+            Last name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-16"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-14"
+            id="input-vaadin-checkbox-23"
+            slot="input"
+            tabindex="0"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <vaadin-checkbox
+      checked=""
+      has-label=""
+      has-value=""
+      label="Email"
+    >
+      <label
+        for="input-vaadin-checkbox-24"
+        id="label-vaadin-checkbox-17"
+        slot="label"
+      >
+        Email
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-19"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-17"
+        id="input-vaadin-checkbox-24"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+  </li>
+</vaadin-grid-column-configurator>
+`;
+/* end snapshot vaadin-grid-column-configurator host heading level */
+
+snapshots["vaadin-grid-column-configurator host all columns checkbox hidden"] = 
+`<vaadin-grid-column-configurator
+  for="grid"
+  overflow="bottom"
+>
+  <div
+    aria-level="3"
+    id="vaadin-grid-column-configurator-title-4"
+    role="heading"
+    slot="title"
+  >
+    Columns
+  </div>
+  <li>
+    <vaadin-checkbox
+      has-label=""
+      has-value=""
+      label="Name"
+    >
+      <label
+        for="input-vaadin-checkbox-21"
+        id="label-vaadin-checkbox-8"
+        slot="label"
+      >
+        Name
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-10"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-8"
+        id="input-vaadin-checkbox-21"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+    <ol
+      aria-label="Name"
+      role="list"
+    >
+      <li>
+        <vaadin-checkbox
+          aria-disabled="true"
+          checked=""
+          disabled=""
+          has-label=""
+          has-value=""
+          label="First name"
+        >
+          <label
+            for="input-vaadin-checkbox-22"
+            id="label-vaadin-checkbox-11"
+            slot="label"
+          >
+            First name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-13"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-11"
+            disabled=""
+            id="input-vaadin-checkbox-22"
+            slot="input"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+      <li>
+        <vaadin-checkbox
+          has-label=""
+          has-value=""
+          label="Last name"
+        >
+          <label
+            for="input-vaadin-checkbox-23"
+            id="label-vaadin-checkbox-14"
+            slot="label"
+          >
+            Last name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-16"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-14"
+            id="input-vaadin-checkbox-23"
+            slot="input"
+            tabindex="0"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <vaadin-checkbox
+      checked=""
+      has-label=""
+      has-value=""
+      label="Email"
+    >
+      <label
+        for="input-vaadin-checkbox-24"
+        id="label-vaadin-checkbox-17"
+        slot="label"
+      >
+        Email
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-19"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-17"
+        id="input-vaadin-checkbox-24"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+  </li>
+</vaadin-grid-column-configurator>
+`;
+/* end snapshot vaadin-grid-column-configurator host all columns checkbox hidden */
+
+snapshots["vaadin-grid-column-configurator host search field visible"] = 
+`<vaadin-grid-column-configurator
+  for="grid"
+  overflow="bottom"
+>
+  <div
+    aria-level="3"
+    id="vaadin-grid-column-configurator-title-4"
+    role="heading"
+    slot="title"
+  >
+    Columns
+  </div>
+  <vaadin-text-field
+    accessible-name="Search columns"
+    clear-button-visible=""
+    placeholder="Search columns"
+    slot="search-field"
+  >
+    <span slot="prefix">
+    </span>
+    <label
+      for="input-vaadin-text-field-28"
+      id="label-vaadin-text-field-25"
+      slot="label"
+    >
+    </label>
+    <div
+      hidden=""
+      id="error-message-vaadin-text-field-27"
+      slot="error-message"
+    >
+    </div>
+    <input
+      aria-label="Search columns"
+      id="input-vaadin-text-field-28"
+      placeholder="Search columns"
+      slot="input"
+      type="text"
+    >
+  </vaadin-text-field>
+  <vaadin-checkbox
+    has-label=""
+    has-value=""
+    indeterminate=""
+    label="All columns"
+    slot="toggle-all"
+  >
+    <label
+      for="input-vaadin-checkbox-20"
+      id="label-vaadin-checkbox-5"
+      slot="label"
+    >
+      All columns
+    </label>
+    <div
+      hidden=""
+      id="error-message-vaadin-checkbox-7"
+      slot="error-message"
+    >
+    </div>
+    <input
+      aria-labelledby="label-vaadin-checkbox-5"
+      id="input-vaadin-checkbox-20"
+      slot="input"
+      tabindex="0"
+      type="checkbox"
+      value="on"
+    >
+  </vaadin-checkbox>
+  <li>
+    <vaadin-checkbox
+      has-label=""
+      has-value=""
+      label="Name"
+    >
+      <label
+        for="input-vaadin-checkbox-21"
+        id="label-vaadin-checkbox-8"
+        slot="label"
+      >
+        Name
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-10"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-8"
+        id="input-vaadin-checkbox-21"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+    <ol
+      aria-label="Name"
+      role="list"
+    >
+      <li>
+        <vaadin-checkbox
+          aria-disabled="true"
+          checked=""
+          disabled=""
+          has-label=""
+          has-value=""
+          label="First name"
+        >
+          <label
+            for="input-vaadin-checkbox-22"
+            id="label-vaadin-checkbox-11"
+            slot="label"
+          >
+            First name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-13"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-11"
+            disabled=""
+            id="input-vaadin-checkbox-22"
+            slot="input"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+      <li>
+        <vaadin-checkbox
+          has-label=""
+          has-value=""
+          label="Last name"
+        >
+          <label
+            for="input-vaadin-checkbox-23"
+            id="label-vaadin-checkbox-14"
+            slot="label"
+          >
+            Last name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-16"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-14"
+            id="input-vaadin-checkbox-23"
+            slot="input"
+            tabindex="0"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <vaadin-checkbox
+      checked=""
+      has-label=""
+      has-value=""
+      label="Email"
+    >
+      <label
+        for="input-vaadin-checkbox-24"
+        id="label-vaadin-checkbox-17"
+        slot="label"
+      >
+        Email
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-19"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-17"
+        id="input-vaadin-checkbox-24"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+  </li>
+</vaadin-grid-column-configurator>
+`;
+/* end snapshot vaadin-grid-column-configurator host search field visible */
+
+snapshots["vaadin-grid-column-configurator host search field visible with title hidden"] = 
+`<vaadin-grid-column-configurator
+  for="grid"
+  overflow="bottom"
+  search-expanded=""
+>
+  <vaadin-text-field
+    accessible-name="Search columns"
+    clear-button-visible=""
+    placeholder="Search columns"
+    slot="search-field"
+  >
+    <span slot="prefix">
+    </span>
+    <label
+      for="input-vaadin-text-field-28"
+      id="label-vaadin-text-field-25"
+      slot="label"
+    >
+    </label>
+    <div
+      hidden=""
+      id="error-message-vaadin-text-field-27"
+      slot="error-message"
+    >
+    </div>
+    <input
+      aria-label="Search columns"
+      id="input-vaadin-text-field-28"
+      placeholder="Search columns"
+      slot="input"
+      type="text"
+    >
+  </vaadin-text-field>
+  <vaadin-checkbox
+    has-label=""
+    has-value=""
+    indeterminate=""
+    label="All columns"
+    slot="toggle-all"
+  >
+    <label
+      for="input-vaadin-checkbox-20"
+      id="label-vaadin-checkbox-5"
+      slot="label"
+    >
+      All columns
+    </label>
+    <div
+      hidden=""
+      id="error-message-vaadin-checkbox-7"
+      slot="error-message"
+    >
+    </div>
+    <input
+      aria-labelledby="label-vaadin-checkbox-5"
+      id="input-vaadin-checkbox-20"
+      slot="input"
+      tabindex="0"
+      type="checkbox"
+      value="on"
+    >
+  </vaadin-checkbox>
+  <li>
+    <vaadin-checkbox
+      has-label=""
+      has-value=""
+      label="Name"
+    >
+      <label
+        for="input-vaadin-checkbox-21"
+        id="label-vaadin-checkbox-8"
+        slot="label"
+      >
+        Name
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-10"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-8"
+        id="input-vaadin-checkbox-21"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+    <ol
+      aria-label="Name"
+      role="list"
+    >
+      <li>
+        <vaadin-checkbox
+          aria-disabled="true"
+          checked=""
+          disabled=""
+          has-label=""
+          has-value=""
+          label="First name"
+        >
+          <label
+            for="input-vaadin-checkbox-22"
+            id="label-vaadin-checkbox-11"
+            slot="label"
+          >
+            First name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-13"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-11"
+            disabled=""
+            id="input-vaadin-checkbox-22"
+            slot="input"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+      <li>
+        <vaadin-checkbox
+          has-label=""
+          has-value=""
+          label="Last name"
+        >
+          <label
+            for="input-vaadin-checkbox-23"
+            id="label-vaadin-checkbox-14"
+            slot="label"
+          >
+            Last name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-16"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-14"
+            id="input-vaadin-checkbox-23"
+            slot="input"
+            tabindex="0"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <vaadin-checkbox
+      checked=""
+      has-label=""
+      has-value=""
+      label="Email"
+    >
+      <label
+        for="input-vaadin-checkbox-24"
+        id="label-vaadin-checkbox-17"
+        slot="label"
+      >
+        Email
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-19"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-17"
+        id="input-vaadin-checkbox-24"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+  </li>
+</vaadin-grid-column-configurator>
+`;
+/* end snapshot vaadin-grid-column-configurator host search field visible with title hidden */
+
+snapshots["vaadin-grid-column-configurator host sort button visible"] = 
+`<vaadin-grid-column-configurator
+  for="grid"
+  overflow="bottom"
+>
+  <div
+    aria-level="3"
+    id="vaadin-grid-column-configurator-title-4"
+    role="heading"
+    slot="title"
+  >
+    Columns
+  </div>
+  <vaadin-button
+    aria-labelledby="vaadin-tooltip-25"
+    aria-pressed="false"
+    has-tooltip=""
+    role="button"
+    slot="sort-button"
+    tabindex="0"
+    theme="tertiary icon"
+  >
+    <span>
+    </span>
+    <vaadin-tooltip
+      modeless=""
+      slot="tooltip"
+      text="Sort alphabetically"
+    >
+      <div
+        id="vaadin-tooltip-25"
+        role="tooltip"
+        slot="overlay"
+      >
+        Sort alphabetically
+      </div>
+    </vaadin-tooltip>
+  </vaadin-button>
+  <vaadin-checkbox
+    has-label=""
+    has-value=""
+    indeterminate=""
+    label="All columns"
+    slot="toggle-all"
+  >
+    <label
+      for="input-vaadin-checkbox-20"
+      id="label-vaadin-checkbox-5"
+      slot="label"
+    >
+      All columns
+    </label>
+    <div
+      hidden=""
+      id="error-message-vaadin-checkbox-7"
+      slot="error-message"
+    >
+    </div>
+    <input
+      aria-labelledby="label-vaadin-checkbox-5"
+      id="input-vaadin-checkbox-20"
+      slot="input"
+      tabindex="0"
+      type="checkbox"
+      value="on"
+    >
+  </vaadin-checkbox>
+  <li>
+    <vaadin-checkbox
+      has-label=""
+      has-value=""
+      label="Name"
+    >
+      <label
+        for="input-vaadin-checkbox-21"
+        id="label-vaadin-checkbox-8"
+        slot="label"
+      >
+        Name
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-10"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-8"
+        id="input-vaadin-checkbox-21"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+    <ol
+      aria-label="Name"
+      role="list"
+    >
+      <li>
+        <vaadin-checkbox
+          aria-disabled="true"
+          checked=""
+          disabled=""
+          has-label=""
+          has-value=""
+          label="First name"
+        >
+          <label
+            for="input-vaadin-checkbox-22"
+            id="label-vaadin-checkbox-11"
+            slot="label"
+          >
+            First name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-13"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-11"
+            disabled=""
+            id="input-vaadin-checkbox-22"
+            slot="input"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+      <li>
+        <vaadin-checkbox
+          has-label=""
+          has-value=""
+          label="Last name"
+        >
+          <label
+            for="input-vaadin-checkbox-23"
+            id="label-vaadin-checkbox-14"
+            slot="label"
+          >
+            Last name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-16"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-14"
+            id="input-vaadin-checkbox-23"
+            slot="input"
+            tabindex="0"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <vaadin-checkbox
+      checked=""
+      has-label=""
+      has-value=""
+      label="Email"
+    >
+      <label
+        for="input-vaadin-checkbox-24"
+        id="label-vaadin-checkbox-17"
+        slot="label"
+      >
+        Email
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-19"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-17"
+        id="input-vaadin-checkbox-24"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+  </li>
+</vaadin-grid-column-configurator>
+`;
+/* end snapshot vaadin-grid-column-configurator host sort button visible */
+
+snapshots["vaadin-grid-column-configurator host list order alphabetic"] = 
+`<vaadin-grid-column-configurator
+  for="grid"
+  overflow="bottom"
+>
+  <div
+    aria-level="3"
+    id="vaadin-grid-column-configurator-title-4"
+    role="heading"
+    slot="title"
+  >
+    Columns
+  </div>
+  <vaadin-button
+    aria-labelledby="vaadin-tooltip-25"
+    aria-pressed="true"
+    has-tooltip=""
+    role="button"
+    slot="sort-button"
+    tabindex="0"
+    theme="tertiary icon"
+  >
+    <span>
+    </span>
+    <vaadin-tooltip
+      modeless=""
+      slot="tooltip"
+      text="Sort alphabetically"
+    >
+      <div
+        id="vaadin-tooltip-25"
+        role="tooltip"
+        slot="overlay"
+      >
+        Sort alphabetically
+      </div>
+    </vaadin-tooltip>
+  </vaadin-button>
+  <vaadin-checkbox
+    has-label=""
+    has-value=""
+    indeterminate=""
+    label="All columns"
+    slot="toggle-all"
+  >
+    <label
+      for="input-vaadin-checkbox-20"
+      id="label-vaadin-checkbox-5"
+      slot="label"
+    >
+      All columns
+    </label>
+    <div
+      hidden=""
+      id="error-message-vaadin-checkbox-7"
+      slot="error-message"
+    >
+    </div>
+    <input
+      aria-labelledby="label-vaadin-checkbox-5"
+      id="input-vaadin-checkbox-20"
+      slot="input"
+      tabindex="0"
+      type="checkbox"
+      value="on"
+    >
+  </vaadin-checkbox>
+  <li>
+    <vaadin-checkbox
+      checked=""
+      has-label=""
+      has-value=""
+      label="Email"
+    >
+      <label
+        for="input-vaadin-checkbox-24"
+        id="label-vaadin-checkbox-17"
+        slot="label"
+      >
+        Email
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-19"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-17"
+        id="input-vaadin-checkbox-24"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+  </li>
+  <li>
+    <vaadin-checkbox
+      has-label=""
+      has-value=""
+      label="Name"
+    >
+      <label
+        for="input-vaadin-checkbox-21"
+        id="label-vaadin-checkbox-8"
+        slot="label"
+      >
+        Name
+      </label>
+      <div
+        hidden=""
+        id="error-message-vaadin-checkbox-10"
+        slot="error-message"
+      >
+      </div>
+      <input
+        aria-labelledby="label-vaadin-checkbox-8"
+        id="input-vaadin-checkbox-21"
+        slot="input"
+        tabindex="0"
+        type="checkbox"
+        value="on"
+      >
+    </vaadin-checkbox>
+    <ol
+      aria-label="Name"
+      role="list"
+    >
+      <li>
+        <vaadin-checkbox
+          aria-disabled="true"
+          checked=""
+          disabled=""
+          has-label=""
+          has-value=""
+          label="First name"
+        >
+          <label
+            for="input-vaadin-checkbox-22"
+            id="label-vaadin-checkbox-11"
+            slot="label"
+          >
+            First name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-13"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-11"
+            disabled=""
+            id="input-vaadin-checkbox-22"
+            slot="input"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+      <li>
+        <vaadin-checkbox
+          has-label=""
+          has-value=""
+          label="Last name"
+        >
+          <label
+            for="input-vaadin-checkbox-23"
+            id="label-vaadin-checkbox-14"
+            slot="label"
+          >
+            Last name
+          </label>
+          <div
+            hidden=""
+            id="error-message-vaadin-checkbox-16"
+            slot="error-message"
+          >
+          </div>
+          <input
+            aria-labelledby="label-vaadin-checkbox-14"
+            id="input-vaadin-checkbox-23"
+            slot="input"
+            tabindex="0"
+            type="checkbox"
+            value="on"
+          >
+        </vaadin-checkbox>
+      </li>
+    </ol>
+  </li>
+</vaadin-grid-column-configurator>
+`;
+/* end snapshot vaadin-grid-column-configurator host list order alphabetic */
+
+snapshots["vaadin-grid-column-configurator shadow default"] = 
+`<div part="header">
+  <div part="title">
+    <slot name="title">
+    </slot>
+  </div>
+  <slot name="search-field">
+  </slot>
+  <slot name="sort-button">
+  </slot>
+</div>
+<slot name="toggle-all">
+</slot>
+<ol
+  aria-label="Columns"
+  part="list"
+  role="list"
+>
+  <slot>
+  </slot>
+</ol>
+<slot name="footer">
+</slot>
+`;
+/* end snapshot vaadin-grid-column-configurator shadow default */
+
+snapshots["vaadin-grid-column-configurator shadow title hidden"] = 
+`<div
+  hidden=""
+  part="header"
+>
+  <div
+    hidden=""
+    part="title"
+  >
+    <slot name="title">
+    </slot>
+  </div>
+  <slot name="search-field">
+  </slot>
+  <slot name="sort-button">
+  </slot>
+</div>
+<slot name="toggle-all">
+</slot>
+<ol
+  aria-label="Columns"
+  part="list"
+  role="list"
+>
+  <slot>
+  </slot>
+</ol>
+<slot name="footer">
+</slot>
+`;
+/* end snapshot vaadin-grid-column-configurator shadow title hidden */
+
+snapshots["vaadin-grid-column-configurator shadow title hidden with search field visible"] = 
+`<div part="header">
+  <div
+    hidden=""
+    part="title"
+  >
+    <slot name="title">
+    </slot>
+  </div>
+  <slot name="search-field">
+  </slot>
+  <slot name="sort-button">
+  </slot>
+</div>
+<slot name="toggle-all">
+</slot>
+<ol
+  aria-label="Columns"
+  part="list"
+  role="list"
+>
+  <slot>
+  </slot>
+</ol>
+<slot name="footer">
+</slot>
+`;
+/* end snapshot vaadin-grid-column-configurator shadow title hidden with search field visible */
+
+snapshots["vaadin-grid-column-configurator shadow i18n"] = 
+`<div part="header">
+  <div part="title">
+    <slot name="title">
+    </slot>
+  </div>
+  <slot name="search-field">
+  </slot>
+  <slot name="sort-button">
+  </slot>
+</div>
+<slot name="toggle-all">
+</slot>
+<ol
+  aria-label="Spalten"
+  part="list"
+  role="list"
+>
+  <slot>
+  </slot>
+</ol>
+<slot name="footer">
+</slot>
+`;
+/* end snapshot vaadin-grid-column-configurator shadow i18n */
+

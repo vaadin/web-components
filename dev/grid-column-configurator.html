@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid Column Configurator</title>
+    <script type="module" src="./common.js"></script>
+    <script>
+      window.Vaadin = window.Vaadin || {};
+      window.Vaadin.featureFlags = window.Vaadin.featureFlags || {};
+      window.Vaadin.featureFlags.gridColumnConfiguratorComponent = true;
+    </script>
+    <script type="module">
+      import '@vaadin/button';
+      import '@vaadin/grid/all-imports';
+      import '@vaadin/grid-column-configurator';
+      import '@vaadin/popover';
+
+      const firstNames = ['Aria', 'Ben', 'Chloe', 'Daniel', 'Emma', 'Felix', 'Grace', 'Henry'];
+      const lastNames = ['Smith', 'Jones', 'Brown', 'Taylor', 'Wilson', 'Davies', 'Evans', 'Walker'];
+      const roles = ['Admin', 'Editor', 'Viewer'];
+
+      const grid = document.querySelector('vaadin-grid');
+      grid.items = Array.from({ length: 50 }, (_, i) => ({
+        firstName: firstNames[i % firstNames.length],
+        middleName: firstNames[(i + 3) % firstNames.length],
+        lastName: lastNames[(i * 3) % lastNames.length],
+        street: `${i + 1} Main Street`,
+        city: ['Turku', 'Helsinki', 'Berlin'][i % 3],
+        phoneNumber: `+358 40 ${String(1000000 + i * 7919).slice(-7)}`,
+        email: `user${i + 1}@example.com`,
+        role: roles[i % roles.length],
+      }));
+
+      // Name the popover with the title of the configurator
+      const popover = document.querySelector('vaadin-popover');
+      const popoverConfigurator = popover.querySelector('vaadin-grid-column-configurator');
+      await popoverConfigurator.updateComplete;
+      popover.accessibleNameRef = popoverConfigurator.querySelector('[slot="title"]').id;
+
+      // Move focus to the first column when the popover opens
+      popover.addEventListener('opened-changed', (event) => {
+        if (event.detail.value) {
+          requestAnimationFrame(() => popoverConfigurator.focus());
+        }
+      });
+
+      const log = document.querySelector('#log');
+      grid.addEventListener('column-visibility-change', (event) => {
+        const columns = event.detail.columns.map((column) => `${column.path}${column.hidden ? ' hidden' : ' shown'}`);
+        log.textContent = `column-visibility-change: ${columns.join(', ')}`;
+      });
+    </script>
+  </head>
+
+  <body>
+    <style>
+      .demo {
+        display: flex;
+        gap: 1rem;
+        height: 400px;
+      }
+
+      .demo vaadin-grid {
+        flex: 1;
+        height: 100%;
+      }
+
+      .demo aside {
+        padding-inline: 0.5rem;
+        border-inline-start: 1px solid var(--vaadin-border-color-secondary);
+      }
+    </style>
+
+    <vaadin-button id="columns-button">Columns</vaadin-button>
+    <vaadin-popover for="columns-button" position="bottom-start">
+      <vaadin-grid-column-configurator for="grid"></vaadin-grid-column-configurator>
+    </vaadin-popover>
+
+    <div class="demo">
+      <vaadin-grid id="grid" column-reordering-allowed>
+        <vaadin-grid-column-group header="Name">
+          <vaadin-grid-column path="firstName" hiding-disabled></vaadin-grid-column>
+          <vaadin-grid-column path="middleName" hidden></vaadin-grid-column>
+          <vaadin-grid-column path="lastName"></vaadin-grid-column>
+        </vaadin-grid-column-group>
+        <vaadin-grid-column-group header="Address">
+          <vaadin-grid-column path="street"></vaadin-grid-column>
+          <vaadin-grid-column path="city"></vaadin-grid-column>
+        </vaadin-grid-column-group>
+        <vaadin-grid-column-group header="Phone">
+          <vaadin-grid-filter-column path="phoneNumber"></vaadin-grid-filter-column>
+        </vaadin-grid-column-group>
+        <vaadin-grid-column path="email" header="E-mail" label="Email address"></vaadin-grid-column>
+        <vaadin-grid-column path="role" hidden></vaadin-grid-column>
+      </vaadin-grid>
+
+      <aside>
+        <vaadin-grid-column-configurator for="grid" search-field-visible sort-button-visible>
+          <small slot="footer">Changes apply at once</small>
+        </vaadin-grid-column-configurator>
+      </aside>
+    </div>
+
+    <p id="log"></p>
+  </body>
+</html>

@@ -108,6 +108,13 @@ export const GridSelectionColumnBaseMixin = (superClass) =>
 
     constructor() {
       super();
+
+      /**
+       * Used for mixin detection because `instanceof` does not work with mixins.
+       * @protected
+       */
+      this._hasVaadinGridSelectionColumnBaseMixin = true;
+
       this.__onCellContentTrack = this.__onCellContentTrack.bind(this);
       this.__onCellContentClick = this.__onCellContentClick.bind(this);
       this.__onCellContentMouseDown = this.__onCellContentMouseDown.bind(this);

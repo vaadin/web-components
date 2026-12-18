@@ -33,6 +33,7 @@
     "@vaadin/email-field": "25.5.0-alpha1",
     "@vaadin/form-layout": "25.5.0-alpha1",
     "@vaadin/grid": "25.5.0-alpha1",
+    "@vaadin/grid-column-configurator": "25.5.0-alpha1",
     "@vaadin/grid-pro": "25.5.0-alpha1",
     "@vaadin/horizontal-layout": "25.5.0-alpha1",
     "@vaadin/icon": "25.5.0-alpha1",
