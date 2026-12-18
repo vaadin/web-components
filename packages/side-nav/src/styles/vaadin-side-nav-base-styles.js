@@ -5,10 +5,8 @@
  */
 import '@vaadin/component-base/src/styles/style-props.js';
 import { css } from 'lit';
-import { screenReaderOnly } from '@vaadin/a11y-base/src/styles/sr-only-styles.js';
-import { sharedChildrenStyles, sharedStyles } from './vaadin-side-nav-shared-base-styles.js';
 
-const sideNav = css`
+export const sideNavStyles = css`
   :host {
     white-space: nowrap;
     touch-action: manipulation;
@@ -58,8 +56,6 @@ const sideNav = css`
     display: none;
   }
 `;
-
-export const sideNavStyles = [sharedStyles, sharedChildrenStyles, screenReaderOnly, sideNav];
 
 export const sideNavSlotStyles = css`
   :where(vaadin-side-nav:has(> [has-prefix]), vaadin-side-nav-item:has(> [slot='children'][has-prefix]))::part(
