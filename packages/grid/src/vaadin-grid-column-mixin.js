@@ -292,12 +292,6 @@ export const ColumnBaseMixin = (superClass) =>
         .filter((cell) => cell);
     }
 
-    /**
-     * The parent column group of this column, also when the column
-     * is slotted into the group. `null` for a root column.
-     *
-     * @return {HTMLElement | null}
-     */
     get #parentColumnGroup() {
       let slot = this.assignedSlot;
       while (slot?.assignedSlot) {
