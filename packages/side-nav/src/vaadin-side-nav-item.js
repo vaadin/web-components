@@ -7,7 +7,6 @@ import '@vaadin/popover/src/vaadin-popover.js';
 import { html, LitElement, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { DisabledMixin } from '@vaadin/a11y-base/src/disabled-mixin.js';
-import { isKeyboardActive } from '@vaadin/a11y-base/src/focus-utils.js';
 import { screenReaderOnly } from '@vaadin/a11y-base/src/styles/sr-only-styles.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
@@ -23,8 +22,8 @@ import { sharedChildrenStyles, sharedStyles } from './styles/vaadin-side-nav-sha
 import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
 import { SideNavItemTooltipMixin } from './vaadin-side-nav-item-tooltip-mixin.js';
 
-const POPOVER_TRIGGER = ['hover', 'click'];
-const POPOVER_KEYBOARD_TRIGGER = ['click'];
+const POPOVER_HOVER_TRIGGER = ['hover', 'click'];
+const POPOVER_CLICK_TRIGGER = ['click'];
 
 /**
  * A navigation item to be used within `<vaadin-side-nav>`. Represents a navigation target.
@@ -249,12 +248,13 @@ class SideNavItem extends SideNavChildrenMixin(
       },
 
       /**
-       * Set to `pointer` or `keyboard` once the toggle button is clicked,
-       * not set while the popover is only opened on hover.
+       * Set to click only once the toggle button is clicked,
+       * so that the popover does not close on mouse leave.
        * @private
        */
-      __popoverClickSource: {
-        type: String,
+      __popoverTrigger: {
+        type: Array,
+        value: () => POPOVER_HOVER_TRIGGER,
       },
     };
   }
@@ -353,7 +353,7 @@ class SideNavItem extends SideNavChildrenMixin(
                 position="end-top"
                 aria-labelledby="link"
                 exportparts="overlay, content: overlay-content"
-                .trigger="${this.__popoverTrigger}"
+                .trigger="${this.disabled ? null : this.__popoverTrigger}"
                 .opened="${this.__popoverOpened}"
                 @opened-changed="${this.__onPopoverOpenedChanged}"
                 @click="${this.__onPopoverContentClick}"
@@ -459,22 +459,12 @@ class SideNavItem extends SideNavChildrenMixin(
       this.__toggleExpanded();
       return;
     }
-    const source = isKeyboardActive() ? 'keyboard' : 'pointer';
-    // The popover toggles itself on the button click. Prevent
-    // the first pointer click from closing it when opened on hover.
-    if (this.__popoverOpened && !this.__popoverClickSource && source === 'pointer') {
+    // The popover toggles itself on the button click.
+    // Prevent the click from closing it when opened on hover.
+    if (this.__popoverOpened && this.__popoverTrigger === POPOVER_HOVER_TRIGGER) {
       event.stopImmediatePropagation();
     }
-    this.__popoverClickSource = source;
-  }
-
-  /** @private */
-  get __popoverTrigger() {
-    if (this.disabled) {
-      return null;
-    }
-    // Do not close on mouse leave when opened with keyboard
-    return this.__popoverClickSource === 'keyboard' ? POPOVER_KEYBOARD_TRIGGER : POPOVER_TRIGGER;
+    this.__popoverTrigger = POPOVER_CLICK_TRIGGER;
   }
 
   /** @private */
@@ -484,7 +474,7 @@ class SideNavItem extends SideNavChildrenMixin(
     if (this.__popoverOpened) {
       this.__updateLabelText();
     } else {
-      this.__popoverClickSource = null;
+      this.__popoverTrigger = POPOVER_HOVER_TRIGGER;
     }
   }
 
