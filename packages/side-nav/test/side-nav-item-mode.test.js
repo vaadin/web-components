@@ -1,12 +1,15 @@
 import { expect } from '@vaadin/chai-plugins';
 import { fire, fixtureSync, nextRender, nextUpdate, tabKeyDown } from '@vaadin/testing-helpers';
 import '../src/vaadin-side-nav-item.js';
+import { Popover } from '@vaadin/popover/src/vaadin-popover.js';
 import { Tooltip } from '@vaadin/tooltip/src/vaadin-tooltip.js';
 
 describe('side-nav-item mode', () => {
   let item;
 
   before(() => {
+    Popover.setDefaultHoverDelay(0);
+    Popover.setDefaultHideDelay(0);
     Tooltip.setDefaultFocusDelay(0);
     Tooltip.setDefaultHoverDelay(0);
     Tooltip.setDefaultHideDelay(0);
@@ -51,6 +54,94 @@ describe('side-nav-item mode', () => {
       await nextRender();
       toggle.click();
       await nextRender();
+      expect(popover.opened).to.be.false;
+    });
+
+    it('should open popover on toggle button mouseenter and close on mouseleave', async () => {
+      fire(toggle, 'mouseenter');
+      await nextRender();
+      expect(popover.opened).to.be.true;
+
+      fire(toggle, 'mouseleave');
+      await nextRender();
+      expect(popover.opened).to.be.false;
+    });
+
+    it('should not open popover on toggle button mouseenter when disabled', async () => {
+      item.disabled = true;
+      await nextRender();
+      fire(toggle, 'mouseenter');
+      await nextRender();
+      expect(popover.opened).to.be.false;
+    });
+
+    it('should only close popover opened on mouseenter on second click', async () => {
+      fire(toggle, 'mouseenter');
+      await nextRender();
+      toggle.click();
+      await nextRender();
+      expect(popover.opened).to.be.true;
+
+      toggle.click();
+      await nextRender();
+      expect(popover.opened).to.be.false;
+    });
+
+    it('should close popover opened on click on next click', async () => {
+      toggle.click();
+      await nextRender();
+      toggle.click();
+      await nextRender();
+      expect(popover.opened).to.be.false;
+    });
+
+    it('should not close popover opened on click on mouseleave', async () => {
+      toggle.click();
+      await nextRender();
+      fire(toggle, 'mouseenter');
+      fire(toggle, 'mouseleave');
+      await nextRender();
+      expect(popover.opened).to.be.true;
+    });
+
+    it('should not close popover opened on mouseenter on mouseleave after click', async () => {
+      fire(toggle, 'mouseenter');
+      await nextRender();
+      toggle.click();
+      await nextRender();
+      fire(toggle, 'mouseleave');
+      await nextRender();
+      expect(popover.opened).to.be.true;
+    });
+
+    it('should close popover on mouseleave when reopened on mouseenter after click', async () => {
+      toggle.click();
+      await nextRender();
+      toggle.click();
+      await nextRender();
+      fire(toggle, 'mouseenter');
+      await nextRender();
+      expect(popover.opened).to.be.true;
+
+      fire(toggle, 'mouseleave');
+      await nextRender();
+      expect(popover.opened).to.be.false;
+    });
+
+    it('should close popover when popover of another item opens', async () => {
+      const other = fixtureSync(`
+        <vaadin-side-nav-item mode="icon-only">
+          Other
+          <span slot="prefix"></span>
+          <vaadin-side-nav-item slot="children">Child</vaadin-side-nav-item>
+        </vaadin-side-nav-item>
+      `);
+      await nextRender();
+      toggle.click();
+      await nextRender();
+      fire(other.shadowRoot.querySelector('button'), 'mouseenter');
+      await nextRender();
+      expect(other.shadowRoot.querySelector('vaadin-popover').opened).to.be.true;
       expect(popover.opened).to.be.false;
     });
 
