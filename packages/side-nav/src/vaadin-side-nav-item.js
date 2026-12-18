@@ -358,7 +358,7 @@ class SideNavItem extends SideNavChildrenMixin(
           target="${ifDefined(this.target)}"
           ?router-ignore="${this.routerIgnore}"
           part="link"
-          aria-current="${this.current ? 'page' : 'false'}"
+          aria-current="${this.current && !isPopoverParent ? 'page' : 'false'}"
         >
           <slot name="prefix" @slotchange="${this.__onSlotChange}"></slot>
           <span part="label">
@@ -375,6 +375,7 @@ class SideNavItem extends SideNavChildrenMixin(
           aria-controls="${isPopoverParent ? nothing : 'children'}"
           aria-expanded="${isPopoverParent ? nothing : this.expanded}"
           aria-labelledby="${isPopoverParent ? 'link' : 'link i18n'}"
+          aria-current="${isPopoverParent && (this.current || this.__hasCurrentChild) ? 'true' : nothing}"
         ></button>
       </div>
       ${
