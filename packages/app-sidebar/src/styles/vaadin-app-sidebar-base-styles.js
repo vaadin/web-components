@@ -34,7 +34,7 @@ export const appSidebarStyles = css`
 
   [part~='brand'] {
     --_icon-size: var(--vaadin-icon-size, 1lh);
-    --_logo-size: calc(var(--_icon-size) * 1.4);
+    --_logo-size: var(--vaadin-app-sidebar-logo-size, calc(var(--_icon-size) * 1.4));
     display: flex;
     align-items: center;
     gap: var(--vaadin-app-sidebar-brand-gap, var(--vaadin-side-nav-item-gap, var(--vaadin-gap-s)));

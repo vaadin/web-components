@@ -60,6 +60,7 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
  * `--vaadin-app-sidebar-divider-width`        |
  * `--vaadin-app-sidebar-footer-padding`       |
  * `--vaadin-app-sidebar-header-padding`       |
+ * `--vaadin-app-sidebar-logo-size`            |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
