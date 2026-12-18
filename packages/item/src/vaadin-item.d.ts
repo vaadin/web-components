@@ -54,6 +54,8 @@ import { ItemMixin } from './vaadin-item-mixin.js';
  * | `--vaadin-item-text-align`         |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The content of the item.
  */
 declare class Item extends ItemMixin(ThemableMixin(DirMixin(HTMLElement))) {
   /**

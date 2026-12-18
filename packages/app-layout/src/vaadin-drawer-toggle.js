@@ -57,6 +57,8 @@ import { drawerToggle } from './styles/vaadin-drawer-toggle-base-styles.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - Custom content, such as an icon, that replaces the default toggle icon.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-drawer-toggle
  * @extends HTMLElement
