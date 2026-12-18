@@ -36,7 +36,8 @@ Aura package (packages/aura/)
   them. They define structure (layout, sizing, state attributes) using CSS
   custom properties that Lumo and Aura override.
 - **Lumo** styles live in `packages/vaadin-lumo-styles/`. Some legacy
-  components do not yet build on top of base styles — new components must.
+  components do not yet build on top of base styles — new components must
+  (see [Lumo using base styles](#lumo-using-base-styles)).
 - **Aura** is built on top of base styles by overriding the same custom
   properties. `packages/aura/aura.css` imports each component's CSS file.
 
@@ -116,6 +117,28 @@ Two files per component:
 
 The injection markers in the public file must match the `@media` query name
 in the source file (`lumo_components_{name}` in both).
+
+### Lumo using base styles
+
+By default, injected Lumo styles **replace** the component's base styles.
+Components that build Lumo on top of base styles opt in with
+`includeBaseStyles: true` in `static get lumoInjector()`:
+
+```js
+static get lumoInjector() {
+  return { ...super.lumoInjector, includeBaseStyles: true };
+}
+```
+
+The base styles then stay in place and Lumo is applied after them. The Lumo
+CSS only needs to override the base styles' custom properties
+(`--vaadin-{name}-*`) and add what is Lumo-specific, not repeat the layout.
+New components must use this. Legacy components without it carry a full
+copy of their styles in Lumo.
+
+See the
+[Lumo injector docs](../packages/vaadin-themable-mixin/LUMO_INJECTOR.md#configuration)
+for the other `lumoInjector` options.
 
 ## Aura
 
