@@ -3,7 +3,6 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { iterateChildren } from './vaadin-grid-helpers.js';
 
 export const StylingMixin = (superClass) =>
   class StylingMixin extends superClass {
@@ -52,10 +51,7 @@ export const StylingMixin = (superClass) =>
      * the conditions change.
      */
     generateCellPartNames() {
-      iterateChildren(this.$.items, (row) => {
-        if (!row.hidden) {
-          this.__renderBodyRow(row);
-        }
-      });
+      this.__requestBodyRender();
+      this.__performBodyRender();
     }
   };

@@ -332,7 +332,8 @@ describe('column groups', () => {
         group.footerRenderer = attributeRenderer('footer');
       });
 
-      sinon.spy(grid, '__renderHeaderFooter');
+      sinon.spy(grid.$.header._$litPart$, '_$setValue');
+      sinon.spy(grid.$.footer._$litPart$, '_$setValue');
       sinon.spy(grid, '_updateColumnTree');
       grid.dataProvider = infiniteDataProvider;
       flushGrid(grid);
@@ -341,8 +342,9 @@ describe('column groups', () => {
     });
 
     it('should not update header and footer rows too many times', () => {
-      // One from _updateColumnTree, another one from column observers
-      expect(grid.__renderHeaderFooter.callCount).to.equal(2);
+      // One from _updateColumnTree and one that renders the requests from column observers
+      expect(grid.$.header._$litPart$._$setValue.callCount).to.equal(2);
+      expect(grid.$.footer._$litPart$._$setValue.callCount).to.equal(2);
     });
 
     it('should not update column tree too many times', () => {
