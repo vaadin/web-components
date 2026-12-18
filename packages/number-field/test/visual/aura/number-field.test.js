@@ -55,4 +55,12 @@ describe('number-field', () => {
     element.label = 'Label';
     await visualDiff(div, 'label-aside');
   });
+
+  it('label aside step buttons', async () => {
+    element.setAttribute('theme', 'label-aside');
+    element.label = 'Label';
+    element.value = 10;
+    element.stepButtonsVisible = true;
+    await visualDiff(div, 'label-aside-step-buttons');
+  });
 });

@@ -19,6 +19,12 @@ export const numberFieldStyles = css`
     mask-image: var(--_vaadin-icon-plus);
   }
 
+  :host(:is([theme~='label-aside'], [data-form-layout-has-labels-aside])) [part='input-field']::before {
+    content: '\\2003' / '';
+    width: 0;
+    margin-inline-end: calc(var(--vaadin-input-field-gap, var(--vaadin-gap-s)) * -1);
+  }
+
   :host([dir='rtl']) [part='input-field'] {
     direction: ltr;
   }
