@@ -2,7 +2,7 @@ import { expect } from '@vaadin/chai-plugins';
 import { fixtureSync, nextFrame } from '@vaadin/testing-helpers';
 import './grid-test-styles.js';
 import '../all-imports.js';
-import { flushGrid, getBodyCellContent } from './helpers.js';
+import { flushGrid, getBodyCellContent, getHeaderCell } from './helpers.js';
 
 class GridWrapper extends HTMLElement {
   constructor() {
@@ -57,5 +57,20 @@ describe('columns slotted in custom element', () => {
     const grid = await initGrid(wrapper);
 
     expect(getBodyCellContent(grid, 0, 0).textContent).to.equal('Person 0');
+  });
+
+  it('should update column-group colspan when a slotted column is hidden', async () => {
+    const wrapper = fixtureSync(`
+      <grid-wrapper>
+        <vaadin-grid-column slot="group" path="name"></vaadin-grid-column>
+        <vaadin-grid-column slot="group" path="name"></vaadin-grid-column>
+      </grid-wrapper>
+    `);
+    const grid = await initGrid(wrapper);
+    expect(getHeaderCell(grid, 0, 0).getAttribute('colspan')).to.equal('2');
+
+    wrapper.firstElementChild.hidden = true;
+    flushGrid(grid);
+    expect(getHeaderCell(grid, 0, 0).getAttribute('colspan')).to.equal('1');
   });
 });
