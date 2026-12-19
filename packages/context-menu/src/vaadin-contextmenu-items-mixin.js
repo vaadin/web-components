@@ -35,7 +35,8 @@ export const ItemsMixin = (superClass) =>
         /**
          * Defines a (hierarchical) menu structure for the component.
          * If a menu item has a non-empty `children` set, a sub-menu with the child items is opened
-         * next to the parent menu on mouseover, tap or a right arrow keypress.
+         * on hover on desktop, or on click or tap in the fullscreen layout or on touch devices.
+         * Sub-menus also support keyboard activation.
          *
          * The items API can't be used together with a renderer!
          *
@@ -260,16 +261,17 @@ export const ItemsMixin = (superClass) =>
         this.dispatchEvent(new CustomEvent('items-outside-click'));
       });
 
-      // Open a submenu on click event when a touch device is used.
-      // On desktop, a submenu opens on hover.
-      overlay.addEventListener(isTouch ? 'click' : 'mouseover', (event) => {
+      const handleSubMenuActivation = (event) => {
         // Ignore events from the submenus
         if (event.composedPath().includes(this._subMenu)) {
           return;
         }
 
         this.__showSubMenu(event);
-      });
+      };
+
+      overlay.addEventListener('mouseover', handleSubMenuActivation);
+      overlay.addEventListener('click', handleSubMenuActivation);
 
       overlay.addEventListener('keydown', (event) => {
         // Ignore events from the submenus
@@ -371,6 +373,13 @@ export const ItemsMixin = (superClass) =>
     __showSubMenu(event, item = event.composedPath().find((node) => node.localName === `${this._tagNamePrefix}-item`)) {
       // Delay enabling the mouseover listener to avoid it from triggering on parent menu open
       if (!this.__openListenerActive) {
+        return;
+      }
+
+      // In fullscreen mode a submenu covers its parent, so require activation.
+      // Read the current mode here, including when a deferred event is retried.
+      const opensOnClick = isTouch || this._phone;
+      if ((event.type === 'mouseover' && opensOnClick) || (event.type === 'click' && !opensOnClick)) {
         return;
       }
 
