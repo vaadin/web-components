@@ -217,24 +217,24 @@ describe('vaadin-button', () => {
 
     it('should toggle loading and has-loading-text attributes on loadingIndicator change', () => {
       button.loadingIndicator = '';
-      expect(button.hasAttribute('loading')).to.be.true;
-      expect(button.hasAttribute('has-loading-text')).to.be.false;
+      expect(button.hasAttribute('loading')).to.equal(true);
+      expect(button.hasAttribute('has-loading-text')).to.equal(false);
 
       button.loadingIndicator = 'Saving';
-      expect(button.hasAttribute('loading')).to.be.true;
-      expect(button.hasAttribute('has-loading-text')).to.be.true;
+      expect(button.hasAttribute('loading')).to.equal(true);
+      expect(button.hasAttribute('has-loading-text')).to.equal(true);
 
       button.loadingIndicator = null;
-      expect(button.hasAttribute('loading')).to.be.false;
-      expect(button.hasAttribute('has-loading-text')).to.be.false;
+      expect(button.hasAttribute('loading')).to.equal(false);
+      expect(button.hasAttribute('has-loading-text')).to.equal(false);
     });
 
     it('should enter and leave the loading state with the loading-indicator attribute', () => {
       button.setAttribute('loading-indicator', '');
-      expect(button.hasAttribute('loading')).to.be.true;
+      expect(button.hasAttribute('loading')).to.equal(true);
 
       button.removeAttribute('loading-indicator');
-      expect(button.hasAttribute('loading')).to.be.false;
+      expect(button.hasAttribute('loading')).to.equal(false);
     });
 
     it('should only show the spinner in the loading state', () => {
@@ -251,10 +251,10 @@ describe('vaadin-button', () => {
       button.loadingIndicator = 'Saving';
 
       button.loadingSpinnerHidden = true;
-      expect(getPart('loader')).to.be.null;
+      expect(getPart('loader')).to.equal(null);
 
       button.loadingSpinnerHidden = false;
-      expect(getPart('loader')).to.be.ok;
+      expect(getPart('loader')).to.be.instanceOf(HTMLElement);
     });
 
     it('should keep the content in the layout, but invisible, without a loading text', () => {
@@ -309,7 +309,7 @@ describe('vaadin-button', () => {
       button.addEventListener('click', spy);
       button.loadingIndicator = '';
       button.click();
-      expect(spy).to.be.calledOnce;
+      expect(spy.callCount).to.equal(1);
     });
   });
 });
