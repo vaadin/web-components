@@ -53,6 +53,8 @@ export const headerLayoutStyles = css`
     flex-wrap: wrap;
     align-items: center;
     gap: var(--vaadin-gap-m) var(--_gap);
+    position: sticky;
+    top: calc(1em + var(--_vaadin-view-layout-header-block-size, 0px));
   }
 
   slot[name='prefix'],

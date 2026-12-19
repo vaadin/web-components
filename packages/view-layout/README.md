@@ -56,6 +56,8 @@ vaadin-view-layout {
 }
 ```
 
+A Header Layout in the content starts a section, so it gets the content gap as extra space above it. The first content element, and a Header Layout after an `<hr>` or after a full-width span, don't get the extra space.
+
 ### Wider content
 
 A direct content element can span wider than the content column with the `data-view-layout-span` attribute:
@@ -282,7 +284,7 @@ The delay counts all the elements in the layout, so header and footer elements b
 | `--vaadin-view-layout-background`        | The background of the layout. The header and the footer use it at 80% opacity when content scrolls under them. | `var(--vaadin-background-color)`                                                       |
 | `--vaadin-view-layout-bar-padding-block` | The vertical padding of the header and the footer                                                              | `var(--vaadin-padding-m)`                                                              |
 | `--vaadin-view-layout-content-max-width` | The maximum width of the content column, excluding the gutters. Must be a length.                              | No limit                                                                               |
-| `--vaadin-view-layout-gap`               | The space between the content elements                                                                         | `var(--vaadin-gap-l)`                                                                  |
+| `--vaadin-view-layout-gap`               | The space between the content elements, and the extra space above a section header                             | `var(--vaadin-gap-l)`                                                                  |
 | `--vaadin-view-layout-padding-block`     | The vertical padding of the content. Falls back to `--vaadin-scroller-padding-block`.                          | `var(--vaadin-padding-xl)`                                                             |
 | `--vaadin-view-layout-padding-inline`    | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`. | 3% of the viewport width, from `var(--vaadin-padding-m)` to `var(--vaadin-padding-xl)` |
 | `--vaadin-view-layout-title-color`       | The text color of the `view-layout-title` element                                                              | `var(--vaadin-text-color)`                                                             |

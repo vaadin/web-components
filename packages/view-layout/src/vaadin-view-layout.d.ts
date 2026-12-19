@@ -61,9 +61,12 @@ import { Scroller } from '@vaadin/scroller/src/vaadin-scroller.js';
  * and last column, so the cell content aligns with the content column when the grid
  * reaches the layout edges. Spanning horizontal `<vaadin-tabs>` align the first tab with
  * the content column. An auto span stretches the tab strip to the content column, and its
- * padding extends into the gutter.
- * Horizontal `<vaadin-tabs>` that don't span keep the width of their tabs, and their
- * padding extends into the gutter.
+ * padding extends into the gutter. Horizontal `<vaadin-tabs>` that don't span keep the
+ * width of their tabs, and their padding extends into the gutter.
+ *
+ * A `<vaadin-header-layout>` in the content starts a section, so it gets the content gap
+ * as extra space above it. The first content element, and a Header Layout after an `<hr>`
+ * or after a full-width span, don't get the extra space.
  *
  * With `theme="two-column"`, the content column splits into a start column and an end
  * column, for example for a settings form with the section headers beside their fields.

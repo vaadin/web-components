@@ -7,10 +7,6 @@
     <script type="module" src="../common.js"></script>
     <link rel="stylesheet" href="./common.css" />
     <style>
-      .section-header {
-        margin-block-start: var(--vaadin-gap-l);
-      }
-
       .integrations {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
@@ -147,7 +143,7 @@
         <vaadin-tab>Notifications</vaadin-tab>
       </vaadin-tabs>
 
-      <vaadin-header-layout class="section-header">
+      <vaadin-header-layout>
         <h2 slot="title" theme="small">Integrations and connected apps</h2>
         <span slot="subtitle">Connect the tools your staff use every day.</span>
         <vaadin-button slot="suffix">
@@ -158,7 +154,7 @@
 
       <div class="integrations"></div>
 
-      <vaadin-header-layout class="section-header">
+      <vaadin-header-layout>
         <h2 slot="title" theme="small">Staff with access</h2>
         <span slot="subtitle">People who can change the integrations.</span>
         <vaadin-button slot="suffix">

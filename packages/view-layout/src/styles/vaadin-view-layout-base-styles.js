@@ -281,6 +281,7 @@ export const viewLayoutStyles = css`
       [gutter-end] var(--_outer-inset)
       [full-end];
     align-content: start;
+    --_section-gap: var(--vaadin-view-layout-gap, var(--vaadin-gap-l));
     row-gap: var(--vaadin-view-layout-gap, var(--vaadin-gap-l));
     padding-block: var(--_padding-block);
     /* Lets the content elements resolve the read-only properties against the layout width. */
@@ -296,6 +297,12 @@ export const viewLayoutStyles = css`
 
   slot:not([name])::slotted(*) {
     grid-column: content;
+  }
+
+  /* A Header Layout that starts a section gets more space above it. The slot styles of the
+     layout tell which Header Layouts start a section. */
+  slot:not([name])::slotted(vaadin-header-layout) {
+    margin-block-start: calc(var(--_vaadin-view-layout-section-start, 0) * var(--_section-gap));
   }
 
   /* The two-column variant splits the content column into a start column for the section
@@ -334,8 +341,10 @@ export const viewLayoutStyles = css`
       grid-column: end;
     }
 
+    /* The section header stays aligned with the first element beside it. */
     slot:not([name])::slotted(vaadin-header-layout:not([data-view-layout-span])) {
       grid-column: start;
+      margin-block-start: 0;
     }
 
     slot:not([name])::slotted(hr:not([data-view-layout-span])) {

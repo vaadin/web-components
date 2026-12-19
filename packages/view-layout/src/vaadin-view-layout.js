@@ -72,9 +72,12 @@ const SLOT_STATE_ATTRIBUTES = {
  * and last column, so the cell content aligns with the content column when the grid
  * reaches the layout edges. Spanning horizontal `<vaadin-tabs>` align the first tab with
  * the content column. An auto span stretches the tab strip to the content column, and its
- * padding extends into the gutter.
- * Horizontal `<vaadin-tabs>` that don't span keep the width of their tabs, and their
- * padding extends into the gutter.
+ * padding extends into the gutter. Horizontal `<vaadin-tabs>` that don't span keep the
+ * width of their tabs, and their padding extends into the gutter.
+ *
+ * A `<vaadin-header-layout>` in the content starts a section, so it gets the content gap
+ * as extra space above it. The first content element, and a Header Layout after an `<hr>`
+ * or after a full-width span, don't get the extra space.
  *
  * With `theme="two-column"`, the content column splits into a start column and an end
  * column, for example for a settings form with the section headers beside their fields.
@@ -228,9 +231,15 @@ class ViewLayout extends SlotStylesMixin(Scroller) {
     // and a full-width last content element sits flush above the footer.
     // A fill element, the only content element, gets the full height of the content area.
     // Its own content scrolls under the header and the footer, so their progress is 1.
+    // A Header Layout in the content starts a section, so it gets more space above it,
+    // except as the first content element, or after a divider or a full-width span.
     return [
       ...super.slotStyles,
       `
+        ${tag} > vaadin-header-layout${content}:nth-child(n + 2 of ${content}:not([hidden])):not(hr + *, [data-view-layout-span='']:not([hidden]) + *) {
+          --_vaadin-view-layout-section-start: 1;
+        }
+
         ${tag}:has(> [data-view-layout-span='']${content}:not(${content} ~ *))::part(content) {
           padding-block-start: 0;
         }
