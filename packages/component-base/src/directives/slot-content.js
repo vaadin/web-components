@@ -13,8 +13,8 @@ class SlotContentDirective extends Directive {
   // Lit part that holds the content.
   #contentPart;
 
-  // Content of the last update.
-  #content;
+  // Arguments of the last update.
+  #args;
 
   constructor(partInfo) {
     super(partInfo);
@@ -23,11 +23,11 @@ class SlotContentDirective extends Directive {
     }
   }
 
-  render(_content) {
+  render(_content, _options) {
     return noChange;
   }
 
-  update(part, [content]) {
+  update(part, [content, options]) {
     const slot = part.element;
     if (slot.localName !== 'slot') {
       throw new Error('`slotContent()` can only be used as an element expression of a `<slot>`.');
@@ -38,14 +38,14 @@ class SlotContentDirective extends Directive {
       throw new Error('`slotContent()` requires the template to be rendered with the `host` option.');
     }
 
-    if (!this.#contentPart) {
+    if (options?.customizable && !this.#args) {
       // Render again when another element is added to or removed from the slot
-      slot.addEventListener('slotchange', () => this.update(part, [this.#content]));
+      slot.addEventListener('slotchange', () => this.update(part, this.#args));
     }
 
-    this.#content = content;
+    this.#args = [content, options];
 
-    const hasCustomContent = this.#hasCustomContent(host, slot.name);
+    const hasCustomContent = options?.customizable && this.#hasCustomContent(host, slot.name);
 
     // Create a new marker when it was removed, e.g. when the host light DOM was cleared
     if (this.#marker?.parentNode !== host) {
@@ -73,10 +73,6 @@ class SlotContentDirective extends Directive {
  * Use it as an element expression of the `<slot>` in the template returned by
  * `render()`, e.g. `<slot name="form" ${slotContent(this._renderForm())}></slot>`.
  *
- * The content is only rendered while the slot has no other elements. It is
- * removed when another element is added to the slot, and rendered again when
- * that element is removed. Use the directive with named slots only.
- *
  * On the first render, the directive appends a comment marker to the host and
  * renders the content before it. Children that the host already has stay before
  * the content, and children added later go after the marker, so rendering again
@@ -85,5 +81,10 @@ class SlotContentDirective extends Directive {
  * Always render the directive: pass `nothing` as content instead of removing it,
  * which would leave the content in the light DOM. On the first render, the content
  * is connected before the shadow DOM of the host.
+ *
+ * With the `customizable` option, the content is only rendered while the slot has
+ * no other elements, e.g. `<slot name="title" ${slotContent(this._renderTitle(), { customizable: true })}></slot>`.
+ * It is removed when another element is added to the slot, and rendered again
+ * when that element is removed. Use the option with named slots only.
  */
 export const slotContent = directive(SlotContentDirective);
