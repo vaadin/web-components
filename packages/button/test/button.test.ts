@@ -238,13 +238,13 @@ describe('vaadin-button', () => {
     });
 
     it('should only show the spinner in the loading state', () => {
-      expect(getPart('loader')).to.be.null;
+      expect(getPart('loader')).to.equal(null);
 
       button.loadingIndicator = '';
       expect(getComputedStyle(getPart('loader')!).display).to.not.equal('none');
 
       button.loadingIndicator = null;
-      expect(getPart('loader')).to.be.null;
+      expect(getPart('loader')).to.equal(null);
     });
 
     it('should toggle the spinner on loadingSpinnerHidden change while loading', () => {
@@ -285,7 +285,7 @@ describe('vaadin-button', () => {
     it('should start the spinner animation without a delay', () => {
       button.loadingIndicator = '';
       const animations = getPart('loader')!.getAnimations();
-      expect(animations).to.not.be.empty;
+      expect(animations.length).to.be.greaterThan(0);
       animations.forEach((animation) => {
         expect(animation.effect!.getTiming().delay).to.equal(0);
       });
