@@ -78,6 +78,20 @@ export const buttonStyles = css`
     opacity: 0;
   }
 
+  [part~='loader'] {
+    animation-delay: 0s;
+  }
+
+  /* Gives the spinner a text baseline, so the button doesn't shift vertically when the spinner is shown */
+  [part~='loader']::before {
+    content: '\\2003' / '';
+    display: flex;
+    align-items: center;
+    width: 0;
+    height: calc(100% + var(--vaadin-spinner-width, 2px) * 2);
+    margin-block: calc(var(--vaadin-spinner-width, 2px) * -1);
+  }
+
   :host([loading]:not([has-loading-text])) [part~='loader'] {
     position: absolute;
     inset: 0;

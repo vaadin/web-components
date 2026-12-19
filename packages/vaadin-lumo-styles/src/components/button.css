@@ -253,6 +253,7 @@ Note, to make it work, the form fields should have the same "::before" pseudo-el
 
   [part~='loader'] {
     border-color: transparent transparent currentColor currentColor;
+    animation-delay: 0s;
   }
 
   [part~='loading-text'] {

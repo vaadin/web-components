@@ -282,6 +282,28 @@ describe('vaadin-button', () => {
       expect(getComputedStyle(getPart('label')!).opacity).to.equal('1');
     });
 
+    it('should start the spinner animation without a delay', () => {
+      button.loadingIndicator = '';
+      const animations = getPart('loader')!.getAnimations();
+      expect(animations).to.not.be.empty;
+      animations.forEach((animation) => {
+        expect(animation.effect!.getTiming().delay).to.equal(0);
+      });
+    });
+
+    ['', 'Saving'].forEach((loadingIndicator) => {
+      it(`should keep the baseline alignment with loadingIndicator "${loadingIndicator}"`, async () => {
+        const wrapper = fixtureSync('<div><span>Text</span> <vaadin-button>Save</vaadin-button></div>');
+        const text = wrapper.querySelector('span')!;
+        button = wrapper.querySelector('vaadin-button')!;
+        await nextRender();
+        const offset = text.getBoundingClientRect().top - button.getBoundingClientRect().top;
+        button.loadingIndicator = loadingIndicator;
+        await nextUpdate(button);
+        expect(text.getBoundingClientRect().top - button.getBoundingClientRect().top).to.equal(offset);
+      });
+    });
+
     it('should not prevent clicks in the loading state', () => {
       const spy = sinon.spy();
       button.addEventListener('click', spy);
