@@ -277,7 +277,7 @@ describe('vaadin-button', () => {
     it('should show the content again when leaving the loading state', () => {
       button.loadingIndicator = 'Saving';
       button.loadingIndicator = null;
-      expect(getPart('loading-text')).to.be.null;
+      expect(getPart('loading-text')).to.equal(null);
       expect(getComputedStyle(getPart('label')!).display).to.not.equal('none');
       expect(getComputedStyle(getPart('label')!).opacity).to.equal('1');
     });
