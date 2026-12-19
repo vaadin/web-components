@@ -1,6 +1,6 @@
 {
   "name": "@vaadin/view-layout",
-  "version": "25.5.0-alpha0",
+  "version": "25.5.0-alpha1",
   "publishConfig": {
     "access": "public"
   },
@@ -36,17 +36,17 @@
     "web-component"
   ],
   "dependencies": {
-    "@vaadin/component-base": "25.5.0-alpha0",
-    "@vaadin/scroller": "25.5.0-alpha0",
-    "@vaadin/vaadin-themable-mixin": "25.5.0-alpha0",
+    "@vaadin/component-base": "25.5.0-alpha1",
+    "@vaadin/scroller": "25.5.0-alpha1",
+    "@vaadin/vaadin-themable-mixin": "25.5.0-alpha1",
     "lit": "^3.0.0"
   },
   "devDependencies": {
-    "@vaadin/aura": "25.5.0-alpha0",
-    "@vaadin/chai-plugins": "25.5.0-alpha0",
-    "@vaadin/test-runner-commands": "25.5.0-alpha0",
+    "@vaadin/aura": "25.5.0-alpha1",
+    "@vaadin/chai-plugins": "25.5.0-alpha1",
+    "@vaadin/test-runner-commands": "25.5.0-alpha1",
     "@vaadin/testing-helpers": "^2.0.0",
-    "@vaadin/vaadin-lumo-styles": "25.5.0-alpha0"
+    "@vaadin/vaadin-lumo-styles": "25.5.0-alpha1"
   },
   "customElements": "custom-elements.json",
   "web-types": [
