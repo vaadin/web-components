@@ -45,9 +45,9 @@ const SLOT_STATE_ATTRIBUTES = {
  * except Header Layout, which fills the space.
  *
  * An element with the `data-view-layout-span` attribute in the `header` or the `footer`
- * slot takes a row of its own and spans the layout width, or extends from the content
- * column into the gutters like a content element with `data-view-layout-span="gutter"`.
- * It goes above the other header or footer
+ * slot takes a row of its own and spans the layout width. With
+ * `data-view-layout-span="auto"`, it's aligned with the content column, or spans the
+ * layout width like a content element. It goes above the other header or footer
  * elements, or below them when it comes after any of them in the DOM. Use it for tabs
  * in the header, for example. A full-width span in the first or the last row sits flush
  * against the edge of the header or the footer.
@@ -59,11 +59,11 @@ const SLOT_STATE_ATTRIBUTES = {
  *   inline borders and rounded corners, so it sits flush against the layout edges.
  *   As the first content element, it also sits flush under the header, and as the last
  *   content element, flush above the footer.
- * - `data-view-layout-span="gutter"` spans the content column while the layout has space
- *   outside the gutters, at least a gutter wide. As that space runs out, the element
- *   extends gradually into the gutters, until it reaches the layout edges. There it loses
- *   its inline borders and rounded corners. Use it for a bordered element, such as a grid
- *   or a card, that fills the width on a narrow layout.
+ * - `data-view-layout-span="auto"` spans the content column while the layout has space
+ *   outside the gutters, and the full layout width when it doesn't, that is, when the
+ *   layout is no wider than the maximum content width and the gutters. At the full width,
+ *   it loses its inline borders and rounded corners. Use it for a bordered element, such
+ *   as a grid or a card, that fills the width on a narrow layout.
  * - `data-view-layout-span="content"` spans the content column. It's for the two-column
  *   variant, where it spans both columns. In the `header` or the `footer` slot, it takes
  *   a row of its own, aligned with the content column.
@@ -71,7 +71,8 @@ const SLOT_STATE_ATTRIBUTES = {
  * A spanning `<vaadin-grid>` uses the gutter width as the outer padding of its first
  * and last column, so the cell content aligns with the content column when the grid
  * reaches the layout edges. Spanning horizontal `<vaadin-tabs>` align the first tab with
- * the content column. A gutter span extends the tab strip at least by its padding.
+ * the content column. An auto span stretches the tab strip to the content column, and its
+ * padding extends into the gutter.
  * Horizontal `<vaadin-tabs>` that don't span keep the width of their tabs, and their
  * padding extends into the gutter.
  *

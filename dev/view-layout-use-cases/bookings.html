@@ -6,20 +6,6 @@
     <title>Bookings</title>
     <script type="module" src="../common.js"></script>
     <link rel="stylesheet" href="./common.css" />
-    <style>
-      /* For comparison, a gutter span that jumps instead of extending gradually: it stays in
-         the content column until there's no space outside the gutters, and then reaches
-         the layout edges. The layout sets the private property. */
-      vaadin-grid.gutter-jump {
-        grid-column: content;
-      }
-
-      @container style(--_vaadin-view-layout-outer-inset: 0px) {
-        vaadin-grid.gutter-jump {
-          grid-column: full;
-        }
-      }
-    </style>
     <script type="module">
       import '@vaadin/badge';
       import '@vaadin/breadcrumbs';
@@ -73,16 +59,12 @@
           label: 'Grid span',
           values: [
             ['', 'Full width'],
-            ['gutter', 'Gutter'],
-            ['gutter-jump', 'Gutter, without the gradual change'],
+            ['auto', 'Auto'],
             ['none', 'Content column'],
           ],
           value: '',
           onChange(value) {
-            grid.classList.toggle('gutter-jump', value === 'gutter-jump');
-            if (value === 'gutter-jump') {
-              grid.setAttribute('data-view-layout-span', 'gutter');
-            } else if (value === 'none') {
+            if (value === 'none') {
               grid.removeAttribute('data-view-layout-span');
             } else {
               grid.setAttribute('data-view-layout-span', value);

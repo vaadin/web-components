@@ -60,26 +60,26 @@ vaadin-view-layout {
 
 A direct content element can span wider than the content column with the `data-view-layout-span` attribute:
 
-| Value      | Span                                                                              | Inline borders and rounded corners                |
-| ---------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
-| (no value) | The full layout width                                                             | Removed                                           |
-| `gutter`   | The content column, extending into the gutters as the space outside them runs out | Removed when the element reaches the layout edges |
-| `content`  | The content column, both columns in the two-column variant                        | Kept                                              |
+| Value      | Span                                                                                   | Inline borders and rounded corners |
+| ---------- | -------------------------------------------------------------------------------------- | ---------------------------------- |
+| (no value) | The full layout width                                                                  | Removed                            |
+| `auto`     | The content column, or the full layout width when there's no space outside the gutters | Removed at the full layout width   |
+| `content`  | The content column, both columns in the two-column variant                             | Kept                               |
 
 A full-width span as the first content element, such as a hero image, also sits flush under the header. As the last content element, it sits flush above the footer.
 
-A gutter span is for a bordered element, such as a grid or a card, that sits in the content column on a wide layout and fills the width on a narrow one. While the space outside the gutters is at least a gutter wide, the element stays in the content column. As that space runs out, the element extends gradually into the gutters, until it reaches the layout edges when the layout is no wider than the maximum content width and the gutters.
+An auto span is for a bordered element, such as a grid or a card, that sits in the content column on a wide layout and fills the width on a narrow one. It spans the full layout width when the layout is no wider than the maximum content width and the gutters.
 
 Some components adjust to a span:
 
 - `<vaadin-grid>` uses the gutter width as the outer padding of its first and last column, so the cell content aligns with the content column when the grid reaches the layout edges.
-- Horizontal `<vaadin-tabs>` align the first tab with the content column. A gutter span extends the tab strip at least by its padding. Without the attribute, horizontal tabs keep the width of their tabs instead of stretching to the content column, and the tab strip padding extends into the gutter, so the first tab aligns with the content column.
+- Horizontal `<vaadin-tabs>` align the first tab with the content column. An auto span stretches the tab strip to the content column, and its padding extends into the gutter. Without the attribute, horizontal tabs keep the width of their tabs instead of stretching to the content column, and the tab strip padding extends into the gutter, so the first tab aligns with the content column.
 
 ```html
 <vaadin-view-layout>
   <h2 slot="header">Booking details</h2>
   <img data-view-layout-span src="room.jpg" alt="" />
-  <vaadin-card data-view-layout-span="gutter">…</vaadin-card>
+  <vaadin-card data-view-layout-span="auto">…</vaadin-card>
 </vaadin-view-layout>
 ```
 
@@ -162,7 +162,7 @@ With `theme="aligned-bars"`, the header and footer content aligns with the conte
 </vaadin-view-layout>
 ```
 
-An element with the `data-view-layout-span` attribute in the `header` or the `footer` slot takes a row of its own, and spans the layout width, or extends from the content column into the gutters like a content element with `data-view-layout-span="gutter"`. It goes above the other header or footer elements, or below them when it comes after any of them in the DOM. A full-width span in the first or the last row sits flush against the edge of the header or the footer.
+An element with the `data-view-layout-span` attribute in the `header` or the `footer` slot takes a row of its own, and spans the layout width. With `data-view-layout-span="auto"`, it's aligned with the content column, or spans the layout width like a content element. It goes above the other header or footer elements, or below them when it comes after any of them in the DOM. A full-width span in the first or the last row sits flush against the edge of the header or the footer.
 
 ```html
 <vaadin-view-layout>
@@ -277,18 +277,18 @@ The delay counts all the elements in the layout, so header and footer elements b
 
 ## Styling
 
-| Custom CSS property                      | Description                                                                                                    | Default                                                                              |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `--vaadin-view-layout-background`        | The background of the layout. The header and the footer use it at 80% opacity when content scrolls under them. | `var(--vaadin-background-color)`                                                     |
-| `--vaadin-view-layout-bar-padding-block` | The vertical padding of the header and the footer                                                              | `var(--vaadin-padding-m)`                                                            |
-| `--vaadin-view-layout-content-max-width` | The maximum width of the content column, excluding the gutters. Must be a length.                              | No limit                                                                             |
-| `--vaadin-view-layout-gap`               | The space between the content elements                                                                         | `var(--vaadin-gap-l)`                                                                |
-| `--vaadin-view-layout-padding-block`     | The vertical padding of the content. Falls back to `--vaadin-scroller-padding-block`.                          | `var(--vaadin-padding-xl)`                                                           |
-| `--vaadin-view-layout-padding-inline`    | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`. | 3% of the layout width, from `var(--vaadin-padding-m)` to `var(--vaadin-padding-xl)` |
-| `--vaadin-view-layout-title-color`       | The text color of the `view-layout-title` element                                                              | `var(--vaadin-text-color)`                                                           |
-| `--vaadin-view-layout-title-font-size`   | The font size of the `view-layout-title` element                                                               | `1.25rem`                                                                            |
-| `--vaadin-view-layout-title-font-weight` | The font weight of the `view-layout-title` element                                                             | `600`                                                                                |
-| `--vaadin-view-layout-title-line-height` | The line height of the `view-layout-title` element                                                             | `1.25`                                                                               |
+| Custom CSS property                      | Description                                                                                                    | Default                                                                                |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `--vaadin-view-layout-background`        | The background of the layout. The header and the footer use it at 80% opacity when content scrolls under them. | `var(--vaadin-background-color)`                                                       |
+| `--vaadin-view-layout-bar-padding-block` | The vertical padding of the header and the footer                                                              | `var(--vaadin-padding-m)`                                                              |
+| `--vaadin-view-layout-content-max-width` | The maximum width of the content column, excluding the gutters. Must be a length.                              | No limit                                                                               |
+| `--vaadin-view-layout-gap`               | The space between the content elements                                                                         | `var(--vaadin-gap-l)`                                                                  |
+| `--vaadin-view-layout-padding-block`     | The vertical padding of the content. Falls back to `--vaadin-scroller-padding-block`.                          | `var(--vaadin-padding-xl)`                                                             |
+| `--vaadin-view-layout-padding-inline`    | The width of the gutter on both sides of the content column. Falls back to `--vaadin-scroller-padding-inline`. | 3% of the viewport width, from `var(--vaadin-padding-m)` to `var(--vaadin-padding-xl)` |
+| `--vaadin-view-layout-title-color`       | The text color of the `view-layout-title` element                                                              | `var(--vaadin-text-color)`                                                             |
+| `--vaadin-view-layout-title-font-size`   | The font size of the `view-layout-title` element                                                               | `1.25rem`                                                                              |
+| `--vaadin-view-layout-title-font-weight` | The font weight of the `view-layout-title` element                                                             | `600`                                                                                  |
+| `--vaadin-view-layout-title-line-height` | The line height of the `view-layout-title` element                                                             | `1.25`                                                                                 |
 
 The `header`, `content` and `footer` shadow parts are available for styling.
 

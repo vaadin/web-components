@@ -36,7 +36,7 @@ export const viewLayoutStyles = css`
   :host {
     /* The View Layout properties fall back to the Scroller padding properties. */
     --vaadin-scroller-padding-block: var(--vaadin-padding-xl);
-    --vaadin-scroller-padding-inline: clamp(var(--vaadin-padding-m), 3cqw, var(--vaadin-padding-xl));
+    --vaadin-scroller-padding-inline: clamp(var(--vaadin-padding-m), 3vw, var(--vaadin-padding-xl));
     --_gutter: var(--vaadin-view-layout-padding-inline, var(--vaadin-scroller-padding-inline));
     --_padding-block: var(--vaadin-view-layout-padding-block, var(--vaadin-scroller-padding-block));
     --_bar-padding-block: var(--vaadin-view-layout-bar-padding-block, var(--vaadin-padding-m));
@@ -239,11 +239,7 @@ export const viewLayoutStyles = css`
     --_span-inset: 0px;
   }
 
-  .main::slotted([data-view-layout-span='gutter']) {
-    --_span-inset: calc(var(--vaadin-view-layout-content-inset) - var(--_vaadin-view-layout-gutter-extend));
-  }
-
-  .main::slotted([data-view-layout-span='content']) {
+  .main::slotted(:is([data-view-layout-span='auto'], [data-view-layout-span='content'])) {
     --_span-inset: var(--vaadin-view-layout-content-inset);
   }
 
@@ -274,21 +270,14 @@ export const viewLayoutStyles = css`
     }
   }
 
-  /* Each gutter is split in two at the edge of a gutter span. The span stays in the content
-     column while the space outside the gutters is at least a gutter wide, and extends
-     gradually into the gutters as that space runs out, until it reaches the layout edges. */
   [part~='content'] {
-    --_gutter-span-inset: min(var(--_gutter), var(--_outer-inset));
-    --_gutter-span-extend: max(0px, var(--_gutter) - var(--_outer-inset));
     display: grid;
     grid-row: 2;
     grid-template-columns:
       [full-start] var(--_outer-inset)
-      [gutter-start] var(--_gutter-span-inset)
-      [gutter-span-start] var(--_gutter-span-extend)
+      [gutter-start] var(--_gutter)
       [content-start] minmax(0, 1fr)
-      [content-end] var(--_gutter-span-extend)
-      [gutter-span-end] var(--_gutter-span-inset)
+      [content-end] var(--_gutter)
       [gutter-end] var(--_outer-inset)
       [full-end];
     align-content: start;
@@ -303,9 +292,6 @@ export const viewLayoutStyles = css`
     --vaadin-view-layout-gutter: var(--_gutter);
     --vaadin-view-layout-content-inset: max(var(--_gutter), (100cqi - var(--_content-max-width)) / 2);
     --_vaadin-view-layout-outer-inset: max(0px, var(--vaadin-view-layout-content-inset) - var(--_gutter));
-    /* How far a gutter span extends from the content column into the gutters, for the
-       header and footer spans and for Tabs. */
-    --_vaadin-view-layout-gutter-extend: max(0px, var(--_gutter) - var(--_vaadin-view-layout-outer-inset));
   }
 
   slot:not([name])::slotted(*) {
@@ -317,13 +303,11 @@ export const viewLayoutStyles = css`
   :host([theme~='two-column']) [part~='content'] {
     grid-template-columns:
       [full-start] var(--_outer-inset)
-      [gutter-start] var(--_gutter-span-inset)
-      [gutter-span-start] var(--_gutter-span-extend)
+      [gutter-start] var(--_gutter)
       [content-start start-start] minmax(0, var(--_start-column-width))
       [start-end] var(--_column-gap)
       [end-start] minmax(0, 1fr)
-      [end-end content-end] var(--_gutter-span-extend)
-      [gutter-span-end] var(--_gutter-span-inset)
+      [end-end content-end] var(--_gutter)
       [gutter-end] var(--_outer-inset)
       [full-end];
   }
@@ -366,10 +350,6 @@ export const viewLayoutStyles = css`
     contain: size;
   }
 
-  slot:not([name])::slotted([data-view-layout-span='gutter']) {
-    grid-column: gutter-span;
-  }
-
   slot:not([name])::slotted([data-view-layout-span='']) {
     grid-column: full;
   }
@@ -384,7 +364,7 @@ export const viewLayoutStyles = css`
   /* A spanning Grid uses the gutter as the outer padding of its first and last column. When
      it reaches the layout edges, the cell content aligns with the content column. */
   :is(slot:not([name]), .main)::slotted(
-    :is(vaadin-grid, vaadin-grid-pro):is([data-view-layout-span=''], [data-view-layout-span='gutter'])
+    :is(vaadin-grid, vaadin-grid-pro):is([data-view-layout-span=''], [data-view-layout-span='auto'])
   ) {
     --_vaadin-grid-edge-padding-inline: var(--vaadin-view-layout-gutter);
   }
@@ -407,35 +387,49 @@ export const viewLayoutStyles = css`
     --_vaadin-tabs-inset-inline: var(--vaadin-view-layout-content-inset);
   }
 
-  /* A gutter span extends the Tabs like other gutter spans, but at least by their padding and
-     border, so that the first tab aligns with the content column, and at most to the layout
-     edges. */
-  :is(slot:not([name]), .main)::slotted(vaadin-tabs[data-view-layout-span='gutter']:not([orientation='vertical'])) {
-    --_overhang: min(
-      var(--vaadin-view-layout-content-inset),
-      max(
-        var(--_vaadin-view-layout-gutter-extend),
-        var(--vaadin-tabs-padding, 0px) + var(--vaadin-tabs-border-width, 0px)
-      )
-    );
+  /* An auto span stretches horizontal Tabs to the content column, and their padding and
+     border extend into the gutter, so the first tab aligns with the column. */
+  :is(slot:not([name]), .main)::slotted(vaadin-tabs[data-view-layout-span='auto']:not([orientation='vertical'])) {
+    --_overhang: calc(var(--vaadin-tabs-padding, 0px) + var(--vaadin-tabs-border-width, 0px));
     --_vaadin-tabs-inset-inline: var(--_overhang);
   }
 
-  slot:not([name])::slotted(vaadin-tabs[data-view-layout-span='gutter']:not([orientation='vertical'])) {
-    margin-inline: calc((var(--_overhang) - var(--_vaadin-view-layout-gutter-extend)) * -1);
+  slot:not([name])::slotted(vaadin-tabs[data-view-layout-span='auto']:not([orientation='vertical'])) {
+    margin-inline: calc(var(--_overhang) * -1);
     /* Overrides the max-width of the Tabs, which would keep them in the content column. */
     max-inline-size: none;
   }
 
-  .main::slotted(vaadin-tabs[data-view-layout-span='gutter']:not([orientation='vertical'])) {
+  .main::slotted(vaadin-tabs[data-view-layout-span='auto']:not([orientation='vertical'])) {
     --_span-inset: calc(var(--vaadin-view-layout-content-inset) - var(--_overhang));
   }
 
-  /* A gutter span reaches the layout edges when there's no space outside the gutters. */
+  /* An auto span spans the full layout width when there's no space outside the gutters,
+     and sits flush against the layout edges. */
   @container style(--_vaadin-view-layout-outer-inset: 0px) {
-    :is(slot:not([name]), .main)::slotted([data-view-layout-span='gutter']) {
+    slot:not([name])::slotted([data-view-layout-span='auto']) {
+      grid-column: full;
+    }
+
+    .main::slotted([data-view-layout-span='auto']) {
+      --_span-inset: 0px;
+    }
+
+    :is(slot:not([name]), .main)::slotted([data-view-layout-span='auto']) {
       border-inline-width: 0 !important;
       border-radius: 0 !important;
+    }
+
+    :is(slot:not([name]), .main)::slotted(vaadin-tabs[data-view-layout-span='auto']:not([orientation='vertical'])) {
+      --_vaadin-tabs-inset-inline: var(--vaadin-view-layout-content-inset);
+    }
+
+    slot:not([name])::slotted(vaadin-tabs[data-view-layout-span='auto']:not([orientation='vertical'])) {
+      margin-inline: 0;
+    }
+
+    .main::slotted(vaadin-tabs[data-view-layout-span='auto']:not([orientation='vertical'])) {
+      --_span-inset: 0px;
     }
   }
 `;
