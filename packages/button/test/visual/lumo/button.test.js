@@ -44,6 +44,16 @@ describe('button', () => {
       await visualDiff(div, 'disabled');
     });
 
+    it('loading', async () => {
+      element.loadingIndicator = '';
+      await visualDiff(div, 'loading');
+    });
+
+    it('loading-text', async () => {
+      element.loadingIndicator = 'Loading';
+      await visualDiff(div, 'loading-text');
+    });
+
     it('flex-shrink', async () => {
       const wrapper = fixtureSync(`
         <div style="display: flex; align-items: baseline; gap: 20px; width: 400px">
@@ -66,6 +76,18 @@ describe('button', () => {
       element.setAttribute('theme', 'primary');
       element.disabled = true;
       await visualDiff(div, 'theme-primary-disabled');
+    });
+
+    it('primary loading', async () => {
+      element.setAttribute('theme', 'primary');
+      element.loadingIndicator = '';
+      await visualDiff(div, 'theme-primary-loading');
+    });
+
+    it('primary loading-text', async () => {
+      element.setAttribute('theme', 'primary');
+      element.loadingIndicator = 'Loading';
+      await visualDiff(div, 'theme-primary-loading-text');
     });
 
     it('primary hover', async () => {

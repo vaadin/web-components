@@ -3,10 +3,11 @@
  * Copyright (c) 2017 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { html, LitElement } from 'lit';
+import { html, LitElement, nothing } from 'lit';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
+import { loaderStyles } from '@vaadin/component-base/src/styles/loader-styles.js';
 import { TooltipController } from '@vaadin/component-base/src/tooltip-controller.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
@@ -24,21 +25,25 @@ import { ButtonMixin } from './vaadin-button-mixin.js';
  *
  * The following shadow DOM parts are available for styling:
  *
- * Part name | Description
- * ----------|-------------
- * `label`   | The label (text) inside the button.
- * `prefix`  | A slot for content before the label (e.g. an icon).
- * `suffix`  | A slot for content after the label (e.g. an icon).
+ * Part name      | Description
+ * ---------------|-------------
+ * `label`        | The label (text) inside the button.
+ * `prefix`       | A slot for content before the label (e.g. an icon).
+ * `suffix`       | A slot for content after the label (e.g. an icon).
+ * `loader`       | The spinner shown in the loading state.
+ * `loading-text` | The loading text shown in the loading state.
  *
  * The following state attributes are available for styling:
  *
- * Attribute      | Description
- * ---------------|-------------
- * `active`       | Set when the button is pressed down, either with mouse, touch or the keyboard
- * `disabled`     | Set when the button is disabled
- * `focus-ring`   | Set when the button is focused using the keyboard
- * `focused`      | Set when the button is focused
- * `has-tooltip`  | Set when the button has a slotted tooltip
+ * Attribute          | Description
+ * -------------------|-------------
+ * `active`           | Set when the button is pressed down, either with mouse, touch or the keyboard
+ * `disabled`         | Set when the button is disabled
+ * `focus-ring`       | Set when the button is focused using the keyboard
+ * `focused`          | Set when the button is focused
+ * `has-tooltip`      | Set when the button has a slotted tooltip
+ * `loading`          | Set when the button is in the loading state
+ * `has-loading-text` | Set when the button is in the loading state and shows a loading text
  *
  * The following custom CSS properties are available for styling:
  *
@@ -71,7 +76,7 @@ class Button extends ButtonMixin(ElementMixin(ThemableMixin(PolylitMixin(LumoInj
   }
 
   static get styles() {
-    return buttonStyles;
+    return [loaderStyles, buttonStyles];
   }
 
   static get properties() {
@@ -98,6 +103,51 @@ class Button extends ButtonMixin(ElementMixin(ThemableMixin(PolylitMixin(LumoInj
         reflectToAttribute: true,
         sync: true,
       },
+
+      /**
+       * When set, the button is in the loading state. In the loading state,
+       * the button shows a spinner instead of its content, while keeping its
+       * size. When the value is a non-empty string, the button shows the
+       * spinner and the string as loading text in place of its content. Then
+       * the button resizes to fit the loading text. The loading text also
+       * becomes the accessible name, unless the button has an `aria-label`.
+       *
+       * Set `loadingSpinnerHidden` to not show the spinner.
+       *
+       * The loading state does not prevent the button from being clicked.
+       * Set `disabled` as well to prevent repeated clicks while loading.
+       *
+       * ```html
+       * <!-- Spinner only -->
+       * <vaadin-button loading-indicator disabled>Save</vaadin-button>
+       *
+       * <!-- Spinner and loading text -->
+       * <vaadin-button loading-indicator="Saving…" disabled>Save</vaadin-button>
+       * ```
+       *
+       * Set the property to `null`, or remove the attribute, to leave the
+       * loading state.
+       *
+       * @attr {string} loading-indicator
+       */
+      loadingIndicator: {
+        type: String,
+        sync: true,
+      },
+
+      /**
+       * When true, the spinner is not shown in the loading state.
+       * Use it together with a loading text in `loadingIndicator`
+       * to show only the loading text. Without a loading text, the
+       * button then appears empty in the loading state.
+       *
+       * @attr {boolean} loading-spinner-hidden
+       */
+      loadingSpinnerHidden: {
+        type: Boolean,
+        value: false,
+        sync: true,
+      },
     };
   }
 
@@ -114,6 +164,10 @@ class Button extends ButtonMixin(ElementMixin(ThemableMixin(PolylitMixin(LumoInj
         <span part="suffix" aria-hidden="true">
           <slot name="suffix"></slot>
         </span>
+        ${
+          this.#isLoading && !this.loadingSpinnerHidden ? html`<span part="loader" aria-hidden="true"></span>` : nothing
+        }
+        ${this.#hasLoadingText ? html`<span part="loading-text">${this.loadingIndicator}</span>` : nothing}
 
         <slot name="tooltip"></slot>
       </div>
@@ -128,9 +182,29 @@ class Button extends ButtonMixin(ElementMixin(ThemableMixin(PolylitMixin(LumoInj
     this.addController(this._tooltipController);
   }
 
+  /** @protected */
+  updated(props) {
+    super.updated(props);
+
+    if (props.has('loadingIndicator')) {
+      this.toggleAttribute('loading', this.#isLoading);
+      this.toggleAttribute('has-loading-text', this.#hasLoadingText);
+    }
+  }
+
   /** @override */
   __shouldAllowFocusWhenDisabled() {
     return window.Vaadin.featureFlags.accessibleDisabledButtons;
+  }
+
+  /** @private */
+  get #isLoading() {
+    return this.loadingIndicator != null;
+  }
+
+  /** @private */
+  get #hasLoadingText() {
+    return this.#isLoading && this.loadingIndicator !== '';
   }
 }
 

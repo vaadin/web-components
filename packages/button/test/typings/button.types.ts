@@ -14,6 +14,8 @@ const button = document.createElement('vaadin-button');
 // Properties
 assertType<boolean>(button.autofocus);
 assertType<boolean>(button.disabled);
+assertType<string | null | undefined>(button.loadingIndicator);
+assertType<boolean>(button.loadingSpinnerHidden);
 
 // Mixins
 assertType<ActiveMixinClass>(button);

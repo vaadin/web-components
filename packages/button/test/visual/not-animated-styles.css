@@ -3,3 +3,9 @@ vaadin-button::before,
 vaadin-button::after {
   transition: none !important;
 }
+
+/* Stop loader animation */
+vaadin-button[loading]::part(loader) {
+  animation: none;
+  opacity: 1;
+}
