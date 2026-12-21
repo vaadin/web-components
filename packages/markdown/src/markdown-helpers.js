@@ -77,6 +77,10 @@ function synchronizeNodes(targetNode, sourceNode) {
 /**
  * Updates the content of a target element with the given Markdown parsed as HTML.
  *
+ * HTML in the Markdown source is filtered with the default DOMPurify
+ * configuration. Custom elements, including Vaadin components, are not
+ * rendered, only their text content is kept.
+ *
  * When `lineBreaks` is enabled, single line breaks ("soft breaks") within a
  * paragraph are converted into `<br>` elements, matching the behavior of
  * chat/message-style Markdown. By default they are ignored, following the
