@@ -56,4 +56,19 @@ describe('side-nav-button', () => {
     await nextRender();
     await visualDiff(div, 'icon-on-top');
   });
+
+  it('icon-only no prefix', async () => {
+    element.mode = 'icon-only';
+    element.querySelector('[slot="prefix"]').remove();
+    div.style.paddingInlineEnd = '20px';
+    await nextRender();
+    await visualDiff(div, 'icon-only-no-prefix');
+  });
+
+  it('icon-on-top no prefix', async () => {
+    element.mode = 'icon-on-top';
+    element.querySelector('[slot="prefix"]').remove();
+    await nextRender();
+    await visualDiff(div, 'icon-on-top-no-prefix');
+  });
 });
