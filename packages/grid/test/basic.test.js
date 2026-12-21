@@ -434,6 +434,16 @@ describe('empty state', () => {
     expect(itemsBodyVisible()).to.be.false;
   });
 
+  it('should show empty state when the grid has no columns', async () => {
+    grid = fixtureSync(`
+      <vaadin-grid>
+        <div slot="empty-state">No items</div>
+      </vaadin-grid>
+    `);
+    await nextFrame();
+    expect(emptyStateVisible()).to.be.true;
+  });
+
   it('should not show empty state when grid has items', async () => {
     grid.items = [{ name: 'foo' }];
     await nextFrame();
