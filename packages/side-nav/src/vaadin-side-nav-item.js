@@ -22,6 +22,11 @@ import { sharedChildrenStyles, sharedStyles } from './styles/vaadin-side-nav-sha
 import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
 import { SideNavItemTooltipMixin } from './vaadin-side-nav-item-tooltip-mixin.js';
 
+const POPOVER_HOVER_TRIGGER = ['hover', 'click'];
+const POPOVER_CLICK_TRIGGER = ['click'];
+
+const openedPopoverItems = new Set();
+
 /**
  * A navigation item to be used within `<vaadin-side-nav>`. Represents a navigation target.
  * Not intended to be used separately.
@@ -162,8 +167,8 @@ class SideNavItem extends SideNavChildrenMixin(
        *   font. The suffix is visually hidden but stays in the accessibility tree.
        *
        * In both icon modes, an item without a prefix shows a placeholder icon
-       * instead. The child items show in a popover that opens on click.
-       * The popover shows the link to `path` above the child items.
+       * instead. The child items show in a popover that opens on hover and
+       * on click. The popover shows the link to `path` above the child items.
        */
       mode: {
         type: String,
@@ -242,6 +247,16 @@ class SideNavItem extends SideNavChildrenMixin(
       __popoverOpened: {
         type: Boolean,
         value: false,
+      },
+
+      /**
+       * Set to click only once the toggle button is clicked,
+       * so that the popover does not close on mouse leave.
+       * @private
+       */
+      __popoverTrigger: {
+        type: Array,
+        value: () => POPOVER_HOVER_TRIGGER,
       },
     };
   }
@@ -331,6 +346,7 @@ class SideNavItem extends SideNavChildrenMixin(
     const isPopoverParent = this.__isPopoverParent;
     // The whole item opens the popover, so the link does not navigate
     const noLink = this.disabled || isPopoverParent;
+    const popoverTrigger = this.disabled ? null : this.__popoverTrigger;
     return html`
       ${
         isPopoverParent
@@ -340,6 +356,7 @@ class SideNavItem extends SideNavChildrenMixin(
                 position="end-top"
                 aria-labelledby="link"
                 exportparts="overlay, content: overlay-content"
+                .trigger="${popoverTrigger}"
                 .opened="${this.__popoverOpened}"
                 @opened-changed="${this.__onPopoverOpenedChanged}"
                 @click="${this.__onPopoverContentClick}"
@@ -442,10 +459,16 @@ class SideNavItem extends SideNavChildrenMixin(
     // Prevent the event from being handled
     // by the content click listener below
     event.stopPropagation();
-    // The popover toggles itself on the button click
     if (!this.__isPopoverParent) {
       this.__toggleExpanded();
+      return;
     }
+    // The popover toggles itself on the button click.
+    // Prevent the click from closing it when opened on hover.
+    if (this.__popoverOpened && this.__popoverTrigger === POPOVER_HOVER_TRIGGER) {
+      event.stopImmediatePropagation();
+    }
+    this.__popoverTrigger = POPOVER_CLICK_TRIGGER;
   }
 
   /** @private */
@@ -454,6 +477,14 @@ class SideNavItem extends SideNavChildrenMixin(
     // Text updates in place do not fire slotchange
     if (this.__popoverOpened) {
       this.__updateLabelText();
+      // Only keep one popover opened at a time
+      openedPopoverItems.forEach((item) => {
+        item.__popoverOpened = false;
+      });
+      openedPopoverItems.add(this);
+    } else {
+      this.__popoverTrigger = POPOVER_HOVER_TRIGGER;
+      openedPopoverItems.delete(this);
     }
   }
 
