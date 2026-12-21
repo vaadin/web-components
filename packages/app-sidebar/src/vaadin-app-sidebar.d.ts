@@ -82,14 +82,17 @@ declare class AppSidebar extends ElementMixin(HTMLElement) {
   headerTitle: string | null | undefined;
 
   /**
-   * Whether the sidebar is shown as a rail. When enabled, the `mode` of
-   * all `<vaadin-side-nav>` children is set to the value of `railMode`.
+   * Whether the sidebar is shown as a rail. When enabled, the content
+   * that supports it, such as `<vaadin-side-nav>`, looks as defined by
+   * `railMode`.
    */
   rail: boolean;
 
   /**
-   * The `mode` to set on the `<vaadin-side-nav>` children when `rail`
-   * is enabled. Supported values are `icon-only` and `icon-on-top`.
+   * How the sidebar content looks when `rail` is enabled. Supported values:
+   * - `icon-only`: only the icons are shown. The labels show as tooltips
+   *   on hover and keyboard focus.
+   * - `icon-on-top`: the labels are shown under the icons, in a smaller font.
    *
    * @attr {string} rail-mode
    */
