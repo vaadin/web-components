@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { fixtureSync } from '@vaadin/testing-helpers';
+import { fixtureSync, nextFrame } from '@vaadin/testing-helpers';
 import { html, LitElement, nothing, render } from 'lit';
 import { slotContent } from '../src/directives/slot-content.js';
 
@@ -8,6 +8,7 @@ class SlotContentHost extends LitElement {
     return {
       text: { type: String },
       content: { type: Boolean },
+      replaceable: { type: Boolean },
     };
   }
 
@@ -19,7 +20,7 @@ class SlotContentHost extends LitElement {
 
   render() {
     return html`
-      <slot name="a" ${slotContent(html`<span slot="a">${this.text}</span>`)}></slot>
+      <slot name="a" ${slotContent(html`<span slot="a">${this.text}</span>`, { replaceable: this.replaceable })}></slot>
       <slot name="b" ${slotContent(this.content ? html`<b slot="b">bar</b>` : nothing)}></slot>
     `;
   }
@@ -107,5 +108,55 @@ describe('slotContent', () => {
     expect(() => render(html`<slot ${slotContent('foo')}></slot>`, container)).to.throw(
       /requires the template to be rendered with the `host` option/u,
     );
+  });
+
+  describe('replaceable', () => {
+    const getContent = () => [...element.querySelectorAll('[slot="a"]')].map((node) => node.localName);
+
+    beforeEach(async () => {
+      element = fixtureSync('<slot-content-host replaceable></slot-content-host>');
+      await nextFrame();
+    });
+
+    it('should render the content when the slot has no other elements', () => {
+      expect(getContent()).to.eql(['span']);
+    });
+
+    it('should not render the content when the slot has another element', async () => {
+      element = fixtureSync('<slot-content-host replaceable><i slot="a"></i></slot-content-host>');
+      await nextFrame();
+      expect(getContent()).to.eql(['i']);
+    });
+
+    ['afterbegin', 'beforeend'].forEach((position) => {
+      it(`should toggle the content when an element is added to the slot at ${position} and removed`, async () => {
+        element.insertAdjacentHTML(position, '<i slot="a"></i>');
+        await nextFrame();
+        expect(getContent()).to.eql(['i']);
+
+        element.querySelector('i').remove();
+        await nextFrame();
+        expect(getContent()).to.eql(['span']);
+      });
+    });
+
+    it('should not render the content when the host updates while the slot has another element', async () => {
+      element.insertAdjacentHTML('beforeend', '<i slot="a"></i>');
+      await nextFrame();
+
+      element.text = 'bar';
+      await nextFrame();
+      expect(getContent()).to.eql(['i']);
+
+      element.querySelector('i').remove();
+      await nextFrame();
+      expect(element.querySelector('span').textContent).to.equal('bar');
+    });
+
+    it('should render the content again when the light DOM of the host is cleared', async () => {
+      element.textContent = '';
+      await nextFrame();
+      expect(getContent()).to.eql(['span']);
+    });
   });
 });
