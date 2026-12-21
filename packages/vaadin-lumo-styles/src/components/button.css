@@ -256,6 +256,11 @@ Note, to make it work, the form fields should have the same "::before" pseudo-el
     animation-delay: 0s;
   }
 
+  :host([loading]) [part~='loader'] {
+    display: flex;
+    align-items: center;
+  }
+
   [part~='loading-text'] {
     line-height: var(--lumo-line-height-xs);
     white-space: var(--vaadin-button-label-wrap, nowrap);
