@@ -129,6 +129,10 @@ describe('side-nav', () => {
               <vaadin-icon icon="vaadin:trash" slot="prefix"></vaadin-icon>
               <span>Deleted messages</span>
             </vaadin-side-nav-item>
+            <vaadin-side-nav-item path="/admin">
+              <vaadin-icon icon="vaadin:cog" slot="prefix"></vaadin-icon>
+              <span>Administration</span>
+            </vaadin-side-nav-item>
           </vaadin-side-nav>
         `,
         div,
