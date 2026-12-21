@@ -89,12 +89,42 @@ snapshots["vaadin-side-nav host icon-only"] =
     role="listitem"
   >
     Item 1
+    <vaadin-tooltip
+      aria-hidden="true"
+      data-slot-ignore=""
+      modeless=""
+      position="end"
+      slot="tooltip"
+    >
+      <div
+        id="vaadin-tooltip-1"
+        role="tooltip"
+        slot="overlay"
+      >
+        Item 1
+      </div>
+    </vaadin-tooltip>
   </vaadin-side-nav-item>
   <vaadin-side-nav-item
     mode="icon-only"
     role="listitem"
   >
     Item 2
+    <vaadin-tooltip
+      aria-hidden="true"
+      data-slot-ignore=""
+      modeless=""
+      position="end"
+      slot="tooltip"
+    >
+      <div
+        id="vaadin-tooltip-2"
+        role="tooltip"
+        slot="overlay"
+      >
+        Item 2
+      </div>
+    </vaadin-tooltip>
   </vaadin-side-nav-item>
 </vaadin-side-nav>
 `;
