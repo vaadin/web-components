@@ -33,6 +33,10 @@ import { TooltipMixin } from './vaadin-tooltip-mixin.js';
  * </vaadin-tooltip>
  * ```
  *
+ * HTML in the Markdown source is filtered with the default DOMPurify
+ * configuration. Custom elements, including Vaadin components, are not
+ * rendered, only their text content is kept.
+ *
  * ### Styling
  *
  * The following shadow DOM parts are available for styling:
