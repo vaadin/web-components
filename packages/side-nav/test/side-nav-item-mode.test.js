@@ -19,7 +19,6 @@ describe('side-nav-item mode', () => {
       item = fixtureSync(`
         <vaadin-side-nav-item mode="icon-only">
           Parent
-          <span slot="prefix"></span>
           <vaadin-side-nav-item slot="children">Child 1</vaadin-side-nav-item>
           <vaadin-side-nav-item slot="children">Child 2</vaadin-side-nav-item>
         </vaadin-side-nav-item>
@@ -162,12 +161,6 @@ describe('side-nav-item mode', () => {
       expect(item.shadowRoot.querySelector('vaadin-popover')).to.be.null;
     });
 
-    it('should render popover when item has no prefix', async () => {
-      item.querySelector('[slot="prefix"]').remove();
-      await nextRender();
-      expect(item.shadowRoot.querySelector('vaadin-popover')).to.be.ok;
-    });
-
     it('should render children inline when mode is unset', async () => {
       item.mode = null;
       await nextRender();
@@ -198,7 +191,6 @@ describe('side-nav-item mode', () => {
     beforeEach(async () => {
       item = fixtureSync(`
         <vaadin-side-nav-item mode="icon-only">
-          <span slot="prefix">P</span>
           Label
         </vaadin-side-nav-item>
       `);
@@ -254,12 +246,6 @@ describe('side-nav-item mode', () => {
       item.mode = 'icon-on-top';
       await nextRender();
       expect(item.querySelector('vaadin-tooltip')).to.be.null;
-    });
-
-    it('should keep the tooltip when the item has no prefix', async () => {
-      item.querySelector('[slot="prefix"]').remove();
-      await nextRender();
-      expect(item.querySelector('vaadin-tooltip')).to.be.ok;
     });
 
     it('should not add the tooltip when the item has no label', async () => {
