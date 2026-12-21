@@ -1278,6 +1278,8 @@ export const DatePickerMixin = (subclass) =>
       }
 
       if (this.opened) {
+        // Do not trigger global listeners
+        event.stopPropagation();
         // Closing will implicitly select parsed or focused date
         this.close();
       } else {
