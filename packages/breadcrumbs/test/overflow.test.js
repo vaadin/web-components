@@ -97,6 +97,29 @@ describe('overflow', () => {
       expect(breadcrumbs.hasAttribute('has-overflow')).to.be.false;
     });
 
+    it('should focus the root item when the focused overflow button gets hidden', async () => {
+      breadcrumbs.style.maxWidth = '280px';
+      await nextResize(breadcrumbs);
+      button.focus();
+
+      breadcrumbs.style.maxWidth = '100%';
+      await nextResize(breadcrumbs);
+
+      expectFocusedItem(items[0]);
+    });
+
+    it('should not move focus from outside when the overflow button gets hidden', async () => {
+      breadcrumbs.style.maxWidth = '280px';
+      await nextResize(breadcrumbs);
+      const input = fixtureSync('<input>');
+      input.focus();
+
+      breadcrumbs.style.maxWidth = '100%';
+      await nextResize(breadcrumbs);
+
+      expect(document.activeElement).to.equal(input);
+    });
+
     it('should re-run detection when items are added', async () => {
       for (let i = 0; i < 6; i += 1) {
         const item = document.createElement('vaadin-breadcrumbs-item');
