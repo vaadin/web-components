@@ -1,4 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
+import { sendKeys } from '@vaadin/test-runner-commands';
 import { fire, fixtureSync, nextRender, nextUpdate, tabKeyDown } from '@vaadin/testing-helpers';
 import '../src/vaadin-side-nav-item.js';
 import { Popover } from '@vaadin/popover/src/vaadin-popover.js';
@@ -347,29 +348,57 @@ describe('side-nav-item mode', () => {
       expect(item.hasAttribute('has-tooltip')).to.be.false;
     });
 
-    describe('popover opened', () => {
+    describe('child items', () => {
+      let tooltip;
+
       beforeEach(async () => {
         const child = document.createElement('vaadin-side-nav-item');
         child.slot = 'children';
         item.append(child);
         await nextRender();
-        item.shadowRoot.querySelector('[part="toggle-button"]').click();
-        await nextRender();
+        tooltip = item.querySelector('vaadin-tooltip');
       });
 
       it('should not show the label tooltip on mouseenter', () => {
         fire(content, 'mouseenter');
-        expect(item.querySelector('vaadin-tooltip').opened).to.be.false;
+        expect(tooltip.opened).to.be.false;
       });
 
-      it('should not show the custom tooltip on mouseenter', async () => {
-        const custom = document.createElement('vaadin-tooltip');
-        custom.slot = 'tooltip';
-        custom.text = 'Custom';
-        item.appendChild(custom);
+      it('should show the label tooltip on keyboard focus', async () => {
+        await sendKeys({ press: 'Tab' });
+        expect(tooltip.opened).to.be.true;
+      });
+
+      it('should show the label tooltip on mouseenter when disabled', async () => {
+        item.disabled = true;
         await nextRender();
         fire(content, 'mouseenter');
-        expect(custom.opened).to.be.false;
+        expect(tooltip.opened).to.be.true;
+      });
+
+      describe('popover opened', () => {
+        beforeEach(async () => {
+          // Keep keyboard focus on the toggle button, which allows the tooltip
+          await sendKeys({ press: 'Tab' });
+          await sendKeys({ press: 'Escape' });
+          item.shadowRoot.querySelector('[part="toggle-button"]').click();
+          await nextRender();
+        });
+
+        it('should not show the label tooltip on mouseenter', () => {
+          fire(content, 'mouseenter');
+          expect(tooltip.opened).to.be.false;
+        });
+
+        it('should not show the custom tooltip on mouseenter', async () => {
+          const custom = document.createElement('vaadin-tooltip');
+          custom.slot = 'tooltip';
+          custom.text = 'Custom';
+          item.appendChild(custom);
+          await nextRender();
+          fire(content, 'mouseenter');
+          expect(custom.opened).to.be.false;
+        });
       });
     });
 

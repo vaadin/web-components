@@ -127,7 +127,8 @@ class SideNav extends SideNavChildrenMixin(
        * The display mode of the root items. When not set, the items show
        * the prefix, the label and the suffix. Supported values:
        * - `icon-only`: the items only show the prefix. The label shows as
-       *   a tooltip on hover and keyboard focus. The side nav label is visually
+       *   a tooltip on hover and keyboard focus. Enabled items with child items
+       *   only show the tooltip on keyboard focus. The side nav label is visually
        *   hidden, and only the toggle button stays visible.
        * - `icon-on-top`: the items show the label under the prefix, in a smaller
        *   font. The side nav label is visually hidden, and only the toggle button
