@@ -1,6 +1,6 @@
 import { expect } from '@vaadin/chai-plugins';
 import { sendKeys } from '@vaadin/test-runner-commands';
-import { fixtureSync, nextRender, nextResize, oneEvent } from '@vaadin/testing-helpers';
+import { fixtureSync, nextRender, nextResize, nextUpdate, oneEvent } from '@vaadin/testing-helpers';
 import '../vaadin-breadcrumbs.js';
 import { getDeepActiveElement } from '@vaadin/a11y-base/src/focus-utils.js';
 
@@ -529,6 +529,25 @@ describe('overflow', () => {
       breadcrumbs.focus();
 
       expect(breadcrumbs.shadowRoot.activeElement).to.equal(button);
+    });
+
+    it('should focus the first focusable item when the root item is disabled and there is no overflow', () => {
+      items[0].disabled = true;
+      items[1].disabled = true;
+      items[2].hidden = true;
+
+      breadcrumbs.focus();
+
+      expectFocusedItem(items[3]);
+    });
+
+    it('should focus the next item when the root item has no path', async () => {
+      items[0].path = null;
+      await nextUpdate(items[0]);
+
+      breadcrumbs.focus();
+
+      expectFocusedItem(items[1]);
     });
 
     it('should focus the overflow button when the root item is collapsed', async () => {
