@@ -84,10 +84,6 @@ function synchronizeNodes(targetNode, sourceNode) {
  */
 export function renderMarkdownToElement(element, markdown, { lineBreaks = false } = {}) {
   const template = document.createElement('template');
-  template.innerHTML = DOMPurify.sanitize(parse(markdown || '', { breaks: lineBreaks }), {
-    CUSTOM_ELEMENT_HANDLING: {
-      tagNameCheck: (_tagName) => true,
-    },
-  });
+  template.innerHTML = DOMPurify.sanitize(parse(markdown || '', { breaks: lineBreaks }));
   synchronizeNodes(element, template.content);
 }
