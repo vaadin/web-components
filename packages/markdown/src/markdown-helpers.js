@@ -76,13 +76,13 @@ function synchronizeNodes(targetNode, sourceNode) {
 
 /**
  * Updates the content of a target element with the given Markdown parsed as HTML.
+ *
+ * HTML in the Markdown source is filtered with the default DOMPurify
+ * configuration. Custom elements, including Vaadin components, are not
+ * rendered, only their text content is kept.
  */
 export function renderMarkdownToElement(element, markdown) {
   const template = document.createElement('template');
-  template.innerHTML = DOMPurify.sanitize(marked.parse(markdown || ''), {
-    CUSTOM_ELEMENT_HANDLING: {
-      tagNameCheck: (_tagName) => true,
-    },
-  });
+  template.innerHTML = DOMPurify.sanitize(marked.parse(markdown || ''));
   synchronizeNodes(element, template.content);
 }
