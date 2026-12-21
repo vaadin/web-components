@@ -49,6 +49,7 @@ import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
  * `has-header` | Set when the element has header content, a logo or a title.
  * `has-footer` | Set when the element has footer content.
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
+ * `rail`       | Set when the sidebar is shown as a rail.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -82,17 +83,18 @@ declare class AppSidebar extends ElementMixin(HTMLElement) {
   headerTitle: string | null | undefined;
 
   /**
-   * Whether the sidebar is shown as a rail. When enabled, the title is
-   * hidden, and the content that supports it, such as `<vaadin-side-nav>`,
-   * looks as defined by `railMode`.
+   * Whether the sidebar is shown as a rail. When enabled, the title and
+   * the content that supports it, such as `<vaadin-side-nav>`, look as
+   * defined by `railMode`.
    */
   rail: boolean;
 
   /**
    * How the sidebar content looks when `rail` is enabled. Supported values:
    * - `icon-only`: only the icons are shown. The labels show as tooltips
-   *   on hover and keyboard focus.
+   *   on hover and keyboard focus. The title is visually hidden.
    * - `icon-on-top`: the labels are shown under the icons, in a smaller font.
+   *   The title is shown under the logo.
    *
    * @attr {string} rail-mode
    */

@@ -4,6 +4,7 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import { html, LitElement, nothing } from 'lit';
+import { screenReaderOnly } from '@vaadin/a11y-base/src/styles/sr-only-styles.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
@@ -56,6 +57,7 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * `has-header` | Set when the element has header content, a logo or a title.
  * `has-footer` | Set when the element has footer content.
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
+ * `rail`       | Set when the sidebar is shown as a rail.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -92,7 +94,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
   }
 
   static get styles() {
-    return appSidebarStyles;
+    return [appSidebarStyles, screenReaderOnly];
   }
 
   static get lumoInjector() {
@@ -111,20 +113,22 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
       },
 
       /**
-       * Whether the sidebar is shown as a rail. When enabled, the title is
-       * hidden, and the content that supports it, such as `<vaadin-side-nav>`,
-       * looks as defined by `railMode`.
+       * Whether the sidebar is shown as a rail. When enabled, the title and
+       * the content that supports it, such as `<vaadin-side-nav>`, look as
+       * defined by `railMode`.
        */
       rail: {
         type: Boolean,
         value: false,
+        reflectToAttribute: true,
       },
 
       /**
        * How the sidebar content looks when `rail` is enabled. Supported values:
        * - `icon-only`: only the icons are shown. The labels show as tooltips
-       *   on hover and keyboard focus.
+       *   on hover and keyboard focus. The title is visually hidden.
        * - `icon-on-top`: the labels are shown under the icons, in a smaller font.
+       *   The title is shown under the logo.
        *
        * @attr {string} rail-mode
        */
@@ -144,7 +148,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
             <slot name="logo" @slotchange="${this.#onSlotChange}"></slot>
             <slot
               name="title"
-              ?hidden="${this.rail}"
+              class="${this.rail && this.railMode === 'icon-only' ? 'sr-only' : nothing}"
               @slotchange="${this.#onSlotChange}"
               ${slotContent(this.#renderTitle(), { replaceable: true })}
             ></slot>
