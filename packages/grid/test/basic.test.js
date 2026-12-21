@@ -463,16 +463,16 @@ describe('empty state', () => {
     expect(assignTooltip).not.to.be.called;
   });
 
-  it('should update the empty state slot when its children are reordered', async () => {
+  it('should render empty state content in the new order when reordered', async () => {
     const first = getEmptyState();
     const second = first.cloneNode(true);
     grid.appendChild(second);
     await nextFrame();
-    expect(grid.$.emptystateslot.assignedNodes()[0]).to.equal(first);
+    expect(second.getBoundingClientRect().top).to.be.above(first.getBoundingClientRect().top);
 
     grid.insertBefore(second, first);
     await nextFrame();
-    expect(grid.$.emptystateslot.assignedNodes()[0]).to.equal(second);
+    expect(second.getBoundingClientRect().top).to.be.below(first.getBoundingClientRect().top);
   });
 
   it('should not show empty state when empty state content is not defined', async () => {
