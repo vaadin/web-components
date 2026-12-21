@@ -360,8 +360,8 @@ class Grid extends GridMixin(I18nMixin(ElementMixin(ThemableMixin(PolylitMixin(L
   }
 
   /** @protected */
-  firstUpdated() {
-    super.firstUpdated();
+  ready() {
+    super.ready();
 
     // Capture the public slots before the grid renders any cells. Cell slots
     // are assigned separately by CellContentDirective.
