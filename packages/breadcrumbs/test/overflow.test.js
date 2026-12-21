@@ -1,6 +1,6 @@
 import { expect } from '@vaadin/chai-plugins';
 import { sendKeys } from '@vaadin/test-runner-commands';
-import { fixtureSync, nextRender, nextResize, nextUpdate, oneEvent } from '@vaadin/testing-helpers';
+import { fixtureSync, mousedown, nextRender, nextResize, nextUpdate, oneEvent } from '@vaadin/testing-helpers';
 import '../vaadin-breadcrumbs.js';
 import { getDeepActiveElement } from '@vaadin/a11y-base/src/focus-utils.js';
 
@@ -115,7 +115,7 @@ describe('overflow', () => {
       await nextResize(breadcrumbs);
       await sendKeys({ press: 'Shift' });
       button.focus();
-      document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+      mousedown(document.body);
 
       breadcrumbs.style.maxWidth = '100%';
       await nextResize(breadcrumbs);
