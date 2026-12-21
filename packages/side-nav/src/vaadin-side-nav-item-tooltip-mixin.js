@@ -30,11 +30,6 @@ export const SideNavItemTooltipMixin = (superClass) =>
         __labelText: {
           type: String,
         },
-
-        /** @private */
-        __hasCustomTooltip: {
-          type: Boolean,
-        },
       };
     }
 
@@ -55,7 +50,6 @@ export const SideNavItemTooltipMixin = (superClass) =>
       this._tooltipController.addEventListener('tooltip-changed', (event) => {
         const { node } = event.detail;
         node?.setAttribute('aria-hidden', 'true');
-        this.__hasCustomTooltip = !!node;
         this.__tooltipText = node ? node.textContent.trim() : '';
       });
       this.addController(this._tooltipController);
@@ -89,7 +83,7 @@ export const SideNavItemTooltipMixin = (superClass) =>
     /** @private */
     __renderLabelTooltip() {
       const isLabelHidden = this.mode === 'icon-only' && this.__hasPrefix;
-      if (!isLabelHidden || !this.__labelText || this.__hasCustomTooltip) {
+      if (!isLabelHidden || !this.__labelText) {
         return nothing;
       }
 
