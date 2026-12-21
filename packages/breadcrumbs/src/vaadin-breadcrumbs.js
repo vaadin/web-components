@@ -6,7 +6,12 @@
 import './vaadin-breadcrumbs-item.js';
 import './vaadin-breadcrumbs-overlay.js';
 import { html, LitElement } from 'lit';
-import { getTabbableElements, isElementFocused, isElementHidden } from '@vaadin/a11y-base/src/focus-utils.js';
+import {
+  getTabbableElements,
+  isElementFocused,
+  isElementHidden,
+  isKeyboardActive,
+} from '@vaadin/a11y-base/src/focus-utils.js';
 import { KeyboardDirectionMixin } from '@vaadin/a11y-base/src/keyboard-direction-mixin.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { setOrRemoveAttribute } from '@vaadin/component-base/src/dom-utils.js';
@@ -204,7 +209,7 @@ class Breadcrumbs extends KeyboardDirectionMixin(
     super.updated(props);
 
     if (props.has('__hasOverflow') && !this.__hasOverflow && isElementFocused(this.$.overflow)) {
-      this.focus();
+      this.focus({ focusVisible: isKeyboardActive(), preventScroll: true });
     }
   }
 

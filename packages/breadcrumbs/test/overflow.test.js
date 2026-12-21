@@ -108,6 +108,20 @@ describe('overflow', () => {
       expectFocusedItem(items[0]);
     });
 
+    it('should not show focus ring on the root item when the overflow button gets hidden after mouse interaction', async () => {
+      breadcrumbs.style.maxWidth = '280px';
+      await nextResize(breadcrumbs);
+      await sendKeys({ press: 'Shift' });
+      button.focus();
+      document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+
+      breadcrumbs.style.maxWidth = '100%';
+      await nextResize(breadcrumbs);
+
+      expectFocusedItem(items[0]);
+      expect(getDeepActiveElement().matches(':focus-visible')).to.be.false;
+    });
+
     it('should not move focus from outside when the overflow button gets hidden', async () => {
       breadcrumbs.style.maxWidth = '280px';
       await nextResize(breadcrumbs);
