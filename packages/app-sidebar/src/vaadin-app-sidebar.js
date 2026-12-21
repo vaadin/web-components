@@ -3,8 +3,9 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { html, LitElement } from 'lit';
+import { html, LitElement, nothing } from 'lit';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
+import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { OverflowController } from '@vaadin/component-base/src/overflow-controller.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
@@ -115,7 +116,11 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
         <slot name="header" @slotchange="${this.#onSlotChange}">
           <div part="brand">
             <slot name="logo" @slotchange="${this.#onSlotChange}"></slot>
-            <slot name="title" @slotchange="${this.#onSlotChange}">${this.headerTitle}</slot>
+            <slot
+              name="title"
+              @slotchange="${this.#onSlotChange}"
+              ${slotContent(this.#renderTitle(), { replaceable: true })}
+            ></slot>
           </div>
         </slot>
       </div>
@@ -131,25 +136,16 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     this.addController(new OverflowController(this, this.$.content));
   }
 
-  /** @protected */
-  updated(props) {
-    super.updated(props);
-
-    if (props.has('headerTitle')) {
-      this.#updateHasHeader();
-    }
+  #renderTitle() {
+    return this.headerTitle ? html`<span slot="title">${this.headerTitle}</span>` : nothing;
   }
 
   #onSlotChange() {
-    this.#updateHasHeader();
-    this.toggleAttribute('has-footer', !!this.querySelector(':scope > [slot="footer"]'));
-  }
-
-  #updateHasHeader() {
     this.toggleAttribute(
       'has-header',
-      !!this.headerTitle || !!this.querySelector(':scope > :is([slot="header"], [slot="logo"], [slot="title"])'),
+      !!this.querySelector(':scope > :is([slot="header"], [slot="logo"], [slot="title"])'),
     );
+    this.toggleAttribute('has-footer', !!this.querySelector(':scope > [slot="footer"]'));
   }
 }
 
