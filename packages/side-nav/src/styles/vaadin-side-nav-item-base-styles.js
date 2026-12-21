@@ -101,7 +101,9 @@ export const sideNavItemStyles = css`
     background: var(--vaadin-border-color-secondary);
     margin-inline: calc(var(--vaadin-gap-s) * -1);
     margin-top: var(--vaadin-gap-xs);
-    margin-bottom: calc(var(--vaadin-gap-xs) + (var(--vaadin-gap-xs) - var(--vaadin-side-nav-items-gap)));
+    margin-bottom: calc(
+      var(--vaadin-gap-xs) + (var(--vaadin-gap-xs) - var(--vaadin-side-nav-items-gap, var(--vaadin-gap-s)))
+    );
   }
 
   /* Child items in the popover start a new hierarchy */
