@@ -168,6 +168,14 @@ describe('keyboard', () => {
       expect(datePicker.opened).to.be.not.ok;
     });
 
+    it('should propagate Enter keydown when the overlay is closed', async () => {
+      const spy = sinon.spy();
+      document.addEventListener('keydown', spy);
+      await sendKeys({ press: 'Enter' });
+      document.removeEventListener('keydown', spy);
+      expect(spy).to.be.calledOnce;
+    });
+
     it('should not throw on Enter before opening overlay', () => {
       expect(() => {
         datePicker.focus();
@@ -261,6 +269,15 @@ describe('keyboard', () => {
 
       datePicker.close();
       expect(input.selectionStart).to.equal(input.selectionEnd);
+    });
+
+    it('should not propagate Enter keydown when closing the overlay', async () => {
+      const spy = sinon.spy();
+      document.addEventListener('keydown', spy);
+      await sendKeys({ press: 'Enter' });
+      document.removeEventListener('keydown', spy);
+      expect(datePicker.opened).to.be.false;
+      expect(spy).to.be.not.called;
     });
 
     describe('focus date not in the viewport', () => {
