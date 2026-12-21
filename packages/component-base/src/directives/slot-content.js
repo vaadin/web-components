@@ -13,8 +13,12 @@ class SlotContentDirective extends Directive {
   // Lit part that holds the content.
   #contentPart;
 
-  // Arguments of the last update.
+  // Part and arguments of the last update.
+  #part;
   #args;
+
+  // Renders again when another element is added to or removed from the slot.
+  #onSlotChange = () => this.update(this.#part, this.#args);
 
   constructor(partInfo) {
     super(partInfo);
@@ -38,14 +42,8 @@ class SlotContentDirective extends Directive {
       throw new Error('`slotContent()` requires the template to be rendered with the `host` option.');
     }
 
-    if (options?.customizable && !this.#args) {
-      // Render again when another element is added to or removed from the slot
-      slot.addEventListener('slotchange', () => this.update(part, this.#args));
-    }
-
+    this.#part = part;
     this.#args = [content, options];
-
-    const hasCustomContent = options?.customizable && this.#hasCustomContent(host, slot.name);
 
     // Create a new marker when it was removed, e.g. when the host light DOM was cleared
     if (this.#marker?.parentNode !== host) {
@@ -53,16 +51,23 @@ class SlotContentDirective extends Directive {
       host.appendChild(this.#marker);
     }
 
-    this.#contentPart = render(hasCustomContent ? nothing : content, host, { host, renderBefore: this.#marker });
+    if (options?.customizable) {
+      slot.addEventListener('slotchange', this.#onSlotChange);
+
+      if (this.#hasCustomContent(host, slot.name)) {
+        content = nothing;
+      }
+    }
+
+    this.#contentPart = render(content, host, { host, renderBefore: this.#marker });
 
     return noChange;
   }
 
   #hasCustomContent(host, slotName) {
     const nodes = [...host.childNodes];
-    const start = nodes.indexOf(this.#contentPart?.startNode);
-    const end = nodes.indexOf(this.#marker);
-    return nodes.some((node, index) => node.slot === slotName && (index < start || index > end));
+    const ownNodes = nodes.slice(nodes.indexOf(this.#contentPart?.startNode), nodes.indexOf(this.#marker));
+    return nodes.some((node) => node.slot === slotName && !ownNodes.includes(node));
   }
 }
 
