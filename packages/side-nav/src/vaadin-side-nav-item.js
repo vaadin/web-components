@@ -162,7 +162,8 @@ class SideNavItem extends SideNavChildrenMixin(
        * the label and the suffix. Supported values:
        * - `icon-only`: the item only shows the prefix. The label and the suffix
        *   are visually hidden but stay in the accessibility tree. The label shows
-       *   as a tooltip on hover and keyboard focus.
+       *   as a tooltip on hover and keyboard focus. An enabled item with child
+       *   items only shows the tooltip on keyboard focus.
        * - `icon-on-top`: the item shows the label under the prefix, in a smaller
        *   font. The suffix is visually hidden but stays in the accessibility tree.
        *
@@ -451,7 +452,12 @@ class SideNavItem extends SideNavChildrenMixin(
    * @override
    */
   _shouldShowTooltip() {
-    return !this.__popoverOpened;
+    if (this.__popoverOpened) {
+      return false;
+    }
+    // The popover opened on hover shows the label, so only show the tooltip on keyboard focus
+    const hasHoverPopover = this.__isPopoverParent && !this.disabled;
+    return !hasHoverPopover || this.$.toggle.matches(':focus-visible');
   }
 
   /** @private */
