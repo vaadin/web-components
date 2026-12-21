@@ -58,7 +58,7 @@ export const appSidebarStyles = css`
   }
 
   ::slotted([slot='title']) {
-    font-size: var(--vaadin-app-sidebar-title-font-size, 1.125em);
+    font-size: var(--vaadin-app-sidebar-title-font-size, 1em);
     font-weight: var(--vaadin-app-sidebar-title-font-weight, 600);
   }
 

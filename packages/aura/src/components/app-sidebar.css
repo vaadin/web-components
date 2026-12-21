@@ -1,6 +1,6 @@
 :where(:root),
 :where(:host) {
-  --vaadin-app-sidebar-title-font-size: var(--aura-font-size-l);
+  --vaadin-app-sidebar-title-font-size: var(--aura-font-size-m);
 }
 
 /* Side navs in different slots are already separated, only keep the spacing within a slot */

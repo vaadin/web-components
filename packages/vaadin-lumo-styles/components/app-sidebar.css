@@ -14,6 +14,6 @@
 :where(:root),
 :where(:host) {
   --vaadin-app-sidebar-title-font-size: var(
-    --lumo-font-size-l
+    --lumo-font-size-m
   );
 }
