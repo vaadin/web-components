@@ -160,8 +160,7 @@ export const sideNavItemContentStyles = css`
     transform-origin: top left;
   }
 
-  :host([mode^='icon']) {
-    ::slotted(vaadin-badge[slot='suffix'][theme~='number-only']:not([theme~='filled'])) {
+  :host([mode^='icon']) ::slotted(vaadin-badge[slot='suffix'][theme~='number-only']:not([theme~='filled'])) {
     background-color: var(--vaadin-background-color);
     background-image: linear-gradient(var(--vaadin-badge-background, transparent) 0 0);
   }
