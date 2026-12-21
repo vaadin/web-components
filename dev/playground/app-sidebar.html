@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>App Sidebar</title>
+    <script>
+      window.Vaadin ??= {};
+      window.Vaadin.featureFlags ??= {};
+      window.Vaadin.featureFlags.appSidebarComponent = true;
+    </script>
+    <script type="module" src="../common.js"></script>
+    <style>
+      body {
+        display: flex;
+        height: 100vh;
+        margin: 0;
+      }
+
+      vaadin-app-sidebar {
+        flex: none;
+        border-inline-end: 1px solid var(--vaadin-border-color-secondary);
+      }
+
+      vaadin-app-sidebar:not([rail]) {
+        width: 16rem;
+      }
+
+      .controls {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        gap: 1rem;
+        padding: 2rem;
+        font-size: 0.875rem;
+      }
+    </style>
+
+    <script type="module">
+      import '@vaadin/app-sidebar';
+      import '@vaadin/badge';
+      import '@vaadin/checkbox';
+      import '@vaadin/icon';
+      import '@vaadin/icons';
+      import '@vaadin/radio-group';
+      import '@vaadin/side-nav';
+
+      const sidebar = document.querySelector('vaadin-app-sidebar');
+      const sideNav = sidebar.querySelector('vaadin-side-nav:not([slot])');
+      const logo = sidebar.querySelector('[slot="logo"]');
+      const footer = sidebar.querySelector('[slot="footer"]');
+
+      const extraItems = Array.from({ length: 20 }, (_, i) => {
+        const item = document.createElement('vaadin-side-nav-item');
+        item.path = `/projects/${i + 1}`;
+        item.innerHTML = `
+          <vaadin-icon src="../assets/lucide-icons/folder.svg" slot="prefix"></vaadin-icon>
+          Project ${i + 1}
+        `;
+        return item;
+      });
+
+      // Fake navigation: prevent actual navigation, update 'current' item manually
+      sidebar.addEventListener('click', (e) => {
+        const link = e.composedPath().find((el) => el.localName === 'a');
+        if (link && link.href) {
+          e.preventDefault();
+          document.querySelectorAll('vaadin-side-nav-item').forEach((item) => item.removeAttribute('current'));
+          e.composedPath()
+            .find((el) => el.localName === 'vaadin-side-nav-item')
+            .setAttribute('current', '');
+        }
+      });
+
+      document.querySelector('#rail').addEventListener('checked-changed', (e) => {
+        sidebar.toggleAttribute('rail', e.detail.value);
+      });
+
+      document.querySelector('#rail-mode').addEventListener('value-changed', (e) => {
+        sidebar.setAttribute('rail-mode', e.detail.value);
+      });
+
+      document.querySelector('#logo').addEventListener('checked-changed', (e) => {
+        if (e.detail.value) {
+          sidebar.append(logo);
+        } else {
+          logo.remove();
+        }
+      });
+
+      document.querySelector('#title').addEventListener('checked-changed', (e) => {
+        sidebar.headerTitle = e.detail.value ? 'HR App' : null;
+      });
+
+      document.querySelector('#footer').addEventListener('checked-changed', (e) => {
+        if (e.detail.value) {
+          sidebar.append(footer);
+        } else {
+          footer.remove();
+        }
+      });
+
+      document.querySelector('#long-content').addEventListener('checked-changed', (e) => {
+        if (e.detail.value) {
+          sideNav.append(...extraItems);
+        } else {
+          extraItems.forEach((item) => item.remove());
+        }
+      });
+    </script>
+  </head>
+
+  <body>
+    <vaadin-app-sidebar header-title="HR App">
+      <svg slot="logo" viewBox="0 0 28 28" aria-hidden="true">
+        <rect width="28" height="28" rx="6" style="fill: var(--aura-accent-color, var(--vaadin-text-color))" />
+        <g
+          transform="translate(6 6) scale(0.6667)"
+          fill="none"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          style="stroke: var(--aura-accent-contrast-color, var(--vaadin-background-color))"
+        >
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <circle cx="9" cy="7" r="4" />
+        </g>
+      </svg>
+
+      <vaadin-side-nav>
+        <vaadin-side-nav-item path="/home">
+          <vaadin-icon src="../assets/lucide-icons/home.svg" slot="prefix"></vaadin-icon>
+          Home
+          <vaadin-side-nav-item slot="children" path="/home/dashboard">Dashboard</vaadin-side-nav-item>
+          <vaadin-side-nav-item slot="children" path="/home/announcements">Announcements</vaadin-side-nav-item>
+        </vaadin-side-nav-item>
+        <vaadin-side-nav-item path="/people" expanded current>
+          <vaadin-icon src="../assets/lucide-icons/users.svg" slot="prefix"></vaadin-icon>
+          People
+          <vaadin-side-nav-item slot="children" path="/people/directory">Directory</vaadin-side-nav-item>
+          <vaadin-side-nav-item slot="children" path="/people/org-chart">Org Chart</vaadin-side-nav-item>
+          <vaadin-side-nav-item slot="children" path="/people/time-off">Time Off</vaadin-side-nav-item>
+        </vaadin-side-nav-item>
+        <vaadin-side-nav-item path="/calendar">
+          <vaadin-icon src="../assets/lucide-icons/calendar.svg" slot="prefix"></vaadin-icon>
+          Calendar
+          <vaadin-badge slot="suffix" number="2" aria-label="(2 new events)"></vaadin-badge>
+        </vaadin-side-nav-item>
+      </vaadin-side-nav>
+
+      <vaadin-side-nav slot="footer">
+        <vaadin-side-nav-item path="/support">
+          <vaadin-icon src="../assets/lucide-icons/life-buoy.svg" slot="prefix"></vaadin-icon>
+          Support
+          <vaadin-side-nav-item slot="children" path="/support/help">Help Center</vaadin-side-nav-item>
+          <vaadin-side-nav-item slot="children" path="/support/contact">Contact Us</vaadin-side-nav-item>
+        </vaadin-side-nav-item>
+        <vaadin-side-nav-item path="/notifications">
+          <vaadin-icon src="../assets/lucide-icons/bell.svg" slot="prefix"></vaadin-icon>
+          Notifications
+          <vaadin-badge slot="suffix" theme="filled error" number="99" aria-label="(99 unread)"></vaadin-badge>
+        </vaadin-side-nav-item>
+        <vaadin-side-nav-item path="/profile">
+          <vaadin-icon icon="vaadin:user" slot="prefix"></vaadin-icon>
+          Olivia
+          <vaadin-badge slot="suffix" theme="dot success" aria-label="(online)"></vaadin-badge>
+        </vaadin-side-nav-item>
+      </vaadin-side-nav>
+    </vaadin-app-sidebar>
+
+    <div class="controls">
+      <vaadin-checkbox id="rail" label="Rail"></vaadin-checkbox>
+
+      <vaadin-radio-group id="rail-mode" label="Rail mode" theme="vertical">
+        <vaadin-radio-button label="Icon only" value="icon-only" checked></vaadin-radio-button>
+        <vaadin-radio-button label="Icon on top" value="icon-on-top"></vaadin-radio-button>
+      </vaadin-radio-group>
+
+      <vaadin-checkbox id="logo" label="Logo" checked></vaadin-checkbox>
+      <vaadin-checkbox id="title" label="Title" checked></vaadin-checkbox>
+      <vaadin-checkbox id="footer" label="Footer" checked></vaadin-checkbox>
+      <vaadin-checkbox id="long-content" label="Long content"></vaadin-checkbox>
+    </div>
+  </body>
+</html>
