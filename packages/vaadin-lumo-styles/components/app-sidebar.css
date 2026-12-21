@@ -10,3 +10,10 @@
   --_lumo-vaadin-app-sidebar-inject: 1;
   --_lumo-vaadin-app-sidebar-inject-modules: lumo_components_app-sidebar;
 }
+
+:where(:root),
+:where(:host) {
+  --vaadin-app-sidebar-title-font-size: var(
+    --lumo-font-size-l
+  );
+}
