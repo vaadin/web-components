@@ -18,4 +18,8 @@
       calc(var(--vaadin-side-nav-item-gap, var(--lumo-space-xs)) + var(--lumo-space-s))
     );
   }
+
+  ::slotted([slot='title']) {
+    font-size: var(--vaadin-app-sidebar-title-font-size, var(--lumo-font-size-l));
+  }
 }

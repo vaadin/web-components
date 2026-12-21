@@ -68,6 +68,7 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * `--vaadin-app-sidebar-footer-padding`  |
  * `--vaadin-app-sidebar-header-padding`  |
  * `--vaadin-app-sidebar-logo-size`       |
+ * `--vaadin-app-sidebar-title-font-size` |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
