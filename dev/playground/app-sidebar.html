@@ -38,7 +38,6 @@
       import '@vaadin/checkbox';
       import '@vaadin/icon';
       import '@vaadin/icons';
-      import '@vaadin/radio-group';
       import '@vaadin/side-nav';
 
       const sidebar = document.querySelector('vaadin-app-sidebar');
@@ -66,14 +65,6 @@
             .find((el) => el.localName === 'vaadin-side-nav-item')
             .setAttribute('current', '');
         }
-      });
-
-      document.querySelector('#rail').addEventListener('checked-changed', (e) => {
-        sidebar.toggleAttribute('rail', e.detail.value);
-      });
-
-      document.querySelector('#rail-mode').addEventListener('value-changed', (e) => {
-        sidebar.setAttribute('rail-mode', e.detail.value);
       });
 
       document.querySelector('#logo').addEventListener('checked-changed', (e) => {
@@ -167,13 +158,6 @@
     </vaadin-app-sidebar>
 
     <div class="controls">
-      <vaadin-checkbox id="rail" label="Rail"></vaadin-checkbox>
-
-      <vaadin-radio-group id="rail-mode" label="Rail mode" theme="vertical">
-        <vaadin-radio-button label="Icon only" value="icon-only" checked></vaadin-radio-button>
-        <vaadin-radio-button label="Icon on top" value="icon-on-top"></vaadin-radio-button>
-      </vaadin-radio-group>
-
       <vaadin-checkbox id="logo" label="Logo" checked></vaadin-checkbox>
       <vaadin-checkbox id="title" label="Title" checked></vaadin-checkbox>
       <vaadin-checkbox id="footer" label="Footer" checked></vaadin-checkbox>
