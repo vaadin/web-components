@@ -528,8 +528,7 @@ describe('overflow', () => {
     });
 
     it('should not throw when called before adding to the DOM', () => {
-      const element = document.createElement('vaadin-breadcrumbs');
-      expect(() => element.focus()).to.not.throw();
+      expect(() => document.createElement('vaadin-breadcrumbs').focus()).to.not.throw();
     });
 
     it('should focus the root item when the host has tabindex', () => {
