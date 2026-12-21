@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { fixtureSync, nextFrame, nextRender } from '@vaadin/testing-helpers';
+import { fixtureSync, nextFrame, nextRender, nextUpdate } from '@vaadin/testing-helpers';
 import '../enable-feature-flag.js';
 import '../../src/vaadin-app-sidebar.js';
 
@@ -37,6 +37,12 @@ describe('vaadin-app-sidebar', () => {
 
   describe('shadow', () => {
     it('default', async () => {
+      await expect(sidebar).shadowDom.to.equalSnapshot();
+    });
+
+    it('header title', async () => {
+      sidebar.headerTitle = 'My App';
+      await nextUpdate(sidebar);
       await expect(sidebar).shadowDom.to.equalSnapshot();
     });
   });
