@@ -75,7 +75,6 @@
     "typescript": "^5.9.3"
   },
   "resolutions": {
-    "@web/test-runner-commands": "^1.0.1",
     "playwright": "1.66.1"
   },
   "lint-staged": {
