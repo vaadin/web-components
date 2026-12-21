@@ -6,7 +6,7 @@
 import './vaadin-breadcrumbs-item.js';
 import './vaadin-breadcrumbs-overlay.js';
 import { html, LitElement } from 'lit';
-import { isElementHidden } from '@vaadin/a11y-base/src/focus-utils.js';
+import { getTabbableElements, isElementHidden } from '@vaadin/a11y-base/src/focus-utils.js';
 import { KeyboardDirectionMixin } from '@vaadin/a11y-base/src/keyboard-direction-mixin.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { setOrRemoveAttribute } from '@vaadin/component-base/src/dom-utils.js';
@@ -372,25 +372,19 @@ class Breadcrumbs extends KeyboardDirectionMixin(
 
   /**
    * Override the method inherited from `KeyboardDirectionMixin` to make
-   * `breadcrumbs.focus()` lands on the root item. When the root item is
-   * disabled or collapsed to overlay, focus the overflow button instead.
+   * `breadcrumbs.focus()` land on the first focusable element of the trail:
+   * the root item, or the overflow button or next item when the root item
+   * is disabled, collapsed to overlay or has no path.
    *
    * @param {FocusOptions=} options
    * @protected
    * @override
    */
   focus(options) {
-    const rootItem = this.querySelector('vaadin-breadcrumbs-item');
-    if (!rootItem) {
-      return;
+    const list = this.$?.list;
+    if (list) {
+      getTabbableElements(list)[0]?.focus(options);
     }
-
-    if (rootItem.disabled || rootItem.slot === 'overlay') {
-      this.$.overflow.focus(options);
-      return;
-    }
-
-    rootItem.focus(options);
   }
 }
 

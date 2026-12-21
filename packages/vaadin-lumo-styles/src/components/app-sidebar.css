@@ -1,0 +1,21 @@
+/**
+ * @license
+ * Copyright (c) 2000 - 2026 Vaadin Ltd.
+ * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
+ */
+@media lumo_components_app-sidebar {
+  @layer {
+    [part~='brand'] {
+      padding: var(--vaadin-side-nav-item-padding, 0 var(--lumo-space-s));
+      padding-block: 0;
+    }
+  }
+
+  [part~='brand'] {
+    --_icon-size: var(--vaadin-icon-size, var(--lumo-icon-size-m));
+    gap: var(
+      --vaadin-app-sidebar-brand-gap,
+      calc(var(--vaadin-side-nav-item-gap, var(--lumo-space-xs)) + var(--lumo-space-s))
+    );
+  }
+}

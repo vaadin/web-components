@@ -34,27 +34,9 @@
         margin: 0;
       }
 
-      .app-header {
-        display: flex;
-        align-items: center;
-        gap: var(--vaadin-gap-s);
-        font-weight: 600;
+      .app-name {
         font-size: 1.125rem;
-      }
-
-      .app-logo {
-        display: grid;
-        place-items: center;
-        width: 1.75rem;
-        height: 1.75rem;
-        border-radius: var(--vaadin-radius-m);
-        background: var(--vaadin-text-color);
-        color: var(--vaadin-background-color);
-        --vaadin-icon-size: 1rem;
-        /* Center the logo with the side nav item icons (1.25rem) */
-        margin-inline-start: calc(
-          var(--vaadin-padding-inline-container) + var(--vaadin-side-nav-item-border-width) - (1.75rem - 1.25rem) / 2
-        );
+        font-weight: 600;
       }
 
       vaadin-app-sidebar {
@@ -66,12 +48,23 @@
 
   <body>
     <vaadin-app-sidebar>
-      <div slot="header" class="app-header">
-        <span class="app-logo">
-          <vaadin-icon src="./assets/lucide-icons/users.svg"></vaadin-icon>
-        </span>
-        HR App
-      </div>
+      <svg slot="logo" viewBox="0 0 28 28" aria-hidden="true">
+        <rect width="28" height="28" rx="6" style="fill: var(--aura-accent-color, var(--vaadin-text-color))" />
+        <g
+          transform="translate(6 6) scale(0.6667)"
+          fill="none"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          style="stroke: var(--aura-accent-contrast-color, var(--vaadin-background-color))"
+        >
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <circle cx="9" cy="7" r="4" />
+        </g>
+      </svg>
+      <span slot="title" class="app-name">HR App</span>
 
       <vaadin-side-nav>
         <vaadin-side-nav-item path="/home">
