@@ -110,7 +110,7 @@ describe('overflow', () => {
       expect(getDeepActiveElement().matches(':focus-visible')).to.be.true;
     });
 
-    it('should not show focus ring on the root item when the overflow button gets hidden after mouse interaction', async () => {
+    it('should not show focus ring on the root item after mousedown when the overflow button gets hidden', async () => {
       breadcrumbs.style.maxWidth = '280px';
       await nextResize(breadcrumbs);
       await sendKeys({ press: 'Shift' });
