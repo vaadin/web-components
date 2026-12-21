@@ -40,7 +40,7 @@ class CellContentDirective extends AsyncDirective {
     }
 
     // TODO: Remove the names, see vaadin/web-components#13780. Manual slot
-    // assignment ignores them, but it could be considered breaking.
+    // assignment ignores them, but removing them could be considered breaking.
     if (this.#slot.name !== slotName) {
       this.#slot.name = slotName;
       this.#cell._content.slot = slotName;
