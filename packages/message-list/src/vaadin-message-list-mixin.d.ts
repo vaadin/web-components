@@ -46,6 +46,10 @@ export declare class MessageListMixinClass {
 
   /**
    * When set to `true`, the message text is parsed as Markdown.
+   *
+   * HTML in the Markdown source is filtered with the default DOMPurify
+   * configuration. Custom elements, including Vaadin components, are not
+   * rendered, only their text content is kept.
    */
   markdown: boolean | undefined;
 

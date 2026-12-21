@@ -108,8 +108,7 @@ code block
     expect(link.getAttribute('href')).to.equal('https://example.com');
   });
 
-  it('should support custom elements in markdown', async () => {
-    // Markdown with potentially dangerous HTML
+  it('should not render custom elements in markdown', async () => {
     element.content = `
 # Custom element test
 
@@ -117,9 +116,8 @@ code block
 `;
     await nextUpdate(element);
 
-    // Custom elements should be rendered correctly
-    const customElement = element.querySelector('my-custom-element');
-    expect(customElement).to.be.ok;
-    expect(customElement.textContent).to.equal('Custom content');
+    // Custom elements should be removed, but their text content kept
+    expect(element.querySelector('my-custom-element')).to.be.null;
+    expect(element.textContent).to.include('Custom content');
   });
 });
