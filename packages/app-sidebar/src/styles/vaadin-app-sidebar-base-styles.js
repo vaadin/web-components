@@ -57,6 +57,11 @@ export const appSidebarStyles = css`
     margin-inline-start: calc((var(--_icon-size) - var(--_logo-size)) / 2);
   }
 
+  ::slotted([slot='title']) {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
   #content {
     flex: 1;
     min-height: 0;
