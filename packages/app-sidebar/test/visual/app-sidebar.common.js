@@ -113,4 +113,43 @@ describe('app-sidebar', () => {
       await visualDiff(div, 'header-footer-overflow-bottom');
     });
   });
+
+  describe('rail', () => {
+    beforeEach(async () => {
+      div.style.width = 'fit-content';
+      sidebar = fixtureSync(
+        `
+          <vaadin-app-sidebar header-title="App name" rail>
+            <vaadin-icon icon="vaadin:vaadin-h" slot="logo"></vaadin-icon>
+            <vaadin-side-nav>
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
+                Inbox
+              </vaadin-side-nav-item>
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:paperplane" slot="prefix"></vaadin-icon>
+                Sent
+              </vaadin-side-nav-item>
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:trash" slot="prefix"></vaadin-icon>
+                Deleted messages
+              </vaadin-side-nav-item>
+            </vaadin-side-nav>
+          </vaadin-app-sidebar>
+        `,
+        div,
+      );
+      await nextRender();
+    });
+
+    it('icon-only', async () => {
+      await visualDiff(div, 'rail-icon-only');
+    });
+
+    it('icon-on-top', async () => {
+      sidebar.railMode = 'icon-on-top';
+      await nextRender();
+      await visualDiff(div, 'rail-icon-on-top');
+    });
+  });
 });
