@@ -527,7 +527,7 @@ describe('overflow', () => {
       expectFocusedItem(items[0]);
     });
 
-    it('should not throw when called before the first render', () => {
+    it('should not throw when called before adding to the DOM', () => {
       const element = document.createElement('vaadin-breadcrumbs');
       expect(() => element.focus()).to.not.throw();
     });
