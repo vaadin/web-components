@@ -161,9 +161,9 @@ class SideNavItem extends SideNavChildrenMixin(
        * - `icon-on-top`: the item shows the label under the prefix, in a smaller
        *   font. The suffix is visually hidden but stays in the accessibility tree.
        *
-       * Both icon modes only apply to items with a prefix, and show the child
-       * items in a popover that opens on click. The popover shows the link
-       * to `path` above the child items.
+       * In both icon modes, an item without a prefix shows a placeholder icon
+       * instead. The child items show in a popover that opens on click.
+       * The popover shows the link to `path` above the child items.
        */
       mode: {
         type: String,

@@ -113,7 +113,8 @@ declare class SideNav extends SideNavChildrenMixin(FocusMixin(ElementMixin(Thema
    *   font. The side nav label is visually hidden, and only the toggle button
    *   stays visible.
    *
-   * In both icon modes, the root items show their child items in a popover.
+   * In both icon modes, root items without a prefix show a placeholder
+   * icon instead, and the root items show their child items in a popover.
    */
   mode: SideNavMode | null | undefined;
 
