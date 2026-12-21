@@ -39,7 +39,7 @@ export const sideNavItemStyles = css`
   }
 
   /* Toggle covers the whole item, chevron in the corner */
-  :host([mode^='icon'][has-prefix]) [part='toggle-button'] {
+  :host([mode^='icon']) [part='toggle-button'] {
     position: absolute;
     inset: 0;
     display: flex;
@@ -52,7 +52,7 @@ export const sideNavItemStyles = css`
     rotate: none !important;
   }
 
-  :host([mode^='icon'][has-prefix]) [part='toggle-button']::before {
+  :host([mode^='icon']) [part='toggle-button']::before {
     width: calc(var(--vaadin-icon-size, 1lh) / 2);
     height: calc(var(--vaadin-icon-size, 1lh) / 2);
     mask-size: 100%;
@@ -60,7 +60,7 @@ export const sideNavItemStyles = css`
 
   [part='popover-label'] {
     display: block;
-    margin-bottom: var(--vaadin-side-nav-items-gap, var(--vaadin-gap-s));
+    margin-bottom: var(--vaadin-gap-xs);
     padding: var(
       --vaadin-side-nav-item-padding,
       var(--vaadin-padding-block-container) var(--vaadin-padding-inline-container)
@@ -69,7 +69,7 @@ export const sideNavItemStyles = css`
     text-overflow: ellipsis;
     white-space: nowrap;
     font-size: var(--vaadin-side-nav-item-font-size, 1em);
-    font-weight: 600;
+    font-weight: var(--vaadin-side-nav-item-font-weight, 500);
     line-height: var(--vaadin-side-nav-item-line-height, inherit);
     color: var(--vaadin-side-nav-item-text-color, var(--vaadin-text-color-secondary));
     background: var(--vaadin-side-nav-item-background, transparent);
@@ -83,8 +83,29 @@ export const sideNavItemStyles = css`
     cursor: var(--vaadin-clickable-cursor);
   }
 
+  [part='popover-label']:not(:any-link) {
+    font-size: 0.875em;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--vaadin-text-color);
+  }
+
+  vaadin-popover {
+    --vaadin-popover-padding: var(--vaadin-gap-s);
+  }
+
+  [part='popover-label']:any-link + [part='children']::before {
+    content: '';
+    display: block;
+    height: 1px;
+    background: var(--vaadin-border-color-secondary);
+    margin-inline: calc(var(--vaadin-gap-s) * -1);
+    margin-top: var(--vaadin-gap-xs);
+    margin-bottom: calc(var(--vaadin-gap-xs) + (var(--vaadin-gap-xs) - var(--vaadin-side-nav-items-gap)));
+  }
+
   /* Child items in the popover start a new hierarchy */
-  :host([mode^='icon'][has-prefix]) [part='children'] {
+  :host([mode^='icon']) [part='children'] {
     --_level: 0;
     --_icon-indent: 0;
     --_icon-indent-2: 0;

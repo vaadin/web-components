@@ -85,30 +85,46 @@ export const sideNavItemContentStyles = css`
     margin-inline-start: calc(var(--_gap) * -1);
   }
 
-  :host([mode='icon-only'][has-prefix]) [part='link'] {
+  :host([mode^='icon']) {
+    --_icon-indent: 0;
+    --_icon-indent-2: 0;
+  }
+
+  :host([mode='icon-only']) [part='link'] {
     flex: none;
     gap: 0;
   }
 
-  :host([mode='icon-only'][has-prefix]) [part='label'] {
+  :host([mode='icon-only']) [part='label'] {
     flex: none;
     max-width: 0;
     margin-inline: 0;
     white-space: nowrap;
   }
 
-  :host([mode='icon-on-top'][has-prefix]) [part='content'] {
+  :host([mode='icon-on-top']) [part='content'] {
     box-sizing: border-box;
     width: 4.5rem;
     padding: var(--vaadin-side-nav-item-padding, var(--vaadin-padding-xs) 0.125rem);
   }
 
-  :host([mode='icon-on-top'][has-prefix]) [part='link'] {
+  /* Placeholder icon for items that don't have a prefix */
+  :host([mode^='icon']:not([has-prefix])) [part='link']::before {
+    content: '';
+    display: block;
+    width: var(--vaadin-icon-size, 1lh);
+    height: var(--vaadin-icon-size, 1lh);
+    border: 2px solid var(--vaadin-border-color);
+    box-sizing: border-box;
+    border-radius: var(--vaadin-radius-m);
+  }
+
+  :host([mode='icon-on-top']) [part='link'] {
     flex-direction: column;
     gap: var(--vaadin-side-nav-item-gap, 0.125rem);
   }
 
-  :host([mode='icon-on-top'][has-prefix]) [part='label'] {
+  :host([mode='icon-on-top']) [part='label'] {
     width: 100%;
     margin-inline: 0;
     font-size: 0.8em;
@@ -116,41 +132,41 @@ export const sideNavItemContentStyles = css`
     text-align: center;
   }
 
-  :host([mode^='icon'][has-prefix]) slot[name='suffix'] {
+  :host([mode^='icon']) slot[name='suffix'] {
     display: block;
     max-width: 0;
     max-height: 0;
     overflow: hidden;
   }
 
-  :host([mode^='icon'][has-prefix]) [part='link'] {
+  :host([mode^='icon']) [part='link'] {
     position: relative;
   }
 
-  :host([mode^='icon'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge) {
+  :host([mode^='icon']) slot[name='suffix']::slotted(vaadin-badge) {
     position: absolute;
     inset-block-start: -0.125rem;
     inset-inline-end: -0.125rem;
   }
 
-  :host([mode^='icon'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
+  :host([mode^='icon']) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
     inset-block-start: -0.375rem;
     inset-inline-end: -0.5rem;
     scale: 0.75;
     transform-origin: top right;
   }
 
-  :host([mode^='icon'][has-prefix][dir='rtl']) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
+  :host([mode^='icon'][dir='rtl']) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
     transform-origin: top left;
   }
 
-  :host([mode^='icon'][has-prefix])
+  :host([mode^='icon']) {
     ::slotted(vaadin-badge[slot='suffix'][theme~='number-only']:not([theme~='filled'])) {
     background-color: var(--vaadin-background-color);
     background-image: linear-gradient(var(--vaadin-badge-background, transparent) 0 0);
   }
 
-  :host([mode^='icon'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge:not([theme~='number-only'])) {
+  :host([mode^='icon']) slot[name='suffix']::slotted(vaadin-badge:not([theme~='number-only'])) {
     width: round(0.5em, 0.125rem);
     min-width: 0;
     height: round(0.5em, 0.125rem);
@@ -161,11 +177,11 @@ export const sideNavItemContentStyles = css`
     --vaadin-badge-border-width: 0px;
   }
 
-  :host([mode='icon-on-top'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge) {
+  :host([mode='icon-on-top']) slot[name='suffix']::slotted(vaadin-badge) {
     inset-inline: calc(50% + 0.25rem) auto;
   }
 
-  :host([mode='icon-on-top'][has-prefix]) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
+  :host([mode='icon-on-top']) slot[name='suffix']::slotted(vaadin-badge[theme~='number-only']) {
     inset-inline: auto calc(50% - 1.125rem);
   }
 

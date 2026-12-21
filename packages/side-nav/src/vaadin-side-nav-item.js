@@ -287,7 +287,7 @@ class SideNavItem extends SideNavChildrenMixin(
       this.__updateHasCurrentChild();
     }
 
-    this.__isPopoverParent = Boolean(this.mode?.startsWith('icon') && this.__hasPrefix && this._items.length > 0);
+    this.__isPopoverParent = Boolean(this.mode?.startsWith('icon') && this._items.length > 0);
   }
 
   /**

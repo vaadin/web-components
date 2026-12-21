@@ -82,7 +82,7 @@ export const SideNavItemTooltipMixin = (superClass) =>
 
     /** @private */
     __renderLabelTooltip() {
-      const isLabelHidden = this.mode === 'icon-only' && this.__hasPrefix;
+      const isLabelHidden = this.mode === 'icon-only';
       if (!isLabelHidden || !this.__labelText) {
         return nothing;
       }
