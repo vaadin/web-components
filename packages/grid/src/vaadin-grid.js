@@ -363,9 +363,8 @@ class Grid extends GridMixin(I18nMixin(ElementMixin(ThemableMixin(PolylitMixin(L
   ready() {
     super.ready();
 
-    // Capture the public slots before the grid renders any cells. Cell slots
-    // are assigned separately by CellContentDirective.
-    const slots = this.shadowRoot.querySelectorAll('slot[name]');
+    // Cell slots are assigned by CellContentDirective.
+    const slots = this.shadowRoot.querySelectorAll('slot[name="empty-state"], slot[name="tooltip"]');
     const assignSlots = () => {
       slots.forEach((slot) => {
         const nodes = this.querySelectorAll(`:scope > [slot="${slot.name}"]`);
