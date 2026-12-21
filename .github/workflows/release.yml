@@ -1,0 +1,194 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, e.g. 25.4.0-beta3 or 25.4.0. Run from main or from the matching version branch, e.g. 25.3.'
+        required: true
+        type: string
+      dry_run:
+        description: 'Dry run: build and pack, but do not push, publish or create a release'
+        type: boolean
+        default: false
+  # Changes to the release are verified with a dry run
+  pull_request:
+    paths:
+      - '.github/workflows/release.yml'
+      - 'scripts/generateReleaseNotes.js'
+      - 'scripts/updateVersion.js'
+
+permissions:
+  contents: write # push the release commit and tag, create the GitHub release
+  id-token: write # npm trusted publishing and provenance
+
+jobs:
+  release:
+    name: Release ${{ inputs.version || 'dry run' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    concurrency:
+      group: ${{ github.event_name == 'pull_request' && format('release-{0}', github.ref) || 'release' }}
+      cancel-in-progress: false
+    env:
+      VERSION: ${{ inputs.version || format('0.0.0-alpha{0}', github.run_number) }}
+      DRY_RUN: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
+      HAS_VAADIN_BOT_TOKEN: ${{ secrets.VAADIN_BOT_TOKEN != '' }}
+      # Don't run the git hooks of the repository on the release commit
+      HUSKY: '0'
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: '0'
+          # The vaadin-bot token is used for pushing the release commit and tag.
+          # Dry runs on pull requests don't push.
+          token: ${{ secrets.VAADIN_BOT_TOKEN || github.token }}
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'yarn'
+
+      - name: Check release preconditions
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)[0-9]+)?$ ]]; then
+            echo "::error::'$VERSION' is not a valid version, use e.g. 25.4.0, 25.4.0-alpha1, 25.4.0-beta2 or 25.4.0-rc1"
+            exit 1
+          fi
+          if [[ "$DRY_RUN" != 'true' ]]; then
+            if [[ "$GITHUB_REF" != refs/heads/* ]]; then
+              echo "::error::Releases must be run from a branch, not $GITHUB_REF"
+              exit 1
+            fi
+            if [[ "$GITHUB_REF_NAME" != 'main' && "$VERSION" != "$GITHUB_REF_NAME".* ]]; then
+              echo "::error::$VERSION can't be released from the $GITHUB_REF_NAME branch"
+              exit 1
+            fi
+            if [[ "$HAS_VAADIN_BOT_TOKEN" != 'true' ]]; then
+              echo "::error::The VAADIN_BOT_TOKEN secret is not set"
+              exit 1
+            fi
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null; then
+            echo "::error::Tag v$VERSION already exists"
+            exit 1
+          fi
+          if [[ -n "$(npm view "@vaadin/component-base@$VERSION" version 2> /dev/null)" ]]; then
+            echo "::error::@vaadin/component-base@$VERSION is already published"
+            exit 1
+          fi
+          if [[ "$VERSION" == *-* ]]; then
+            echo "DIST_TAG=next" >> "$GITHUB_ENV"
+          else
+            echo "DIST_TAG=latest" >> "$GITHUB_ENV"
+          fi
+
+      - name: Install dependencies
+        run: yarn --frozen-lockfile --no-progress --non-interactive
+
+      # Lerna can't version a detached HEAD, which is what pull requests check out
+      - name: Switch to a local branch
+        if: github.event_name == 'pull_request'
+        run: git switch -c release-dry-run
+
+      - name: Create release commit and tag
+        run: |
+          git config user.name 'Vaadin Bot'
+          git config user.email 'vaadin-bot@users.noreply.github.com'
+
+          # Update the version in define.js, the change is staged for the release commit
+          npm_config_bump="$VERSION" node scripts/updateVersion.js
+
+          exact=()
+          if [[ "$VERSION" == *-* ]]; then
+            exact=(--exact)
+          fi
+          npx lerna version "$VERSION" --message "chore(release): $VERSION" "${exact[@]}" \
+            --force-publish --no-push --yes
+
+          git show --stat HEAD
+
+      # Builds the themes, custom elements manifest, meta packages, web-types and React packages
+      - name: Build
+        run: yarn release
+
+      # lerna publish refuses to publish from a dirty working tree, so check
+      # that before anything is pushed
+      - name: Check that the build didn't change tracked files
+        run: |
+          if ! git diff --exit-code --stat HEAD; then
+            echo "::error::The build changed tracked files, see the diff above"
+            exit 1
+          fi
+
+      - name: Pack (dry run)
+        if: env.DRY_RUN == 'true'
+        run: npx lerna exec --no-private --concurrency 4 -- npm pack --dry-run --loglevel warn
+
+      # main requires status checks and enforces them on admins. Turn off the
+      # enforcement on admins while pushing, so that vaadin-bot, an admin, can
+      # push the release commit.
+      - name: Allow vaadin-bot to push past branch protection
+        id: protection
+        if: env.DRY_RUN != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.VAADIN_BOT_TOKEN }}
+        run: |
+          api="repos/$GITHUB_REPOSITORY/branches/$GITHUB_REF_NAME/protection/enforce_admins"
+          if [[ "$(gh api "$api" --jq .enabled 2> /dev/null)" == 'true' ]]; then
+            gh api --method DELETE "$api" --silent
+            echo 'restore=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      # Push before publishing, so that a failed push stops the release before
+      # anything reaches npm
+      - name: Push release commit and tag
+        if: env.DRY_RUN != 'true'
+        run: git push --atomic origin "HEAD:refs/heads/$GITHUB_REF_NAME" "refs/tags/v$VERSION"
+
+      - name: Restore branch protection
+        if: always() && steps.protection.outputs.restore == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.VAADIN_BOT_TOKEN }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/branches/$GITHUB_REF_NAME/protection/enforce_admins" --silent
+
+      # Authenticates with npm trusted publishing (OIDC), no npm token is
+      # needed. Lerna exchanges the GitHub OIDC token for a short-lived npm
+      # token per package and adds provenance. Every published package needs
+      # a trusted publisher for this repository and workflow on npmjs.com.
+      - name: Publish to npm
+        if: env.DRY_RUN != 'true'
+        run: |
+          if ! npx lerna publish from-git --dist-tag "$DIST_TAG" --yes; then
+            echo "::error::Publishing failed. v$VERSION is tagged, so rerunning would fail. Fix the cause, then check out v$VERSION, run 'yarn release' and publish the remaining packages with 'npx lerna publish from-package --dist-tag $DIST_TAG'."
+            exit 1
+          fi
+
+      - name: Generate release notes
+        run: |
+          args=()
+          if [[ "$DRY_RUN" == 'true' ]]; then
+            # Nothing was pushed, so don't let the script pull, but give it the previous tag
+            args=(--from "$(git describe --tags --abbrev=0 --match 'v*' HEAD^)")
+          fi
+          node scripts/generateReleaseNotes.js "${args[@]}" > release-notes.md
+          cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
+
+      # The release is created as a draft, to be reviewed and published manually
+      - name: Create GitHub release
+        if: env.DRY_RUN != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=()
+          if [[ "$DIST_TAG" == 'next' ]]; then
+            prerelease=(--prerelease)
+          fi
+          # The first line of the release notes is the version, which is the title
+          tail -n +3 release-notes.md > release-body.md
+          gh release create "v$VERSION" --draft --verify-tag --title "v$VERSION" \
+            --notes-file release-body.md "${prerelease[@]}"
