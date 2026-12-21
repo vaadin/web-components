@@ -21,7 +21,7 @@ import type { DirectiveResult } from 'lit/directive.js';
  * which would leave the content in the light DOM. On the first render, the content
  * is connected before the shadow DOM of the host.
  *
- * With `{ customizable: true }`, the content is only rendered while the slot has
+ * With `{ replaceable: true }`, the content is only rendered while the slot has
  * no other elements. Use the option with named slots only.
  */
-export declare function slotContent(content: unknown, options?: { customizable?: boolean }): DirectiveResult;
+export declare function slotContent(content: unknown, options?: { replaceable?: boolean }): DirectiveResult;

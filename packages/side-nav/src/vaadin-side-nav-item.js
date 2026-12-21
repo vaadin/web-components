@@ -396,7 +396,7 @@ class SideNavItem extends SideNavChildrenMixin(
             `
       }
       <div hidden id="i18n">${this.__effectiveI18n.toggle}</div>
-      <slot name="tooltip" ${slotContent(this.__renderLabelTooltip(), { customizable: true })}></slot>
+      <slot name="tooltip" ${slotContent(this.__renderLabelTooltip(), { replaceable: true })}></slot>
     `;
   }
 

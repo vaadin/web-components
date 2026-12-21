@@ -8,7 +8,7 @@ class SlotContentHost extends LitElement {
     return {
       text: { type: String },
       content: { type: Boolean },
-      customizable: { type: Boolean },
+      replaceable: { type: Boolean },
     };
   }
 
@@ -20,10 +20,7 @@ class SlotContentHost extends LitElement {
 
   render() {
     return html`
-      <slot
-        name="a"
-        ${slotContent(html`<span slot="a">${this.text}</span>`, { customizable: this.customizable })}
-      ></slot>
+      <slot name="a" ${slotContent(html`<span slot="a">${this.text}</span>`, { replaceable: this.replaceable })}></slot>
       <slot name="b" ${slotContent(this.content ? html`<b slot="b">bar</b>` : nothing)}></slot>
     `;
   }
@@ -113,11 +110,11 @@ describe('slotContent', () => {
     );
   });
 
-  describe('customizable', () => {
+  describe('replaceable', () => {
     const getContent = () => [...element.querySelectorAll('[slot="a"]')].map((node) => node.localName);
 
     beforeEach(async () => {
-      element = fixtureSync('<slot-content-host customizable></slot-content-host>');
+      element = fixtureSync('<slot-content-host replaceable></slot-content-host>');
       await nextFrame();
     });
 
@@ -126,7 +123,7 @@ describe('slotContent', () => {
     });
 
     it('should not render the content when the slot has another element', async () => {
-      element = fixtureSync('<slot-content-host customizable><i slot="a"></i></slot-content-host>');
+      element = fixtureSync('<slot-content-host replaceable><i slot="a"></i></slot-content-host>');
       await nextFrame();
       expect(getContent()).to.eql(['i']);
     });

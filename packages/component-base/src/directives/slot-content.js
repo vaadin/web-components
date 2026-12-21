@@ -51,7 +51,7 @@ class SlotContentDirective extends Directive {
       host.appendChild(this.#marker);
     }
 
-    if (options?.customizable) {
+    if (options?.replaceable) {
       slot.addEventListener('slotchange', this.#onSlotChange);
 
       if (this.#hasCustomContent(host, slot.name)) {
@@ -87,7 +87,7 @@ class SlotContentDirective extends Directive {
  * which would leave the content in the light DOM. On the first render, the content
  * is connected before the shadow DOM of the host.
  *
- * With `{ customizable: true }`, the content is only rendered while the slot has
+ * With `{ replaceable: true }`, the content is only rendered while the slot has
  * no other elements. Use the option with named slots only.
  */
 export const slotContent = directive(SlotContentDirective);
