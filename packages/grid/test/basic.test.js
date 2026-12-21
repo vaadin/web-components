@@ -482,6 +482,17 @@ describe('empty state', () => {
     expect(itemsBodyVisible()).to.be.true;
   });
 
+  it('should show empty state when its content is removed and added back', async () => {
+    const content = getEmptyState();
+    grid.removeChild(content);
+    await nextFrame();
+
+    grid.appendChild(content);
+    await nextFrame();
+    expect(emptyStateVisible()).to.be.true;
+    expect(itemsBodyVisible()).to.be.false;
+  });
+
   it('should update the empty state when the slot attribute changes', async () => {
     const content = getEmptyState();
     content.removeAttribute('slot');

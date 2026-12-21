@@ -365,13 +365,17 @@ class Grid extends GridMixin(I18nMixin(ElementMixin(ThemableMixin(PolylitMixin(L
 
     // Cell slots are assigned by CellContentDirective.
     const slots = this.shadowRoot.querySelectorAll('slot[name="empty-state"], slot[name="tooltip"]');
+    const assignedNodes = new Map();
     const assignSlots = () => {
       slots.forEach((slot) => {
-        const nodes = this.querySelectorAll(`:scope > [slot="${slot.name}"]`);
-        const assigned = slot.assignedNodes();
+        const nodes = [...this.querySelectorAll(`:scope > [slot="${slot.name}"]`)];
+        // Not slot.assignedNodes(): it omits removed nodes, which must be
+        // assigned again when added back for slotchange to fire in all browsers.
+        const assigned = assignedNodes.get(slot) ?? [];
         // Even an unchanged assignment can invalidate the entire grid.
         if (assigned.length !== nodes.length || assigned.some((node, i) => node !== nodes[i])) {
           slot.assign(...nodes);
+          assignedNodes.set(slot, nodes);
         }
       });
     };
