@@ -58,16 +58,18 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  *
  * The following custom CSS properties are available for styling:
  *
- * Custom CSS property                    |
- * :--------------------------------------|
- * `--vaadin-app-sidebar-brand-gap`       |
- * `--vaadin-app-sidebar-brand-padding`   |
- * `--vaadin-app-sidebar-content-padding` |
- * `--vaadin-app-sidebar-divider-color`   |
- * `--vaadin-app-sidebar-divider-width`   |
- * `--vaadin-app-sidebar-footer-padding`  |
- * `--vaadin-app-sidebar-header-padding`  |
- * `--vaadin-app-sidebar-logo-size`       |
+ * Custom CSS property                      |
+ * :----------------------------------------|
+ * `--vaadin-app-sidebar-brand-gap`         |
+ * `--vaadin-app-sidebar-brand-padding`     |
+ * `--vaadin-app-sidebar-content-padding`   |
+ * `--vaadin-app-sidebar-divider-color`     |
+ * `--vaadin-app-sidebar-divider-width`     |
+ * `--vaadin-app-sidebar-footer-padding`    |
+ * `--vaadin-app-sidebar-header-padding`    |
+ * `--vaadin-app-sidebar-logo-size`         |
+ * `--vaadin-app-sidebar-title-font-size`   |
+ * `--vaadin-app-sidebar-title-font-weight` |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
