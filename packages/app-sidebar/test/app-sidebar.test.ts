@@ -107,28 +107,6 @@ describe('vaadin-app-sidebar', () => {
       await nextFrame();
       expect(sidebar.querySelector('[slot="title"]')!.textContent).to.equal('My App');
     });
-
-    it('should visually hide title slot in icon-only rail mode', async () => {
-      sidebar.querySelector('[slot="header"]')!.remove();
-      sidebar.headerTitle = 'My App';
-      await nextFrame();
-      const slot = sidebar.shadowRoot!.querySelector<HTMLElement>('slot[name="title"]')!;
-      expect(slot.classList.contains('sr-only')).to.be.false;
-
-      sidebar.rail = true;
-      await nextFrame();
-      expect(slot.classList.contains('sr-only')).to.be.true;
-      expect(slot.offsetWidth).to.equal(1);
-
-      sidebar.railMode = 'icon-on-top';
-      await nextFrame();
-      expect(slot.classList.contains('sr-only')).to.be.false;
-
-      sidebar.railMode = 'icon-only';
-      sidebar.rail = false;
-      await nextFrame();
-      expect(slot.classList.contains('sr-only')).to.be.false;
-    });
   });
 
   describe('overflow', () => {

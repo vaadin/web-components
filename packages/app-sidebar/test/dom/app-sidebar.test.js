@@ -45,5 +45,18 @@ describe('vaadin-app-sidebar', () => {
     it('default', async () => {
       await expect(sidebar).shadowDom.to.equalSnapshot();
     });
+
+    it('rail icon-only', async () => {
+      sidebar.rail = true;
+      await nextFrame();
+      await expect(sidebar).shadowDom.to.equalSnapshot();
+    });
+
+    it('rail icon-on-top', async () => {
+      sidebar.rail = true;
+      sidebar.railMode = 'icon-on-top';
+      await nextFrame();
+      await expect(sidebar).shadowDom.to.equalSnapshot();
+    });
   });
 });
