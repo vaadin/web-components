@@ -32,12 +32,11 @@ describe('app-sidebar', () => {
     });
   });
 
-  describe('title and icon logo', () => {
+  describe('header title', () => {
     beforeEach(async () => {
       sidebar = fixtureSync(
         `
           <vaadin-app-sidebar header-title="App name">
-            <vaadin-icon icon="vaadin:vaadin-h" slot="logo"></vaadin-icon>
             <vaadin-side-nav>
               <vaadin-side-nav-item>
                 <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
@@ -52,34 +51,27 @@ describe('app-sidebar', () => {
     });
 
     it('default', async () => {
+      await visualDiff(div, 'title');
+    });
+
+    it('icon logo', async () => {
+      const icon = document.createElement('vaadin-icon');
+      icon.setAttribute('icon', 'vaadin:vaadin-h');
+      icon.setAttribute('slot', 'logo');
+      sidebar.appendChild(icon);
+      await nextRender();
       await visualDiff(div, 'title-icon-logo');
     });
-  });
 
-  describe('title and img logo', () => {
-    beforeEach(async () => {
-      const src = `data:image/svg+xml,${encodeURIComponent(
+    it('img logo', async () => {
+      const img = document.createElement('img');
+      img.setAttribute('slot', 'logo');
+      img.src = `data:image/svg+xml,${encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect width="200" height="100" rx="40" fill="teal" /></svg>',
       )}`;
-      sidebar = fixtureSync(
-        `
-          <vaadin-app-sidebar header-title="App name">
-            <img slot="logo" src="${src}" />
-            <vaadin-side-nav>
-              <vaadin-side-nav-item>
-                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
-                Item
-              </vaadin-side-nav-item>
-            </vaadin-side-nav>
-          </vaadin-app-sidebar>
-        `,
-        div,
-      );
-      await sidebar.querySelector('img').decode();
+      sidebar.appendChild(img);
+      await img.decode();
       await nextRender();
-    });
-
-    it('default', async () => {
       await visualDiff(div, 'title-img-logo');
     });
   });
