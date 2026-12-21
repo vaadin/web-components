@@ -1,6 +1,6 @@
 {
   "name": "@vaadin/react-components-pro",
-  "version": "25.4.0",
+  "version": "25.4.1",
   "publishConfig": {
     "access": "public"
   },
@@ -21,15 +21,15 @@
   },
   "dependencies": {
     "@lit/react": "^1.0.7",
-    "@vaadin/board": "~25.4.0",
-    "@vaadin/charts": "~25.4.0",
-    "@vaadin/crud": "~25.4.0",
-    "@vaadin/dashboard": "~25.4.0",
-    "@vaadin/grid-pro": "~25.4.0",
-    "@vaadin/map": "~25.4.0",
-    "@vaadin/pdf-viewer": "~25.4.0",
-    "@vaadin/react-components": "~25.4.0",
-    "@vaadin/rich-text-editor": "~25.4.0"
+    "@vaadin/board": "~25.4.1",
+    "@vaadin/charts": "~25.4.1",
+    "@vaadin/crud": "~25.4.1",
+    "@vaadin/dashboard": "~25.4.1",
+    "@vaadin/grid-pro": "~25.4.1",
+    "@vaadin/map": "~25.4.1",
+    "@vaadin/pdf-viewer": "~25.4.1",
+    "@vaadin/react-components": "~25.4.1",
+    "@vaadin/rich-text-editor": "~25.4.1"
   },
   "devDependencies": {
     "@types/react": "^19.1.13",
