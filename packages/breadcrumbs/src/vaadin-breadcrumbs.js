@@ -381,7 +381,7 @@ class Breadcrumbs extends KeyboardDirectionMixin(
    * @override
    */
   focus(options) {
-    getTabbableElements(this)[0]?.focus(options);
+    getTabbableElements(this.$.list)[0]?.focus(options);
   }
 }
 

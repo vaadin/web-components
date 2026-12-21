@@ -521,6 +521,20 @@ describe('overflow', () => {
   });
 
   describe('focus()', () => {
+    it('should focus the root item by default', () => {
+      breadcrumbs.focus();
+
+      expectFocusedItem(items[0]);
+    });
+
+    it('should focus the root item when the host has tabindex', () => {
+      breadcrumbs.tabIndex = 0;
+
+      breadcrumbs.focus();
+
+      expectFocusedItem(items[0]);
+    });
+
     it('should focus the overflow button when the root item is disabled', async () => {
       breadcrumbs.style.maxWidth = '600px';
       await nextResize(breadcrumbs);
