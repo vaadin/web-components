@@ -20,13 +20,6 @@ export const SideNavItemTooltipMixin = (superClass) =>
         },
 
         /** @private */
-        __hasPrefix: {
-          type: Boolean,
-          reflectToAttribute: true,
-          attribute: 'has-prefix',
-        },
-
-        /** @private */
         __labelText: {
           type: String,
         },
