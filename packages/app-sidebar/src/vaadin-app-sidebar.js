@@ -9,6 +9,7 @@ import { slotContent } from '@vaadin/component-base/src/directives/slot-content.
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { OverflowController } from '@vaadin/component-base/src/overflow-controller.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
+import { SideNav } from '@vaadin/side-nav/src/vaadin-side-nav.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
 
@@ -108,6 +109,26 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
       headerTitle: {
         type: String,
       },
+
+      /**
+       * Whether the sidebar is shown as a rail. When enabled, the `mode` of
+       * all `<vaadin-side-nav>` children is set to the value of `railMode`.
+       */
+      rail: {
+        type: Boolean,
+        value: false,
+      },
+
+      /**
+       * The `mode` to set on the `<vaadin-side-nav>` children when `rail`
+       * is enabled. Supported values are `icon-only` and `icon-on-top`.
+       *
+       * @attr {string} rail-mode
+       */
+      railMode: {
+        type: String,
+        value: 'icon-only',
+      },
     };
   }
 
@@ -126,7 +147,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
           </div>
         </slot>
       </div>
-      <div id="content" part="content"><slot></slot></div>
+      <div id="content" part="content"><slot @slotchange="${this.#onSlotChange}"></slot></div>
       <div part="footer"><slot name="footer" @slotchange="${this.#onSlotChange}"></slot></div>
     `;
   }
@@ -136,6 +157,15 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     super.ready();
 
     this.addController(new OverflowController(this, this.$.content));
+  }
+
+  /** @protected */
+  updated(props) {
+    super.updated(props);
+
+    if (props.has('rail') || props.has('railMode')) {
+      this.#updateSideNavMode();
+    }
   }
 
   #renderTitle() {
@@ -148,6 +178,15 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
       !!this.querySelector(':scope > :is([slot="header"], [slot="logo"], [slot="title"])'),
     );
     this.toggleAttribute('has-footer', !!this.querySelector(':scope > [slot="footer"]'));
+    this.#updateSideNavMode();
+  }
+
+  #updateSideNavMode() {
+    [...this.children].forEach((child) => {
+      if (child instanceof SideNav) {
+        child.mode = this.rail ? this.railMode : undefined;
+      }
+    });
   }
 }
 

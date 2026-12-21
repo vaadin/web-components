@@ -4,6 +4,7 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
+import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
 
 /**
  * `<vaadin-app-sidebar>` is a sidebar for application navigation, with a header,
@@ -79,6 +80,20 @@ declare class AppSidebar extends ElementMixin(HTMLElement) {
    * @attr {string} header-title
    */
   headerTitle: string | null | undefined;
+
+  /**
+   * Whether the sidebar is shown as a rail. When enabled, the `mode` of
+   * all `<vaadin-side-nav>` children is set to the value of `railMode`.
+   */
+  rail: boolean;
+
+  /**
+   * The `mode` to set on the `<vaadin-side-nav>` children when `rail`
+   * is enabled. Supported values are `icon-only` and `icon-on-top`.
+   *
+   * @attr {string} rail-mode
+   */
+  railMode: SideNavMode;
 }
 
 declare global {
