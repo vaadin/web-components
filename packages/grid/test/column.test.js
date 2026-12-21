@@ -645,6 +645,18 @@ describe('column - simple grid', () => {
     expect(getBodyCellContent(grid, 0, 0).textContent.trim()).to.equal('foo0');
   });
 
+  it('should not throw when updating rows before the column tree is built', () => {
+    grid = fixtureSync(`
+      <vaadin-grid>
+        <vaadin-grid-column path="value"></vaadin-grid-column>
+      </vaadin-grid>
+    `);
+    column = grid.querySelector('vaadin-grid-column');
+    column.hidden = true;
+
+    expect(() => grid.requestContentUpdate()).not.to.throw();
+  });
+
   it('should render column tree once when adding an initially hidden column', () => {
     const spy = sinon.spy(grid, '_renderColumnTree');
     const newColumn = document.createElement('vaadin-grid-column');
