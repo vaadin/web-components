@@ -69,12 +69,17 @@ export const appSidebarStyles = css`
     font-weight: var(--vaadin-app-sidebar-title-font-weight, 600);
   }
 
-  slot.sr-only {
-    display: block;
-  }
-
   :host([rail]) [part~='brand'] {
     flex-direction: column;
+    align-self: stretch;
+  }
+
+  /* The title wraps to the rail width instead of making the rail wider */
+  :host([rail]) slot[name='title'] {
+    display: block;
+    align-self: stretch;
+    contain: inline-size;
+    text-align: center;
   }
 
   :host([rail]) ::slotted([slot='logo']) {
