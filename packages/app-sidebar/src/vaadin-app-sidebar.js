@@ -119,7 +119,9 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
             <slot
               name="title"
               @slotchange="${this.#onSlotChange}"
-              ${slotContent(this.#renderTitle(), { replaceable: true })}
+              ${slotContent(this.headerTitle ? html`<span slot="title">${this.headerTitle}</span>` : nothing, {
+                replaceable: true,
+              })}
             ></slot>
           </div>
         </slot>
@@ -134,10 +136,6 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     super.ready();
 
     this.addController(new OverflowController(this, this.$.content));
-  }
-
-  #renderTitle() {
-    return this.headerTitle ? html`<span slot="title">${this.headerTitle}</span>` : nothing;
   }
 
   #onSlotChange() {
