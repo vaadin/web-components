@@ -5,7 +5,7 @@
  */
 @media lumo_components_side-nav-item {
   [part='content']:has([href]),
-  :host([mode^='icon'][has-prefix][has-children]) [part='toggle-button'] {
+  :host([mode^='icon'][has-children]) [part='toggle-button'] {
     cursor: pointer;
   }
 
