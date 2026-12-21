@@ -309,8 +309,8 @@ class Grid extends GridMixin(I18nMixin(ElementMixin(ThemableMixin(PolylitMixin(L
   }
 
   static get shadowRootOptions() {
-    // WebKit recomputes named slot assignments for the entire grid on each
-    // cell content insertion or removal, making bulk column changes quadratic.
+    // Named slot matching slows down with many cells, because browsers repeat
+    // it whenever cell contents or their slots are added or removed.
     return { ...super.shadowRootOptions, slotAssignment: 'manual' };
   }
 
@@ -370,7 +370,7 @@ class Grid extends GridMixin(I18nMixin(ElementMixin(ThemableMixin(PolylitMixin(L
       slots.forEach((slot) => {
         const nodes = this.querySelectorAll(`:scope > [slot="${slot.name}"]`);
         const assigned = slot.assignedNodes();
-        // Even an unchanged assignment invalidates the entire grid in WebKit.
+        // Even an unchanged assignment can invalidate the entire grid.
         if (assigned.length !== nodes.length || assigned.some((node, i) => node !== nodes[i])) {
           slot.assign(...nodes);
         }
