@@ -218,6 +218,22 @@ describe('column', () => {
         expect(() => grid.requestContentUpdate()).not.to.throw();
       });
 
+      it('should set size on body cells created before the column tree is rendered', () => {
+        const newColumn = document.createElement('vaadin-grid-column');
+        newColumn.hidden = true;
+        newColumn.width = '200px';
+        newColumn.flexGrow = 2;
+        grid.appendChild(newColumn);
+        flushGrid(grid);
+
+        newColumn.hidden = false;
+        grid.requestContentUpdate();
+
+        const cell = getContainerCell(grid.$.items, 0, 3);
+        expect(cell.style.width).to.equal('200px');
+        expect(cell.style.flexGrow).to.equal('2');
+      });
+
       it('should not remove details row when a column is hidden', () => {
         grid.rowDetailsRenderer = (root) => {
           root.textContent = 'row-details';
