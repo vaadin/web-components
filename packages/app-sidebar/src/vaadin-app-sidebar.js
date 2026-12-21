@@ -111,9 +111,9 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
       },
 
       /**
-       * Whether the sidebar is shown as a rail. When enabled, the content
-       * that supports it, such as `<vaadin-side-nav>`, looks as defined by
-       * `railMode`.
+       * Whether the sidebar is shown as a rail. When enabled, the title is
+       * hidden, and the content that supports it, such as `<vaadin-side-nav>`,
+       * looks as defined by `railMode`.
        */
       rail: {
         type: Boolean,
@@ -144,6 +144,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
             <slot name="logo" @slotchange="${this.#onSlotChange}"></slot>
             <slot
               name="title"
+              ?hidden="${this.rail}"
               @slotchange="${this.#onSlotChange}"
               ${slotContent(this.#renderTitle(), { replaceable: true })}
             ></slot>

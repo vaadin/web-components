@@ -107,6 +107,22 @@ describe('vaadin-app-sidebar', () => {
       await nextFrame();
       expect(sidebar.querySelector('[slot="title"]')!.textContent).to.equal('My App');
     });
+
+    it('should hide title slot when rail is enabled', async () => {
+      sidebar.querySelector('[slot="header"]')!.remove();
+      sidebar.headerTitle = 'My App';
+      await nextFrame();
+      const slot = sidebar.shadowRoot!.querySelector<HTMLElement>('slot[name="title"]')!;
+      expect(getComputedStyle(slot).display).to.not.equal('none');
+
+      sidebar.rail = true;
+      await nextFrame();
+      expect(getComputedStyle(slot).display).to.equal('none');
+
+      sidebar.rail = false;
+      await nextFrame();
+      expect(getComputedStyle(slot).display).to.not.equal('none');
+    });
   });
 
   describe('overflow', () => {

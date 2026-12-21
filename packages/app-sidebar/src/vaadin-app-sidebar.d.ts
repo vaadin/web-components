@@ -82,9 +82,9 @@ declare class AppSidebar extends ElementMixin(HTMLElement) {
   headerTitle: string | null | undefined;
 
   /**
-   * Whether the sidebar is shown as a rail. When enabled, the content
-   * that supports it, such as `<vaadin-side-nav>`, looks as defined by
-   * `railMode`.
+   * Whether the sidebar is shown as a rail. When enabled, the title is
+   * hidden, and the content that supports it, such as `<vaadin-side-nav>`,
+   * looks as defined by `railMode`.
    */
   rail: boolean;
 
