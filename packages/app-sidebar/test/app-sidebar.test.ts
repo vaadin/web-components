@@ -90,6 +90,24 @@ describe('vaadin-app-sidebar', () => {
     });
   });
 
+  describe('header title', () => {
+    it('should render headerTitle only while title slot has no custom element', async () => {
+      sidebar.headerTitle = 'My App';
+      await nextFrame();
+      expect(sidebar.querySelector('[slot="title"]')!.textContent).to.equal('My App');
+
+      const title = document.createElement('span');
+      title.slot = 'title';
+      sidebar.appendChild(title);
+      await nextFrame();
+      expect([...sidebar.querySelectorAll('[slot="title"]')]).to.eql([title]);
+
+      title.remove();
+      await nextFrame();
+      expect(sidebar.querySelector('[slot="title"]')!.textContent).to.equal('My App');
+    });
+  });
+
   describe('overflow', () => {
     let content: HTMLElement;
 
