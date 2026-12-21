@@ -81,6 +81,12 @@ describe('side-nav-item', () => {
       await visualDiff(div, 'icon-only');
     });
 
+    it('no prefix', async () => {
+      element.querySelector('[slot="prefix"]').remove();
+      await nextRender();
+      await visualDiff(div, 'icon-only-no-prefix');
+    });
+
     it('current', async () => {
       element.setAttribute('current', '');
       await visualDiff(div, 'icon-only-current');
@@ -199,6 +205,12 @@ describe('side-nav-item', () => {
 
     it('basic', async () => {
       await visualDiff(div, 'icon-on-top');
+    });
+
+    it('no prefix', async () => {
+      element.querySelector('[slot="prefix"]').remove();
+      await nextRender();
+      await visualDiff(div, 'icon-on-top-no-prefix');
     });
 
     it('current', async () => {

@@ -73,6 +73,11 @@ vaadin-side-nav-item:not([current], [has-current-child]) > vaadin-icon[slot='pre
   opacity: 0.8;
 }
 
-vaadin-side-nav-item[mode^='icon'][has-prefix] > vaadin-badge[slot='suffix'] {
+vaadin-side-nav-item[mode^='icon'] > vaadin-badge[slot='suffix'] {
   --aura-surface-opacity: 1;
+}
+
+vaadin-side-nav-item[mode^='icon'] vaadin-side-nav-item[current]::part(content),
+vaadin-side-nav-item[mode^='icon'][current]::part(popover-label) {
+  --vaadin-side-nav-item-background: var(--vaadin-background-container);
 }
