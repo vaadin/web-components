@@ -130,6 +130,7 @@ export const sideNavItemContentStyles = css`
     font-size: 0.8em;
     line-height: var(--vaadin-side-nav-item-line-height, 1.3);
     text-align: center;
+    white-space: normal;
   }
 
   :host([mode^='icon']) slot[name='suffix'] {
