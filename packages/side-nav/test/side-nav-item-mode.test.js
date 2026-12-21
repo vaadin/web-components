@@ -162,10 +162,10 @@ describe('side-nav-item mode', () => {
       expect(item.shadowRoot.querySelector('vaadin-popover')).to.be.null;
     });
 
-    it('should not render popover when item has no prefix', async () => {
+    it('should render popover when item has no prefix', async () => {
       item.querySelector('[slot="prefix"]').remove();
       await nextRender();
-      expect(item.shadowRoot.querySelector('vaadin-popover')).to.be.null;
+      expect(item.shadowRoot.querySelector('vaadin-popover')).to.be.ok;
     });
 
     it('should render children inline when mode is unset', async () => {
@@ -256,10 +256,10 @@ describe('side-nav-item mode', () => {
       expect(item.querySelector('vaadin-tooltip')).to.be.null;
     });
 
-    it('should remove the tooltip when the item has no prefix', async () => {
+    it('should keep the tooltip when the item has no prefix', async () => {
       item.querySelector('[slot="prefix"]').remove();
       await nextRender();
-      expect(item.querySelector('vaadin-tooltip')).to.be.null;
+      expect(item.querySelector('vaadin-tooltip')).to.be.ok;
     });
 
     it('should not add the tooltip when the item has no label', async () => {

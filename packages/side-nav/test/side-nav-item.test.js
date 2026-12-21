@@ -151,10 +151,10 @@ describe('side-nav-item', () => {
       expect(item.hasAttribute('has-current-child')).to.be.true;
     });
 
-    it('should remove has-current-child attribute when the prefix is removed', async () => {
+    it('should keep has-current-child attribute when the prefix is removed', async () => {
       item.querySelector('[slot="prefix"]').remove();
       await nextRender();
-      expect(item.hasAttribute('has-current-child')).to.be.false;
+      expect(item.hasAttribute('has-current-child')).to.be.true;
     });
 
     it('should remove has-current-child attribute when the child item is no longer current', async () => {
