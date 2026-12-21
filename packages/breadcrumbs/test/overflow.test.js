@@ -527,6 +527,11 @@ describe('overflow', () => {
       expectFocusedItem(items[0]);
     });
 
+    it('should not throw when called before the first render', () => {
+      const element = document.createElement('vaadin-breadcrumbs');
+      expect(() => element.focus()).to.not.throw();
+    });
+
     it('should focus the root item when the host has tabindex', () => {
       breadcrumbs.tabIndex = 0;
 
