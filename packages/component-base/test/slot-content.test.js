@@ -8,6 +8,7 @@ class SlotContentHost extends LitElement {
     return {
       text: { type: String },
       content: { type: Boolean },
+      customizable: { type: Boolean },
     };
   }
 
@@ -19,35 +20,16 @@ class SlotContentHost extends LitElement {
 
   render() {
     return html`
-      <slot name="a" ${slotContent(html`<span slot="a">${this.text}</span>`)}></slot>
+      <slot
+        name="a"
+        ${slotContent(html`<span slot="a">${this.text}</span>`, { customizable: this.customizable })}
+      ></slot>
       <slot name="b" ${slotContent(this.content ? html`<b slot="b">bar</b>` : nothing)}></slot>
     `;
   }
 }
 
 customElements.define('slot-content-host', SlotContentHost);
-
-class SlotCustomizableContentHost extends LitElement {
-  static get properties() {
-    return {
-      text: { type: String },
-    };
-  }
-
-  constructor() {
-    super();
-    this.text = 'foo';
-  }
-
-  render() {
-    return html`
-      <slot name="a" ${slotContent(html`<span slot="a">${this.text}</span>`, { customizable: true })}></slot>
-      <slot name="b"></slot>
-    `;
-  }
-}
-
-customElements.define('slot-customizable-content-host', SlotCustomizableContentHost);
 
 describe('slotContent', () => {
   let element;
@@ -134,80 +116,50 @@ describe('slotContent', () => {
   describe('customizable', () => {
     const getContent = () => [...element.querySelectorAll('[slot="a"]')].map((node) => node.localName);
 
-    function createCustomContent() {
-      const node = document.createElement('i');
-      node.slot = 'a';
-      return node;
-    }
+    beforeEach(async () => {
+      element = fixtureSync('<slot-content-host customizable></slot-content-host>');
+      await nextFrame();
+    });
 
-    describe('empty slot', () => {
-      beforeEach(async () => {
-        element = fixtureSync('<slot-customizable-content-host><b slot="b"></b></slot-customizable-content-host>');
-        await nextFrame();
-      });
+    it('should render the content when the slot has no other elements', () => {
+      expect(getContent()).to.eql(['span']);
+    });
 
-      it('should render the content when the slot has no other elements', () => {
-        expect(getContent()).to.eql(['span']);
-      });
+    it('should not render the content when the slot has another element', async () => {
+      element = fixtureSync('<slot-content-host customizable><i slot="a"></i></slot-content-host>');
+      await nextFrame();
+      expect(getContent()).to.eql(['i']);
+    });
 
-      it('should toggle the content when an element is added to and removed from the slot', async () => {
-        const custom = createCustomContent();
-        element.appendChild(custom);
-        await nextFrame();
-        expect(getContent()).to.eql(['i']);
-
-        custom.remove();
-        await nextFrame();
-        expect(getContent()).to.eql(['span']);
-      });
-
-      it('should toggle the content when an element is added before the content', async () => {
-        const custom = createCustomContent();
-        element.prepend(custom);
+    ['afterbegin', 'beforeend'].forEach((position) => {
+      it(`should toggle the content when an element is added to the slot at ${position} and removed`, async () => {
+        element.insertAdjacentHTML(position, '<i slot="a"></i>');
         await nextFrame();
         expect(getContent()).to.eql(['i']);
 
-        custom.remove();
-        await nextFrame();
-        expect(getContent()).to.eql(['span']);
-      });
-
-      it('should not render the content when the host updates while the slot has another element', async () => {
-        const custom = createCustomContent();
-        element.appendChild(custom);
-        await nextFrame();
-
-        element.text = 'bar';
-        await nextFrame();
-        expect(getContent()).to.eql(['i']);
-
-        custom.remove();
-        await nextFrame();
-        expect(element.querySelector('span').textContent).to.equal('bar');
-      });
-
-      it('should render the content again when the light DOM of the host is cleared', async () => {
-        element.textContent = '';
+        element.querySelector('i').remove();
         await nextFrame();
         expect(getContent()).to.eql(['span']);
       });
     });
 
-    describe('slot with an element', () => {
-      beforeEach(async () => {
-        element = fixtureSync('<slot-customizable-content-host><i slot="a"></i></slot-customizable-content-host>');
-        await nextFrame();
-      });
+    it('should not render the content when the host updates while the slot has another element', async () => {
+      element.insertAdjacentHTML('beforeend', '<i slot="a"></i>');
+      await nextFrame();
 
-      it('should not render the content when the slot has another element', () => {
-        expect(getContent()).to.eql(['i']);
-      });
+      element.text = 'bar';
+      await nextFrame();
+      expect(getContent()).to.eql(['i']);
 
-      it('should render the content when the element is removed from the slot', async () => {
-        element.querySelector('i').remove();
-        await nextFrame();
-        expect(getContent()).to.eql(['span']);
-      });
+      element.querySelector('i').remove();
+      await nextFrame();
+      expect(element.querySelector('span').textContent).to.equal('bar');
+    });
+
+    it('should render the content again when the light DOM of the host is cleared', async () => {
+      element.textContent = '';
+      await nextFrame();
+      expect(getContent()).to.eql(['span']);
     });
   });
 });
