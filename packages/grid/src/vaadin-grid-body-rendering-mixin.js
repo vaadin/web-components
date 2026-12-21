@@ -8,6 +8,7 @@ import { cache } from 'lit/directives/cache.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { repeat } from 'lit/directives/repeat.js';
+import { styleMap } from 'lit/directives/style-map.js';
 import { microTask } from '@vaadin/component-base/src/async.js';
 import { Debouncer } from '@vaadin/component-base/src/debounce.js';
 import { parsePartNames, partMap } from '@vaadin/component-base/src/directives/part-map.js';
@@ -223,6 +224,10 @@ export const BodyRenderingMixin = (superClass) =>
                   role="${column.rowHeader ? 'rowheader' : 'gridcell'}"
                   part="cell body-cell${partMap({ ...cellParts, ...customCellParts })}"
                   class="cell body-cell${classMap(cellParts)}"
+                  style="${styleMap({
+                    width: column.width,
+                    'flex-grow': column.flexGrow,
+                  })}"
                   ?first-column="${isFirstCell}"
                   ?last-column="${isLastCell}"
                   tabindex="${column._focusButtonMode ? nothing : '-1'}"
