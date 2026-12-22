@@ -175,5 +175,16 @@ describe('side-nav-button', () => {
       await sendMouse({ type: 'move', position: [Math.ceil(x) + 2, Math.ceil(y) + 2] });
       expect(tooltip.opened).to.be.true;
     });
+
+    it('should replace the label tooltip with a custom tooltip', async () => {
+      const custom = document.createElement('vaadin-tooltip');
+      custom.slot = 'tooltip';
+      custom.text = 'Custom';
+      button.appendChild(custom);
+      await nextRender();
+      expect(button.querySelectorAll('vaadin-tooltip')).to.have.lengthOf(1);
+      fire(content, 'mouseenter');
+      expect(custom.opened).to.be.true;
+    });
   });
 });

@@ -179,7 +179,7 @@ class SideNavButton extends SideNavItemTooltipMixin(
           <slot name="suffix" @slotchange="${this.__onSlotChange}"></slot>
         </button>
       </div>
-      <slot name="tooltip" ${slotContent(this.__renderLabelTooltip())}></slot>
+      <slot name="tooltip" ${slotContent(this.__renderLabelTooltip(), { replaceable: true })}></slot>
     `;
   }
 
