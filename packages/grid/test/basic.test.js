@@ -434,6 +434,16 @@ describe('empty state', () => {
     expect(itemsBodyVisible()).to.be.false;
   });
 
+  it('should show empty state when the grid has no columns', async () => {
+    grid = fixtureSync(`
+      <vaadin-grid>
+        <div slot="empty-state">No items</div>
+      </vaadin-grid>
+    `);
+    await nextFrame();
+    expect(emptyStateVisible()).to.be.true;
+  });
+
   it('should not show empty state when grid has items', async () => {
     grid.items = [{ name: 'foo' }];
     await nextFrame();
@@ -441,11 +451,57 @@ describe('empty state', () => {
     expect(itemsBodyVisible()).to.be.true;
   });
 
+  it('should not reassign unchanged public slots when adding cells', async () => {
+    const assignEmptyState = sinon.spy(grid.$.emptystateslot, 'assign');
+    const assignTooltip = sinon.spy(grid.shadowRoot.querySelector('slot[name="tooltip"]'), 'assign');
+
+    grid.items = [{ name: 'foo' }];
+    await nextFrame();
+
+    expect(getBodyCellContent(grid, 0, 0).textContent).to.equal('foo');
+    expect(assignEmptyState).not.to.be.called;
+    expect(assignTooltip).not.to.be.called;
+  });
+
+  it('should render empty state content in the new order when reordered', async () => {
+    const first = getEmptyState();
+    const second = first.cloneNode(true);
+    grid.appendChild(second);
+    await nextFrame();
+    expect(second.getBoundingClientRect().top).to.be.above(first.getBoundingClientRect().top);
+
+    grid.insertBefore(second, first);
+    await nextFrame();
+    expect(second.getBoundingClientRect().top).to.be.below(first.getBoundingClientRect().top);
+  });
+
   it('should not show empty state when empty state content is not defined', async () => {
     grid.removeChild(getEmptyState());
     await nextFrame();
     expect(emptyStateVisible()).to.be.false;
     expect(itemsBodyVisible()).to.be.true;
+  });
+
+  it('should show empty state when its content is removed and added back', async () => {
+    const content = getEmptyState();
+    grid.removeChild(content);
+    await nextFrame();
+
+    grid.appendChild(content);
+    await nextFrame();
+    expect(emptyStateVisible()).to.be.true;
+    expect(itemsBodyVisible()).to.be.false;
+  });
+
+  it('should update the empty state when the slot attribute changes', async () => {
+    const content = getEmptyState();
+    content.removeAttribute('slot');
+    await nextFrame();
+    expect(itemsBodyVisible()).to.be.true;
+
+    content.slot = 'empty-state';
+    await nextFrame();
+    expect(emptyStateVisible()).to.be.true;
   });
 
   it('should not throw on empty state click', () => {

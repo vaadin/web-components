@@ -13,6 +13,7 @@ import { ref } from 'lit/directives/ref.js';
 class CellContentDirective extends AsyncDirective {
   #cell;
   #deps;
+  #slot;
 
   #setFocusButton = (button) => {
     if (button) {
@@ -29,17 +30,30 @@ class CellContentDirective extends AsyncDirective {
 
     this.#deps = deps;
 
-    this.#cell = part.parentNode;
-    this.#cell._content ??= document.createElement('vaadin-grid-cell-content');
-    this.#cell._content.slot = slotName;
+    if (!this.#cell) {
+      this.#cell = part.parentNode;
+      this.#cell._content ??= document.createElement('vaadin-grid-cell-content');
+      // Assign once while the slot is detached. Lit caches the slot with the
+      // cell, so showing it again only needs to reattach the content.
+      this.#slot = document.createElement('slot');
+      this.#slot.assign(this.#cell._content);
+    }
+
+    // TODO: Remove the names, see vaadin/web-components#13780. Manual slot
+    // assignment ignores them, but removing them could be considered breaking.
+    if (this.#slot.name !== slotName) {
+      this.#slot.name = slotName;
+      this.#cell._content.slot = slotName;
+    }
     this.#cell._content.style.textAlign = textAlign ?? '';
 
     if (!grid.contains(this.#cell._content)) {
       grid.appendChild(this.#cell._content);
     }
 
-    const slot = html`<slot name="${slotName}"></slot>`;
-    return focusButton ? html`<div role="button" tabindex="-1" ${ref(this.#setFocusButton)}>${slot}</div>` : slot;
+    return focusButton
+      ? html`<div role="button" tabindex="-1" ${ref(this.#setFocusButton)}>${this.#slot}</div>`
+      : this.#slot;
   }
 
   disconnected() {
