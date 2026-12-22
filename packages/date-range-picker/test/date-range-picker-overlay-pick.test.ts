@@ -161,43 +161,57 @@ describe('overlay pick', () => {
   });
 
   describe('keyboard', () => {
-    beforeEach(async () => {
-      await openWithTypedDates(picker, '3/10/2020', '', 'end');
+    describe('with a start date', () => {
+      beforeEach(async () => {
+        await openWithTypedDates(picker, '3/10/2020', '', 'end');
+        await sendKeys({ press: 'ArrowDown' });
+        await untilOverlayRendered(picker);
+        await sendKeys({ press: 'ArrowRight' });
+        await untilOverlayRendered(picker);
+      });
+
+      it('should pick the focused date and close on Enter', async () => {
+        await sendKeys({ press: 'Enter' });
+        expect(picker.opened).to.be.false;
+        expect(picker.value).to.equal('2020-03-10/2020-03-11');
+        expect(document.activeElement).to.equal(endInput);
+      });
+
+      it('should not propagate the Enter keydown event that picks a date', async () => {
+        const keydownSpy = sinon.spy();
+        picker.parentElement!.addEventListener('keydown', keydownSpy);
+        await sendKeys({ press: 'Enter' });
+        expect(keydownSpy).to.be.not.called;
+      });
+
+      it('should pick the focused date and stay opened on Space', async () => {
+        await sendKeys({ press: 'Space' });
+        expect(picker.opened).to.be.true;
+        expectInputs('3/10/2020', '3/11/2020');
+        expect(isSameDay(getFocusedDate(), march(11))).to.be.true;
+      });
+
+      it('should stay opened and move focus to the end input on Enter when starting a new range', async () => {
+        await sendKeys({ press: 'ArrowLeft' });
+        await sendKeys({ press: 'ArrowLeft' });
+        await untilOverlayRendered(picker);
+        await sendKeys({ press: 'Enter' });
+        expectInputs('3/9/2020', '');
+        expect(picker.opened).to.be.true;
+        expect(document.activeElement).to.equal(endInput);
+      });
+    });
+
+    it('should keep the end when picking today as the end and then as the start', async () => {
+      endInput.focus();
       await sendKeys({ press: 'ArrowDown' });
       await untilOverlayRendered(picker);
-      await sendKeys({ press: 'ArrowRight' });
-      await untilOverlayRendered(picker);
-    });
-
-    it('should pick the focused date and close on Enter', async () => {
       await sendKeys({ press: 'Enter' });
-      expect(picker.opened).to.be.false;
-      expect(picker.value).to.equal('2020-03-10/2020-03-11');
-      expect(document.activeElement).to.equal(endInput);
-    });
-
-    it('should not propagate the Enter keydown event that picks a date', async () => {
-      const keydownSpy = sinon.spy();
-      picker.parentElement!.addEventListener('keydown', keydownSpy);
-      await sendKeys({ press: 'Enter' });
-      expect(keydownSpy).to.be.not.called;
-    });
-
-    it('should pick the focused date and stay opened on Space', async () => {
-      await sendKeys({ press: 'Space' });
-      expect(picker.opened).to.be.true;
-      expectInputs('3/10/2020', '3/11/2020');
-      expect(isSameDay(getFocusedDate(), march(11))).to.be.true;
-    });
-
-    it('should stay opened and move focus to the end input on Enter when starting a new range', async () => {
-      await sendKeys({ press: 'ArrowLeft' });
-      await sendKeys({ press: 'ArrowLeft' });
+      await sendKeys({ press: 'ArrowDown' });
       await untilOverlayRendered(picker);
       await sendKeys({ press: 'Enter' });
-      expectInputs('3/9/2020', '');
-      expect(picker.opened).to.be.true;
-      expect(document.activeElement).to.equal(endInput);
+      expect(endInput.value).to.not.equal('');
+      expect(startInput.value).to.equal(endInput.value);
     });
   });
 
