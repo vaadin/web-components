@@ -73,8 +73,8 @@ import { CustomFieldMixin } from './vaadin-custom-field-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
- * @slot label - A `<label>` element with custom label content.
  * @slot - The field elements that make up the custom field, such as `<vaadin-text-field>`.
+ * @slot label - A `<label>` element with custom label content.
  * @slot helper - Custom helper content, displayed below the field.
  * @slot error-message - Custom error message content, displayed when the field is invalid.
  * @slot tooltip - A `<vaadin-tooltip>` element.
