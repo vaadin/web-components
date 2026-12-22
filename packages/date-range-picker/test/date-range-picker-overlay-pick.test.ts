@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { resetMouse, sendKeys, sendMouse } from '@vaadin/test-runner-commands';
+import { resetMouse, sendKeys, sendMouse, sendMouseToElement, setViewport } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import './enable-feature-flag.js';
@@ -7,6 +7,7 @@ import '../vaadin-date-range-picker.js';
 import type { DateRangePicker } from '../vaadin-date-range-picker.js';
 import {
   clickDate,
+  getDateCell,
   getFocusedDate,
   getOverlayContent,
   isSameDay,
@@ -356,6 +357,62 @@ describe('overlay pick', () => {
       expectInputs('3/10/2020', '3/14/2020');
       expect(picker.value).to.equal('2020-03-10/2020-03-14');
       expect(changeSpy).to.be.not.called;
+    });
+  });
+
+  describe('fullscreen', () => {
+    let width: number;
+    let height: number;
+
+    before(() => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+    });
+
+    beforeEach(async () => {
+      await setViewport({ width: 420, height });
+      await nextRender();
+      picker.value = '2020-03-10/2020-03-14';
+    });
+
+    afterEach(async () => {
+      await setViewport({ width, height });
+    });
+
+    it('should keep focus on the picked date when a click sets the start', async () => {
+      await sendMouseToElement({ type: 'click', element: startInput });
+      await untilOverlayRendered(picker);
+      await clickDate(picker, march(9));
+      expect(picker.opened).to.be.true;
+      expect(picker.getAttribute('active-input')).to.equal('end');
+      expect(document.activeElement).to.not.equal(endInput);
+      expect(isSameDay(getFocusedDate(), march(9))).to.be.true;
+      expect(getDateCell(picker, march(9))!.getAttribute('part')).to.contain('focused');
+    });
+
+    it('should keep focus on the picked date when Enter sets the start', async () => {
+      startInput.focus();
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
+      await sendKeys({ press: 'ArrowLeft' });
+      await untilOverlayRendered(picker);
+      await sendKeys({ press: 'Enter' });
+      expect(picker.opened).to.be.true;
+      expect(picker.getAttribute('active-input')).to.equal('end');
+      expect(document.activeElement).to.not.equal(endInput);
+      expect(isSameDay(getFocusedDate(), march(9))).to.be.true;
+      expect(getDateCell(picker, march(9))!.getAttribute('part')).to.contain('focused');
+    });
+
+    it('should not focus an input when a click completes the range', async () => {
+      await sendMouseToElement({ type: 'click', element: endInput });
+      await untilOverlayRendered(picker);
+      await clickDate(picker, march(20));
+      expect(picker.opened).to.be.false;
+      expect(picker.value).to.equal('2020-03-10/2020-03-20');
+      expect(document.activeElement).to.not.equal(startInput);
+      expect(document.activeElement).to.not.equal(endInput);
+      expect(picker.hasAttribute('focused')).to.be.false;
     });
   });
 });

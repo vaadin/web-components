@@ -5,15 +5,7 @@ import sinon from 'sinon';
 import './enable-feature-flag.js';
 import '../vaadin-date-range-picker.js';
 import type { DateRangePicker } from '../vaadin-date-range-picker.js';
-import {
-  getDateCell,
-  getFocusedDate,
-  getOverlayContent,
-  getOverlayPart,
-  isSameDay,
-  open,
-  untilOverlayRendered,
-} from './helpers.js';
+import { getFocusedDate, getOverlayContent, getOverlayPart, isSameDay, open, untilOverlayRendered } from './helpers.js';
 
 describe('fullscreen', () => {
   let picker: DateRangePicker;
@@ -228,20 +220,6 @@ describe('fullscreen', () => {
       expect(picker.opened).to.be.false;
       expect(document.activeElement).to.equal(endInput);
       expect(picker.hasAttribute('focused')).to.be.true;
-    });
-
-    it('should keep the picked start as the focused date when the range has an end', async () => {
-      picker.value = '2020-03-10/2020-03-14';
-      await sendKeys({ press: 'ArrowDown' });
-      await untilOverlayRendered(picker);
-      await sendKeys({ press: 'ArrowLeft' });
-      await untilOverlayRendered(picker);
-      await sendKeys({ press: 'Enter' });
-      expect(startInput.value).to.equal('3/9/2020');
-      expect(picker.opened).to.be.true;
-      expect(picker.getAttribute('active-input')).to.equal('end');
-      expect(isSameDay(getFocusedDate(), new Date(2020, 2, 9))).to.be.true;
-      expect(getDateCell(picker, new Date(2020, 2, 9))!.getAttribute('part')).to.contain('focused');
     });
 
     it('should keep focus in the overlay on Shift+Tab in the calendar', async () => {
