@@ -70,8 +70,8 @@ export * from './vaadin-radio-group-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
- * @slot label - A `<label>` element with custom label content.
  * @slot - The `<vaadin-radio-button>` elements of the group.
+ * @slot label - A `<label>` element with custom label content.
  * @slot helper - Custom helper content, displayed below the group.
  * @slot error-message - Custom error message content, displayed when the group is invalid.
  * @slot tooltip - A `<vaadin-tooltip>` element.
