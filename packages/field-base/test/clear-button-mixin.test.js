@@ -1,13 +1,6 @@
 import { expect } from '@vaadin/chai-plugins';
-import {
-  defineLit,
-  escKeyDown,
-  fixtureSync,
-  keyboardEventFor,
-  mousedown,
-  nextRender,
-  nextUpdate,
-} from '@vaadin/testing-helpers';
+import { resetMouse, sendMouseToElement } from '@vaadin/test-runner-commands';
+import { defineLit, escKeyDown, fixtureSync, keyboardEventFor, nextRender, nextUpdate } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import { isTouch } from '@vaadin/component-base/src/browser-utils.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
@@ -59,37 +52,6 @@ describe('ClearButtonMixin', () => {
       clearButton.click();
       await nextUpdate(element);
       expect(input.value).to.equal('');
-    });
-
-    (!isTouch ? it : it.skip)('should focus the input on clear button mousedown', () => {
-      const spy = sinon.spy(input, 'focus');
-      mousedown(clearButton);
-      expect(spy.calledOnce).to.be.true;
-    });
-
-    it('should not prevent default on clear button mousedown if input is not focused', () => {
-      const event = new CustomEvent('mousedown', { cancelable: true });
-      clearButton.dispatchEvent(event);
-      expect(event.defaultPrevented).to.be.false;
-    });
-
-    it('should prevent default on clear button mousedown if input is focused', () => {
-      input.focus();
-      const event = new CustomEvent('mousedown', { cancelable: true });
-      clearButton.dispatchEvent(event);
-      expect(event.defaultPrevented).to.be.true;
-    });
-
-    (isTouch ? it : it.skip)('should not focus the input on clear button touch', () => {
-      const spy = sinon.spy(input, 'focus');
-      mousedown(clearButton);
-      expect(spy.called).to.be.false;
-    });
-
-    (isTouch ? it : it.skip)('should keep focus at the input on clear button touch', () => {
-      input.focus();
-      mousedown(clearButton);
-      expect(document.activeElement).to.be.equal(input);
     });
 
     it('should dispatch input event on clear button click', () => {
@@ -186,6 +148,62 @@ describe('ClearButtonMixin', () => {
       const spy = sinon.spy(event, 'stopPropagation');
       clearButton.dispatchEvent(event);
       expect(spy.called).to.be.false;
+    });
+  });
+
+  describe('focus', () => {
+    let lastGlobalFocusable;
+
+    beforeEach(async () => {
+      [element, lastGlobalFocusable] = fixtureSync(`
+        <div>
+          <${tag} value="foo"></${tag}>
+          <input />
+        </div>
+      `).children;
+      await nextRender();
+      input = element.querySelector('[slot=input]');
+      clearButton = element.clearElement;
+    });
+
+    afterEach(async () => {
+      await resetMouse();
+    });
+
+    it('should not blur the input if it is focused', async () => {
+      input.focus();
+      const spy = sinon.spy();
+      input.addEventListener('blur', spy);
+      await sendMouseToElement({ type: 'click', element: clearButton });
+      expect(document.activeElement).to.equal(input);
+      expect(spy).to.not.be.called;
+    });
+
+    (isTouch ? describe.skip : describe)('desktop', () => {
+      it('should move focus to the input if nothing is focused', async () => {
+        await sendMouseToElement({ type: 'click', element: clearButton });
+        expect(document.activeElement).to.equal(input);
+      });
+
+      it('should move focus to the input if other element is focused', async () => {
+        lastGlobalFocusable.focus();
+        await sendMouseToElement({ type: 'click', element: clearButton });
+        expect(document.activeElement).to.equal(input);
+      });
+    });
+
+    // Playwright WebKit supports touch events, so these tests run there.
+    (isTouch ? describe : describe.skip)('touch', () => {
+      it('should not move focus to the input if nothing is focused', async () => {
+        await sendMouseToElement({ type: 'click', element: clearButton });
+        expect(document.activeElement).to.equal(document.body);
+      });
+
+      it('should blur other focused element without focusing the input', async () => {
+        lastGlobalFocusable.focus();
+        await sendMouseToElement({ type: 'click', element: clearButton });
+        expect(document.activeElement).to.equal(document.body);
+      });
     });
   });
 });
