@@ -260,10 +260,10 @@ describe('overlay', () => {
       expect(picker.opened).to.be.true;
     });
 
-    it('should not open when deleting the typed text', async () => {
+    it('should not open when deleting the text', async () => {
+      picker.value = '2026-03-10/2026-03-15';
       startInput.focus();
-      await sendKeys({ type: '1' });
-      picker.close();
+      startInput.select();
       await sendKeys({ press: 'Backspace' });
       expect(picker.opened).to.be.false;
     });
@@ -308,15 +308,41 @@ describe('overlay', () => {
       expect(picker.opened).to.be.true;
     });
 
-    it('should not commit typed text on Cancel button click', async () => {
-      const changeSpy = sinon.spy();
-      picker.addEventListener('change', changeSpy);
-      await sendKeys({ type: '3/10/2026' });
-      await sendKeys({ press: 'Tab' });
-      await sendKeys({ type: '3/15/2026' });
-      await sendMouseToElement({ type: 'click', element: getButton('cancel-button') });
-      expect(changeSpy).to.be.not.called;
-      expect(picker.value).to.equal('');
+    describe('typed text', () => {
+      let changeSpy: sinon.SinonSpy;
+
+      beforeEach(async () => {
+        changeSpy = sinon.spy();
+        picker.addEventListener('change', changeSpy);
+        picker.value = '2026-03-10/2026-03-15';
+        startInput.select();
+        await sendKeys({ type: '3/5/2026' });
+      });
+
+      it('should commit typed text on outside click', async () => {
+        await clickOutside();
+        expect(picker.value).to.equal('2026-03-05/2026-03-15');
+        expect(changeSpy).to.be.calledOnce;
+      });
+
+      it('should commit typed text on toggle button click', async () => {
+        await sendMouseToElement({ type: 'click', element: getToggleButton() });
+        expect(picker.value).to.equal('2026-03-05/2026-03-15');
+        expect(changeSpy).to.be.calledOnce;
+      });
+
+      it('should commit typed text on close()', () => {
+        picker.close();
+        expect(picker.value).to.equal('2026-03-05/2026-03-15');
+        expect(changeSpy).to.be.calledOnce;
+      });
+
+      it('should discard typed text on Cancel button click', async () => {
+        await sendMouseToElement({ type: 'click', element: getButton('cancel-button') });
+        expect(startInput.value).to.equal('3/10/2026');
+        expect(picker.value).to.equal('2026-03-10/2026-03-15');
+        expect(changeSpy).to.be.not.called;
+      });
     });
   });
 

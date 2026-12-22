@@ -1,3 +1,4 @@
+import { sendMouseToElement } from '@vaadin/test-runner-commands';
 import { nextRender } from '@vaadin/testing-helpers';
 import { getDeepActiveElement } from '@vaadin/a11y-base/src/focus-utils.js';
 import type { DateRangePicker } from '../vaadin-date-range-picker.js';
@@ -52,6 +53,23 @@ export function setInputValue(input: HTMLInputElement, value: string): void {
 }
 
 /**
+ * Opens the calendar with typed dates that are not committed, and with focus in the active input.
+ */
+export async function openWithTypedDates(
+  picker: DateRangePicker,
+  start: string,
+  end: string,
+  activeInput: 'start' | 'end',
+): Promise<void> {
+  const [startInput, endInput] = picker.querySelectorAll('input');
+  setInputValue(startInput, start);
+  setInputValue(endInput, end);
+  (activeInput === 'end' ? endInput : startInput).focus();
+  picker.open();
+  await untilOverlayRendered(picker);
+}
+
+/**
  * The date that has DOM focus in the calendar, or `undefined` when focus is elsewhere.
  */
 export function getFocusedDate(): Date | undefined {
@@ -94,4 +112,14 @@ export function getDateCell(picker: DateRangePicker, date: Date): HTMLElement | 
 export function getRangeParts(picker: DateRangePicker, date: Date): string[] {
   const parts = getDateCell(picker, date)!.getAttribute('part')!.split(' ');
   return parts.filter((part) => ['range-start', 'range-end', 'in-range', 'active-range-end'].includes(part));
+}
+
+export async function clickDate(picker: DateRangePicker, date: Date): Promise<void> {
+  await sendMouseToElement({ type: 'click', element: getDateCell(picker, date)! });
+  await nextRender();
+}
+
+export async function hoverDate(picker: DateRangePicker, date: Date): Promise<void> {
+  await sendMouseToElement({ type: 'move', element: getDateCell(picker, date)! });
+  await nextRender();
 }

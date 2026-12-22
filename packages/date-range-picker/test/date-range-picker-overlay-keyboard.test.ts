@@ -1,11 +1,19 @@
 import { expect } from '@vaadin/chai-plugins';
-import { sendKeys } from '@vaadin/test-runner-commands';
+import { resetMouse, sendKeys } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender, nextUpdate } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import './enable-feature-flag.js';
 import '../vaadin-date-range-picker.js';
 import type { DateRangePicker } from '../vaadin-date-range-picker.js';
-import { getFocusedDate, getOverlayContent, isSameDay, open, setInputValue, untilOverlayRendered } from './helpers.js';
+import {
+  clickDate,
+  getFocusedDate,
+  getOverlayContent,
+  isSameDay,
+  open,
+  setInputValue,
+  untilOverlayRendered,
+} from './helpers.js';
 
 describe('overlay keyboard', () => {
   let wrapper: HTMLElement;
@@ -27,6 +35,10 @@ describe('overlay keyboard', () => {
     picker = wrapper.querySelector('vaadin-date-range-picker')!;
     await nextRender();
     [startInput, endInput] = picker.querySelectorAll('input');
+  });
+
+  afterEach(async () => {
+    await resetMouse();
   });
 
   describe('arrow keys', () => {
@@ -98,6 +110,26 @@ describe('overlay keyboard', () => {
       expect(isSameDay(getFocusedDate(), new Date(2020, 2, 10))).to.be.true;
     });
 
+    it('should focus the date of the other input on ArrowDown after picking the start', async () => {
+      picker.value = '2020-03-10/2020-03-14';
+      startInput.focus();
+      await open(picker);
+      await clickDate(picker, new Date(2020, 2, 8));
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
+      expect(isSameDay(getFocusedDate(), new Date(2020, 2, 14))).to.be.true;
+    });
+
+    it('should focus the picked date on ArrowDown after picking the start of a new range', async () => {
+      picker.value = '2020-03-10/2020-03-14';
+      startInput.focus();
+      await open(picker);
+      await clickDate(picker, new Date(2020, 2, 16));
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
+      expect(isSameDay(getFocusedDate(), new Date(2020, 2, 16))).to.be.true;
+    });
+
     it('should keep the focused date when the value is set while focus is in the calendar', async () => {
       picker.value = '2020-03-10/2020-03-14';
       startInput.focus();
@@ -145,10 +177,10 @@ describe('overlay keyboard', () => {
     it('should not move the caret of the input on ArrowUp', async () => {
       startInput.focus();
       await sendKeys({ type: '12' });
-      await sendKeys({ press: 'Escape' });
-      await untilOverlayRendered(picker);
+      picker.close();
+      await nextUpdate(picker);
       await sendKeys({ press: 'ArrowUp' });
-      expect(startInput.selectionStart).to.equal(2);
+      expect(startInput.selectionStart).to.equal(startInput.value.length);
     });
   });
 
@@ -272,16 +304,30 @@ describe('overlay keyboard', () => {
       expect(keydownSpy).to.be.calledOnce;
     });
 
-    it('should not commit typed text on Escape', async () => {
+    it('should discard typed text on Escape', async () => {
       const changeSpy = sinon.spy();
       picker.addEventListener('change', changeSpy);
+      picker.value = '2026-03-10/2026-03-15';
       startInput.focus();
-      await sendKeys({ type: '3/10/2026' });
-      await sendKeys({ press: 'Tab' });
-      await sendKeys({ type: '3/15/2026' });
+      startInput.select();
+      await sendKeys({ type: '3/5/2026' });
       await sendKeys({ press: 'Escape' });
+      expect(startInput.value).to.equal('3/10/2026');
+      expect(picker.value).to.equal('2026-03-10/2026-03-15');
       expect(changeSpy).to.be.not.called;
-      expect(picker.value).to.equal('');
+    });
+
+    it('should revert typed text on Escape when closed', async () => {
+      const changeSpy = sinon.spy();
+      picker.addEventListener('change', changeSpy);
+      picker.value = '2026-03-10/2026-03-15';
+      startInput.focus();
+      startInput.select();
+      await sendKeys({ press: 'Backspace' });
+      expect(picker.opened).to.be.false;
+      await sendKeys({ press: 'Escape' });
+      expect(startInput.value).to.equal('3/10/2026');
+      expect(changeSpy).to.be.not.called;
     });
   });
 
@@ -317,13 +363,6 @@ describe('overlay keyboard', () => {
       await sendKeys({ press: 'Tab' });
       await sendKeys({ press: 'Enter' });
       expect(picker.opened).to.be.false;
-      expect(changeSpy).to.be.not.called;
-    });
-
-    it('should not commit typed text on Enter in the calendar', async () => {
-      await sendKeys({ press: 'Tab' });
-      await untilOverlayRendered(picker);
-      await sendKeys({ press: 'Enter' });
       expect(changeSpy).to.be.not.called;
     });
   });
