@@ -12,7 +12,7 @@ describe('ClearButtonMixin', () => {
     'clear-button-mixin',
     `
       <slot name="input"></slot>
-      <button id="clearButton">Clear</button>
+      <div id="clearButton">Clear</div>
     `,
     (Base) =>
       class extends ClearButtonMixin(PolylitMixin(Base)) {
