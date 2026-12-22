@@ -363,7 +363,7 @@ class Grid extends GridMixin(I18nMixin(ElementMixin(ThemableMixin(PolylitMixin(L
   ready() {
     super.ready();
 
-    // Cell slots are assigned by CellContentDirective.
+    // Assign the public slots. Cell slots are assigned by CellContentDirective.
     const slots = this.shadowRoot.querySelectorAll('slot[name="empty-state"], slot[name="tooltip"]');
     const assignedNodes = new Map();
     const assignSlots = () => {
