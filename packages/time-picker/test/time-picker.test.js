@@ -165,6 +165,10 @@ describe('time-picker', () => {
       await nextFrame();
     });
 
+    afterEach(async () => {
+      await resetMouse();
+    });
+
     it('should not show clear button when disabled', () => {
       timePicker.disabled = true;
       expect(getComputedStyle(clearButton).display).to.equal('none');
@@ -195,7 +199,6 @@ describe('time-picker', () => {
       timePicker.value = '00:00';
       lastGlobalFocusable.focus();
       await sendMouseToElement({ type: 'click', element: clearButton });
-      await resetMouse();
       expect(document.activeElement).to.equal(document.body);
     });
   });

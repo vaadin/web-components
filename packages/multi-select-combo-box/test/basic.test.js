@@ -110,6 +110,10 @@ describe('basic', () => {
       comboBox.clearButtonVisible = true;
     });
 
+    afterEach(async () => {
+      await resetMouse();
+    });
+
     it('should not show clear button when disabled', () => {
       comboBox.disabled = true;
       expect(getComputedStyle(clearButton).display).to.equal('none');
@@ -169,7 +173,6 @@ describe('basic', () => {
       comboBox.selectedItems = ['apple', 'orange'];
       lastGlobalFocusable.focus();
       await sendMouseToElement({ type: 'click', element: clearButton });
-      await resetMouse();
       expect(document.activeElement).to.equal(document.body);
     });
 
