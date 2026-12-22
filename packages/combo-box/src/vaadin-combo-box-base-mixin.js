@@ -406,15 +406,6 @@ export const ComboBoxBaseMixin = (superClass) =>
 
     /**
      * @param {Event} event
-     * @protected
-     */
-    _onClearButtonClick(event) {
-      event.preventDefault();
-      this._onClearAction();
-    }
-
-    /**
-     * @param {Event} event
      * @private
      */
     _onToggleButtonClick(event) {
@@ -457,9 +448,12 @@ export const ComboBoxBaseMixin = (superClass) =>
       }
       this.__autoselectPending = false;
 
+      // Handled by the listener in `ClearButtonMixin`.
       if (this._isClearButton(event)) {
-        this._onClearButtonClick(event);
-      } else if (event.composedPath().includes(this._toggleElement)) {
+        return;
+      }
+
+      if (event.composedPath().includes(this._toggleElement)) {
         this._onToggleButtonClick(event);
       } else {
         this._onHostClick(event);
@@ -673,14 +667,6 @@ export const ComboBoxBaseMixin = (superClass) =>
           }
         });
       }
-    }
-
-    /**
-     * Override to implement logic for clearing value.
-     * @protected
-     */
-    _onClearAction() {
-      // To be implemented
     }
 
     /**

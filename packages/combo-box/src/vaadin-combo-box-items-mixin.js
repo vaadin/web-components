@@ -190,21 +190,6 @@ export const ComboBoxItemsMixin = (superClass) =>
     }
 
     /**
-     * Override method from `ComboBoxBaseMixin` to deselect
-     * dropdown item by requesting content update on clear.
-     * @param {Event} event
-     * @protected
-     * @override
-     */
-    _onClearButtonClick(event) {
-      super._onClearButtonClick(event);
-
-      if (this.opened) {
-        this.requestContentUpdate();
-      }
-    }
-
-    /**
      * Override an event listener from `ComboBoxBaseMixin` to update
      * the filter and open the dropdown on user input.
      * @param {!Event} event

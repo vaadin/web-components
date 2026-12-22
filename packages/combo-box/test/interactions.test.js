@@ -381,6 +381,14 @@ describe('interactions', () => {
         expect(comboBox.selectedItem).to.be.null;
       });
 
+      it('should propagate prevented click event on clear button click', () => {
+        const spy = sinon.spy();
+        comboBox.parentElement.addEventListener('click', spy);
+        clearButton.click();
+        expect(spy).to.be.calledOnce;
+        expect(spy.firstCall.args[0].defaultPrevented).to.be.true;
+      });
+
       it('should not open the overlay on clear button click', () => {
         clearButton.click();
 
