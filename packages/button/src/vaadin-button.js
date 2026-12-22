@@ -61,6 +61,10 @@ import { ButtonMixin } from './vaadin-button-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @slot - The label text or content of the button.
+ * @slot prefix - The content before the label, such as an icon.
+ * @slot suffix - The content after the label, such as an icon.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-button
  * @extends HTMLElement

@@ -54,6 +54,11 @@ import { ButtonMixin } from './vaadin-button-mixin.js';
  * | `--vaadin-button-text-color`     |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @slot - The label text or content of the button.
+ * @slot prefix - The content before the label, such as an icon.
+ * @slot suffix - The content after the label, such as an icon.
+ * @slot tooltip - A `<vaadin-tooltip>` element.
  */
 declare class Button extends ButtonMixin(ElementMixin(ThemableMixin(HTMLElement))) {
   /**
