@@ -1,6 +1,6 @@
 import { expect } from '@vaadin/chai-plugins';
-import { resetMouse, sendKeys, sendMouse } from '@vaadin/test-runner-commands';
-import { fire, fixtureSync, nextFrame, nextRender, oneEvent } from '@vaadin/testing-helpers';
+import { resetMouse, sendKeys, sendMouse, sendMouseToElement } from '@vaadin/test-runner-commands';
+import { fixtureSync, nextFrame, nextRender, oneEvent } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../src/vaadin-multi-select-combo-box.js';
 import { isTouch } from '@vaadin/component-base/src/browser-utils.js';
@@ -164,10 +164,13 @@ describe('basic', () => {
       expect(comboBox.selectedItems).to.deep.equal([]);
     });
 
-    it('should clear selected items on clear button touchend', () => {
+    (isTouch ? it : it.skip)('should blur other focused element on clear button click on touch', async () => {
+      const lastGlobalFocusable = fixtureSync('<input />');
       comboBox.selectedItems = ['apple', 'orange'];
-      fire(clearButton, 'touchend');
-      expect(comboBox.selectedItems).to.deep.equal([]);
+      lastGlobalFocusable.focus();
+      await sendMouseToElement({ type: 'click', element: clearButton });
+      await resetMouse();
+      expect(document.activeElement).to.equal(document.body);
     });
 
     it('should not clear filter on clear button click', async () => {
