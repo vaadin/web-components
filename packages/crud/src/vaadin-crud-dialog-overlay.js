@@ -55,11 +55,11 @@ class CrudDialogOverlay extends OverlayMixin(DirMixin(ThemableMixin(PolylitMixin
           <div part="content" id="content">
             <slot name="form"></slot>
           </div>
-          <div part="footer" role="toolbar">
+          <footer part="footer">
             <slot name="save-button"></slot>
             <slot name="cancel-button"></slot>
             <slot name="delete-button"></slot>
-          </div>
+          </footer>
         </section>
       </div>
     `;

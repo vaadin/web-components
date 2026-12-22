@@ -70,7 +70,7 @@ class DateRangePickerOverlayContent extends DatePickerOverlayContentMixin(
       <slot name="months"></slot>
       <slot name="years"></slot>
 
-      <div role="toolbar" part="toolbar">
+      <footer part="toolbar">
         <slot name="today-button"></slot>
         <div
           part="years-toggle-button"
@@ -81,7 +81,7 @@ class DateRangePickerOverlayContent extends DatePickerOverlayContentMixin(
           ${this._yearAfterXMonths(this._visibleMonthIndex)}
         </div>
         <slot name="cancel-button"></slot>
-      </div>
+      </footer>
     `;
   }
 

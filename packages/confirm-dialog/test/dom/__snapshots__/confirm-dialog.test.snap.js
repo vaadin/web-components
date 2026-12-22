@@ -154,10 +154,7 @@ snapshots["vaadin-confirm-dialog overlay"] =
       </slot>
     </div>
   </div>
-  <div
-    part="footer"
-    role="toolbar"
-  >
+  <footer part="footer">
     <div
       hidden=""
       part="cancel-button"
@@ -176,7 +173,7 @@ snapshots["vaadin-confirm-dialog overlay"] =
       <slot name="confirm-button">
       </slot>
     </div>
-  </div>
+  </footer>
 </div>
 `;
 /* end snapshot vaadin-confirm-dialog overlay */
