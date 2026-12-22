@@ -931,8 +931,12 @@ class DateRangePicker extends I18nMixin(
       this.__activeInput,
     );
 
-    this.__startText = this.#formatDate(start);
-    this.__endText = this.#formatDate(end);
+    if (start !== this.#displayedStartDate) {
+      this.__startText = this.#formatDate(start);
+    }
+    if (end !== this.#displayedEndDate) {
+      this.__endText = this.#formatDate(end);
+    }
     this.#overlayContent.focusedDate = date;
 
     if (start && end) {

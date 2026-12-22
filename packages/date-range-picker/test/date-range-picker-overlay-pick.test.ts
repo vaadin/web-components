@@ -98,6 +98,13 @@ describe('overlay pick', () => {
       expect(picker.getAttribute('active-input')).to.equal('end');
       expect(document.activeElement).to.equal(endInput);
     });
+
+    it('should keep the text of the end input that cannot be parsed when setting the start', async () => {
+      await openWithTypedDates(picker, '3/1/2020', 'foo', 'start');
+      await clickDate(picker, march(10));
+      expectInputs('3/10/2020', 'foo');
+      expect(document.activeElement).to.equal(endInput);
+    });
   });
 
   describe('end input active', () => {
@@ -141,6 +148,14 @@ describe('overlay pick', () => {
       expect(picker.opened).to.be.true;
       expect(picker.getAttribute('active-input')).to.equal('start');
       expect(document.activeElement).to.equal(startInput);
+    });
+
+    it('should keep the text of the start input that cannot be parsed when setting the end', async () => {
+      await openWithTypedDates(picker, 'foo', '3/20/2020', 'end');
+      await clickDate(picker, march(14));
+      expectInputs('foo', '3/14/2020');
+      expect(document.activeElement).to.equal(startInput);
+      expect(picker.value).to.equal('');
     });
   });
 
