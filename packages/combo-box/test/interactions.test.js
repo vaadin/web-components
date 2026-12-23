@@ -413,6 +413,36 @@ describe('interactions', () => {
 
         expect(event.defaultPrevented).to.be.true;
       });
+
+      it('should not prevent touchend event to allow moving focus', () => {
+        const event = new CustomEvent('touchend', { bubbles: true, composed: true, cancelable: true });
+        clearButton.dispatchEvent(event);
+
+        expect(event.defaultPrevented).to.be.false;
+      });
+
+      describe('focus on click', () => {
+        let lastGlobalFocusable;
+
+        beforeEach(() => {
+          lastGlobalFocusable = comboBox.nextElementSibling;
+          lastGlobalFocusable.focus();
+        });
+
+        afterEach(async () => {
+          await resetMouse();
+        });
+
+        (isTouch ? it.skip : it)('should move focus to the input on desktop', async () => {
+          await sendMouseToElement({ type: 'click', element: clearButton });
+          expect(document.activeElement).to.equal(input);
+        });
+
+        (isTouch ? it : it.skip)('should blur other focused element without focusing the input on touch', async () => {
+          await sendMouseToElement({ type: 'click', element: clearButton });
+          expect(document.activeElement).to.equal(document.body);
+        });
+      });
     });
   });
 });

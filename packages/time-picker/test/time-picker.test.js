@@ -1,4 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
+import { resetMouse, sendMouseToElement } from '@vaadin/test-runner-commands';
 import { enter, fixtureSync, nextFrame, nextRender } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../src/vaadin-time-picker.js';
@@ -164,6 +165,10 @@ describe('time-picker', () => {
       await nextFrame();
     });
 
+    afterEach(async () => {
+      await resetMouse();
+    });
+
     it('should not show clear button when disabled', () => {
       timePicker.disabled = true;
       expect(getComputedStyle(clearButton).display).to.equal('none');
@@ -187,6 +192,14 @@ describe('time-picker', () => {
       clearButton.dispatchEvent(event);
 
       expect(event.defaultPrevented).to.be.true;
+    });
+
+    (isTouch ? it : it.skip)('should blur other focused element on clear button click on touch', async () => {
+      const lastGlobalFocusable = fixtureSync('<input />');
+      timePicker.value = '00:00';
+      lastGlobalFocusable.focus();
+      await sendMouseToElement({ type: 'click', element: clearButton });
+      expect(document.activeElement).to.equal(document.body);
     });
   });
 
