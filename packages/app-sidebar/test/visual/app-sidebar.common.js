@@ -134,6 +134,12 @@ describe('app-sidebar', () => {
                 <vaadin-badge slot="suffix" theme="number-only" number="3"></vaadin-badge>
               </vaadin-side-nav-button>
             </vaadin-side-nav>
+            <vaadin-side-nav slot="footer">
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:cog" slot="prefix"></vaadin-icon>
+                Settings
+              </vaadin-side-nav-item>
+            </vaadin-side-nav>
           </vaadin-app-sidebar>
         `,
         div,
