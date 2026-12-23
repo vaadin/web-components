@@ -48,18 +48,6 @@ export interface EmailFieldEventMap extends HTMLElementEventMap, EmailFieldCusto
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name            | Description
- * ---------------------|----------------
- * `label`              | The label element
- * `input-field`        | The element that wraps prefix, value and suffix
- * `field-button`       | Set on the clear button
- * `clear-button`       | The clear button
- * `error-message`      | The error message element
- * `helper-text`        | The helper text element wrapper
- * `required-indicator` | The `required` state indicator element
- *
  * The following state attributes are available for styling:
  *
  * Attribute            | Description

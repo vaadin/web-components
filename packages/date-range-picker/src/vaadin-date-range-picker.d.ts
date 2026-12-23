@@ -81,22 +81,6 @@ export interface DateRangePickerEventMap extends HTMLElementEventMap, DateRangeP
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name            | Description
- * ---------------------|----------------
- * `label`              | The label element
- * `input-field`        | The element that wraps prefix, inputs and toggle button
- * `separator`          | The separator between the start and the end input
- * `field-button`       | Set on the toggle button
- * `toggle-button`      | The toggle button
- * `error-message`      | The error message element
- * `helper-text`        | The helper text element wrapper
- * `required-indicator` | The `required` state indicator element
- * `backdrop`           | Backdrop of the overlay
- * `overlay`            | The overlay container
- * `content`            | The overlay content
- *
  * The following state attributes are available for styling:
  *
  * Attribute            | Description
@@ -164,6 +148,19 @@ export interface DateRangePickerEventMap extends HTMLElementEventMap, DateRangeP
  * @slot helper - Custom helper content, displayed below the field.
  * @slot error-message - Custom error message content, displayed when the field is invalid.
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ *
+ * @csspart label - The slotted label element wrapper.
+ * @csspart input-field - The element that wraps prefix, inputs and toggle button.
+ * @csspart separator - The separator between the start and the end input.
+ * @csspart field-button - Set on the toggle button.
+ * @csspart toggle-button - The toggle button.
+ * @csspart error-message - The slotted error message element wrapper.
+ * @csspart helper-text - The slotted helper text element wrapper.
+ * @csspart required-indicator - The `required` state indicator element.
+ * @csspart backdrop - The backdrop of the overlay.
+ * @csspart overlay - The overlay container.
+ * @csspart content - The overlay content.
+ *
  * @fires {Event} change - Fired when the user commits a value change.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
  * @fires {CustomEvent} opened-changed - Fired when the `opened` property changes.
