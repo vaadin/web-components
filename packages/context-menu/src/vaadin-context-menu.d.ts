@@ -278,8 +278,6 @@ export interface ContextMenuEventMap<TItem extends ContextMenuItemData = Context
  *
  * ### Styling
  *
- * ### Custom CSS Properties
- *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                   | Description

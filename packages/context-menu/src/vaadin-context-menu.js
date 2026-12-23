@@ -220,8 +220,6 @@ import { ContextMenuMixin } from './vaadin-context-menu-mixin.js';
  *
  * ### Styling
  *
- * ### Custom CSS Properties
- *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                   | Description
