@@ -125,13 +125,8 @@ describe('app-sidebar', () => {
             <vaadin-icon icon="vaadin:vaadin-h" slot="logo"></vaadin-icon>
             <vaadin-side-nav>
               <vaadin-side-nav-item>
-                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
-                Home
-              </vaadin-side-nav-item>
-              <vaadin-side-nav-item>
                 <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
                 Inbox
-                <vaadin-badge slot="suffix" theme="number-only" number="3"></vaadin-badge>
               </vaadin-side-nav-item>
               <vaadin-side-nav-button>
                 <vaadin-icon icon="vaadin:bell" slot="prefix"></vaadin-icon>
