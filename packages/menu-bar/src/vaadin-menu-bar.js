@@ -33,12 +33,6 @@ import { MenuBarMixin } from './vaadin-menu-bar-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are exposed for styling:
- *
- * Part name         | Description
- * ------------------|----------------
- * `container`       | The container wrapping menu bar buttons.
- *
  * The following state attributes are available for styling:
  *
  * Attribute           | Description
@@ -73,6 +67,9 @@ import { MenuBarMixin } from './vaadin-menu-bar-mixin.js';
  * `expanded` | Expanded parent item.
  *
  * @slot tooltip - A `<vaadin-tooltip>` element for the menu item tooltips.
+ *
+ * @csspart container - The element that wraps the menu bar buttons.
+ *
  * @fires {CustomEvent<boolean>} item-selected - Fired when a submenu item or menu bar button without children is clicked.
  *
  * @attr {string} theme - The theme variants to apply to the component.
