@@ -22,13 +22,6 @@ import { ProgressMixin } from './vaadin-progress-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name  | Description
- * -----------|----------------
- * `bar`      | Progress-bar's background
- * `value`    | Progress-bar's foreground
- *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                          |
@@ -50,6 +43,9 @@ import { ProgressMixin } from './vaadin-progress-mixin.js';
  * `indeterminate` | Set to an indeterminate progress bar
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @csspart bar - The background of the progress bar.
+ * @csspart value - The foreground of the progress bar, which shows the current value.
  *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-progress-bar

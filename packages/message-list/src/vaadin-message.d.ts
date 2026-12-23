@@ -29,21 +29,6 @@ export type MessageEventMap = HTMLElementEventMap & {
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name           | Description
- * --------------------|----------------
- * `name`              | Author's name
- * `time`              | When the message was posted
- * `content`           | The message itself as a slotted content
- * `attachments`       | Container for the attachments
- * `attachment`        | Individual attachment button
- * `attachment-image`  | Image attachment button (in addition to `attachment`)
- * `attachment-file`   | File attachment button (in addition to `attachment`)
- * `attachment-preview`| Image preview inside an image attachment
- * `attachment-icon`   | File icon inside a file attachment
- * `attachment-name`   | File name inside a file attachment
- *
  * The following state attributes are available for styling:
  *
  * Attribute           | Description
@@ -99,6 +84,20 @@ export type MessageEventMap = HTMLElementEventMap & {
  *
  * @slot - The message text.
  * @slot avatar - A custom avatar element that replaces the default `<vaadin-avatar>`.
+ *
+ * @csspart content - The element that wraps the header, the attachments and the message text.
+ * @csspart header - The element that wraps the name and the time.
+ * @csspart name - The author's name.
+ * @csspart time - The time when the message was posted.
+ * @csspart attachments - The container for the attachments.
+ * @csspart attachment - The button for one attachment.
+ * @csspart attachment-image - The button for an image attachment, in addition to `attachment`.
+ * @csspart attachment-file - The button for a file attachment, in addition to `attachment`.
+ * @csspart attachment-preview - The image preview inside an image attachment.
+ * @csspart attachment-icon - The file icon inside a file attachment.
+ * @csspart attachment-name - The file name inside a file attachment.
+ * @csspart message - The element that wraps the slotted message text.
+ *
  * @fires {CustomEvent} attachment-click - Fired when an attachment is clicked.
  */
 declare class Message extends MessageMixin(ThemableMixin(ElementMixin(HTMLElement))) {

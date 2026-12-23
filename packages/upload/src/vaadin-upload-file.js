@@ -17,23 +17,6 @@ import { UploadFileMixin } from './vaadin-upload-file-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name        | Description
- * -----------------|-------------
- * `thumbnail`      | Image thumbnail for image files (used with `thumbnails` theme)
- * `loader`         | Loading spinner (used with `thumbnails` theme)
- * `done-icon`      | File done status icon
- * `warning-icon`   | File warning status icon
- * `meta`           | Container for file name, status and error messages
- * `name`           | File name
- * `error`          | Error message, shown when error happens
- * `status`         | Status message
- * `commands`       | Container for file command buttons
- * `start-button`   | Start file upload button
- * `retry-button`   | Retry file upload button
- * `remove-button`  | Remove file button
- *
  * The following state attributes are available for styling:
  *
  * Attribute        | Description
@@ -77,6 +60,20 @@ import { UploadFileMixin } from './vaadin-upload-file-mixin.js';
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot progress - A custom progress element that replaces the default `<vaadin-progress-bar>`. The element receives the `value` (from 0 to 1) and `indeterminate` properties.
+ *
+ * @csspart thumbnail - The image thumbnail for image files, used with the `thumbnails` theme.
+ * @csspart loader - The loading spinner, used with the `thumbnails` theme.
+ * @csspart done-icon - The icon for the done status.
+ * @csspart warning-icon - The icon for the warning status.
+ * @csspart meta - The container for the file name, the status and the error message.
+ * @csspart name - The file name.
+ * @csspart error - The error message, shown when an error happens.
+ * @csspart status - The status message.
+ * @csspart commands - The container for the file command buttons.
+ * @csspart start-button - The button that starts the file upload.
+ * @csspart retry-button - The button that retries the file upload.
+ * @csspart remove-button - The button that removes the file.
+ *
  * @fires {CustomEvent} file-abort - Fired when the abort button is pressed to request aborting the upload of this file.
  * @fires {CustomEvent} file-retry - Fired when the retry button is pressed to request retrying the upload of this file.
  * @fires {CustomEvent} file-start - Fired when the start button is pressed to request starting the upload of this file.
