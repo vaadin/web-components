@@ -138,7 +138,7 @@ describe('side-nav-item', () => {
         await resetMouse();
       });
 
-      it('basic', async () => {
+      it('default', async () => {
         await sendMouseToElement({ type: 'move', element: content });
         await nextRender();
         await visualDiff(div, 'icon-only-tooltip');
