@@ -38,7 +38,9 @@
       import '@vaadin/checkbox';
       import '@vaadin/icon';
       import '@vaadin/icons';
+      import '@vaadin/popover';
       import '@vaadin/side-nav';
+      import '@vaadin/side-nav/vaadin-side-nav-button.js';
 
       const sidebar = document.querySelector('vaadin-app-sidebar');
       const sideNav = sidebar.querySelector('vaadin-side-nav:not([slot])');
@@ -144,11 +146,11 @@
           <vaadin-side-nav-item slot="children" path="/support/help">Help Center</vaadin-side-nav-item>
           <vaadin-side-nav-item slot="children" path="/support/contact">Contact Us</vaadin-side-nav-item>
         </vaadin-side-nav-item>
-        <vaadin-side-nav-item path="/notifications">
+        <vaadin-side-nav-button id="notifications">
           <vaadin-icon src="../assets/lucide-icons/bell.svg" slot="prefix"></vaadin-icon>
           Notifications
           <vaadin-badge slot="suffix" theme="filled error" number="99" aria-label="(99 unread)"></vaadin-badge>
-        </vaadin-side-nav-item>
+        </vaadin-side-nav-button>
         <vaadin-side-nav-item path="/profile">
           <vaadin-icon icon="vaadin:user" slot="prefix"></vaadin-icon>
           Olivia
@@ -156,6 +158,10 @@
         </vaadin-side-nav-item>
       </vaadin-side-nav>
     </vaadin-app-sidebar>
+
+    <vaadin-popover for="notifications" position="end-bottom" theme="arrow" accessible-name="Notifications">
+      <p>99 unread notifications</p>
+    </vaadin-popover>
 
     <div class="controls">
       <vaadin-checkbox id="logo" label="Logo" checked></vaadin-checkbox>

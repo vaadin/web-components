@@ -5,6 +5,7 @@ import '@vaadin/vaadin-lumo-styles/src/props/index.css';
 import '@vaadin/vaadin-lumo-styles/components/side-nav.css';
 import '@vaadin/vaadin-lumo-styles/components/icon.css';
 import '../not-animated-styles.css';
+import '../../../vaadin-side-nav-button.js';
 import '../../../vaadin-side-nav.js';
 import '@vaadin/icon';
 import '@vaadin/icons';
@@ -55,7 +56,7 @@ describe('side-nav', () => {
     });
   });
 
-  it('custom prefix', async () => {
+  it('prefix', async () => {
     element = fixtureSync(
       `
       <vaadin-side-nav>
@@ -67,12 +68,16 @@ describe('side-nav', () => {
           <span slot="prefix" style="display: block; width: 1em; height: 1em; border: 2px solid; border-radius: 50%"></span>
           <span>Sent</span>
         </vaadin-side-nav-item>
+        <vaadin-side-nav-button>
+          <vaadin-icon icon="vaadin:bell" slot="prefix"></vaadin-icon>
+          <span>Notifications</span>
+        </vaadin-side-nav-button>
       </vaadin-side-nav>
       `,
       div,
     );
     await nextRender();
-    await visualDiff(div, 'custom-prefix');
+    await visualDiff(div, 'prefix');
   });
 
   describe('icon-only', () => {
