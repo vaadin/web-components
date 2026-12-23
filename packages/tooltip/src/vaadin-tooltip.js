@@ -39,13 +39,6 @@ import { TooltipMixin } from './vaadin-tooltip-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name   | Description
- * ----------- | ---------------
- * `overlay`   | The overlay element
- * `content`   | The overlay content element
- *
  * The following state attributes are available for styling:
  *
  * Attribute        | Description
@@ -74,6 +67,9 @@ import { TooltipMixin } from './vaadin-tooltip-mixin.js';
  * | `--vaadin-tooltip-text-color`    |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @csspart overlay - The overlay container.
+ * @csspart content - The overlay content.
  *
  * @fires {CustomEvent} content-changed - Fired when the tooltip text content is changed.
  *
