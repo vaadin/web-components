@@ -33,12 +33,6 @@ export type DetailsEventMap = DetailsCustomEventMap & HTMLElementEventMap;
  *
  * ### Styling
  *
- * The following shadow DOM parts are exposed for styling:
- *
- * Part name        | Description
- * -----------------|----------------
- * `content`        | The wrapper for the collapsible details content.
- *
  * The following state attributes are available for styling:
  *
  * Attribute      | Description
@@ -54,6 +48,9 @@ export type DetailsEventMap = DetailsCustomEventMap & HTMLElementEventMap;
  * @slot - The collapsible content.
  * @slot summary - A `<vaadin-details-summary>` element with the summary text.
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ *
+ * @csspart content - The wrapper for the collapsible details content.
+ *
  * @fires {CustomEvent} opened-changed - Fired when the `opened` property changes.
  */
 declare class Details extends DetailsBaseMixin(ElementMixin(ThemableMixin(HTMLElement))) {
