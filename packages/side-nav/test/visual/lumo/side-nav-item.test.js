@@ -1,4 +1,4 @@
-import { resetMouse, sendKeys, sendMouseToElement } from '@vaadin/test-runner-commands';
+import { resetMouse, sendKeys, sendMouse, sendMouseToElement } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/vaadin-lumo-styles/src/global/index.css';
@@ -42,6 +42,10 @@ describe('side-nav-item', () => {
       await nextRender();
     });
 
+    afterEach(async () => {
+      await resetMouse();
+    });
+
     it('focused', async () => {
       await sendKeys({ press: 'Tab' });
       await visualDiff(div, 'focused');
@@ -64,6 +68,14 @@ describe('side-nav-item', () => {
       element.disabled = true;
       await nextRender();
       await visualDiff(div, 'disabled');
+    });
+
+    it('disabled active', async () => {
+      element.disabled = true;
+      await nextRender();
+      await sendMouseToElement({ type: 'move', element: element.shadowRoot.querySelector('[part="link"]') });
+      await sendMouse({ type: 'down' });
+      await visualDiff(div, 'disabled-active');
     });
   });
 
