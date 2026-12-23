@@ -106,12 +106,14 @@ export interface SwitchEventMap extends HTMLElementEventMap, SwitchCustomEventMa
  * @slot helper - Custom helper content, displayed below the switch.
  * @slot error-message - Custom error message content, displayed when the switch is invalid.
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ *
  * @csspart switch - The track element that holds the marker.
  * @csspart marker - The marker element inside the track.
  * @csspart label - The slotted label element wrapper.
  * @csspart helper-text - The slotted helper text element wrapper.
  * @csspart error-message - The slotted error message element wrapper.
  * @csspart required-indicator - The `required` state indicator element.
+ *
  * @fires {Event} change - Fired when the switch is toggled by the user.
  * @fires {CustomEvent} checked-changed - Fired when the `checked` property changes.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.

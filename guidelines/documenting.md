@@ -80,7 +80,9 @@ in a Markdown table under `### Styling`; new and updated components use
  *
  * @slot - The content of the element.
  * @slot prefix - The content before the label.
+ *
  * @csspart label - The label element.
+ *
  * @fires {Event} change - Fired when the value changes.
  * @fires {CustomEvent} value-changed - Fired when the `value` property changes.
  *
