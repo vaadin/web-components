@@ -49,9 +49,9 @@ its superclass element. Write the tags in the `.js` and the `.d.ts` file.
 
 ## Component class JSDoc
 
-Use this canonical shape. Some components still list their shadow DOM parts
-in a Markdown table under `### Styling`; new and updated components use
-`@csspart` tags instead.
+Use this canonical shape. Components not yet migrated still list their shadow
+DOM parts in a Markdown table under `### Styling`. A change that edits those
+parts must move them to `@csspart` tags.
 
 ```js
 /**
