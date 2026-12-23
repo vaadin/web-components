@@ -1,4 +1,4 @@
-import { sendKeys } from '@vaadin/test-runner-commands';
+import { resetMouse, sendKeys, sendMouseToElement } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/vaadin-lumo-styles/src/global/index.css';
@@ -7,11 +7,14 @@ import '@vaadin/vaadin-lumo-styles/components/side-nav.css';
 import '@vaadin/vaadin-lumo-styles/components/icon.css';
 import '@vaadin/vaadin-lumo-styles/components/badge.css';
 import '../not-animated-styles.css';
+import '@vaadin/vaadin-lumo-styles/components/tooltip.css';
+import '@vaadin/tooltip/test/not-animated-styles.css';
 import '../../../vaadin-side-nav-button.js';
 import '../../../vaadin-side-nav.js';
 import '@vaadin/badge';
 import '@vaadin/icon';
 import '@vaadin/icons';
+import { Tooltip } from '@vaadin/tooltip/src/vaadin-tooltip.js';
 
 describe('side-nav-button', () => {
   let div, element;
@@ -74,5 +77,38 @@ describe('side-nav-button', () => {
     element.querySelector('[slot="prefix"]').remove();
     await nextRender();
     await visualDiff(div, 'icon-on-top-no-prefix');
+  });
+
+  describe('tooltip', () => {
+    let content;
+
+    before(() => {
+      Tooltip.setDefaultHoverDelay(0);
+    });
+
+    beforeEach(async () => {
+      element.mode = 'icon-only';
+      div.style.paddingInlineEnd = '100px';
+      await nextRender();
+      content = element.shadowRoot.querySelector('[part="content"]');
+    });
+
+    afterEach(async () => {
+      await resetMouse();
+    });
+
+    it('default', async () => {
+      await sendMouseToElement({ type: 'move', element: content });
+      await nextRender();
+      await visualDiff(div, 'icon-only-tooltip');
+    });
+
+    it('disabled', async () => {
+      element.disabled = true;
+      await nextRender();
+      await sendMouseToElement({ type: 'move', element: content });
+      await nextRender();
+      await visualDiff(div, 'icon-only-tooltip-disabled');
+    });
   });
 });
