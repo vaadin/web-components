@@ -23,12 +23,6 @@ export * from './vaadin-radio-button-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name   | Description
- * ------------|----------------
- * `radio`     | The wrapper element which contains slotted `<input type="radio">`.
- *
  * The following state attributes are available for styling:
  *
  * Attribute    | Description
@@ -60,6 +54,7 @@ export * from './vaadin-radio-button-mixin.js';
  *
  * @slot input - A native `<input type="radio">` element that replaces the default one.
  * @slot label - A `<label>` element with custom label content.
+ * @csspart radio - The element representing a stylable custom radio button.
  * @fires {CustomEvent} checked-changed - Fired when the `checked` property changes.
  */
 declare class RadioButton extends RadioButtonMixin(ElementMixin(ThemableMixin(HTMLElement))) {

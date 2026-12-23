@@ -46,16 +46,6 @@ export interface CheckboxGroupEventMap extends HTMLElementEventMap, CheckboxGrou
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name            | Description
- * ---------------------|----------------
- * `label`              | The slotted label element wrapper
- * `group-field`        | The checkbox elements wrapper
- * `helper-text`        | The slotted helper text element wrapper
- * `error-message`      | The slotted error message element wrapper
- * `required-indicator` | The `required` state indicator element
- *
  * The following state attributes are available for styling:
  *
  * Attribute           | Description
@@ -99,6 +89,11 @@ export interface CheckboxGroupEventMap extends HTMLElementEventMap, CheckboxGrou
  * @slot helper - Custom helper content, displayed below the group.
  * @slot error-message - Custom error message content, displayed when the group is invalid.
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ * @csspart label - The slotted label element wrapper.
+ * @csspart group-field - The checkbox elements wrapper.
+ * @csspart helper-text - The slotted helper text element wrapper.
+ * @csspart error-message - The slotted error message element wrapper.
+ * @csspart required-indicator - The `required` state indicator element.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
  * @fires {CustomEvent} value-changed - Fired when the `value` property changes.
  * @fires {CustomEvent} validated - Fired whenever the field is validated.

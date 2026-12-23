@@ -57,16 +57,6 @@ export interface CheckboxEventMap extends HTMLElementEventMap, CheckboxCustomEve
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name            | Description
- * ---------------------|-------------
- * `checkbox`           | The element representing a stylable custom checkbox
- * `label`              | The slotted label element wrapper
- * `helper-text`        | The slotted helper text element wrapper
- * `error-message`      | The slotted error message element wrapper
- * `required-indicator` | The `required` state indicator element
- *
  * The following state attributes are available for styling:
  *
  * Attribute            | Description
@@ -118,6 +108,11 @@ export interface CheckboxEventMap extends HTMLElementEventMap, CheckboxCustomEve
  * @slot helper - Custom helper content, displayed below the checkbox.
  * @slot error-message - Custom error message content, displayed when the checkbox is invalid.
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ * @csspart checkbox - The element representing a stylable custom checkbox.
+ * @csspart label - The slotted label element wrapper.
+ * @csspart helper-text - The slotted helper text element wrapper.
+ * @csspart error-message - The slotted error message element wrapper.
+ * @csspart required-indicator - The `required` state indicator element.
  * @fires {Event} change - Fired when the checkbox is checked or unchecked by the user.
  * @fires {CustomEvent} checked-changed - Fired when the `checked` property changes.
  * @fires {CustomEvent} indeterminate-changed - Fired when the `indeterminate` property changes.
