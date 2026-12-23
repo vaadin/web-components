@@ -78,9 +78,9 @@ export const appSidebarStyles = css`
     align-self: stretch;
   }
 
-  /* The title wraps to the rail width instead of making the rail wider */
   :host([rail]) ::slotted([slot='title']) {
     align-self: stretch;
+    /* The title wraps to the rail width instead of making the rail wider */
     contain: inline-size;
     text-align: center;
   }
