@@ -70,7 +70,7 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  * @slot - The `<vaadin-side-nav-item>` and `<vaadin-side-nav-button>` elements of the navigation.
  * @slot label - The label (text) inside the side nav.
  *
- * @csspart label - The slotted label element wrapper.
+ * @csspart label - The element that wraps the `label` slot. When `collapsible` is set, it is the button that toggles the nav.
  * @csspart children - The element that wraps child items.
  * @csspart toggle-button - The toggle button.
  *

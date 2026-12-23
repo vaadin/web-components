@@ -63,6 +63,7 @@ import { TabSheetMixin } from './vaadin-tabsheet-mixin.js';
  *
  * @csspart tabs-container - The container for the slotted prefix, tabs and suffix.
  * @csspart content - The container for the slotted panels.
+ * @csspart loader - The loading indicator shown while a tab without associated content is selected.
  *
  * @fires {CustomEvent} items-changed - Fired when the `items` property changes.
  * @fires {CustomEvent} selected-changed - Fired when the `selected` property changes.
