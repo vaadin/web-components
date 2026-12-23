@@ -1,4 +1,4 @@
-import { resetMouse, sendKeys, sendMouse } from '@vaadin/test-runner-commands';
+import { resetMouse, sendKeys, sendMouseToElement } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/vaadin-lumo-styles/src/global/index.css';
@@ -14,7 +14,6 @@ import '@vaadin/badge';
 import '@vaadin/icon';
 import '@vaadin/icons';
 import { Tooltip } from '@vaadin/tooltip/src/vaadin-tooltip.js';
-import { mouseenter } from '@vaadin/tooltip/test/helpers.js';
 
 describe('side-nav-item', () => {
   let div, element;
@@ -128,7 +127,7 @@ describe('side-nav-item', () => {
       });
 
       it('basic', async () => {
-        mouseenter(content);
+        await sendMouseToElement({ type: 'move', element: content });
         await nextRender();
         await visualDiff(div, 'icon-only-tooltip');
       });
@@ -136,8 +135,7 @@ describe('side-nav-item', () => {
       it('disabled', async () => {
         element.disabled = true;
         await nextRender();
-        const { x, y } = content.getBoundingClientRect();
-        await sendMouse({ type: 'move', position: [Math.ceil(x) + 2, Math.ceil(y) + 2] });
+        await sendMouseToElement({ type: 'move', element: content });
         await nextRender();
         await visualDiff(div, 'icon-only-tooltip-disabled');
       });
