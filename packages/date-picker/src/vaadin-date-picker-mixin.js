@@ -1185,9 +1185,8 @@ export const DatePickerMixin = (subclass) =>
         return;
       }
 
-      // Clear button click is handled in separate listener
-      // but bubbles to the host, so we need to ignore it.
-      if (!this._isClearButton(event)) {
+      // Ignore already handled clicks, e.g. on the clear button.
+      if (!event.defaultPrevented) {
         this._onHostClick(event);
       }
     }
@@ -1316,11 +1315,6 @@ export const DatePickerMixin = (subclass) =>
       } else {
         this._applyInputValue(this._selectedDate);
       }
-    }
-
-    /** @protected */
-    _isClearButton(event) {
-      return event.composedPath()[0] === this.clearElement;
     }
 
     /**
