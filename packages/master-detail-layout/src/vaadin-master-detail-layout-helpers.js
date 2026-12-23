@@ -88,7 +88,6 @@ function animate(element, direction, effects, progress) {
     keyframes.translate = [offset, 0];
   }
 
-  // Do not use a negative `playbackRate`: Chrome can paint the end state for a frame.
   const isOut = direction === 'out';
   const newAnimation = element.animate(keyframes, {
     id: ANIMATION_ID,
