@@ -100,8 +100,6 @@ describe('Transitions', () => {
       expect(layout.hasAttribute('transition')).to.be.false;
     });
 
-    // A negative playback rate makes Chrome paint the closed state for a frame
-    // before the animation. Unit tests cannot observe the painted frames.
     it('should not use negative playback rate for remove transition', async () => {
       layout.forceOverlay = true;
       await layout._setDetail(document.createElement('detail-content'));
