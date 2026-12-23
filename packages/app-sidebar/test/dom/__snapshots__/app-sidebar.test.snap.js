@@ -112,3 +112,81 @@ snapshots["vaadin-app-sidebar shadow rail icon-on-top"] =
 `;
 /* end snapshot vaadin-app-sidebar shadow rail icon-on-top */
 
+snapshots["vaadin-app-sidebar host rail icon-only"] = 
+`<vaadin-app-sidebar rail="">
+  <vaadin-side-nav
+    has-children=""
+    mode="icon-only"
+    role="navigation"
+  >
+    <vaadin-side-nav-item
+      mode="icon-only"
+      role="listitem"
+    >
+      Item
+      <vaadin-tooltip
+        aria-hidden="true"
+        data-slot-ignore=""
+        modeless=""
+        position="end"
+        slot="tooltip"
+      >
+        <div
+          id="vaadin-tooltip-1"
+          role="tooltip"
+          slot="overlay"
+        >
+          Item
+        </div>
+      </vaadin-tooltip>
+    </vaadin-side-nav-item>
+    <vaadin-side-nav-button
+      mode="icon-only"
+      role="listitem"
+    >
+      Button
+      <vaadin-tooltip
+        aria-hidden="true"
+        data-slot-ignore=""
+        modeless=""
+        position="end"
+        slot="tooltip"
+      >
+        <div
+          id="vaadin-tooltip-2"
+          role="tooltip"
+          slot="overlay"
+        >
+          Button
+        </div>
+      </vaadin-tooltip>
+    </vaadin-side-nav-button>
+  </vaadin-side-nav>
+</vaadin-app-sidebar>
+`;
+/* end snapshot vaadin-app-sidebar host rail icon-only */
+
+snapshots["vaadin-app-sidebar host rail icon-on-top"] = 
+`<vaadin-app-sidebar rail="">
+  <vaadin-side-nav
+    has-children=""
+    mode="icon-on-top"
+    role="navigation"
+  >
+    <vaadin-side-nav-item
+      mode="icon-on-top"
+      role="listitem"
+    >
+      Item
+    </vaadin-side-nav-item>
+    <vaadin-side-nav-button
+      mode="icon-on-top"
+      role="listitem"
+    >
+      Button
+    </vaadin-side-nav-button>
+  </vaadin-side-nav>
+</vaadin-app-sidebar>
+`;
+/* end snapshot vaadin-app-sidebar host rail icon-on-top */
+

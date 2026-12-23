@@ -1,7 +1,9 @@
 import { expect } from '@vaadin/chai-plugins';
 import { fixtureSync, nextFrame, nextRender } from '@vaadin/testing-helpers';
 import '../enable-feature-flag.js';
+import '@vaadin/side-nav/src/vaadin-side-nav-button.js';
 import '../../src/vaadin-app-sidebar.js';
+import { resetUniqueId } from '@vaadin/component-base/src/unique-id-utils.js';
 
 describe('vaadin-app-sidebar', () => {
   let sidebar;
@@ -38,6 +40,31 @@ describe('vaadin-app-sidebar', () => {
       sidebar.appendChild(footer);
       await nextFrame();
       await expect(sidebar).dom.to.equalSnapshot();
+    });
+
+    describe('rail', () => {
+      beforeEach(async () => {
+        resetUniqueId();
+        sidebar = fixtureSync(`
+          <vaadin-app-sidebar rail>
+            <vaadin-side-nav>
+              <vaadin-side-nav-item>Item</vaadin-side-nav-item>
+              <vaadin-side-nav-button>Button</vaadin-side-nav-button>
+            </vaadin-side-nav>
+          </vaadin-app-sidebar>
+        `);
+        await nextRender();
+      });
+
+      it('icon-only', async () => {
+        await expect(sidebar).dom.to.equalSnapshot();
+      });
+
+      it('icon-on-top', async () => {
+        sidebar.railMode = 'icon-on-top';
+        await nextRender();
+        await expect(sidebar).dom.to.equalSnapshot();
+      });
     });
   });
 

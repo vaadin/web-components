@@ -3,6 +3,7 @@ import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/icon';
 import '@vaadin/icons';
 import '@vaadin/side-nav';
+import '@vaadin/side-nav/vaadin-side-nav-button.js';
 
 describe('app-sidebar', () => {
   let div, sidebar;
@@ -134,6 +135,10 @@ describe('app-sidebar', () => {
                 <vaadin-icon icon="vaadin:trash" slot="prefix"></vaadin-icon>
                 Deleted messages
               </vaadin-side-nav-item>
+              <vaadin-side-nav-button>
+                <vaadin-icon icon="vaadin:bell" slot="prefix"></vaadin-icon>
+                Notifications
+              </vaadin-side-nav-button>
             </vaadin-side-nav>
           </vaadin-app-sidebar>
         `,
