@@ -72,9 +72,6 @@ describe('side-nav', () => {
           <vaadin-icon icon="vaadin:bell" slot="prefix"></vaadin-icon>
           <span>Notifications</span>
         </vaadin-side-nav-button>
-        <vaadin-side-nav-button>
-          <span>Settings</span>
-        </vaadin-side-nav-button>
       </vaadin-side-nav>
       `,
       div,

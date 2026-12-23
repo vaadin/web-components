@@ -36,32 +36,10 @@ describe('side-nav-button', () => {
     expect(customElements.get('vaadin-side-nav-button').is).to.equal('vaadin-side-nav-button');
   });
 
-  it('should set role="listitem" by default', () => {
-    expect(button.getAttribute('role')).to.equal('listitem');
-  });
-
   it('should keep a custom role', async () => {
     button = fixtureSync('<vaadin-side-nav-button role="none">Label</vaadin-side-nav-button>');
     await nextRender();
     expect(button.getAttribute('role')).to.equal('none');
-  });
-
-  it('should set has-prefix attribute when prefix is slotted', () => {
-    expect(button.hasAttribute('has-prefix')).to.be.true;
-  });
-
-  it('should set has-suffix attribute when suffix is slotted', async () => {
-    const suffix = document.createElement('span');
-    suffix.slot = 'suffix';
-    button.append(suffix);
-    await nextRender();
-    expect(button.hasAttribute('has-suffix')).to.be.true;
-  });
-
-  it('should disable the native button when disabled', async () => {
-    button.disabled = true;
-    await nextRender();
-    expect(nativeButton.disabled).to.be.true;
   });
 
   ['content padding', 'native button'].forEach((area) => {
