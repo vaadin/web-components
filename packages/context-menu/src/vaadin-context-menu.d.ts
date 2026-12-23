@@ -278,14 +278,6 @@ export interface ContextMenuEventMap<TItem extends ContextMenuItemData = Context
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name        | Description
- * -----------------|-------------------------------------------
- * `backdrop`       | Backdrop of the overlay
- * `overlay`        | The overlay container
- * `content`        | The overlay content
- *
  * ### Custom CSS Properties
  *
  * The following custom CSS properties are available for styling:
@@ -309,6 +301,11 @@ export interface ContextMenuEventMap<TItem extends ContextMenuItemData = Context
  * @slot - The target content that opens the menu.
  * @slot overlay - A `<vaadin-context-menu-list-box>` element with the menu items, as an alternative to the `items` property.
  * @slot tooltip - A `<vaadin-tooltip>` element for the menu item tooltips.
+ *
+ * @csspart backdrop - The backdrop of the overlay.
+ * @csspart overlay - The overlay container.
+ * @csspart content - The overlay content.
+ *
  * @fires {CustomEvent} opened-changed - Fired when the `opened` property changes.
  * @fires {CustomEvent} item-selected - Fired when an item is selected when the context menu is populated using the `items` API.
  * @fires {CustomEvent} closed - Fired when the context menu is closed.
