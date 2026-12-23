@@ -1,5 +1,6 @@
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
+import '@vaadin/badge';
 import '@vaadin/icon';
 import '@vaadin/icons';
 import '@vaadin/side-nav';
@@ -126,18 +127,12 @@ describe('app-sidebar', () => {
               <vaadin-side-nav-item>
                 <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
                 Inbox
-              </vaadin-side-nav-item>
-              <vaadin-side-nav-item>
-                <vaadin-icon icon="vaadin:paperplane" slot="prefix"></vaadin-icon>
-                Sent
-              </vaadin-side-nav-item>
-              <vaadin-side-nav-item>
-                <vaadin-icon icon="vaadin:trash" slot="prefix"></vaadin-icon>
-                Deleted messages
+                <vaadin-badge slot="suffix" theme="number-only" number="3"></vaadin-badge>
               </vaadin-side-nav-item>
               <vaadin-side-nav-button>
                 <vaadin-icon icon="vaadin:bell" slot="prefix"></vaadin-icon>
                 Notifications
+                <vaadin-badge slot="suffix" theme="number-only" number="3"></vaadin-badge>
               </vaadin-side-nav-button>
             </vaadin-side-nav>
           </vaadin-app-sidebar>
