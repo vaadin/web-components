@@ -15,14 +15,10 @@ import { multiSelectComboBoxChipStyles } from './styles/vaadin-multi-select-comb
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name        | Description
- * -----------------|-------------
- * `label`          | Element containing the label
- * `remove-button`  | Remove button
- *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @csspart label - The element that contains the chip label.
+ * @csspart remove-button - The button that removes the chip.
  *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-multi-select-combo-box-chip
