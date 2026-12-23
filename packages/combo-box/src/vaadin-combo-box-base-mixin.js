@@ -106,11 +106,9 @@ export const ComboBoxBaseMixin = (superClass) =>
       this._closeOnBlurIsPrevented;
 
       this._boundOverlaySelectedItemChanged = this._overlaySelectedItemChanged.bind(this);
-      this._boundOnClearButtonMouseDown = this.__onClearButtonMouseDown.bind(this);
       this._boundOnClick = this._onClick.bind(this);
       this._boundOnOverlayTouchAction = this._onOverlayTouchAction.bind(this);
       this._boundOnOverlayClick = this.__onOverlayClick.bind(this);
-      this._boundOnTouchend = this._onTouchend.bind(this);
     }
 
     /**
@@ -164,11 +162,6 @@ export const ComboBoxBaseMixin = (superClass) =>
       this._initOverlay();
 
       this.addEventListener('click', this._boundOnClick);
-      this.addEventListener('touchend', this._boundOnTouchend);
-
-      if (this.clearElement) {
-        this.clearElement.addEventListener('mousedown', this._boundOnClearButtonMouseDown);
-      }
     }
 
     /** @protected */
@@ -408,15 +401,21 @@ export const ComboBoxBaseMixin = (superClass) =>
       this._closeOnBlurIsPrevented = false;
     }
 
+    /**
+     * Override method inherited from `ClearButtonMixin`
+     * to not blur on clear button mousedown when opened.
+     *
+     * @return {boolean}
+     * @protected
+     * @override
+     */
+    _shouldKeepFocusOnClearMousedown() {
+      return this.opened || super._shouldKeepFocusOnClearMousedown();
+    }
+
     /** @protected */
     _isClearButton(event) {
       return event.composedPath()[0] === this.clearElement;
-    }
-
-    /** @private */
-    __onClearButtonMouseDown(event) {
-      event.preventDefault(); // Prevent native focusout event
-      this.inputElement.focus();
     }
 
     /**
@@ -479,16 +478,6 @@ export const ComboBoxBaseMixin = (superClass) =>
       } else {
         this._onHostClick(event);
       }
-    }
-
-    /** @private */
-    _onTouchend(event) {
-      if (!this.clearElement || event.composedPath()[0] !== this.clearElement) {
-        return;
-      }
-
-      event.preventDefault();
-      this._onClearAction();
     }
 
     /**
