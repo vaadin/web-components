@@ -31,21 +31,6 @@ import { SliderMixin } from './vaadin-slider-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name            | Description
- * ---------------------|-----------------
- * `label`              | The label element
- * `required-indicator` | The required indicator element
- * `helper-text`        | The helper text element
- * `error-message`      | The error message element
- * `track`              | The slider track
- * `track-fill`         | The filled portion of the track
- * `thumb`              | The slider thumb
- * `marks`              | Container for min/max labels
- * `min`                | Minimum value label
- * `max`                | Maximum value label
- *
  * The following state attributes are available for styling:
  *
  * Attribute          | Description
@@ -121,6 +106,18 @@ import { SliderMixin } from './vaadin-slider-mixin.js';
  * @slot label - A `<label>` element with custom label content.
  * @slot helper - Custom helper content, displayed below the slider.
  * @slot error-message - Custom error message content, displayed when the slider is invalid.
+ *
+ * @csspart label - The slotted label element wrapper.
+ * @csspart required-indicator - The `required` state indicator element.
+ * @csspart helper-text - The slotted helper text element wrapper.
+ * @csspart error-message - The slotted error message element wrapper.
+ * @csspart track - The slider track.
+ * @csspart track-fill - The filled portion of the track.
+ * @csspart thumb - The slider thumb.
+ * @csspart marks - The container for the min and max value labels.
+ * @csspart min - The minimum value label.
+ * @csspart max - The maximum value label.
+ *
  * @fires {Event} change - Fired when the user commits a value change.
  * @fires {Event} input - Fired when the slider value changes during user interaction.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
