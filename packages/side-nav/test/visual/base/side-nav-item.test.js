@@ -166,6 +166,12 @@ describe('side-nav-item', () => {
       });
 
       it('filled', async () => {
+        badge.setAttribute('theme', 'filled');
+        await nextRender();
+        await visualDiff(div, 'icon-only-badge-filled');
+      });
+
+      it('filled and number-only', async () => {
         badge.setAttribute('theme', 'number-only filled');
         div.style.paddingInlineEnd = '20px';
         await nextRender();
@@ -176,12 +182,6 @@ describe('side-nav-item', () => {
         badge.setAttribute('theme', 'dot');
         await nextRender();
         await visualDiff(div, 'icon-only-badge-dot');
-      });
-
-      it('filled without number-only', async () => {
-        badge.setAttribute('theme', 'filled');
-        await nextRender();
-        await visualDiff(div, 'icon-only-badge-filled');
       });
     });
 
