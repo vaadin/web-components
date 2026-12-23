@@ -1056,19 +1056,6 @@ export const MultiSelectComboBoxMixin = (superClass) =>
     }
 
     /**
-     * Override method from `ComboBoxItemsMixin` to stop
-     * propagation of the clear button click event.
-     * @param {Event} event
-     * @protected
-     * @override
-     */
-    _onClearButtonClick(event) {
-      event.stopPropagation();
-
-      super._onClearButtonClick(event);
-    }
-
-    /**
      * Override an event listener from `InputControlMixin` to
      * stop the change event re-targeted from the input.
      *

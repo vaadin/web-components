@@ -324,20 +324,6 @@ class ComboBox extends ComboBoxFocusIndexMixin(
   }
 
   /**
-   * Override the method from `InputControlMixin`
-   * to stop event propagation to prevent `ComboBoxMixin`
-   * from handling this click event also on its own.
-   *
-   * @param {Event} event
-   * @protected
-   * @override
-   */
-  _onClearButtonClick(event) {
-    event.stopPropagation();
-    super._onClearButtonClick(event);
-  }
-
-  /**
    * @param {Event} event
    * @protected
    */

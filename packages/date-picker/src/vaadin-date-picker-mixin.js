@@ -1208,8 +1208,7 @@ export const DatePickerMixin = (subclass) =>
      * to validate and dispatch change on clear.
      * @protected
      */
-    _onClearButtonClick(event) {
-      event.preventDefault();
+    _onClearAction() {
       this.__commitDate(null);
     }
 
@@ -1306,7 +1305,8 @@ export const DatePickerMixin = (subclass) =>
         // Stop event from propagating to the host element
         // to avoid closing dialog when clearing on Esc
         event.stopPropagation();
-        this._onClearButtonClick(event);
+        event.preventDefault();
+        this._onClearAction();
         return;
       }
 
