@@ -41,12 +41,6 @@ export interface MenuBarEventMap<TItem extends MenuBarItem = MenuBarItem>
  *
  * ### Styling
  *
- * The following shadow DOM parts are exposed for styling:
- *
- * Part name         | Description
- * ------------------|----------------
- * `container`       | The container wrapping menu bar buttons.
- *
  * The following state attributes are available for styling:
  *
  * Attribute           | Description
@@ -81,6 +75,9 @@ export interface MenuBarEventMap<TItem extends MenuBarItem = MenuBarItem>
  * `expanded` | Expanded parent item.
  *
  * @slot tooltip - A `<vaadin-tooltip>` element for the menu item tooltips.
+ *
+ * @csspart container - The element that wraps the menu bar buttons.
+ *
  * @fires {CustomEvent} item-selected - Fired when a submenu item or menu bar button without children is clicked.
  */
 declare class MenuBar<TItem extends MenuBarItem = MenuBarItem> extends HTMLElement {
