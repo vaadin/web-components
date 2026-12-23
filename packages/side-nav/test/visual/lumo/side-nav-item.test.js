@@ -1,4 +1,4 @@
-import { sendKeys } from '@vaadin/test-runner-commands';
+import { resetMouse, sendKeys, sendMouse, sendMouseToElement } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/vaadin-lumo-styles/src/global/index.css';
@@ -14,7 +14,6 @@ import '@vaadin/badge';
 import '@vaadin/icon';
 import '@vaadin/icons';
 import { Tooltip } from '@vaadin/tooltip/src/vaadin-tooltip.js';
-import { mouseenter } from '@vaadin/tooltip/test/helpers.js';
 
 describe('side-nav-item', () => {
   let div, element;
@@ -43,6 +42,10 @@ describe('side-nav-item', () => {
       await nextRender();
     });
 
+    afterEach(async () => {
+      await resetMouse();
+    });
+
     it('focused', async () => {
       await sendKeys({ press: 'Tab' });
       await visualDiff(div, 'focused');
@@ -65,6 +68,14 @@ describe('side-nav-item', () => {
       element.disabled = true;
       await nextRender();
       await visualDiff(div, 'disabled');
+    });
+
+    it('disabled active', async () => {
+      element.disabled = true;
+      await nextRender();
+      await sendMouseToElement({ type: 'move', element: element.shadowRoot.querySelector('[part="link"]') });
+      await sendMouse({ type: 'down' });
+      await visualDiff(div, 'disabled-active');
     });
   });
 
@@ -115,11 +126,31 @@ describe('side-nav-item', () => {
       await visualDiff(div, 'icon-only-has-current-child');
     });
 
-    it('tooltip', async () => {
-      div.style.paddingInlineEnd = '100px';
-      mouseenter(element.shadowRoot.querySelector('[part="content"]'));
-      await nextRender();
-      await visualDiff(div, 'icon-only-tooltip');
+    describe('tooltip', () => {
+      let content;
+
+      beforeEach(() => {
+        div.style.paddingInlineEnd = '100px';
+        content = element.shadowRoot.querySelector('[part="content"]');
+      });
+
+      afterEach(async () => {
+        await resetMouse();
+      });
+
+      it('default', async () => {
+        await sendMouseToElement({ type: 'move', element: content });
+        await nextRender();
+        await visualDiff(div, 'icon-only-tooltip');
+      });
+
+      it('disabled', async () => {
+        element.disabled = true;
+        await nextRender();
+        await sendMouseToElement({ type: 'move', element: content });
+        await nextRender();
+        await visualDiff(div, 'icon-only-tooltip-disabled');
+      });
     });
 
     describe('badge', () => {

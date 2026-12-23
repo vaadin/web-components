@@ -10,10 +10,6 @@
     --_focus-ring-width: var(--vaadin-focus-ring-width, 2px);
   }
 
-  :host([disabled]) {
-    pointer-events: none;
-  }
-
   [part='content'] {
     padding: var(--vaadin-side-nav-item-padding, var(--lumo-space-s));
     --_gap: var(--vaadin-side-nav-item-gap, var(--lumo-space-xs));
@@ -52,16 +48,16 @@
   }
 
   @media (any-hover: hover) {
-    [part='link']:hover {
+    :host(:not([disabled])) [part='link']:hover {
       color: var(--lumo-header-text-color);
     }
   }
 
-  [part='link']:active {
+  :host(:not([disabled])) [part='link']:active {
     color: var(--lumo-header-text-color);
   }
 
-  [part='content']:has([part='link']:active:focus) {
+  :host(:not([disabled])) [part='content']:has([part='link']:active:focus) {
     --vaadin-side-nav-item-background: var(--lumo-contrast-5pct);
   }
 
