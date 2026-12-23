@@ -20,20 +20,6 @@ export * from './vaadin-confirm-dialog-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name        | Description
- * -----------------|-------------------------------------------
- * `backdrop`       | Backdrop of the overlay
- * `overlay`        | The overlay container
- * `content`        | The overlay content
- * `header`         | The header element wrapper
- * `message`        | The message element wrapper
- * `footer`         | The footer element that wraps the buttons
- * `cancel-button`  | The "Cancel" button wrapper
- * `confirm-button` | The "Confirm" button wrapper
- * `reject-button`  | The "Reject" button wrapper
- *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                      |
@@ -62,6 +48,17 @@ export * from './vaadin-confirm-dialog-mixin.js';
  * @slot cancel-button - Slot for "Cancel" button
  * @slot confirm-button - Slot for "Confirm" button
  * @slot reject-button - Slot for "Reject" button
+ *
+ * @csspart backdrop - The backdrop of the overlay.
+ * @csspart overlay - The overlay container.
+ * @csspart content - The overlay content.
+ * @csspart header - The header element wrapper.
+ * @csspart message - The message element wrapper.
+ * @csspart footer - The footer element that wraps the buttons.
+ * @csspart cancel-button - The "Cancel" button wrapper.
+ * @csspart confirm-button - The "Confirm" button wrapper.
+ * @csspart reject-button - The "Reject" button wrapper.
+ *
  * @fires {Event} confirm - Fired when Confirm button was pressed.
  * @fires {Event} cancel - Fired when Cancel button or Escape key was pressed.
  * @fires {Event} reject - Fired when Reject button was pressed.

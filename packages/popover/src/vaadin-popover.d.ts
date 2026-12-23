@@ -36,15 +36,6 @@ export type PopoverEventMap = HTMLElementEventMap & PopoverCustomEventMap;
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name        | Description
- * -----------------|-------------------------------------------
- * `backdrop`       | Backdrop of the overlay
- * `overlay`        | The overlay container
- * `content`        | The overlay content
- * `arrow`          | Optional arrow pointing to the target when using `theme="arrow"`
- *
  * The following state attributes are available for styling:
  *
  * Attribute        | Description
@@ -74,6 +65,12 @@ export type PopoverEventMap = HTMLElementEventMap & PopoverCustomEventMap;
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The content of the popover.
+ *
+ * @csspart backdrop - The backdrop of the overlay.
+ * @csspart overlay - The overlay container.
+ * @csspart content - The overlay content.
+ * @csspart arrow - The optional arrow that points to the target, when using `theme="arrow"`.
+ *
  * @fires {CustomEvent} opened-changed - Fired when the `opened` property changes.
  * @fires {CustomEvent} closed - Fired when the popover is closed.
  */
