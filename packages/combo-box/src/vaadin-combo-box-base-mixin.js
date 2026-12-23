@@ -399,11 +399,6 @@ export const ComboBoxBaseMixin = (superClass) =>
       return this.opened || super._shouldKeepFocusOnClearMousedown();
     }
 
-    /** @protected */
-    _isClearButton(event) {
-      return event.composedPath()[0] === this.clearElement;
-    }
-
     /**
      * @param {Event} event
      * @private
@@ -448,8 +443,8 @@ export const ComboBoxBaseMixin = (superClass) =>
       }
       this.__autoselectPending = false;
 
-      // Handled by the listener in `ClearButtonMixin`.
-      if (this._isClearButton(event)) {
+      // Ignore already handled clicks, e.g. on the clear button.
+      if (event.defaultPrevented) {
         return;
       }
 
@@ -712,12 +707,11 @@ export const ComboBoxBaseMixin = (superClass) =>
 
     /**
      * Override an event listener from `InputMixin`.
-     * @param {!Event} event
      * @protected
      * @override
      */
-    _onInput(event) {
-      if (!this.opened && !this._isClearButton(event) && !this.autoOpenDisabled) {
+    _onInput() {
+      if (!this.opened && !this.autoOpenDisabled) {
         this.opened = true;
       }
     }

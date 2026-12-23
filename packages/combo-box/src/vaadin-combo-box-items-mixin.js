@@ -192,11 +192,10 @@ export const ComboBoxItemsMixin = (superClass) =>
     /**
      * Override an event listener from `ComboBoxBaseMixin` to update
      * the filter and open the dropdown on user input.
-     * @param {!Event} event
      * @protected
      * @override
      */
-    _onInput(event) {
+    _onInput() {
       const filter = this._inputElementValue;
 
       if (this.filter === filter) {
@@ -208,7 +207,7 @@ export const ComboBoxItemsMixin = (superClass) =>
         this.filter = filter;
       }
 
-      if (!this.opened && !this._isClearButton(event) && !this.autoOpenDisabled) {
+      if (!this.opened && !this.autoOpenDisabled) {
         this.opened = true;
       }
     }
