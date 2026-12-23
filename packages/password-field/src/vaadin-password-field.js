@@ -19,19 +19,6 @@ import { PasswordFieldMixin } from './vaadin-password-field-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name            | Description
- * ---------------------|----------------
- * `label`              | The label element
- * `input-field`        | The element that wraps prefix, value and suffix
- * `field-button`       | Set on both clear and reveal buttons
- * `clear-button`       | The clear button
- * `error-message`      | The error message element
- * `helper-text`        | The helper text element wrapper
- * `required-indicator` | The `required` state indicator element
- * `reveal-button`      | The eye icon which toggles the password visibility
- *
  * The following state attributes are available for styling:
  *
  * Attribute            | Description
@@ -95,6 +82,9 @@ import { PasswordFieldMixin } from './vaadin-password-field-mixin.js';
  * | `--vaadin-input-field-value-line-height`         |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @csspart field-button - Set on the clear and reveal buttons.
+ * @csspart reveal-button - The eye icon that toggles the password visibility.
  *
  * @fires {Event} input - Fired when the value is changed by the user: on every typing keystroke, and the value is cleared using the clear button.
  * @fires {Event} change - Fired when the user commits a value change.

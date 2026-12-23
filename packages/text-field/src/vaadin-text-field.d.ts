@@ -64,18 +64,6 @@ export interface TextFieldEventMap extends HTMLElementEventMap, TextFieldCustomE
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name            | Description
- * ---------------------|----------------
- * `label`              | The label element
- * `input-field`        | The element that wraps prefix, value and suffix
- * `field-button`       | Set on the clear button
- * `clear-button`       | The clear button
- * `error-message`      | The error message element
- * `helper-text`        | The helper text element wrapper
- * `required-indicator` | The `required` state indicator element
- *
  * The following state attributes are available for styling:
  *
  * Attribute            | Description
@@ -146,6 +134,15 @@ export interface TextFieldEventMap extends HTMLElementEventMap, TextFieldCustomE
  * @slot helper - Custom helper content, displayed below the field.
  * @slot error-message - Custom error message content, displayed when the field is invalid.
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ *
+ * @csspart label - The slotted label element wrapper.
+ * @csspart input-field - The element that wraps prefix, value and suffix.
+ * @csspart field-button - Set on the clear button.
+ * @csspart clear-button - The clear button.
+ * @csspart error-message - The slotted error message element wrapper.
+ * @csspart helper-text - The slotted helper text element wrapper.
+ * @csspart required-indicator - The `required` state indicator element.
+ *
  * @fires {Event} input - Fired when the value is changed by the user: on every typing keystroke, and the value is cleared using the clear button.
  * @fires {Event} change - Fired when the user commits a value change.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
