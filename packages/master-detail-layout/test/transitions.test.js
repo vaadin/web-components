@@ -100,6 +100,21 @@ describe('Transitions', () => {
       expect(layout.hasAttribute('transition')).to.be.false;
     });
 
+    it('should not use negative playback rate for remove transition', async () => {
+      layout.forceOverlay = true;
+      await layout._setDetail(document.createElement('detail-content'));
+
+      const promise = layout._setDetail(null);
+
+      [layout.$.detail, layout.$.backdrop].forEach((element) => {
+        const [animation] = element.getAnimations();
+        expect(animation.playbackRate).to.equal(1);
+        expect(animation.effect.getComputedTiming().progress).to.equal(1);
+      });
+
+      await promise;
+    });
+
     it('should not animate when skipTransition is set to true', async () => {
       const detail = document.createElement('detail-content');
       await layout._setDetail(detail, true);

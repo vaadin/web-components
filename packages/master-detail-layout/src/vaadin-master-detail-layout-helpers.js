@@ -38,8 +38,8 @@ export function getCurrentAnimation(element) {
 
 /**
  * Returns the overall progress (0–1) of the current animation on the
- * element, computed as `currentTime / duration`. Returns 0 when no
- * animation is running.
+ * element, where 0 is fully hidden and 1 is fully shown. Returns 0
+ * when no animation is running.
  *
  * @param {HTMLElement} element
  * @return {number}
@@ -53,7 +53,9 @@ export function getCurrentAnimationProgress(element) {
   if (currentTime == null) {
     return 0;
   }
-  return currentTime / animation.effect.getTiming().duration;
+  const { duration, direction } = animation.effect.getTiming();
+  const progress = currentTime / duration;
+  return direction === 'reverse' ? 1 - progress : progress;
 }
 
 /**
@@ -86,11 +88,15 @@ function animate(element, direction, effects, progress) {
     keyframes.translate = [offset, 0];
   }
 
-  const newAnimation = element.animate(keyframes, { id: ANIMATION_ID, easing, duration });
-  newAnimation.pause();
-  newAnimation.currentTime = duration * progress;
-  newAnimation.playbackRate = direction === 'in' ? 1 : -1;
-  newAnimation.play();
+  const isOut = direction === 'out';
+  const newAnimation = element.animate(keyframes, {
+    id: ANIMATION_ID,
+    easing,
+    duration,
+    direction: isOut ? 'reverse' : 'normal',
+  });
+  // Progress is 0 when nothing was interrupted, in which case play from the start.
+  newAnimation.currentTime = duration * (isOut && progress > 0 ? 1 - progress : progress);
   return newAnimation.finished;
 }
 
