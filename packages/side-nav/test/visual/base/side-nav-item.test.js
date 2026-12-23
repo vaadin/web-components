@@ -177,6 +177,12 @@ describe('side-nav-item', () => {
         await nextRender();
         await visualDiff(div, 'icon-only-badge-dot');
       });
+
+      it('filled without number-only', async () => {
+        badge.setAttribute('theme', 'filled');
+        await nextRender();
+        await visualDiff(div, 'icon-only-badge-filled');
+      });
     });
 
     describe('popover', () => {

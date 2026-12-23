@@ -171,6 +171,7 @@ export const sideNavItemContentStyles = css`
     min-width: 0;
     height: round(0.5em, 0.125rem);
     padding: round(0.5em, 0.125rem) 0 0;
+    align-items: start;
     overflow: hidden;
     border-radius: 50%;
     --vaadin-badge-background: currentColor;
