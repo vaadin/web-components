@@ -1,4 +1,4 @@
-import { sendKeys } from '@vaadin/test-runner-commands';
+import { resetMouse, sendKeys, sendMouse } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/vaadin-lumo-styles/src/global/index.css';
@@ -27,6 +27,10 @@ describe('side-nav-item', () => {
     div = document.createElement('div');
     div.style.display = 'inline-block';
     div.style.padding = '10px';
+  });
+
+  afterEach(async () => {
+    await resetMouse();
   });
 
   describe('states', () => {
@@ -120,6 +124,16 @@ describe('side-nav-item', () => {
       mouseenter(element.shadowRoot.querySelector('[part="content"]'));
       await nextRender();
       await visualDiff(div, 'icon-only-tooltip');
+    });
+
+    it('tooltip disabled', async () => {
+      div.style.paddingInlineEnd = '100px';
+      element.disabled = true;
+      await nextRender();
+      const { x, y } = element.shadowRoot.querySelector('[part="content"]').getBoundingClientRect();
+      await sendMouse({ type: 'move', position: [Math.ceil(x) + 2, Math.ceil(y) + 2] });
+      await nextRender();
+      await visualDiff(div, 'icon-only-tooltip-disabled');
     });
 
     describe('badge', () => {
