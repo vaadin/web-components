@@ -29,10 +29,6 @@ describe('side-nav-item', () => {
     div.style.padding = '10px';
   });
 
-  afterEach(async () => {
-    await resetMouse();
-  });
-
   describe('states', () => {
     beforeEach(async () => {
       element = fixtureSync(
@@ -119,21 +115,32 @@ describe('side-nav-item', () => {
       await visualDiff(div, 'icon-only-has-current-child');
     });
 
-    it('tooltip', async () => {
-      div.style.paddingInlineEnd = '100px';
-      mouseenter(element.shadowRoot.querySelector('[part="content"]'));
-      await nextRender();
-      await visualDiff(div, 'icon-only-tooltip');
-    });
+    describe('tooltip', () => {
+      let content;
 
-    it('tooltip disabled', async () => {
-      div.style.paddingInlineEnd = '100px';
-      element.disabled = true;
-      await nextRender();
-      const { x, y } = element.shadowRoot.querySelector('[part="content"]').getBoundingClientRect();
-      await sendMouse({ type: 'move', position: [Math.ceil(x) + 2, Math.ceil(y) + 2] });
-      await nextRender();
-      await visualDiff(div, 'icon-only-tooltip-disabled');
+      beforeEach(() => {
+        div.style.paddingInlineEnd = '100px';
+        content = element.shadowRoot.querySelector('[part="content"]');
+      });
+
+      afterEach(async () => {
+        await resetMouse();
+      });
+
+      it('basic', async () => {
+        mouseenter(content);
+        await nextRender();
+        await visualDiff(div, 'icon-only-tooltip');
+      });
+
+      it('disabled', async () => {
+        element.disabled = true;
+        await nextRender();
+        const { x, y } = content.getBoundingClientRect();
+        await sendMouse({ type: 'move', position: [Math.ceil(x) + 2, Math.ceil(y) + 2] });
+        await nextRender();
+        await visualDiff(div, 'icon-only-tooltip-disabled');
+      });
     });
 
     describe('badge', () => {
