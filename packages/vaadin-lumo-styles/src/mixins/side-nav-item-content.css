@@ -57,7 +57,7 @@
     color: var(--lumo-header-text-color);
   }
 
-  [part='content']:has([part='link']:active:focus) {
+  :host(:not([disabled])) [part='content']:has([part='link']:active:focus) {
     --vaadin-side-nav-item-background: var(--lumo-contrast-5pct);
   }
 
