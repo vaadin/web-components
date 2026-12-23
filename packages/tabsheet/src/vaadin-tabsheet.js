@@ -37,13 +37,6 @@ import { TabSheetMixin } from './vaadin-tabsheet-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are exposed for styling:
- *
- * Part name | Description
- * --------- | ---------------
- * `tabs-container`    | The container for the slotted prefix, tabs and suffix
- * `content`    | The container for the slotted panels
- *
  * The following state attributes are available for styling:
  *
  * Attribute         | Description
@@ -67,6 +60,10 @@ import { TabSheetMixin } from './vaadin-tabsheet-mixin.js';
  * @slot prefix - The content before the tabs.
  * @slot tabs - A `<vaadin-tabs>` element with the tabs.
  * @slot suffix - The content after the tabs.
+ *
+ * @csspart tabs-container - The container for the slotted prefix, tabs and suffix.
+ * @csspart content - The container for the slotted panels.
+ *
  * @fires {CustomEvent} items-changed - Fired when the `items` property changes.
  * @fires {CustomEvent} selected-changed - Fired when the `selected` property changes.
  *
