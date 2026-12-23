@@ -17,13 +17,6 @@ import { detailsSummary } from './styles/vaadin-details-summary-base-styles.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are exposed for styling:
- *
- * Part name  | Description
- * -----------|-------------------
- * `toggle`   | The icon element
- * `content`  | The content wrapper
- *
  * The following state attributes are available for styling:
  *
  * Attribute    | Description
@@ -52,6 +45,10 @@ import { detailsSummary } from './styles/vaadin-details-summary-base-styles.js';
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The summary text.
+ *
+ * @csspart toggle - The toggle icon.
+ * @csspart content - The wrapper for the summary text.
+ *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-details-summary
  * @extends HTMLElement

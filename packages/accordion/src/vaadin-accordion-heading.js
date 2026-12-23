@@ -28,13 +28,6 @@ import { accordionHeading } from './styles/vaadin-accordion-heading-base-styles.
  *
  * ### Styling
  *
- * The following shadow DOM parts are exposed for styling:
- *
- * Part name  | Description
- * -----------|-------------------
- * `toggle`   | The icon element
- * `content`  | The content wrapper
- *
  * The following state attributes are available for styling:
  *
  * Attribute    | Description
@@ -61,6 +54,10 @@ import { accordionHeading } from './styles/vaadin-accordion-heading-base-styles.
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The heading text.
+ *
+ * @csspart toggle - The toggle icon.
+ * @csspart content - The button element that wraps the toggle icon and the heading text.
+ *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-accordion-heading
  * @extends HTMLElement
