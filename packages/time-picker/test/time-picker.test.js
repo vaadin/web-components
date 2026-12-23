@@ -4,7 +4,7 @@ import { enter, fixtureSync, nextFrame, nextRender } from '@vaadin/testing-helpe
 import sinon from 'sinon';
 import '../src/vaadin-time-picker.js';
 import { isTouch } from '@vaadin/component-base/src/browser-utils.js';
-import { setInputValue } from './helpers.js';
+import { getAllItems, setInputValue } from './helpers.js';
 
 describe('time-picker', () => {
   let timePicker, inputElement;
@@ -183,6 +183,17 @@ describe('time-picker', () => {
       timePicker.value = '00:00';
       clearButton.click();
       expect(timePicker.opened).to.be.false;
+    });
+
+    it('should de-select dropdown item on clear button click', () => {
+      timePicker.value = '00:00';
+      timePicker.open();
+
+      const item = getAllItems(timePicker)[0];
+      expect(item.hasAttribute('selected')).to.be.true;
+
+      clearButton.click();
+      expect(item.hasAttribute('selected')).to.be.false;
     });
 
     it('should prevent mousedown event to avoid input blur', () => {
