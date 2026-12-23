@@ -29,13 +29,6 @@ import { ItemMixin } from './vaadin-item-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name    | Description
- * -------------|----------------
- * `checkmark`  | The graphical checkmark shown for a selected item
- * `content`    | The element that wraps the slot
- *
  * The following state attributes are available for styling:
  *
  * Attribute    | Description
@@ -61,6 +54,10 @@ import { ItemMixin } from './vaadin-item-mixin.js';
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The content of the item.
+ *
+ * @csspart checkmark - The graphical checkmark shown for a selected item.
+ * @csspart content - The element that wraps the item content.
+ *
  * @prop {string} label - String that can be set to visually represent the selected item in `vaadin-select`.
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-item
