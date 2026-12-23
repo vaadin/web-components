@@ -3,7 +3,7 @@
  * Copyright (c) 2016 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { animationFrame } from '@vaadin/component-base/src/async.js';
+import { microTask } from '@vaadin/component-base/src/async.js';
 import { Debouncer } from '@vaadin/component-base/src/debounce.js';
 import { DirMixin } from '@vaadin/component-base/src/dir-mixin.js';
 import { get } from '@vaadin/component-base/src/path-utils.js';
@@ -469,9 +469,14 @@ export const ColumnBaseMixin = (superClass) =>
       if (!!hidden !== !!this._previousHidden && this._grid) {
         this._grid._debouncerHiddenChanged = Debouncer.debounce(
           this._grid._debouncerHiddenChanged,
-          animationFrame,
+          // Render before other code forces a layout, so that new cells
+          // are not laid out without their width and flex-grow first
+          microTask,
           () => {
-            this._grid?._renderColumnTree?.();
+            // The column tree may not be built yet during initialization
+            if (this._grid?._columnTree) {
+              this._grid._renderColumnTree();
+            }
           },
         );
       }

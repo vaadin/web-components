@@ -503,16 +503,6 @@ export const GridMixin = (superClass) =>
 
     /** @protected */
     __updateVisibleRows(start, end) {
-      if (!this._columnTree) {
-        return;
-      }
-
-      // When a column was shown or hidden, the column tree render is delayed
-      // until the next frame. Run it now, so that the cells of the shown columns
-      // are created together with their header, footer and sizer cells, and
-      // not by this row update.
-      this._debouncerHiddenChanged?.flush();
-
       this.__virtualizer?.update(start, end);
     }
 

@@ -634,27 +634,32 @@ describe('column - simple grid', () => {
     expect(getBodyCellContent(grid, 1, 0).textContent.trim()).to.equal('foo1');
   });
 
-  it('should render column tree before updating rows when showing a column', async () => {
+  it('should render column tree in a microtask when changing column visibility', async () => {
+    const spy = sinon.spy(grid, '_renderColumnTree');
+
     column.hidden = true;
-    await nextFrame();
+    await Promise.resolve();
+    expect(spy).to.be.calledOnce;
 
     column.hidden = false;
-    grid.requestContentUpdate();
-
-    expect(column._headerCell.parentElement).to.be.ok;
+    await Promise.resolve();
+    expect(spy).to.be.calledTwice;
     expect(getBodyCellContent(grid, 0, 0).textContent.trim()).to.equal('foo0');
   });
 
-  it('should not throw when updating rows before the column tree is built', () => {
+  it('should not render column tree before it is built when hiding a column', async () => {
     grid = fixtureSync(`
       <vaadin-grid>
         <vaadin-grid-column path="value"></vaadin-grid-column>
       </vaadin-grid>
     `);
+    const spy = sinon.spy(grid, '_renderColumnTree');
     column = grid.querySelector('vaadin-grid-column');
     column.hidden = true;
+    await nextFrame();
 
-    expect(() => grid.requestContentUpdate()).not.to.throw();
+    expect(spy).to.be.called;
+    expect(spy).to.not.have.thrown();
   });
 
   it('should render column tree once when adding an initially hidden column', () => {
