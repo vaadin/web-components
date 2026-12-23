@@ -45,14 +45,6 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name       | Description
- * ----------------|----------------
- * `label`         | The label element
- * `children`      | The element that wraps child items
- * `toggle-button` | The toggle button
- *
  * The following state attributes are available for styling:
  *
  * Attribute    | Description
@@ -77,6 +69,11 @@ import { SideNavChildrenMixin } from './vaadin-side-nav-children-mixin.js';
  *
  * @slot - The `<vaadin-side-nav-item>` and `<vaadin-side-nav-button>` elements of the navigation.
  * @slot label - The label (text) inside the side nav.
+ *
+ * @csspart label - The element that wraps the `label` slot. When `collapsible` is set, it is the button that toggles the nav.
+ * @csspart children - The element that wraps child items.
+ * @csspart toggle-button - The toggle button.
+ *
  * @fires {CustomEvent} collapsed-changed - Fired when the `collapsed` property changes.
  *
  * @attr {string} theme - The theme variants to apply to the component.

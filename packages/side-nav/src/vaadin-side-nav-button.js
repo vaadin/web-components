@@ -33,14 +33,6 @@ import { SideNavItemTooltipMixin } from './vaadin-side-nav-item-tooltip-mixin.js
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name | Description
- * ----------|----------------
- * `content` | The element that wraps the button
- * `button`  | The native button element
- * `label`   | The element that wraps the button's text content
- *
  * The following state attributes are available for styling:
  *
  * Attribute     | Description
@@ -72,6 +64,10 @@ import { SideNavItemTooltipMixin } from './vaadin-side-nav-item-tooltip-mixin.js
  * @slot prefix - A slot for content before the label (e.g. an icon).
  * @slot suffix - A slot for content after the label (e.g. a badge).
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ *
+ * @csspart content - The element that wraps the button.
+ * @csspart button - The native button element.
+ * @csspart label - The element that wraps the button's text content.
  *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-side-nav-button
