@@ -393,7 +393,6 @@ export const GridMixin = (superClass) =>
       this.#renderedColumns = columns;
 
       this._renderColumnTree();
-      this.__updateColumnsBodyContentHidden();
     }
 
     /** @private */
@@ -428,6 +427,10 @@ export const GridMixin = (superClass) =>
 
       this.__updateHorizontalScrollPosition();
       this.__updateHeaderAndFooter();
+
+      // Showing, hiding, adding or removing a column can change which
+      // columns are in the viewport when using lazy column rendering
+      this.__updateColumnsBodyContentHidden();
     }
 
     /**
