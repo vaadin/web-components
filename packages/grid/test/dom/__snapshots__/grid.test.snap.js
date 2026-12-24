@@ -62,7 +62,7 @@ snapshots["vaadin-grid basic shadow default"] =
           class="body-cell cell"
           part="cell body-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
         >
           <slot name="vaadin-grid-sizer-cell-content-0">
           </slot>
@@ -71,7 +71,7 @@ snapshots["vaadin-grid basic shadow default"] =
           class="body-cell cell"
           part="cell body-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
         >
           <slot name="vaadin-grid-sizer-cell-content-1">
           </slot>
@@ -139,7 +139,7 @@ snapshots["vaadin-grid basic shadow default"] =
           first-column=""
           part="cell body-cell first-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="0"
         >
           <slot name="vaadin-grid-body-cell-content-2-0">
@@ -151,7 +151,7 @@ snapshots["vaadin-grid basic shadow default"] =
           last-column=""
           part="cell body-cell last-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-2-1">
@@ -177,7 +177,7 @@ snapshots["vaadin-grid basic shadow default"] =
           first-column=""
           part="cell body-cell first-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-3-0">
@@ -189,7 +189,7 @@ snapshots["vaadin-grid basic shadow default"] =
           last-column=""
           part="cell body-cell last-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-3-1">
@@ -291,7 +291,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           class="body-cell cell"
           part="cell body-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
         >
           <slot name="vaadin-grid-sizer-cell-content-0">
           </slot>
@@ -300,7 +300,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           class="body-cell cell"
           part="cell body-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
         >
           <slot name="vaadin-grid-sizer-cell-content-1">
           </slot>
@@ -369,7 +369,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           first-column=""
           part="cell body-cell first-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell selected-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="0"
         >
           <slot name="vaadin-grid-body-cell-content-2-0">
@@ -381,7 +381,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           last-column=""
           part="cell body-cell last-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell selected-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-2-1">
@@ -407,7 +407,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           first-column=""
           part="cell body-cell first-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-3-0">
@@ -419,7 +419,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           last-column=""
           part="cell body-cell last-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-3-1">
@@ -521,7 +521,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           class="body-cell cell"
           part="cell body-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
         >
           <slot name="vaadin-grid-sizer-cell-content-0">
           </slot>
@@ -530,7 +530,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           class="body-cell cell"
           part="cell body-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
         >
           <slot name="vaadin-grid-sizer-cell-content-1">
           </slot>
@@ -598,7 +598,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           first-column=""
           part="cell body-cell first-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="0"
         >
           <slot name="vaadin-grid-body-cell-content-2-0">
@@ -610,7 +610,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           last-column=""
           part="cell body-cell last-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-2-1">
@@ -636,7 +636,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           first-column=""
           part="cell body-cell first-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-3-0">
@@ -648,7 +648,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           last-column=""
           part="cell body-cell last-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-3-1">
@@ -750,7 +750,7 @@ snapshots["vaadin-grid basic shadow hidden column"] =
           class="body-cell cell"
           part="cell body-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
         >
           <slot name="vaadin-grid-sizer-cell-content-1">
           </slot>
@@ -809,7 +809,7 @@ snapshots["vaadin-grid basic shadow hidden column"] =
           last-column=""
           part="cell body-cell last-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell first-column-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="0"
         >
           <slot name="vaadin-grid-body-cell-content-2-1">
@@ -836,7 +836,7 @@ snapshots["vaadin-grid basic shadow hidden column"] =
           last-column=""
           part="cell body-cell last-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell first-column-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-3-1">
@@ -928,7 +928,7 @@ snapshots["vaadin-grid basic shadow hidden column selected"] =
           class="body-cell cell"
           part="cell body-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
         >
           <slot name="vaadin-grid-sizer-cell-content-1">
           </slot>
@@ -988,7 +988,7 @@ snapshots["vaadin-grid basic shadow hidden column selected"] =
           last-column=""
           part="cell body-cell last-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell selected-row-cell first-column-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="0"
         >
           <slot name="vaadin-grid-body-cell-content-2-1">
@@ -1015,7 +1015,7 @@ snapshots["vaadin-grid basic shadow hidden column selected"] =
           last-column=""
           part="cell body-cell last-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell first-column-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-3-1">
@@ -1108,7 +1108,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           class="body-cell cell"
           part="cell body-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
         >
           <slot name="vaadin-grid-sizer-cell-content-0">
           </slot>
@@ -1117,7 +1117,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           class="body-cell cell"
           part="cell body-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
         >
           <slot name="vaadin-grid-sizer-cell-content-1">
           </slot>
@@ -1185,7 +1185,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           first-column=""
           part="cell body-cell first-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="0"
         >
           <slot name="vaadin-grid-body-cell-content-2-0">
@@ -1197,7 +1197,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           last-column=""
           part="cell body-cell last-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-2-1">
@@ -1223,7 +1223,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           first-column=""
           part="cell body-cell first-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-3-0">
@@ -1235,7 +1235,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           last-column=""
           part="cell body-cell last-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-3-1">
@@ -1338,7 +1338,7 @@ snapshots["vaadin-grid column groups default"] =
           class="body-cell cell"
           part="cell body-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
         >
           <slot name="vaadin-grid-sizer-cell-content-1">
           </slot>
@@ -1347,7 +1347,7 @@ snapshots["vaadin-grid column groups default"] =
           class="body-cell cell"
           part="cell body-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
         >
           <slot name="vaadin-grid-sizer-cell-content-2">
           </slot>
@@ -1437,7 +1437,7 @@ snapshots["vaadin-grid column groups default"] =
           first-column=""
           part="cell body-cell first-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="0"
         >
           <slot name="vaadin-grid-body-cell-content-3-1">
@@ -1449,7 +1449,7 @@ snapshots["vaadin-grid column groups default"] =
           last-column=""
           part="cell body-cell last-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-3-2">
@@ -1475,7 +1475,7 @@ snapshots["vaadin-grid column groups default"] =
           first-column=""
           part="cell body-cell first-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-4-1">
@@ -1487,7 +1487,7 @@ snapshots["vaadin-grid column groups default"] =
           last-column=""
           part="cell body-cell last-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-4-2">
@@ -1737,7 +1737,7 @@ snapshots["vaadin-grid hidden column group with group header"] =
           class="body-cell cell"
           part="cell body-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
         >
           <slot name="vaadin-grid-sizer-cell-content-0">
           </slot>
@@ -1815,7 +1815,7 @@ snapshots["vaadin-grid hidden column group with group header"] =
           last-column=""
           part="cell body-cell first-column-cell last-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="0"
         >
           <slot name="vaadin-grid-body-cell-content-3-0">
@@ -1842,7 +1842,7 @@ snapshots["vaadin-grid hidden column group with group header"] =
           last-column=""
           part="cell body-cell first-column-cell last-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-4-0">
@@ -1954,7 +1954,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
           class="body-cell cell"
           part="cell body-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
         >
           <slot name="vaadin-grid-sizer-cell-content-0">
           </slot>
@@ -2033,7 +2033,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
           last-column=""
           part="cell body-cell first-column-cell last-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="0"
         >
           <slot name="vaadin-grid-body-cell-content-3-0">
@@ -2060,7 +2060,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
           last-column=""
           part="cell body-cell first-column-cell last-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-4-0">
@@ -2171,7 +2171,7 @@ snapshots["vaadin-grid hidden column group with group footer"] =
           class="body-cell cell"
           part="cell body-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
         >
           <slot name="vaadin-grid-sizer-cell-content-0">
           </slot>
@@ -2249,7 +2249,7 @@ snapshots["vaadin-grid hidden column group with group footer"] =
           last-column=""
           part="cell body-cell first-column-cell last-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="0"
         >
           <slot name="vaadin-grid-body-cell-content-3-0">
@@ -2276,7 +2276,7 @@ snapshots["vaadin-grid hidden column group with group footer"] =
           last-column=""
           part="cell body-cell first-column-cell last-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
           role="gridcell"
-          style="width: 100px; flex-grow: 1;"
+          style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
           <slot name="vaadin-grid-body-cell-content-4-0">
@@ -2382,7 +2382,7 @@ snapshots["vaadin-grid column reordering reordered"] =
       part="cell body-cell reorder--cell"
       reorder-status=""
       role="gridcell"
-      style="width: 100px; flex-grow: 1;"
+      style="width:100px;flex-grow:1;"
     >
       <slot name="vaadin-grid-sizer-cell-content-1">
       </slot>
@@ -2392,7 +2392,7 @@ snapshots["vaadin-grid column reordering reordered"] =
       part="cell body-cell reorder--cell"
       reorder-status=""
       role="gridcell"
-      style="width: 100px; flex-grow: 1;"
+      style="width:100px;flex-grow:1;"
     >
       <slot name="vaadin-grid-sizer-cell-content-0">
       </slot>
@@ -2462,7 +2462,7 @@ snapshots["vaadin-grid column reordering reordered"] =
         part="cell body-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell first-column-cell reorder--cell"
         reorder-status=""
         role="gridcell"
-        style="width: 100px; flex-grow: 1;"
+        style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
         <slot name="vaadin-grid-body-cell-content-2-1">
@@ -2475,7 +2475,7 @@ snapshots["vaadin-grid column reordering reordered"] =
         part="cell body-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell last-column-cell reorder--cell"
         reorder-status=""
         role="gridcell"
-        style="width: 100px; flex-grow: 1;"
+        style="width:100px;flex-grow:1;"
         tabindex="0"
       >
         <slot name="vaadin-grid-body-cell-content-2-0">
@@ -2502,7 +2502,7 @@ snapshots["vaadin-grid column reordering reordered"] =
         part="cell body-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell first-column-cell reorder--cell"
         reorder-status=""
         role="gridcell"
-        style="width: 100px; flex-grow: 1;"
+        style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
         <slot name="vaadin-grid-body-cell-content-3-1">
@@ -2515,7 +2515,7 @@ snapshots["vaadin-grid column reordering reordered"] =
         part="cell body-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell last-column-cell reorder--cell"
         reorder-status=""
         role="gridcell"
-        style="width: 100px; flex-grow: 1;"
+        style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
         <slot name="vaadin-grid-body-cell-content-3-0">
@@ -2600,7 +2600,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
       part="cell body-cell reorder--cell"
       reorder-status=""
       role="gridcell"
-      style="width: 100px; flex-grow: 1;"
+      style="width:100px;flex-grow:1;"
     >
       <slot name="vaadin-grid-sizer-cell-content-1">
       </slot>
@@ -2610,7 +2610,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
       part="cell body-cell reorder--cell"
       reorder-status=""
       role="gridcell"
-      style="width: 100px; flex-grow: 1;"
+      style="width:100px;flex-grow:1;"
     >
       <slot name="vaadin-grid-sizer-cell-content-0">
       </slot>
@@ -2682,7 +2682,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
         part="cell body-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell details-opened-row-cell first-column-cell reorder--cell"
         reorder-status=""
         role="gridcell"
-        style="width: 100px; flex-grow: 1;"
+        style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
         <slot name="vaadin-grid-body-cell-content-2-1">
@@ -2696,7 +2696,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
         part="cell body-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell details-opened-row-cell last-column-cell reorder--cell"
         reorder-status=""
         role="gridcell"
-        style="width: 100px; flex-grow: 1;"
+        style="width:100px;flex-grow:1;"
         tabindex="0"
       >
         <slot name="vaadin-grid-body-cell-content-2-0">
@@ -2737,7 +2737,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
         part="cell body-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell first-column-cell reorder--cell"
         reorder-status=""
         role="gridcell"
-        style="width: 100px; flex-grow: 1;"
+        style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
         <slot name="vaadin-grid-body-cell-content-3-1">
@@ -2751,7 +2751,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
         part="cell body-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell last-column-cell reorder--cell"
         reorder-status=""
         role="gridcell"
-        style="width: 100px; flex-grow: 1;"
+        style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
         <slot name="vaadin-grid-body-cell-content-3-0">
@@ -2903,7 +2903,7 @@ snapshots["vaadin-grid column custom part names default"] =
       class="body-cell cell"
       part="cell body-cell"
       role="gridcell"
-      style="width: 100px; flex-grow: 1;"
+      style="width:100px;flex-grow:1;"
     >
       <slot name="vaadin-grid-sizer-cell-content-1">
       </slot>
@@ -2912,7 +2912,7 @@ snapshots["vaadin-grid column custom part names default"] =
       class="body-cell cell"
       part="cell body-cell"
       role="gridcell"
-      style="width: 100px; flex-grow: 1;"
+      style="width:100px;flex-grow:1;"
     >
       <slot name="vaadin-grid-sizer-cell-content-2">
       </slot>
@@ -3011,7 +3011,7 @@ snapshots["vaadin-grid column custom part names default"] =
         first-column=""
         part="cell body-cell first-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell"
         role="gridcell"
-        style="width: 100px; flex-grow: 1;"
+        style="width:100px;flex-grow:1;"
         tabindex="0"
       >
         <slot name="vaadin-grid-body-cell-content-3-1">
@@ -3023,7 +3023,7 @@ snapshots["vaadin-grid column custom part names default"] =
         last-column=""
         part="cell body-cell last-column-cell first-row-cell even-row-cell drag-disabled-row-cell drop-disabled-row-cell"
         role="gridcell"
-        style="width: 100px; flex-grow: 1;"
+        style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
         <slot name="vaadin-grid-body-cell-content-3-2">
@@ -3049,7 +3049,7 @@ snapshots["vaadin-grid column custom part names default"] =
         first-column=""
         part="cell body-cell first-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
         role="gridcell"
-        style="width: 100px; flex-grow: 1;"
+        style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
         <slot name="vaadin-grid-body-cell-content-4-1">
@@ -3061,7 +3061,7 @@ snapshots["vaadin-grid column custom part names default"] =
         last-column=""
         part="cell body-cell last-column-cell last-row-cell odd-row-cell drag-disabled-row-cell drop-disabled-row-cell"
         role="gridcell"
-        style="width: 100px; flex-grow: 1;"
+        style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
         <slot name="vaadin-grid-body-cell-content-4-2">

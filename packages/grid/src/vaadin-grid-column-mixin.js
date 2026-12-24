@@ -252,10 +252,10 @@ export const ColumnBaseMixin = (superClass) =>
 
     static get observers() {
       return [
-        '_widthChanged(width, _cells)',
+        '_widthChanged(width)',
         '_frozenChanged(frozen, _headerCell, _footerCell, _cells)',
         '_frozenToEndChanged(frozenToEnd, _headerCell, _footerCell, _cells)',
-        '_flexGrowChanged(flexGrow, _cells)',
+        '_flexGrowChanged(flexGrow)',
         '_textAlignChanged(textAlign)',
         '_lastFrozenChanged(_lastFrozen)',
         '_firstFrozenToEndChanged(_firstFrozenToEnd)',
@@ -333,25 +333,21 @@ export const ColumnBaseMixin = (superClass) =>
     }
 
     /** @private */
-    _flexGrowChanged(flexGrow) {
+    _flexGrowChanged() {
       this.parentElement?._columnPropChanged?.('flexGrow');
 
       this._grid?.__scheduleRenderHeaderFooter?.();
-
-      this._cells?.forEach((cell) => {
-        cell.style.flexGrow = flexGrow;
-      });
+      this._grid?.__scheduleRenderBody?.();
+      this._grid?.__scheduleRenderSizer?.();
     }
 
     /** @protected */
-    _widthChanged(width) {
+    _widthChanged() {
       this.parentElement?._columnPropChanged?.('width');
 
       this._grid?.__scheduleRenderHeaderFooter?.();
-
-      this._cells?.forEach((cell) => {
-        cell.style.width = width;
-      });
+      this._grid?.__scheduleRenderBody?.();
+      this._grid?.__scheduleRenderSizer?.();
     }
 
     /** @private */
