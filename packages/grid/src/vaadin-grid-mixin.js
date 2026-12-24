@@ -507,6 +507,7 @@ export const GridMixin = (superClass) =>
 
     /** @protected */
     __updateVisibleRows(start, end) {
+      this._debouncerHiddenChanged?.flush();
       this.__virtualizer?.update(start, end);
     }
 

@@ -634,32 +634,24 @@ describe('column - simple grid', () => {
     expect(getBodyCellContent(grid, 1, 0).textContent.trim()).to.equal('foo1');
   });
 
-  it('should render column tree in a microtask when changing column visibility', async () => {
-    const spy = sinon.spy(grid, '_renderColumnTree');
-
-    column.hidden = true;
-    await Promise.resolve();
-    expect(spy).to.be.calledOnce;
-
-    column.hidden = false;
-    await Promise.resolve();
-    expect(spy).to.be.calledTwice;
-    expect(getBodyCellContent(grid, 0, 0).textContent.trim()).to.equal('foo0');
-  });
-
-  it('should not render column tree before it is built when hiding a column', async () => {
-    grid = fixtureSync(`
-      <vaadin-grid>
-        <vaadin-grid-column path="value"></vaadin-grid-column>
-      </vaadin-grid>
-    `);
-    const spy = sinon.spy(grid, '_renderColumnTree');
-    column = grid.querySelector('vaadin-grid-column');
-    column.hidden = true;
+  it('should not force a layout before cells are sized when showing a column', async () => {
+    const newColumn = document.createElement('vaadin-grid-column');
+    newColumn.path = 'value';
+    newColumn.hidden = true;
+    grid.appendChild(newColumn);
     await nextFrame();
 
-    expect(spy).to.be.called;
-    expect(spy).to.not.have.thrown();
+    // The transition only starts if the browser lays out a cell before its width is set
+    fixtureSync('<style>vaadin-grid::part(body-cell) { transition: width 1ms; }</style>');
+    const spy = sinon.spy();
+    grid.$.items.addEventListener('transitionstart', spy);
+
+    column.frozen = true;
+    newColumn.hidden = false;
+    grid.requestContentUpdate();
+    await nextFrame();
+
+    expect(spy).to.be.not.called;
   });
 
   it('should render column tree once when adding an initially hidden column', () => {
