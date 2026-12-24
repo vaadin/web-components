@@ -416,6 +416,11 @@ export const ScrollMixin = (superClass) =>
     /** @protected */
     _frozenCellsChanged() {
       this._debouncerCacheElements = Debouncer.debounce(this._debouncerCacheElements, microTask, () => {
+        // Apply the pending renders first, as they may add or remove frozen cells
+        this.__renderHeaderFooterDebouncer?.flush();
+        this.__renderBodyDebouncer?.flush();
+        this.__renderSizerDebouncer?.flush();
+
         Array.from(this.shadowRoot.querySelectorAll('.cell')).forEach((cell) => {
           cell.style.transform = '';
         });
@@ -444,31 +449,26 @@ export const ScrollMixin = (superClass) =>
         return a._order - b._order;
       });
 
-      let lastFrozen;
-      let firstFrozenToEnd;
+      const lastFrozen = columnsRow.findLast((col) => col.frozen && !col.hidden);
+      const firstFrozenToEnd = columnsRow.find((col) => col.frozenToEnd && !col.hidden);
 
-      // Use for loop to only iterate columns once
-      for (let i = 0; i < columnsRow.length; i++) {
-        const col = columnsRow[i];
-
-        col._lastFrozen = false;
-        col._firstFrozenToEnd = false;
-
-        if (firstFrozenToEnd === undefined && col.frozenToEnd && !col.hidden) {
-          firstFrozenToEnd = i;
+      // Reset the other columns first, as a column passes its value to the parent group
+      columnsRow.forEach((col) => {
+        if (col !== lastFrozen) {
+          col._lastFrozen = false;
         }
 
-        if (col.frozen && !col.hidden) {
-          lastFrozen = i;
+        if (col !== firstFrozenToEnd) {
+          col._firstFrozenToEnd = false;
         }
+      });
+
+      if (lastFrozen) {
+        lastFrozen._lastFrozen = true;
       }
 
-      if (lastFrozen !== undefined) {
-        columnsRow[lastFrozen]._lastFrozen = true;
-      }
-
-      if (firstFrozenToEnd !== undefined) {
-        columnsRow[firstFrozenToEnd]._firstFrozenToEnd = true;
+      if (firstFrozenToEnd) {
+        firstFrozenToEnd._firstFrozenToEnd = true;
       }
 
       this.__updateColumnsBodyContentHidden();

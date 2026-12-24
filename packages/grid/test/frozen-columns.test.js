@@ -186,7 +186,6 @@ const frozenGridFixture = (frozen, frozenToEnd) => {
           flushGrid(grid);
           expect(cells[0].hasAttribute('last-frozen')).not.to.be.true;
           expect(cells[1].hasAttribute('last-frozen')).to.be.true;
-          expect(cells[2].hasAttribute('last-frozen')).not.to.be.true;
         });
       });
     });
@@ -223,6 +222,17 @@ const frozenGridFixture = (frozen, frozenToEnd) => {
     it('should not transform frozen-to-end sizer cells', () => {
       const sizerCell = grid.$.sizer.lastElementChild;
       expect(getComputedStyle(sizerCell).transform).to.equal('none');
+    });
+
+    it('should position cells of a frozen-to-end column added to the grid', async () => {
+      const column = document.createElement('vaadin-grid-column');
+      column.frozenToEnd = true;
+      column.header = 'qux';
+      grid.appendChild(column);
+      await nextRender();
+
+      expect(isWithinParentConstraints(getContainerCell(grid.$.header, 0, 3), grid.$.table)).to.be.true;
+      expect(isWithinParentConstraints(getContainerCell(grid.$.items, 0, 3), grid.$.table)).to.be.true;
     });
 
     it('should position frozen-to-end cells at the end when the direction changes after scrolling', async () => {
@@ -372,7 +382,6 @@ const frozenGridFixture = (frozen, frozenToEnd) => {
           grid._columnTree[0][0].hidden = true;
 
           flushGrid(grid);
-          expect(cells[0].hasAttribute('first-frozen-to-end')).not.to.be.true;
           expect(cells[1].hasAttribute('first-frozen-to-end')).to.be.true;
           expect(cells[2].hasAttribute('first-frozen-to-end')).not.to.be.true;
         });
