@@ -7,6 +7,17 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
 
 /**
+ * Fired when the `rail` property changes.
+ */
+export type AppSidebarRailChangedEvent = CustomEvent<{ value: boolean }>;
+
+export interface AppSidebarCustomEventMap {
+  'rail-changed': AppSidebarRailChangedEvent;
+}
+
+export type AppSidebarEventMap = AppSidebarCustomEventMap & HTMLElementEventMap;
+
+/**
  * `<vaadin-app-sidebar>` is a sidebar for application navigation, with a header,
  * a scrollable content area and a footer.
  *
@@ -73,6 +84,8 @@ import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
  * @slot title - Custom title content that replaces the `headerTitle` property.
  * @slot header - Custom content above the main content. Replaces the logo and the title.
  * @slot footer - The content below the main content, such as a side nav with secondary links.
+ *
+ * @fires {CustomEvent} rail-changed - Fired when the `rail` property changes.
  */
 declare class AppSidebar extends ElementMixin(HTMLElement) {
   /**
@@ -99,6 +112,18 @@ declare class AppSidebar extends ElementMixin(HTMLElement) {
    * @attr {string} rail-mode
    */
   railMode: SideNavMode;
+
+  addEventListener<K extends keyof AppSidebarEventMap>(
+    type: K,
+    listener: (this: AppSidebar, ev: AppSidebarEventMap[K]) => void,
+    options?: AddEventListenerOptions | boolean,
+  ): void;
+
+  removeEventListener<K extends keyof AppSidebarEventMap>(
+    type: K,
+    listener: (this: AppSidebar, ev: AppSidebarEventMap[K]) => void,
+    options?: EventListenerOptions | boolean,
+  ): void;
 }
 
 declare global {

@@ -81,6 +81,9 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * @slot title - Custom title content that replaces the `headerTitle` property.
  * @slot header - Custom content above the main content. Replaces the logo and the title.
  * @slot footer - The content below the main content, such as a side nav with secondary links.
+ *
+ * @fires {CustomEvent} rail-changed - Fired when the `rail` property changes.
+ *
  * @customElement vaadin-app-sidebar
  * @extends HTMLElement
  */
@@ -121,6 +124,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
         type: Boolean,
         value: false,
         reflectToAttribute: true,
+        notify: true,
       },
 
       /**
