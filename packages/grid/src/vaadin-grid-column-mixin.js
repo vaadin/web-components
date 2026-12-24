@@ -467,18 +467,9 @@ export const ColumnBaseMixin = (superClass) =>
       this.parentElement?._columnPropChanged?.('hidden', hidden);
 
       if (!!hidden !== !!this._previousHidden && this._grid) {
-        this._grid._debouncerHiddenChanged = Debouncer.debounce(
-          this._grid._debouncerHiddenChanged,
-          // Render before other code forces a layout, so that new cells
-          // are not laid out without their width and flex-grow first
-          microTask,
-          () => {
-            // The column tree may not be built yet during initialization
-            if (this._grid?._columnTree) {
-              this._grid._renderColumnTree();
-            }
-          },
-        );
+        this._grid._debouncerHiddenChanged = Debouncer.debounce(this._grid._debouncerHiddenChanged, microTask, () => {
+          this._grid?._renderColumnTree?.();
+        });
       }
       this._previousHidden = hidden;
     }
