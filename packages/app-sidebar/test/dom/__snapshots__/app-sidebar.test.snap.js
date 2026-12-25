@@ -153,7 +153,7 @@ snapshots["vaadin-app-sidebar host rail icon-on-top"] =
 `;
 /* end snapshot vaadin-app-sidebar host rail icon-on-top */
 
-snapshots["vaadin-app-sidebar host rail disabled"] = 
+snapshots["vaadin-app-sidebar host rail unset"] = 
 `<vaadin-app-sidebar
   has-footer=""
   rail-mode="icon-only"
@@ -174,7 +174,7 @@ snapshots["vaadin-app-sidebar host rail disabled"] =
   </div>
 </vaadin-app-sidebar>
 `;
-/* end snapshot vaadin-app-sidebar host rail disabled */
+/* end snapshot vaadin-app-sidebar host rail unset */
 
 snapshots["vaadin-app-sidebar shadow default"] = 
 `<div part="header">
