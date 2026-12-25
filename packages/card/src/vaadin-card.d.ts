@@ -23,15 +23,6 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name | Description
- * ----------|-------------
- * `media`   | The container for the media element (e.g., image, video, icon). Shown above of before the card content.
- * `header`  | The container for title and subtitle - or for custom header content - and header prefix and suffix elements.
- * `content` | The container for the card content (usually text content).
- * `footer`  | The container for footer elements. This part is always at the bottom of the card.
- *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                    |
@@ -63,6 +54,11 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * @slot subtitle - The card subtitle.
  * @slot header-suffix - The content after the title and subtitle, such as a badge.
  * @slot footer - The footer content, such as buttons.
+ *
+ * @csspart media - The element that wraps the slotted media, such as an image, a video or an icon. It is shown above or before the card content.
+ * @csspart header - The element that wraps the title and subtitle, or the custom header content, and the header prefix and suffix.
+ * @csspart content - The element that wraps the card content, usually text.
+ * @csspart footer - The element that wraps the footer elements. It is always at the bottom of the card.
  */
 declare class Card extends ElementMixin(ThemableMixin(HTMLElement)) {
   /**
