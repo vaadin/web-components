@@ -131,7 +131,10 @@ export const SortMixin = (superClass) =>
         (this.multiSortOnShiftClick && shiftClick)
       ) {
         if (this.multiSortPriority === 'append') {
-          this._sorters = [...restSorters, sorter];
+          // Changing the direction of an active sorter keeps its priority
+          if (!this._sorters.includes(sorter)) {
+            this._sorters = [...restSorters, sorter];
+          }
         } else {
           this._sorters = [sorter, ...restSorters];
         }
@@ -147,6 +150,9 @@ export const SortMixin = (superClass) =>
     /** @private */
     __applySorters() {
       this.__updateSortOrders();
+
+      // Drop cleared sorters, so that sorting them again with the "append" priority adds them last
+      this._sorters = this._sorters.filter((sorter) => sorter.direction);
 
       if (
         this.dataProvider &&
