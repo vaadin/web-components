@@ -649,6 +649,26 @@ describe('column - simple grid', () => {
     expect(getBodyCellContent(grid, 1, 0).textContent.trim()).to.equal('foo1');
   });
 
+  it('should not force a layout before cells are sized when showing a column', async () => {
+    const newColumn = document.createElement('vaadin-grid-column');
+    newColumn.path = 'value';
+    newColumn.hidden = true;
+    grid.appendChild(newColumn);
+    await nextFrame();
+
+    // The transition only starts if the browser lays out a cell before its width is set
+    fixtureSync('<style>vaadin-grid::part(body-cell) { transition: width 1ms; }</style>');
+    const spy = sinon.spy();
+    grid.$.items.addEventListener('transitionstart', spy);
+
+    column.frozen = true;
+    newColumn.hidden = false;
+    grid.requestContentUpdate();
+    await nextFrame();
+
+    expect(spy).to.be.not.called;
+  });
+
   it('should render column tree once when adding an initially hidden column', () => {
     const spy = sinon.spy(grid, '_renderColumnTree');
     const newColumn = document.createElement('vaadin-grid-column');

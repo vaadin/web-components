@@ -405,6 +405,10 @@ export const GridMixin = (superClass) =>
      * @protected
      */
     _renderColumnTree() {
+      if (!this._columnTree) {
+        return;
+      }
+
       // This render uses the current hidden state of all columns,
       // so a pending render from a hidden change is not needed
       this._debouncerHiddenChanged?.cancel();
@@ -501,6 +505,7 @@ export const GridMixin = (superClass) =>
 
     /** @protected */
     __updateVisibleRows(start, end) {
+      this._debouncerHiddenChanged?.flush();
       this.__virtualizer?.update(start, end);
     }
 
