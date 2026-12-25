@@ -15,9 +15,6 @@ export const ColumnBaseMixin = (superClass) =>
     /** @type {Grid | undefined} */
     #cachedGrid;
 
-    /** @protected */
-    _bodyContentHidden = false;
-
     static get properties() {
       return {
         /**
@@ -134,6 +131,14 @@ export const ColumnBaseMixin = (superClass) =>
           type: Boolean,
           value: false,
           sync: true,
+        },
+
+        /**
+         * @protected
+         */
+        _bodyContentHidden: {
+          type: Boolean,
+          value: false,
         },
 
         /**
@@ -483,10 +488,9 @@ export const ColumnBaseMixin = (superClass) =>
     /** @protected */
     _onHeaderRendererOrBindingChanged() {
       this._grid?.__invalidateHeaderRenderer?.(this);
+      this._grid?.__scheduleRenderHeaderFooter?.();
       if (this._headerCell?.isConnected) {
-        this._grid?.__renderHeaderFooter?.();
-      } else {
-        this._grid?.__scheduleRenderHeaderFooter?.();
+        this._grid?.__renderHeaderFooterDebouncer?.flush();
       }
       // Body rows' aria-rowindex depends on the number of header rows
       this._grid?.__scheduleRenderBody?.();
@@ -505,20 +509,18 @@ export const ColumnBaseMixin = (superClass) =>
     /** @protected */
     _onRendererOrBindingChanged() {
       this._grid?.__invalidateBodyRenderers?.(this);
+      this._grid?.__scheduleRenderBody?.();
       // Batch renderer changes when showing several columns.
       if (this._cells?.some((cell) => cell.isConnected)) {
-        this._grid?.__renderBody?.();
-      } else {
-        this._grid?.__scheduleRenderBody?.();
+        this._grid?.__renderBodyDebouncer?.flush();
       }
     }
 
     /** @protected */
     _onFooterRendererOrBindingChanged() {
+      this._grid?.__scheduleRenderHeaderFooter?.();
       if (this._footerCell?.isConnected) {
-        this._grid?.__renderHeaderFooter?.();
-      } else {
-        this._grid?.__scheduleRenderHeaderFooter?.();
+        this._grid?.__renderHeaderFooterDebouncer?.flush();
       }
     }
 
