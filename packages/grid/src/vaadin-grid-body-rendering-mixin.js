@@ -108,8 +108,6 @@ export const BodyRenderingMixin = (superClass) =>
       if (!renderer) {
         return;
       }
-      // A template update can reflect selection or open details before the
-      // renderer runs. Compare against the model from its last invocation.
       const deps = [
         renderer,
         this.__bodyRendererRev,
