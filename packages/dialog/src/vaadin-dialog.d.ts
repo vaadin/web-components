@@ -112,18 +112,6 @@ export type DialogEventMap = DialogCustomEventMap & HTMLElementEventMap;
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name        | Description
- * -----------------|-------------------------------------------
- * `backdrop`       | Backdrop of the overlay
- * `overlay`        | The overlay container
- * `content`        | The overlay content
- * `header`         | Element wrapping title and header content
- * `header-content` | Element wrapping the header content slot
- * `title`          | Element wrapping the title slot
- * `footer`         | Element wrapping the footer slot
- *
  * The following state attributes are available for styling:
  *
  * Attribute        | Description
@@ -160,6 +148,15 @@ export type DialogEventMap = DialogCustomEventMap & HTMLElementEventMap;
  * @slot - Default slot for the content
  * @slot header-content - Slot for the header content
  * @slot footer - Slot for the footer content
+ *
+ * @csspart backdrop - The backdrop of the overlay.
+ * @csspart overlay - The overlay container.
+ * @csspart content - The overlay content.
+ * @csspart header - The element that wraps the title and the header content.
+ * @csspart header-content - The element that wraps the header content slot.
+ * @csspart title - The element that wraps the title slot.
+ * @csspart footer - The element that wraps the footer slot.
+ *
  * @fires {CustomEvent} resize-start - Fired when the dialog resize is started.
  * @fires {CustomEvent} resize - Fired when the dialog resize is finished.
  * @fires {CustomEvent} drag-start - Fired when the dialog drag is started.

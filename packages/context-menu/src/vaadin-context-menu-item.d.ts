@@ -12,13 +12,6 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name    | Description
- * -------------|----------------
- * `checkmark`  | The graphical checkmark shown for a checked item
- * `content`    | The element that wraps the slot
- *
  * The following state attributes are available for styling:
  *
  * Attribute    | Description
@@ -43,6 +36,9 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The content of the item.
+ *
+ * @csspart checkmark - The graphical checkmark shown for a checked item.
+ * @csspart content - The element that wraps the item content.
  */
 declare class ContextMenuItem extends ItemMixin(DirMixin(ThemableMixin(HTMLElement))) {}
 

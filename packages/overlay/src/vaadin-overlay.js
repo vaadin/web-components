@@ -41,14 +41,6 @@ import { OverlayMixin } from './vaadin-overlay-mixin.js';
  *
  * ### Styling
  *
- * The following Shadow DOM parts are available for styling:
- *
- * Part name  | Description
- * -----------|---------------------------------------------------------|
- * `backdrop` | Backdrop of the overlay
- * `overlay`  | Container for position/sizing/alignment of the content
- * `content`  | Content of the overlay
- *
  * The following state attributes are available for styling:
  *
  * Attribute | Description
@@ -63,6 +55,10 @@ import { OverlayMixin } from './vaadin-overlay-mixin.js';
  * `--vaadin-overlay-viewport-bottom` | Bottom offset of the visible viewport area | `0` or detected offset
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @csspart backdrop - The backdrop of the overlay.
+ * @csspart overlay - The container for the position, size and alignment of the content.
+ * @csspart content - The overlay content.
  *
  * @fires {CustomEvent} opened-changed - Fired when the `opened` property changes.
  * @fires {CustomEvent} vaadin-overlay-open - Fired after the overlay is opened.

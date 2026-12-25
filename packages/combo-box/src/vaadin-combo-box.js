@@ -100,22 +100,6 @@ import { ComboBoxMixin } from './vaadin-combo-box-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name            | Description
- * ---------------------|----------------
- * `label`              | The label element
- * `input-field`        | The element that wraps prefix, value and buttons
- * `field-button`       | Set on both clear and toggle buttons
- * `clear-button`       | The clear button
- * `error-message`      | The error message element
- * `helper-text`        | The helper text element wrapper
- * `required-indicator` | The `required` state indicator element
- * `toggle-button`      | The toggle button
- * `overlay`            | The overlay container
- * `content`            | The overlay content
- * `loader`             | The loading indicator shown while loading items
- *
  * The following state attributes are available for styling:
  *
  * Attribute            | Description
@@ -194,6 +178,19 @@ import { ComboBoxMixin } from './vaadin-combo-box-mixin.js';
  * @slot helper - Custom helper content, displayed below the field.
  * @slot error-message - Custom error message content, displayed when the field is invalid.
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ *
+ * @csspart label - The slotted label element wrapper.
+ * @csspart input-field - The element that wraps prefix, value and buttons.
+ * @csspart field-button - Set on the clear and toggle buttons.
+ * @csspart clear-button - The clear button.
+ * @csspart error-message - The slotted error message element wrapper.
+ * @csspart helper-text - The slotted helper text element wrapper.
+ * @csspart required-indicator - The `required` state indicator element.
+ * @csspart toggle-button - The toggle button.
+ * @csspart overlay - The overlay container.
+ * @csspart content - The overlay content.
+ * @csspart loader - The loading indicator shown while loading items.
+ *
  * @fires {Event} change - Fired when the user commits a value change.
  * @fires {CustomEvent} custom-value-set - Fired when the user sets a custom value.
  * @fires {CustomEvent} filter-changed - Fired when the `filter` property changes.
@@ -324,20 +321,6 @@ class ComboBox extends ComboBoxFocusIndexMixin(
     if (props.has('dataProvider') || props.has('value')) {
       this._warnDataProviderValue(this.dataProvider, this.value);
     }
-  }
-
-  /**
-   * Override the method from `InputControlMixin`
-   * to stop event propagation to prevent `ComboBoxMixin`
-   * from handling this click event also on its own.
-   *
-   * @param {Event} event
-   * @protected
-   * @override
-   */
-  _onClearButtonClick(event) {
-    event.stopPropagation();
-    super._onClearButtonClick(event);
   }
 
   /**

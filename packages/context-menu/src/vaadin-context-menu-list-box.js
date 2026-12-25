@@ -26,15 +26,12 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name         | Description
- * ------------------|------------------------
- * `items`           | The items container
- *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The `<vaadin-context-menu-item>` elements of the menu.
+ *
+ * @csspart items - The items container.
+ *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-context-menu-list-box
  * @extends HTMLElement

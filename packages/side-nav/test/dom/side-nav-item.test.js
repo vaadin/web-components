@@ -105,6 +105,20 @@ describe('vaadin-side-nav-item', () => {
       await expect(sideNavItem).shadowDom.to.equalSnapshot();
     });
 
+    it('icon-only current', async () => {
+      sideNavItem.mode = 'icon-only';
+      sideNavItem.path = '';
+      await nextRender();
+      await expect(sideNavItem).shadowDom.to.equalSnapshot();
+    });
+
+    it('icon-only has-current-child', async () => {
+      sideNavItem.mode = 'icon-only';
+      sideNavItem.querySelector('vaadin-side-nav-item').path = '';
+      await nextRender();
+      await expect(sideNavItem).shadowDom.to.equalSnapshot();
+    });
+
     it('icon-only router-ignore', async () => {
       sideNavItem.mode = 'icon-only';
       sideNavItem.path = 'path';

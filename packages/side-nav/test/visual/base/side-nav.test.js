@@ -2,6 +2,7 @@ import { sendKeys } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '../not-animated-styles.css';
+import '../../../src/vaadin-side-nav-button.js';
 import '../../../src/vaadin-side-nav.js';
 import '@vaadin/icon';
 import '@vaadin/icons';
@@ -52,7 +53,7 @@ describe('side-nav', () => {
     });
   });
 
-  it('custom prefix', async () => {
+  it('prefix', async () => {
     element = fixtureSync(
       `
       <vaadin-side-nav>
@@ -64,12 +65,16 @@ describe('side-nav', () => {
           <span slot="prefix" style="display: block; width: 1em; height: 1em; border: 2px solid; border-radius: 50%"></span>
           <span>Sent</span>
         </vaadin-side-nav-item>
+        <vaadin-side-nav-button>
+          <vaadin-icon icon="vaadin:bell" slot="prefix"></vaadin-icon>
+          <span>Notifications</span>
+        </vaadin-side-nav-button>
       </vaadin-side-nav>
       `,
       div,
     );
     await nextRender();
-    await visualDiff(div, 'custom-prefix');
+    await visualDiff(div, 'prefix');
   });
 
   describe('icon-only', () => {
@@ -125,6 +130,10 @@ describe('side-nav', () => {
             <vaadin-side-nav-item path="/trash">
               <vaadin-icon icon="vaadin:trash" slot="prefix"></vaadin-icon>
               <span>Deleted messages</span>
+            </vaadin-side-nav-item>
+            <vaadin-side-nav-item path="/admin">
+              <vaadin-icon icon="vaadin:cog" slot="prefix"></vaadin-icon>
+              <span>Administration</span>
             </vaadin-side-nav-item>
           </vaadin-side-nav>
         `,

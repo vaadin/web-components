@@ -18,13 +18,6 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name   | Description
- * ------------|--------------
- * `checkmark` | The graphical checkmark shown for a selected item
- * `content`   | The element that wraps the item content
- *
  * The following state attributes are exposed for styling:
  *
  * Attribute    | Description
@@ -33,6 +26,9 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * `focused`    | Set when the item is focused
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @csspart checkmark - The graphical checkmark shown for a selected item.
+ * @csspart content - The element that wraps the item content.
  *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-time-picker-item

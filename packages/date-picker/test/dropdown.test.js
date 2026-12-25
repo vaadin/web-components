@@ -100,6 +100,12 @@ describe('dropdown', () => {
       expect(overlay.opened).to.be.true;
     });
 
+    it('should not open by clicking the label if default is prevented', () => {
+      label.addEventListener('click', (e) => e.preventDefault());
+      label.click();
+      expect(datePicker.opened).to.be.not.ok;
+    });
+
     it('should prevent overlay close on label click', async () => {
       label.click();
       await oneEvent(overlay, 'vaadin-overlay-open');

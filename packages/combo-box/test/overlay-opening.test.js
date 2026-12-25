@@ -87,6 +87,13 @@ describe('overlay opening', () => {
       expect(event.defaultPrevented).to.be.true;
     });
 
+    it('should not open on label element click if default is prevented', () => {
+      const label = comboBox.querySelector('[slot="label"]');
+      label.addEventListener('click', (e) => e.preventDefault());
+      label.click();
+      expect(comboBox.opened).to.be.false;
+    });
+
     it('should prevent default for the handled toggle button click', () => {
       const event = click(comboBox._toggleElement);
       expect(event.defaultPrevented).to.be.true;

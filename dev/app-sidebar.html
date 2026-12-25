@@ -34,11 +34,6 @@
         margin: 0;
       }
 
-      .app-name {
-        font-size: 1.125rem;
-        font-weight: 600;
-      }
-
       vaadin-app-sidebar {
         width: 16rem;
         height: 100vh;
@@ -47,7 +42,7 @@
   </head>
 
   <body>
-    <vaadin-app-sidebar>
+    <vaadin-app-sidebar header-title="HR App">
       <svg slot="logo" viewBox="0 0 28 28" aria-hidden="true">
         <rect width="28" height="28" rx="6" style="fill: var(--aura-accent-color, var(--vaadin-text-color))" />
         <g
@@ -64,7 +59,6 @@
           <circle cx="9" cy="7" r="4" />
         </g>
       </svg>
-      <span slot="title" class="app-name">HR App</span>
 
       <vaadin-side-nav>
         <vaadin-side-nav-item path="/home">

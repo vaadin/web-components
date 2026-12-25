@@ -71,6 +71,7 @@ import '@vaadin/select';
 import '@vaadin/select/vaadin-select-item.js';
 import '@vaadin/select/vaadin-select-list-box.js';
 import '@vaadin/side-nav';
+import '@vaadin/side-nav/vaadin-side-nav-button.js';
 import '@vaadin/side-nav/vaadin-side-nav-item.js';
 import '@vaadin/slider';
 import '@vaadin/slider/vaadin-range-slider.js';

@@ -99,11 +99,9 @@ export const ComboBoxBaseMixin = (superClass) =>
       this._closeOnBlurIsPrevented;
 
       this._boundOverlaySelectedItemChanged = this._overlaySelectedItemChanged.bind(this);
-      this._boundOnClearButtonMouseDown = this.__onClearButtonMouseDown.bind(this);
       this._boundOnClick = this._onClick.bind(this);
       this._boundOnOverlayTouchAction = this._onOverlayTouchAction.bind(this);
       this._boundOnOverlayClick = this.__onOverlayClick.bind(this);
-      this._boundOnTouchend = this._onTouchend.bind(this);
     }
 
     /**
@@ -157,11 +155,6 @@ export const ComboBoxBaseMixin = (superClass) =>
       this._initOverlay();
 
       this.addEventListener('click', this._boundOnClick);
-      this.addEventListener('touchend', this._boundOnTouchend);
-
-      if (this.clearElement) {
-        this.clearElement.addEventListener('mousedown', this._boundOnClearButtonMouseDown);
-      }
     }
 
     /** @protected */
@@ -394,24 +387,16 @@ export const ComboBoxBaseMixin = (superClass) =>
       this._closeOnBlurIsPrevented = false;
     }
 
-    /** @protected */
-    _isClearButton(event) {
-      return event.composedPath()[0] === this.clearElement;
-    }
-
-    /** @private */
-    __onClearButtonMouseDown(event) {
-      event.preventDefault(); // Prevent native focusout event
-      this.inputElement.focus();
-    }
-
     /**
-     * @param {Event} event
+     * Override method inherited from `ClearButtonMixin`
+     * to not blur on clear button mousedown when opened.
+     *
+     * @return {boolean}
      * @protected
+     * @override
      */
-    _onClearButtonClick(event) {
-      event.preventDefault();
-      this._onClearAction();
+    _shouldKeepFocusOnClearMousedown() {
+      return this.opened || super._shouldKeepFocusOnClearMousedown();
     }
 
     /**
@@ -458,23 +443,16 @@ export const ComboBoxBaseMixin = (superClass) =>
       }
       this.__autoselectPending = false;
 
-      if (this._isClearButton(event)) {
-        this._onClearButtonClick(event);
-      } else if (event.composedPath().includes(this._toggleElement)) {
+      // Ignore already handled clicks, e.g. on the clear button.
+      if (event.defaultPrevented) {
+        return;
+      }
+
+      if (event.composedPath().includes(this._toggleElement)) {
         this._onToggleButtonClick(event);
       } else {
         this._onHostClick(event);
       }
-    }
-
-    /** @private */
-    _onTouchend(event) {
-      if (!this.clearElement || event.composedPath()[0] !== this.clearElement) {
-        return;
-      }
-
-      event.preventDefault();
-      this._onClearAction();
     }
 
     /**
@@ -687,14 +665,6 @@ export const ComboBoxBaseMixin = (superClass) =>
     }
 
     /**
-     * Override to implement logic for clearing value.
-     * @protected
-     */
-    _onClearAction() {
-      // To be implemented
-    }
-
-    /**
      * Override to implement logic for overlay opening.
      * @protected
      */
@@ -737,12 +707,11 @@ export const ComboBoxBaseMixin = (superClass) =>
 
     /**
      * Override an event listener from `InputMixin`.
-     * @param {!Event} event
      * @protected
      * @override
      */
-    _onInput(event) {
-      if (!this.opened && !this._isClearButton(event) && !this.autoOpenDisabled) {
+    _onInput() {
+      if (!this.opened && !this.autoOpenDisabled) {
         this.opened = true;
       }
     }

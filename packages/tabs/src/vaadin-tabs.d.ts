@@ -41,14 +41,6 @@ export interface TabsEventMap extends HTMLElementEventMap, TabsCustomEventMap {}
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name         | Description
- * ------------------|--------------------------------------
- * `back-button`     | Button for moving the scroll back
- * `tabs`            | The tabs container
- * `forward-button`  | Button for moving the scroll forward
- *
  * The following state attributes are available for styling:
  *
  * Attribute      | Description
@@ -72,6 +64,11 @@ export interface TabsEventMap extends HTMLElementEventMap, TabsCustomEventMap {}
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The `<vaadin-tab>` elements.
+ *
+ * @csspart back-button - The button that scrolls the tabs back.
+ * @csspart tabs - The tabs container.
+ * @csspart forward-button - The button that scrolls the tabs forward.
+ *
  * @fires {CustomEvent} items-changed - Fired when the `items` property changes.
  * @fires {CustomEvent} selected-changed - Fired when the `selected` property changes.
  */

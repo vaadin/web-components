@@ -54,19 +54,6 @@ export type SideNavMode = 'icon-only' | 'icon-on-top';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name         | Description
- * ------------------|----------------
- * `content`         | The element that wraps link and toggle button
- * `children`        | The element that wraps child items
- * `link`            | The clickable anchor used for navigation
- * `label`           | The element that wraps the item's text content
- * `toggle-button`   | The toggle button
- * `overlay`         | The popover panel with child items in icon modes
- * `overlay-content` | The popover content wrapper with child items in icon modes
- * `popover-label`   | The item's label, shown above the child items in the popover, links to `path` when set
- *
  * The following state attributes are available for styling:
  *
  * Attribute           | Description
@@ -102,6 +89,16 @@ export type SideNavMode = 'icon-only' | 'icon-on-top';
  * @slot suffix - A slot for content after the label (e.g. an icon).
  * @slot children - The child `<vaadin-side-nav-item>` elements.
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ *
+ * @csspart content - The element that wraps the link and the toggle button.
+ * @csspart children - The element that wraps child items.
+ * @csspart link - The clickable anchor used for navigation.
+ * @csspart label - The element that wraps the item's text content.
+ * @csspart toggle-button - The toggle button.
+ * @csspart overlay - The popover panel with child items in icon modes.
+ * @csspart overlay-content - The popover content wrapper with child items in icon modes.
+ * @csspart popover-label - The item's label, shown above the child items in the popover. It links to `path` when set.
+ *
  * @fires {CustomEvent} expanded-changed - Fired when the `expanded` property changes.
  */
 declare class SideNavItem extends SideNavChildrenMixin(
@@ -131,9 +128,9 @@ declare class SideNavItem extends SideNavChildrenMixin(
    * - `icon-on-top`: the item shows the label under the prefix, in a smaller
    *   font. The suffix is visually hidden but stays in the accessibility tree.
    *
-   * Both icon modes only apply to items with a prefix, and show the child
-   * items in a popover that opens on click. The popover shows the link
-   * to `path` above the child items.
+   * In both icon modes, an item without a prefix shows a placeholder icon
+   * instead. The child items show in a popover that opens on click.
+   * The popover shows the link to `path` above the child items.
    */
   mode: SideNavMode | null | undefined;
 

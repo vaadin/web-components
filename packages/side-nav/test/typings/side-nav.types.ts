@@ -1,10 +1,12 @@
 import '../../vaadin-side-nav.js';
+import '../../vaadin-side-nav-button.js';
 import '../../vaadin-side-nav-item.js';
 import type { DisabledMixinClass } from '@vaadin/a11y-base/src/disabled-mixin.js';
 import type { ElementMixinClass } from '@vaadin/component-base/src/element-mixin.js';
 import type { I18nMixinClass } from '@vaadin/component-base/src/i18n-mixin.js';
 import type { ThemableMixinClass } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mixin.js';
 import type { NavigateEvent, SideNav, SideNavCollapsedChangedEvent, SideNavI18n } from '../../src/vaadin-side-nav';
+import type { SideNavButton } from '../../src/vaadin-side-nav-button';
 import type { SideNavChildrenMixinClass } from '../../src/vaadin-side-nav-children-mixin.js';
 import type { SideNavItem, SideNavItemExpandedChangedEvent, SideNavMode } from '../../src/vaadin-side-nav-item';
 import type { SideNavItemTooltipMixinClass } from '../../src/vaadin-side-nav-item-tooltip-mixin.js';
@@ -69,6 +71,18 @@ sideNavItem.addEventListener('expanded-changed', (event) => {
   assertType<SideNavItemExpandedChangedEvent>(event);
   assertType<boolean>(event.detail.value);
 });
+
+const sideNavButton: SideNavButton = document.createElement('vaadin-side-nav-button');
+
+// Button properties
+assertType<boolean>(sideNavButton.disabled);
+assertType<SideNavMode | null | undefined>(sideNavButton.mode);
+
+// Button mixins
+assertType<DisabledMixinClass>(sideNavButton);
+assertType<ElementMixinClass>(sideNavButton);
+assertType<ThemableMixinClass>(sideNavButton);
+assertType<SideNavItemTooltipMixinClass>(sideNavButton);
 
 // I18n
 assertType<SideNavI18n>({});

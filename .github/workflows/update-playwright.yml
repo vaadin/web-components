@@ -27,7 +27,7 @@ env:
   # Maintenance branches that the update is cherry-picked to, as `target/*`
   # labels on the pull request. Update the list when a branch is added or
   # no longer gets Playwright updates.
-  TARGET_BRANCHES: 25.2 25.3
+  TARGET_BRANCHES: 25.2 25.3 25.4
 
 jobs:
   update:

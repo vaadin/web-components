@@ -26,16 +26,6 @@ export interface BreadcrumbsI18n {
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name          | Description
- * -------------------|------------
- * `list`             | The element with `role="list"` wrapping all items.
- * `overflow`         | The element wrapping the overflow button.
- * `overflow-button`  | The button that reveals collapsed items.
- * `overlay`          | The outer panel of the overflow overlay.
- * `overlay-content`  | The inner wrapper of the overflow overlay.
- *
  * The following state attributes are available for styling:
  *
  * Attribute      | Description
@@ -58,6 +48,12 @@ export interface BreadcrumbsI18n {
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The `<vaadin-breadcrumbs-item>` elements of the trail.
+ *
+ * @csspart list - The element with `role="list"` wrapping all items.
+ * @csspart overflow - The element wrapping the overflow button.
+ * @csspart overflow-button - The button that reveals collapsed items.
+ * @csspart overlay - The outer panel of the overflow overlay.
+ * @csspart overlay-content - The inner wrapper of the overflow overlay.
  */
 declare class Breadcrumbs extends ResizeMixin(
   KeyboardDirectionMixin(ElementMixin(I18nMixin<typeof HTMLElement, BreadcrumbsI18n>(HTMLElement))),

@@ -405,6 +405,10 @@
       "types": "./SideNav.d.ts",
       "default": "./SideNav.js"
     },
+    "./SideNavButton.js": {
+      "types": "./SideNavButton.d.ts",
+      "default": "./SideNavButton.js"
+    },
     "./SideNavItem.js": {
       "types": "./SideNavItem.d.ts",
       "default": "./SideNavItem.js"
@@ -542,6 +546,7 @@
     "./SelectItem": "./SelectItem.js",
     "./SelectListBox": "./SelectListBox.js",
     "./SideNav": "./SideNav.js",
+    "./SideNavButton": "./SideNavButton.js",
     "./SideNavItem": "./SideNavItem.js",
     "./Slider": "./Slider.js",
     "./SplitLayout": "./SplitLayout.js",

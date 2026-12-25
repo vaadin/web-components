@@ -3,6 +3,7 @@ import { sendKeys } from '@vaadin/test-runner-commands';
 import { click, fixtureSync, keyboardEventFor, nextRender, oneEvent, tap } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../src/vaadin-date-picker.js';
+import { isTouch } from '@vaadin/component-base/src/browser-utils.js';
 import { createDate, parseDate } from '../src/vaadin-date-picker-helper.js';
 import { getCalendars, getWeekDayCells, open, touchTap, untilOverlayRendered } from './helpers.js';
 
@@ -395,28 +396,40 @@ describe('clear button', () => {
     expect(datePicker.opened).to.be.not.ok;
   });
 
-  it('should not prevent default on clear button mousedown if input is not focused', () => {
-    datePicker.value = '2001-01-01';
-    const event = new CustomEvent('mousedown', { cancelable: true });
-    clearButton.dispatchEvent(event);
-    expect(event.defaultPrevented).to.be.false;
-  });
+  describe('mousedown', () => {
+    let event;
 
-  it('should prevent default on clear button mousedown if input is focused', () => {
-    datePicker.value = '2001-01-01';
-    datePicker.inputElement.focus();
-    const event = new CustomEvent('mousedown', { cancelable: true });
-    clearButton.dispatchEvent(event);
-    expect(event.defaultPrevented).to.be.true;
-  });
+    beforeEach(() => {
+      datePicker.value = '2001-01-01';
+      event = new CustomEvent('mousedown', { cancelable: true });
+    });
 
-  it('should prevent default on clear button mousedown when opened', async () => {
-    datePicker.value = '2001-01-01';
-    await open(datePicker);
-    datePicker.inputElement.blur();
-    const event = new CustomEvent('mousedown', { cancelable: true });
-    clearButton.dispatchEvent(event);
-    expect(event.defaultPrevented).to.be.true;
+    it('should prevent default if input is focused', () => {
+      datePicker.inputElement.focus();
+      clearButton.dispatchEvent(event);
+      expect(event.defaultPrevented).to.be.true;
+    });
+
+    (isTouch ? describe.skip : describe)('desktop', () => {
+      it('should prevent default if input is not focused', () => {
+        clearButton.dispatchEvent(event);
+        expect(event.defaultPrevented).to.be.true;
+      });
+    });
+
+    (isTouch ? describe : describe.skip)('touch', () => {
+      it('should not prevent default if input is not focused', () => {
+        clearButton.dispatchEvent(event);
+        expect(event.defaultPrevented).to.be.false;
+      });
+
+      it('should prevent default if input is not focused when opened', async () => {
+        await open(datePicker);
+        datePicker.inputElement.blur();
+        clearButton.dispatchEvent(event);
+        expect(event.defaultPrevented).to.be.true;
+      });
+    });
   });
 });
 
