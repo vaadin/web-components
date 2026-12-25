@@ -50,42 +50,30 @@ export function isFooterRowVisible(columns, level, columnTree) {
 }
 
 /**
- * Limits a header and footer render to a column. A scope without
- * `column` renders all header and footer cells.
- *
- * @typedef {Object} GridHeaderFooterRenderScope
- * @property {GridColumn} [column]
- * @property {boolean} [forceRenderers] Run the renderers even if they did not change
- */
-
-/**
  * A mixin providing rendering of header and footer rows based on the column tree.
  */
 export const HeaderFooterRenderingMixin = (superClass) =>
   class HeaderFooterRenderingMixin extends superClass {
-    #headerFooterRenderScopes = [];
-    #headerFooterRenderDebouncer;
+    /** @private */
+    __invalidateHeaderRenderer(target = this) {
+      target.__headerRendererRevision = (target.__headerRendererRevision ?? 0) + 1;
+    }
 
-    /**
-     * @param {GridHeaderFooterRenderScope | GridHeaderFooterRenderScope[]} [scopes]
-     * @private
-     */
-    __requestHeaderFooterRender(scopes = {}) {
-      this.#headerFooterRenderScopes.push(...[scopes].flat());
-      this.#headerFooterRenderDebouncer = Debouncer.debounce(this.#headerFooterRenderDebouncer, microTask, () => {
-        this.__performHeaderFooterRender();
+    /** @private */
+    __invalidateFooterRenderer() {
+      this.__footerRendererRevision = (this.__footerRendererRevision ?? 0) + 1;
+    }
+
+    /** @private */
+    __scheduleRenderHeaderFooter() {
+      this.__renderHeaderFooterDebouncer = Debouncer.debounce(this.__renderHeaderFooterDebouncer, microTask, () => {
+        this.__renderHeaderFooter();
       });
     }
 
     /** @private */
-    __performHeaderFooterRender() {
-      const scopes = this.#headerFooterRenderScopes;
-      if (scopes.length === 0) {
-        return;
-      }
-
-      this.#headerFooterRenderScopes = [];
-      this.#headerFooterRenderDebouncer?.cancel();
+    __renderHeaderFooter() {
+      this.__renderHeaderFooterDebouncer?.cancel();
 
       const sortedColumnTree = (this._columnTree ?? []).map((columns) => {
         return columns.toSorted((a, b) => a._order - b._order);
@@ -99,23 +87,32 @@ export const HeaderFooterRenderingMixin = (superClass) =>
       this.#renderFooter(sortedColumnTree);
 
       sortedColumnTree.flat().forEach((column) => {
-        const force = scopes.some((scope) => scope.forceRenderers && (!scope.column || scope.column === column));
-        this.#runRenderer(column._headerCell, column._headerRenderer, column, force);
-        this.#runRenderer(column._footerCell, column._footerRenderer, column, force);
+        this.#runRenderer(column, column._headerCell, [
+          column._headerRenderer,
+          this.__headerRendererRevision,
+          column.__headerRendererRevision,
+        ]);
+        this.#runRenderer(column, column._footerCell, [column._footerRenderer, this.__footerRendererRevision]);
       });
 
       this._resetKeyboardNavigation();
       this.__a11yUpdateGridSize(this._flatSize, this._columnTree, this.__emptyState);
     }
 
-    #runRenderer(cell, renderer, column, force) {
-      if (!cell || !renderer || column.hidden || (!force && cell._renderer === renderer)) {
+    #runRenderer(column, cell, deps) {
+      const [renderer] = deps;
+      if (!cell || !renderer || column.hidden) {
         return;
       }
-      if (cell._renderer && cell._renderer !== renderer) {
+
+      if (cell._rendererDeps?.every((dep, i) => dep === deps[i])) {
+        return;
+      }
+
+      if (cell._rendererDeps && cell._rendererDeps[0] !== renderer) {
         column._clearCellContent(cell);
       }
-      cell._renderer = renderer;
+      cell._rendererDeps = deps;
       renderer.call(column, cell._content, column);
     }
 

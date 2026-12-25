@@ -19,24 +19,10 @@ import { detailsCell } from './directives/details-cell-directive.js';
 import { sizerCell } from './directives/sizer-cell-directive.js';
 
 /**
- * Limits a body render to a row, a column or a cell. A scope without
- * `row` and `column` renders all body cells.
- *
- * @typedef {Object} GridBodyRenderScope
- * @property {HTMLElement} [row]
- * @property {GridColumn} [column]
- * @property {boolean} [forceRenderers] Run the renderers even if their dependencies did not change
- */
-
-/**
  * A mixin providing rendering of body rows.
  */
 export const BodyRenderingMixin = (superClass) =>
   class BodyRenderingMixin extends superClass {
-    #bodyRenderScopes = [];
-    #bodyRenderDebouncer;
-    #sizerRenderDebouncer;
-
     /** @private */
     __createBodyRow() {
       const renderRoot = document.createDocumentFragment();
@@ -48,43 +34,34 @@ export const BodyRenderingMixin = (superClass) =>
       return row;
     }
 
-    /**
-     * @param {GridBodyRenderScope | GridBodyRenderScope[]} [scopes]
-     * @private
-     */
-    __requestBodyRender(scopes = {}) {
-      this.#bodyRenderScopes.push(...[scopes].flat());
-      this.#bodyRenderDebouncer = Debouncer.debounce(this.#bodyRenderDebouncer, microTask, () => {
-        this.__performBodyRender();
+    /** @private */
+    __scheduleRenderBody() {
+      this.__renderBodyDebouncer = Debouncer.debounce(this.__renderBodyDebouncer, microTask, () => {
+        this.__renderBody();
       });
     }
 
     /** @private */
-    __performBodyRender() {
-      const scopes = this.#bodyRenderScopes;
-      if (scopes.length === 0) {
-        return;
-      }
-
-      this.#bodyRenderScopes = [];
-      this.#bodyRenderDebouncer?.cancel();
+    __renderBody() {
+      this.__renderBodyDebouncer?.cancel();
 
       [...this.$.items.children].forEach((row) => {
-        const rowScopes = scopes.filter((scope) => !scope.row || scope.row === row);
-        if (rowScopes.length > 0) {
-          this.__renderBodyRow(row, rowScopes);
-        }
+        this.__renderBodyRow(row);
       });
     }
 
     /**
-     * @param {!HTMLElement} row
-     * @param {GridBodyRenderScope | GridBodyRenderScope[]} [scopes]
+     * Invalidate body renderers for a cell, row or column, or the entire grid by default.
+     * Cached cells pick up the new revision when they are rendered again.
+     *
      * @private
      */
-    __renderBodyRow(row, scopes = {}) {
-      scopes = [scopes].flat();
+    __invalidateBodyRenderers(target = this) {
+      target.__bodyRendererRevision = (target.__bodyRendererRevision ?? 0) + 1;
+    }
 
+    /** @private */
+    __renderBodyRow(row) {
       // Hidden rows are not in use, the virtualizer renders them again when it reuses them
       if (row.hidden) {
         return;
@@ -96,8 +73,8 @@ export const BodyRenderingMixin = (superClass) =>
         row._item = item;
       }
 
-      const state = this.#getRowState(row);
-      render(this.#bodyRowTemplate(state, scopes), row.__renderRoot, { host: this });
+      const state = this.#getRowState(row, item);
+      render(this.#bodyRowTemplate(state), row.__renderRoot, { host: this });
 
       const cells = [...row.children];
       cells.forEach((cell) => {
@@ -109,7 +86,7 @@ export const BodyRenderingMixin = (superClass) =>
         return;
       }
 
-      const model = this.__getRowModel(row);
+      const { model } = state;
 
       this._filterDragAndDrop(row, model);
       this.__updateDragSourceParts(row, model);
@@ -120,10 +97,7 @@ export const BodyRenderingMixin = (superClass) =>
           return;
         }
 
-        const force = scopes.some((scope) => {
-          return scope.forceRenderers && (!scope.column || scope.column === column);
-        });
-        this.#runRenderer(cell, model, force);
+        this.#runRenderer(cell, model);
       });
 
       this._updateDetailsCellHeight(row);
@@ -131,13 +105,22 @@ export const BodyRenderingMixin = (superClass) =>
       this.__a11yUpdateRowExpanded(row, model.expanded);
     }
 
-    #runRenderer(cell, model, force) {
+    #runRenderer(cell, model) {
       const renderer = cell._column ? cell._column._getBodyCellRenderer?.(cell) : cell._renderer;
       if (!renderer) {
         return;
       }
-      const deps = [renderer, ...Object.values(model)];
-      if (!force && cell._rendererDeps?.every((dep, i) => dep === deps[i])) {
+      // A template update can reflect selection or open details before the
+      // renderer runs. Compare against the model from its last invocation.
+      const deps = [
+        renderer,
+        this.__bodyRendererRevision,
+        cell._column?.__bodyRendererRevision,
+        cell.__parentRow.__bodyRendererRevision,
+        cell.__bodyRendererRevision,
+        ...Object.values(model),
+      ];
+      if (cell._rendererDeps?.every((dep, i) => dep === deps[i])) {
         return;
       }
       if (cell._rendererDeps && cell._rendererDeps[0] !== renderer) {
@@ -151,25 +134,20 @@ export const BodyRenderingMixin = (superClass) =>
     }
 
     /** @private */
-    __requestSizerRender() {
-      this.#sizerRenderDebouncer = Debouncer.debounce(this.#sizerRenderDebouncer, microTask, () => {
-        this.__performSizerRender();
+    __scheduleRenderSizer() {
+      this.__renderSizerDebouncer = Debouncer.debounce(this.__renderSizerDebouncer, microTask, () => {
+        this.__renderSizer();
       });
     }
 
     /** @private */
-    __performSizerRender() {
-      if (!this.#sizerRenderDebouncer) {
-        return;
-      }
-
-      this.#sizerRenderDebouncer.cancel();
-      this.#sizerRenderDebouncer = undefined;
+    __renderSizer() {
+      this.__renderSizerDebouncer?.cancel();
 
       render(this.#sizerRowTemplate(), this.$.sizer, { host: this });
     }
 
-    #getRowState(row) {
+    #getRowState(row, item) {
       const columns = this._columnTree.at(-1).toSorted((a, b) => a._order - b._order);
       const visibleColumns = columns.filter((column) => !column.hidden);
       const { index } = row;
@@ -182,7 +160,7 @@ export const BodyRenderingMixin = (superClass) =>
 
       return {
         rowId: row.__id,
-        item: this.__getRowItem(row),
+        item,
         model,
         ariaRowIndex: index === undefined ? undefined : index + this.__a11yGetHeaderRowCount(this._columnTree) + 1,
         ariaLevel: hasLevel ? model.level + 1 : undefined,
@@ -205,26 +183,23 @@ export const BodyRenderingMixin = (superClass) =>
       };
     }
 
-    #bodyRowTemplate = (
-      {
-        rowId,
-        item,
-        model,
-        ariaRowIndex,
-        ariaLevel,
-        isFirstRow,
-        isLastRow,
-        isOddRow,
-        isEvenRow,
-        isExpanded,
-        isCollapsed,
-        isSelected,
-        isNonselectable,
-        isDetailsOpened,
-        cells,
-      } = {},
-      scopes = [],
-    ) => {
+    #bodyRowTemplate = ({
+      rowId,
+      item,
+      model,
+      ariaRowIndex,
+      ariaLevel,
+      isFirstRow,
+      isLastRow,
+      isOddRow,
+      isEvenRow,
+      isExpanded,
+      isCollapsed,
+      isSelected,
+      isNonselectable,
+      isDetailsOpened,
+      cells,
+    } = {}) => {
       const rowParts = {
         'first-row': isFirstRow,
         'last-row': isLastRow,
@@ -262,10 +237,6 @@ export const BodyRenderingMixin = (superClass) =>
             cells ?? [],
             ({ column }) => column._id,
             ({ column, isFirstCell, isLastCell }) => {
-              if (!scopes.some((scope) => !scope.column || scope.column === column)) {
-                return noChange;
-              }
-
               if (column.hidden || column._bodyContentHidden) {
                 return cache(nothing);
               }

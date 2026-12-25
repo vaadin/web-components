@@ -100,7 +100,7 @@ export const ColumnResizingMixin = (superClass) =>
 
         // Flush the scheduled header/footer render to apply the new widths
         // to the cells before measuring the layout below
-        this.__performHeaderFooterRender();
+        this.__renderHeaderFooterDebouncer?.flush();
 
         const cellFrozenToEnd = this._frozenToEndCells[0];
 
