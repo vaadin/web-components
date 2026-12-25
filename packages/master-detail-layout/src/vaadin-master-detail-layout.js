@@ -53,15 +53,6 @@ import {
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name             | Description
- * ----------------------|----------------------
- * `backdrop`            | Backdrop covering the master area in the overlay mode
- * `master`              | The master area
- * `detail`              | The detail area
- * `detail-placeholder`  | The detail placeholder area
- *
  * The following state attributes are available for styling:
  *
  * Attribute                 | Description
@@ -89,6 +80,12 @@ import {
  * @slot - The master content.
  * @slot detail - The detail content, displayed next to the master or as an overlay on top of it.
  * @slot detail-placeholder - The content shown in the detail area when there is no detail. It is hidden when the detail area does not fit next to the master.
+ *
+ * @csspart backdrop - The backdrop that covers the master area in the overlay mode.
+ * @csspart master - The element that wraps the master content.
+ * @csspart detail - The element that wraps the detail content.
+ * @csspart detail-placeholder - The element that wraps the detail placeholder content.
+ *
  * @fires {CustomEvent} backdrop-click - Fired when the user clicks the backdrop in the overlay mode.
  * @fires {CustomEvent} detail-escape-press - Fired when the user presses Escape in the detail area.
  *
