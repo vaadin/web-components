@@ -62,6 +62,12 @@ export type AppSidebarEventMap = AppSidebarCustomEventMap & HTMLElementEventMap;
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
  * `rail`       | Set when the sidebar is shown as a rail.
  *
+ * The following attributes are set on the direct children of the sidebar:
+ *
+ * Attribute               | Description
+ * ------------------------|-------------
+ * `data-app-sidebar-rail` | Set to the current `railMode` when the sidebar is shown as a rail.
+ *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                      |
@@ -109,7 +115,16 @@ declare class AppSidebar extends ElementMixin(HTMLElement) {
    *   The title is shown under the logo.
    *
    * Components that support it, such as `<vaadin-side-nav>`, adapt
-   * automatically.
+   * automatically, and custom content can be styled using the
+   * `data-app-sidebar-rail` attribute set on each direct child.
+   * For example, to hide the label of a custom element in `icon-only`
+   * mode, add this to its styles:
+   *
+   * ```css
+   * :host([data-app-sidebar-rail='icon-only']) .label {
+   *   display: none;
+   * }
+   * ```
    *
    * @attr {string} rail-mode
    */
