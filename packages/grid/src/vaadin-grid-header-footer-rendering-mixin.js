@@ -87,22 +87,25 @@ export const HeaderFooterRenderingMixin = (superClass) =>
       this.#renderFooter(sortedColumnTree);
 
       sortedColumnTree.flat().forEach((column) => {
-        this.#runRenderer(column, column._headerCell, [
-          column._headerRenderer,
-          this.__headerRendererRev,
-          column.__headerRendererRev,
-        ]);
-        this.#runRenderer(column, column._footerCell, [column._footerRenderer, this.__footerRendererRev]);
+        this.#runRenderer(column, 'header');
+        this.#runRenderer(column, 'footer');
       });
 
       this._resetKeyboardNavigation();
       this.__a11yUpdateGridSize(this._flatSize, this._columnTree, this.__emptyState);
     }
 
-    #runRenderer(column, cell, deps) {
-      const [renderer] = deps;
+    #runRenderer(column, section) {
+      const cell = column[`_${section}Cell`];
+      const renderer = column[`_${section}Renderer`];
+
       if (!cell || !renderer || column.hidden) {
         return;
+      }
+
+      const deps = [renderer, this[`__${section}RendererRev`]];
+      if (section === 'header') {
+        deps.push(column.__headerRendererRev);
       }
 
       if (cell._rendererDeps?.every((dep, i) => dep === deps[i])) {
