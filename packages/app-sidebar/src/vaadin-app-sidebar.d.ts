@@ -4,6 +4,7 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
+import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
 
 /**
  * `<vaadin-app-sidebar>` is a sidebar for application navigation, with a header,
@@ -48,6 +49,7 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
  * `has-header` | Set when the element has header content, a logo or a title.
  * `has-footer` | Set when the element has footer content.
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
+ * `rail`       | Set when the sidebar is shown as a rail.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -79,6 +81,26 @@ declare class AppSidebar extends ElementMixin(HTMLElement) {
    * @attr {string} header-title
    */
   headerTitle: string | null | undefined;
+
+  /**
+   * Whether the sidebar is shown as a rail. When enabled, the title and
+   * the content that supports it look as defined by `railMode`.
+   */
+  rail: boolean;
+
+  /**
+   * How the sidebar content looks when `rail` is enabled. Supported values:
+   * - `icon-only`: only the icons are shown. The labels show as tooltips
+   *   on hover and keyboard focus. The title is visually hidden.
+   * - `icon-on-top`: the labels are shown under the icons, in a smaller font.
+   *   The title is shown under the logo.
+   *
+   * Components that support it, such as `<vaadin-side-nav>`, adapt
+   * automatically.
+   *
+   * @attr {string} rail-mode
+   */
+  railMode: SideNavMode;
 }
 
 declare global {

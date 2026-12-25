@@ -1,8 +1,10 @@
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
+import '@vaadin/badge';
 import '@vaadin/icon';
 import '@vaadin/icons';
 import '@vaadin/side-nav';
+import '@vaadin/side-nav/vaadin-side-nav-button.js';
 
 describe('app-sidebar', () => {
   let div, sidebar;
@@ -111,6 +113,48 @@ describe('app-sidebar', () => {
       div.style.height = '200px';
       await nextRender();
       await visualDiff(div, 'header-footer-overflow-bottom');
+    });
+  });
+
+  describe('rail', () => {
+    beforeEach(async () => {
+      div.style.width = 'fit-content';
+      sidebar = fixtureSync(
+        `
+          <vaadin-app-sidebar header-title="App name" rail>
+            <vaadin-icon icon="vaadin:vaadin-h" slot="logo"></vaadin-icon>
+            <vaadin-side-nav>
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
+                Inbox
+              </vaadin-side-nav-item>
+              <vaadin-side-nav-button>
+                <vaadin-icon icon="vaadin:bell" slot="prefix"></vaadin-icon>
+                Notifications
+                <vaadin-badge slot="suffix" theme="number-only" number="3"></vaadin-badge>
+              </vaadin-side-nav-button>
+            </vaadin-side-nav>
+            <vaadin-side-nav slot="footer">
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:cog" slot="prefix"></vaadin-icon>
+                Settings
+              </vaadin-side-nav-item>
+            </vaadin-side-nav>
+          </vaadin-app-sidebar>
+        `,
+        div,
+      );
+      await nextRender();
+    });
+
+    it('icon-only', async () => {
+      await visualDiff(div, 'rail-icon-only');
+    });
+
+    it('icon-on-top', async () => {
+      sidebar.railMode = 'icon-on-top';
+      await nextRender();
+      await visualDiff(div, 'rail-icon-on-top');
     });
   });
 });

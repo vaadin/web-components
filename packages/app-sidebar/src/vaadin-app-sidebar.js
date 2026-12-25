@@ -4,11 +4,13 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import { html, LitElement, nothing } from 'lit';
+import { screenReaderOnly } from '@vaadin/a11y-base/src/styles/sr-only-styles.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { OverflowController } from '@vaadin/component-base/src/overflow-controller.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
+import { SideNav } from '@vaadin/side-nav/src/vaadin-side-nav.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
 
@@ -55,6 +57,7 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * `has-header` | Set when the element has header content, a logo or a title.
  * `has-footer` | Set when the element has footer content.
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
+ * `rail`       | Set when the sidebar is shown as a rail.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -91,7 +94,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
   }
 
   static get styles() {
-    return appSidebarStyles;
+    return [appSidebarStyles, screenReaderOnly];
   }
 
   static get lumoInjector() {
@@ -108,6 +111,33 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
       headerTitle: {
         type: String,
       },
+
+      /**
+       * Whether the sidebar is shown as a rail. When enabled, the title and
+       * the content that supports it look as defined by `railMode`.
+       */
+      rail: {
+        type: Boolean,
+        value: false,
+        reflectToAttribute: true,
+      },
+
+      /**
+       * How the sidebar content looks when `rail` is enabled. Supported values:
+       * - `icon-only`: only the icons are shown. The labels show as tooltips
+       *   on hover and keyboard focus. The title is visually hidden.
+       * - `icon-on-top`: the labels are shown under the icons, in a smaller font.
+       *   The title is shown under the logo.
+       *
+       * Components that support it, such as `<vaadin-side-nav>`, adapt
+       * automatically.
+       *
+       * @attr {string} rail-mode
+       */
+      railMode: {
+        type: String,
+        value: 'icon-only',
+      },
     };
   }
 
@@ -120,13 +150,14 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
             <slot name="logo" @slotchange="${this.#onSlotChange}"></slot>
             <slot
               name="title"
+              class="${this.rail && this.railMode === 'icon-only' ? 'sr-only' : nothing}"
               @slotchange="${this.#onSlotChange}"
               ${slotContent(this.#renderTitle(), { replaceable: true })}
             ></slot>
           </div>
         </slot>
       </div>
-      <div id="content" part="content"><slot></slot></div>
+      <div id="content" part="content"><slot @slotchange="${this.#onSlotChange}"></slot></div>
       <div part="footer"><slot name="footer" @slotchange="${this.#onSlotChange}"></slot></div>
     `;
   }
@@ -136,6 +167,15 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     super.ready();
 
     this.addController(new OverflowController(this, this.$.content));
+  }
+
+  /** @protected */
+  updated(props) {
+    super.updated(props);
+
+    if (props.has('rail') || props.has('railMode')) {
+      this.#updateSideNavMode();
+    }
   }
 
   #renderTitle() {
@@ -148,6 +188,15 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
       !!this.querySelector(':scope > :is([slot="header"], [slot="logo"], [slot="title"])'),
     );
     this.toggleAttribute('has-footer', !!this.querySelector(':scope > [slot="footer"]'));
+    this.#updateSideNavMode();
+  }
+
+  #updateSideNavMode() {
+    [...this.children].forEach((child) => {
+      if (child instanceof SideNav) {
+        child.mode = this.rail ? this.railMode : undefined;
+      }
+    });
   }
 }
 
