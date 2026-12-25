@@ -103,11 +103,8 @@ export const HeaderFooterRenderingMixin = (superClass) =>
         return;
       }
 
-      const deps = [renderer, this[`__${section}RendererRev`]];
-      if (section === 'header') {
-        deps.push(column.__headerRendererRev);
-      }
-
+      const revisionKey = `__${section}RendererRev`;
+      const deps = [renderer, this[revisionKey], column[revisionKey]];
       if (cell._rendererDeps?.every((dep, i) => dep === deps[i])) {
         return;
       }
