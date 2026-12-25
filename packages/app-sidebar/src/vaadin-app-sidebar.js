@@ -59,6 +59,12 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
  * `rail`       | Set when the sidebar is shown as a rail.
  *
+ * The following attributes are set on the direct children of the sidebar:
+ *
+ * Attribute               | Description
+ * ------------------------|-------------
+ * `data-app-sidebar-rail` | Set to the current `railMode` when the sidebar is shown as a rail.
+ *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                      |
@@ -134,7 +140,16 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
        *   The title is shown under the logo.
        *
        * Components that support it, such as `<vaadin-side-nav>`, adapt
-       * automatically.
+       * automatically, and custom content can be styled using the
+       * `data-app-sidebar-rail` attribute set on each direct child.
+       * For example, to hide the label of a custom element in `icon-only`
+       * mode, add this to its styles:
+       *
+       * ```css
+       * :host([data-app-sidebar-rail='icon-only']) .label {
+       *   display: none;
+       * }
+       * ```
        *
        * @attr {string} rail-mode
        */
@@ -178,7 +193,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     super.updated(props);
 
     if (props.has('rail') || props.has('railMode')) {
-      this.#updateSideNavMode();
+      this.#updateChildren();
     }
   }
 
@@ -192,11 +207,17 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
       !!this.querySelector(':scope > :is([slot="header"], [slot="logo"], [slot="title"])'),
     );
     this.toggleAttribute('has-footer', !!this.querySelector(':scope > [slot="footer"]'));
-    this.#updateSideNavMode();
+    this.#updateChildren();
   }
 
-  #updateSideNavMode() {
+  #updateChildren() {
     [...this.children].forEach((child) => {
+      if (this.rail) {
+        child.setAttribute('data-app-sidebar-rail', this.railMode);
+      } else {
+        child.removeAttribute('data-app-sidebar-rail');
+      }
+
       if (child instanceof SideNav) {
         child.mode = this.rail ? this.railMode : undefined;
       }
