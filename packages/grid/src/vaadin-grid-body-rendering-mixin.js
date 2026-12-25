@@ -51,9 +51,7 @@ export const BodyRenderingMixin = (superClass) =>
     }
 
     /**
-     * Invalidate body renderers for a row or column, or the entire grid by default.
-     * Cached cells pick up the new revision when they are rendered again.
-     *
+     * @param {HTMLElement} [target] column, row, or the grid when omitted
      * @private
      */
     __invalidateBodyRenderers(target = this) {
