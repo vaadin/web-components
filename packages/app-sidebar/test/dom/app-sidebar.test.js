@@ -67,7 +67,7 @@ describe('vaadin-app-sidebar', () => {
         await expect(sidebar).dom.to.equalSnapshot();
       });
 
-      it('disabled', async () => {
+      it('unset', async () => {
         sidebar.rail = false;
         await nextRender();
         await expect(sidebar).dom.to.equalSnapshot();
