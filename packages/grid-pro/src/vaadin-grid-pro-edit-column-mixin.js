@@ -216,16 +216,13 @@ export const GridProEditColumnMixin = (superClass) =>
     }
 
     /** @private */
-    _renderEditor(cell, model) {
-      cell._renderer = this.editModeRenderer || this.__editModeRenderer;
-
+    _renderEditor(cell, _model) {
       // Remove role to avoid announcing button while editing
       if (cell._focusButton) {
         cell._focusButton.removeAttribute('role');
       }
 
-      this._clearCellContent(cell);
-      this._runRenderer(cell._renderer, cell, model);
+      this.__renderCellsContent(this.editModeRenderer || this.__editModeRenderer, [cell]);
     }
 
     /** @private */
