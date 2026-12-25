@@ -113,6 +113,7 @@ export const BodyRenderingMixin = (superClass) =>
         this.__bodyRendererRev,
         cell._column?.__bodyRendererRev,
         cell.__parentRow.__bodyRendererRev,
+        this.isItemSelectable,
         ...Object.values(model),
       ];
       if (cell._rendererDeps?.every((dep, i) => dep === deps[i])) {
