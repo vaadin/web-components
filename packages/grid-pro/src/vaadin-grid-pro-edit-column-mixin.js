@@ -225,7 +225,7 @@ export const GridProEditColumnMixin = (superClass) =>
     }
 
     /** @private */
-    _renderEditor(cell) {
+    _renderEditor(cell, _model) {
       this.__editedCell = cell;
 
       // Remove role to avoid announcing button while editing
@@ -237,7 +237,7 @@ export const GridProEditColumnMixin = (superClass) =>
     }
 
     /** @private */
-    _removeEditor(cell) {
+    _removeEditor(cell, _model) {
       if (this.__editedCell !== cell) {
         return;
       }
@@ -288,7 +288,7 @@ export const GridProEditColumnMixin = (superClass) =>
      * @protected
      */
     _startCellEdit(cell, model) {
-      this._renderEditor(cell);
+      this._renderEditor(cell, model);
 
       const editor = this._getEditorComponent(cell);
       editor.addEventListener('focusout', this._grid.__boundEditorFocusOut);
@@ -317,10 +317,10 @@ export const GridProEditColumnMixin = (superClass) =>
 
     /**
      * @param {!HTMLElement} cell
-     * @param {!GridItemModel} _model
+     * @param {!GridItemModel} model
      * @protected
      */
-    _stopCellEdit(cell, _model) {
-      this._removeEditor(cell);
+    _stopCellEdit(cell, model) {
+      this._removeEditor(cell, model);
     }
   };
