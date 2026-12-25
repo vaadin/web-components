@@ -482,12 +482,11 @@ export const GridMixin = (superClass) =>
     requestContentUpdate() {
       this.__invalidateHeaderRenderer();
       this.__invalidateFooterRenderer();
-      this.__scheduleRenderHeaderFooter();
 
-      // A pending column tree render also updates the header and footer.
-      // Let it create the body cells before the header and footer render measures layout.
+      // Let a pending column tree render create the body cells
+      // before the header and footer render measures layout.
       this.__updateVisibleRows();
-      this.__renderHeaderFooterDebouncer?.flush();
+      this.__renderHeaderFooter();
     }
 
     /** @protected */

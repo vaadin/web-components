@@ -51,7 +51,7 @@ export const BodyRenderingMixin = (superClass) =>
     }
 
     /**
-     * Invalidate body renderers for a cell, row or column, or the entire grid by default.
+     * Invalidate body renderers for a row or column, or the entire grid by default.
      * Cached cells pick up the new revision when they are rendered again.
      *
      * @private
@@ -117,7 +117,6 @@ export const BodyRenderingMixin = (superClass) =>
         this.__bodyRendererRev,
         cell._column?.__bodyRendererRev,
         cell.__parentRow.__bodyRendererRev,
-        cell.__bodyRendererRev,
         ...Object.values(model),
       ];
       if (cell._rendererDeps?.every((dep, i) => dep === deps[i])) {
