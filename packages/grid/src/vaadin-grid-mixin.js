@@ -483,8 +483,6 @@ export const GridMixin = (superClass) =>
       this.__invalidateHeaderRenderer();
       this.__invalidateFooterRenderer();
 
-      // Let a pending column tree render create the body cells
-      // before the header and footer render measures layout.
       this.__updateVisibleRows();
       this.__renderHeaderFooter();
     }
