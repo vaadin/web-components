@@ -56,7 +56,7 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * @slot footer - The footer content, such as buttons.
  *
  * @csspart media - The element that wraps the slotted media, such as an image, a video or an icon. It is shown above or before the card content.
- * @csspart header - The element that wraps the title and subtitle, or the custom header content, and the header prefix and suffix.
+ * @csspart header - The element that wraps the header prefix, the title and subtitle (or the custom header content), and the header suffix.
  * @csspart content - The element that wraps the card content, usually text.
  * @csspart footer - The element that wraps the footer elements. It is always at the bottom of the card.
  */
