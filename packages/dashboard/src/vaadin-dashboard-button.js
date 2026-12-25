@@ -20,6 +20,10 @@ import { dashboardButtonStyles } from './styles/vaadin-dashboard-button-base-sty
 /**
  * An element used internally by `<vaadin-dashboard>`. Not intended to be used separately.
  *
+ * @csspart label - The element that wraps the button's text content.
+ * @csspart prefix - The element that wraps the slotted content before the label.
+ * @csspart suffix - The element that wraps the slotted content after the label.
+ *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-dashboard-button
  * @extends HTMLElement
