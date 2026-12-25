@@ -491,6 +491,7 @@ export const ColumnBaseMixin = (superClass) =>
       this._grid?.__scheduleRenderHeaderFooter?.();
       // Body rows' aria-rowindex depends on the number of header rows
       this._grid?.__scheduleRenderBody?.();
+
       // Flush only when the column has cells in the DOM, to update them synchronously.
       // Otherwise (e.g. the column is hidden), leave it to the scheduled render,
       // so that showing several columns at once takes a single render.
@@ -513,6 +514,7 @@ export const ColumnBaseMixin = (superClass) =>
     _onRendererOrBindingChanged() {
       this._grid?.__invalidateBodyRenderers?.(this);
       this._grid?.__scheduleRenderBody?.();
+
       // Flush only when the column has cells in the DOM, to update them synchronously.
       // Otherwise (e.g. the column is hidden), leave it to the scheduled render,
       // so that showing several columns at once takes a single render.
@@ -524,6 +526,7 @@ export const ColumnBaseMixin = (superClass) =>
     /** @protected */
     _onFooterRendererOrBindingChanged() {
       this._grid?.__scheduleRenderHeaderFooter?.();
+
       // Flush only when the column has cells in the DOM, to update them synchronously.
       // Otherwise (e.g. the column is hidden), leave it to the scheduled render,
       // so that showing several columns at once takes a single render.
