@@ -18,12 +18,6 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name    | Description
- * -------------|------------
- * `icon`       | The icon element
- *
  * The following state attributes are available for styling:
  *
  * Attribute    | Description
@@ -51,6 +45,8 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * @slot - Custom content, such as an icon, that replaces the default toggle icon.
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ *
+ * @csspart icon - The default icon, shown when the toggle has no slotted content.
  */
 declare class DrawerToggle extends ButtonMixin(DirMixin(ThemableMixin(HTMLElement))) {
   ariaLabel: string;
