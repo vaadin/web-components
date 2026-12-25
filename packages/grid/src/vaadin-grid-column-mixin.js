@@ -95,6 +95,17 @@ export const ColumnBaseMixin = (superClass) =>
         },
 
         /**
+         * The human-friendly name of the column, shown in places that list
+         * the columns of the grid, for example to let the user show or hide
+         * them. When not set, the header text of the column is used instead.
+         * The grid itself does not render the label.
+         */
+        label: {
+          type: String,
+          sync: true,
+        },
+
+        /**
          * Aligns the columns cell content horizontally.
          *
          * @attr {start|center|end|left|right} text-align
@@ -738,6 +749,20 @@ export const GridColumnMixin = (superClass) =>
         flexGrow: {
           type: Number,
           value: 1,
+          sync: true,
+        },
+
+        /**
+         * When true, the user cannot show or hide the column, for example
+         * in a component that lists the columns of the grid. Showing and
+         * hiding the column from code with the `hidden` property is not
+         * affected.
+         *
+         * @attr {boolean} hiding-disabled
+         */
+        hidingDisabled: {
+          type: Boolean,
+          value: false,
           sync: true,
         },
 

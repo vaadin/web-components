@@ -231,6 +231,7 @@ export const ColumnReorderingMixin = (superClass) =>
         new CustomEvent('column-reorder', {
           detail: {
             columns: this._getColumnsInOrder(),
+            allColumns: [...this._columnTree.at(-1)].sort((a, b) => a._order - b._order),
           },
         }),
       );
