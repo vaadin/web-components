@@ -317,10 +317,11 @@ export const GridProEditColumnMixin = (superClass) =>
 
     /**
      * @param {!HTMLElement} cell
-     * @param {!GridItemModel} _model
+     * @param {!GridItemModel} model
      * @protected
      */
-    _stopCellEdit(cell, _model) {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    _stopCellEdit(cell, model) {
       this._removeEditor(cell);
     }
   };
