@@ -4,12 +4,10 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import { isChrome, isSafari } from '@vaadin/component-base/src/browser-utils.js';
-import { setOrRemoveAttribute } from '@vaadin/component-base/src/dom-utils.js';
 import {
   getBodyRowCells,
   getClosestCell,
   iterateChildren,
-  iterateRowCells,
   updateBooleanRowStates,
   updateStringRowStates,
 } from './vaadin-grid-helpers.js';
@@ -111,7 +109,7 @@ export const DragAndDropMixin = (superClass) =>
     }
 
     static get observers() {
-      return ['_dragDropAccessChanged(rowsDraggable, dropMode, dragFilter, dropFilter, loading)'];
+      return ['_dragDropAccessChanged(rowsDraggable, dropMode, dragFilter, dropFilter)', '__loadingChanged(loading)'];
     }
 
     constructor() {
@@ -186,7 +184,7 @@ export const DragAndDropMixin = (superClass) =>
             .filter((row) => !this.dragFilter || this.dragFilter(this.__getRowModel(row)));
         }
 
-        this.__draggedItems = rows.map((row) => row._item);
+        const draggedItems = rows.map((row) => row._item);
 
         // Set the default transfer data
         e.dataTransfer.setData('text', this.__formatDefaultTransferData(rows));
@@ -199,12 +197,17 @@ export const DragAndDropMixin = (superClass) =>
           updateBooleanRowStates(row, { dragstart: false });
           this.style.setProperty('--_grid-drag-start-x', '');
           this.style.setProperty('--_grid-drag-start-y', '');
-          this.requestContentUpdate();
+          // Mark the dragged rows only after the browser has taken the drag image,
+          // so that drag source styles don't show in the image
+          if (this.hasAttribute('dragging-rows')) {
+            this.__draggedItems = draggedItems;
+            this.requestContentUpdate();
+          }
         });
 
         const event = new CustomEvent('grid-dragstart', {
           detail: {
-            draggedItems: [...this.__draggedItems],
+            draggedItems: [...draggedItems],
             setDragData: (type, data) => e.dataTransfer.setData(type, data),
             setDraggedItemsCount: (count) => row.setAttribute('dragstart', count),
           },
@@ -408,11 +411,6 @@ export const DragAndDropMixin = (superClass) =>
     }
 
     /** @private */
-    __updateDragSourceParts(row, model) {
-      updateBooleanRowStates(row, { 'drag-source': this.__draggedItems.includes(model.item) });
-    }
-
-    /** @private */
     _onDrop(e) {
       if (this.dropMode && this._dropLocation) {
         e.stopPropagation();
@@ -461,6 +459,12 @@ export const DragAndDropMixin = (superClass) =>
       this.filterDragAndDrop();
     }
 
+    /** @private */
+    __loadingChanged() {
+      // Rows are disabled for drag and drop while the grid is loading
+      this.__scheduleRenderBody();
+    }
+
     /**
      * Runs the `dragFilter` and `dropFilter` hooks for the visible cells.
      * If the filter depends on varying conditions, you may need to
@@ -468,42 +472,6 @@ export const DragAndDropMixin = (superClass) =>
      * the conditions change.
      */
     filterDragAndDrop() {
-      iterateChildren(this.$.items, (row) => {
-        if (!row.hidden) {
-          this._filterDragAndDrop(row, this.__getRowModel(row));
-        }
-      });
-    }
-
-    /**
-     * @param {!HTMLElement} row
-     * @param {!GridItemModel} model
-     * @protected
-     */
-    _filterDragAndDrop(row, model) {
-      const loading = this.loading || row.hasAttribute('loading');
-      const dragDisabled = !this.rowsDraggable || loading || (this.dragFilter && !this.dragFilter(model));
-      const dropDisabled = !this.dropMode || loading || (this.dropFilter && !this.dropFilter(model));
-
-      // Chromium computes an empty accessible name for cells whose content
-      // element has the `draggable` attribute when the accessibility tree is
-      // built (https://issues.chromium.org/issues/534049472,
-      // https://github.com/vaadin/web-components/issues/11726). Blink maps
-      // `draggable="true"` to the `-webkit-user-drag: element` and
-      // `user-select: none` styles, and the accessible-name bug is keyed to the
-      // attribute, not the styles. So on Chromium, mark the draggable cell
-      // content with the `draggable-source` attribute, which applies the
-      // equivalent styles from the grid styles, instead of the `draggable`
-      // attribute. This can be removed once the Chromium issue is fixed.
-      const draggableAttribute = isChrome ? 'draggable-source' : 'draggable';
-
-      iterateRowCells(row, (cell) => {
-        setOrRemoveAttribute(cell._content, draggableAttribute, !dragDisabled);
-      });
-
-      updateBooleanRowStates(row, {
-        'drag-disabled': !!dragDisabled,
-        'drop-disabled': !!dropDisabled,
-      });
+      this.__renderBody();
     }
   };
