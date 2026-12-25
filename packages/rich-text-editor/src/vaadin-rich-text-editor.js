@@ -45,52 +45,6 @@ import { RichTextEditorMixin } from './vaadin-rich-text-editor-mixin.js';
  * `disabled`   | Set to a disabled text editor
  * `readonly`   | Set to a readonly text editor
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name                            | Description
- * -------------------------------------|----------------
- * `content`                            | The content wrapper
- * `toolbar`                            | The toolbar wrapper
- * `toolbar-group`                      | The group for toolbar controls
- * `toolbar-group-history`              | The group for history controls
- * `toolbar-group-emphasis`             | The group for emphasis controls
- * `toolbar-group-heading`              | The group for heading controls
- * `toolbar-group-style`                | The group for style controls
- * `toolbar-group-glyph-transformation` | The group for glyph transformation controls
- * `toolbar-group-list`                 | The group for list controls
- * `toolbar-group-indent`               | The group for indentation controls
- * `toolbar-group-alignment`            | The group for alignment controls
- * `toolbar-group-rich-text`            | The group for rich text controls
- * `toolbar-group-block`                | The group for preformatted block controls
- * `toolbar-group-format`               | The group for format controls
- * `toolbar-button`                     | The toolbar button (applies to all buttons)
- * `toolbar-button-pressed`             | The toolbar button in pressed state (applies to all buttons)
- * `toolbar-button-undo`                | The "undo" button
- * `toolbar-button-redo`                | The "redo" button
- * `toolbar-button-bold`                | The "bold" button
- * `toolbar-button-italic`              | The "italic" button
- * `toolbar-button-underline`           | The "underline" button
- * `toolbar-button-strike`              | The "strike-through" button
- * `toolbar-button-color`               | The "color" button
- * `toolbar-button-background`          | The "background" button
- * `toolbar-button-h1`                  | The "header 1" button
- * `toolbar-button-h2`                  | The "header 2" button
- * `toolbar-button-h3`                  | The "header 3" button
- * `toolbar-button-subscript`           | The "subscript" button
- * `toolbar-button-superscript`         | The "superscript" button
- * `toolbar-button-list-ordered`        | The "ordered list" button
- * `toolbar-button-list-bullet`         | The "bullet list" button
- * `toolbar-button-outdent`             | The "decrease indentation" button
- * `toolbar-button-indent`              | The "increase indentation" button
- * `toolbar-button-align-left`          | The "left align" button
- * `toolbar-button-align-center`        | The "center align" button
- * `toolbar-button-align-right`         | The "right align" button
- * `toolbar-button-image`               | The "image" button
- * `toolbar-button-link`                | The "link" button
- * `toolbar-button-blockquote`          | The "blockquote" button
- * `toolbar-button-code-block`          | The "code block" button
- * `toolbar-button-clean`               | The "clean formatting" button
- *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                                                |
@@ -118,6 +72,48 @@ import { RichTextEditorMixin } from './vaadin-rich-text-editor-mixin.js';
  * | `--vaadin-rich-text-editor-toolbar-padding`                      |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @csspart content - The element that holds the editable content.
+ * @csspart toolbar - The element that wraps the toolbar groups.
+ * @csspart toolbar-group - The group of toolbar controls. It is set on all groups.
+ * @csspart toolbar-group-history - The group for history controls.
+ * @csspart toolbar-group-emphasis - The group for emphasis controls.
+ * @csspart toolbar-group-heading - The group for heading controls.
+ * @csspart toolbar-group-style - The group for style controls.
+ * @csspart toolbar-group-glyph-transformation - The group for glyph transformation controls.
+ * @csspart toolbar-group-list - The group for list controls.
+ * @csspart toolbar-group-indent - The group for indentation controls.
+ * @csspart toolbar-group-alignment - The group for alignment controls.
+ * @csspart toolbar-group-rich-text - The group for rich text controls.
+ * @csspart toolbar-group-block - The group for preformatted block controls.
+ * @csspart toolbar-group-format - The group for format controls.
+ * @csspart toolbar-button - The toolbar button. It is set on all buttons.
+ * @csspart toolbar-button-pressed - Set on a toolbar button in the pressed state.
+ * @csspart toolbar-button-undo - The "undo" button.
+ * @csspart toolbar-button-redo - The "redo" button.
+ * @csspart toolbar-button-bold - The "bold" button.
+ * @csspart toolbar-button-italic - The "italic" button.
+ * @csspart toolbar-button-underline - The "underline" button.
+ * @csspart toolbar-button-strike - The "strike-through" button.
+ * @csspart toolbar-button-color - The "color" button.
+ * @csspart toolbar-button-background - The "background" button.
+ * @csspart toolbar-button-h1 - The "heading 1" button.
+ * @csspart toolbar-button-h2 - The "heading 2" button.
+ * @csspart toolbar-button-h3 - The "heading 3" button.
+ * @csspart toolbar-button-subscript - The "subscript" button.
+ * @csspart toolbar-button-superscript - The "superscript" button.
+ * @csspart toolbar-button-list-ordered - The "ordered list" button.
+ * @csspart toolbar-button-list-bullet - The "bullet list" button.
+ * @csspart toolbar-button-outdent - The "decrease indentation" button.
+ * @csspart toolbar-button-indent - The "increase indentation" button.
+ * @csspart toolbar-button-align-left - The "left align" button.
+ * @csspart toolbar-button-align-center - The "center align" button.
+ * @csspart toolbar-button-align-right - The "right align" button.
+ * @csspart toolbar-button-image - The "image" button.
+ * @csspart toolbar-button-link - The "link" button.
+ * @csspart toolbar-button-blockquote - The "blockquote" button.
+ * @csspart toolbar-button-code-block - The "code block" button.
+ * @csspart toolbar-button-clean - The "clean formatting" button.
  *
  * @fires {Event} change - Fired when the user commits a value change.
  * @fires {CustomEvent} html-value-changed - Fired when the `htmlValue` property changes.
