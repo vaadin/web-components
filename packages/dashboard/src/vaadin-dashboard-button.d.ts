@@ -14,6 +14,10 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
 
 /**
  * An element used internally by `<vaadin-dashboard>`. Not intended to be used separately.
+ *
+ * @csspart label - The element that wraps the button's text content.
+ * @csspart prefix - The element that wraps the slotted content before the label.
+ * @csspart suffix - The element that wraps the slotted content after the label.
  */
 declare class DashboardButton extends ButtonMixin(ElementMixin(ThemableMixin(HTMLElement))) {}
 
