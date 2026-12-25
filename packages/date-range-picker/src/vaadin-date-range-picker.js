@@ -26,6 +26,7 @@ import { FieldMixin } from '@vaadin/field-base/src/field-mixin.js';
 import { inputFieldShared } from '@vaadin/field-base/src/styles/input-field-shared-styles.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { dateRangePickerStyles } from './styles/vaadin-date-range-picker-base-styles.js';
+import { pickRangeDate } from './vaadin-date-range-picker-helper.js';
 
 // Same as in the overlay styles, which position the overlay at the bottom of the viewport
 const FULLSCREEN_MEDIA_QUERY = '(max-width: 450px), (max-height: 450px)';
@@ -496,8 +497,7 @@ class DateRangePicker extends I18nMixin(
     }
 
     if (datesChanged || props.has('__effectiveI18n')) {
-      this.__startText = this.#formatDate(this.#startDate);
-      this.__endText = this.#formatDate(this.#endDate);
+      this.#resetInputTexts();
     }
 
     if (props.has('__startText') || props.has('__endText') || props.has('__effectiveI18n')) {
@@ -726,18 +726,24 @@ class DateRangePicker extends I18nMixin(
       return;
     }
 
-    this.#commitInputValues('enter');
-    this.close();
+    if (this.opened) {
+      this.close();
+    } else {
+      this.#commitInputValues('enter');
+    }
   }
 
   /**
-   * Override method from `KeyboardMixin` to close the overlay on Escape.
+   * Override method from `KeyboardMixin` to discard typed text on Escape,
+   * and to close the overlay.
    *
    * @param {KeyboardEvent} event
    * @protected
    * @override
    */
   _onEscape(event) {
+    this.#resetInputTexts();
+
     if (this.opened) {
       // Do not close a parent overlay, such as a dialog
       event.stopPropagation();
@@ -786,7 +792,8 @@ class DateRangePicker extends I18nMixin(
         .rangeEnd="${this.#displayedEndDate}"
         .activeRangeEnd="${this.__activeInput}"
         ?fullscreen="${this.__fullscreen}"
-        @close="${this.#onOverlayContentClose}"
+        @date-pick="${this.#onOverlayContentDatePick}"
+        @cancel="${this.#onOverlayContentCancel}"
         @focus-input="${this.#onOverlayContentFocusInput}"
       ></vaadin-date-range-picker-overlay-content>
     `;
@@ -909,14 +916,60 @@ class DateRangePicker extends I18nMixin(
       this.#focusActiveInput();
     }
 
-    // While the overlay was opened, the field kept the focused state without a focused input
-    if (!isElementFocused(this.#startInput) && !isElementFocused(this.#endInput)) {
+    if (isElementFocused(this.#startInput) || isElementFocused(this.#endInput)) {
+      this.#commitInputValues('close');
+    } else if (this.hasAttribute('focused')) {
+      // While the overlay was opened, the field kept the focused state without a focused input
       this._setFocused(false);
     }
   }
 
-  #onOverlayContentClose() {
+  #onOverlayContentDatePick(event) {
+    const { date, source } = event.detail;
+    const { start, end, nextInput, done } = pickRangeDate(
+      date,
+      this.#displayedStartDate,
+      this.#displayedEndDate,
+      this.__activeInput,
+    );
+
+    if (start !== this.#displayedStartDate) {
+      this.__startText = this.#formatDate(start);
+    }
+    if (end !== this.#displayedEndDate) {
+      this.__endText = this.#formatDate(end);
+    }
+    this.#overlayContent.focusedDate = date;
+
+    if (start && end) {
+      this.#commitInputValues('pick');
+    }
+
+    if (done) {
+      if (source !== 'space') {
+        this.close();
+      }
+      return;
+    }
+
+    // In fullscreen, focus stays on the picked date
+    if (this.__fullscreen) {
+      this.__activeInput = nextInput;
+      return;
+    }
+
+    this.#setActiveInput(nextInput === 'end' ? this.#endInput : this.#startInput);
+    this.#focusActiveInput();
+  }
+
+  #onOverlayContentCancel() {
+    this.#resetInputTexts();
     this.close();
+  }
+
+  #resetInputTexts() {
+    this.__startText = this.#formatDate(this.#startDate);
+    this.__endText = this.#formatDate(this.#endDate);
   }
 
   #onOverlayContentFocusInput() {
@@ -961,7 +1014,7 @@ class DateRangePicker extends I18nMixin(
   }
 
   /**
-   * @param {'blur' | 'enter'} source what caused the commit
+   * @param {'blur' | 'enter' | 'close' | 'pick'} source what caused the commit
    */
   #commitInputValues(source) {
     if (this.readonly) {
