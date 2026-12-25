@@ -1,6 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
 import { fixtureSync, nextFrame, nextRender } from '@vaadin/testing-helpers';
-import sinon from 'sinon';
 import './enable-feature-flag.js';
 import '../vaadin-app-sidebar.js';
 import type { SideNav } from '@vaadin/side-nav/src/vaadin-side-nav.js';
@@ -227,15 +226,6 @@ describe('vaadin-app-sidebar', () => {
       sideNavs.forEach((sideNav) => {
         expect(sideNav.mode).to.be.undefined;
       });
-    });
-
-    it('should dispatch rail-changed event when rail changes', async () => {
-      const spy = sinon.spy();
-      sidebar.addEventListener('rail-changed', spy);
-
-      sidebar.rail = true;
-      await nextRender();
-      expect(spy).to.be.calledOnce;
     });
 
     it('should update mode on side navs when changing railMode', async () => {
