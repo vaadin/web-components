@@ -16,14 +16,6 @@ import { ButtonMixin } from './vaadin-button-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name | Description
- * ----------|-------------
- * `label`   | The label (text) inside the button.
- * `prefix`  | A slot for content before the label (e.g. an icon).
- * `suffix`  | A slot for content after the label (e.g. an icon).
- *
  * The following state attributes are available for styling:
  *
  * Attribute      | Description
@@ -59,6 +51,10 @@ import { ButtonMixin } from './vaadin-button-mixin.js';
  * @slot prefix - The content before the label, such as an icon.
  * @slot suffix - The content after the label, such as an icon.
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ *
+ * @csspart label - The element that wraps the button's text content.
+ * @csspart prefix - The element that wraps the slotted content before the label.
+ * @csspart suffix - The element that wraps the slotted content after the label.
  */
 declare class Button extends ButtonMixin(ElementMixin(ThemableMixin(HTMLElement))) {
   /**
