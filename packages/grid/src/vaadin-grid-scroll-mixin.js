@@ -336,7 +336,6 @@ export const ScrollMixin = (superClass) =>
         const bodyContentHidden = this._lazyColumns && !this.__isColumnInViewport(column);
 
         if (column._bodyContentHidden !== bodyContentHidden) {
-          column._bodyContentHidden = bodyContentHidden;
           changedColumns.push(column);
 
           // Refresh cached cells as they return to the viewport.
@@ -344,6 +343,8 @@ export const ScrollMixin = (superClass) =>
             this.__invalidateBodyRenderers(column);
           }
         }
+
+        column._bodyContentHidden = bodyContentHidden;
       });
 
       if (changedColumns.length > 0) {
