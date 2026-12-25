@@ -57,7 +57,7 @@ export const BodyRenderingMixin = (superClass) =>
      * @private
      */
     __invalidateBodyRenderers(target = this) {
-      target.__bodyRendererRevision = (target.__bodyRendererRevision ?? 0) + 1;
+      target.__bodyRendererRev = (target.__bodyRendererRev ?? 0) + 1;
     }
 
     /** @private */
@@ -114,10 +114,10 @@ export const BodyRenderingMixin = (superClass) =>
       // renderer runs. Compare against the model from its last invocation.
       const deps = [
         renderer,
-        this.__bodyRendererRevision,
-        cell._column?.__bodyRendererRevision,
-        cell.__parentRow.__bodyRendererRevision,
-        cell.__bodyRendererRevision,
+        this.__bodyRendererRev,
+        cell._column?.__bodyRendererRev,
+        cell.__parentRow.__bodyRendererRev,
+        cell.__bodyRendererRev,
         ...Object.values(model),
       ];
       if (cell._rendererDeps?.every((dep, i) => dep === deps[i])) {
