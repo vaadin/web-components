@@ -26,9 +26,17 @@ describe('focus', () => {
     expect(map.hasAttribute('focus-ring')).to.be.true;
   });
 
+  it('should move focus to the map container on focus()', () => {
+    map.focus();
+    const container = map.shadowRoot?.querySelector('#map');
+    expect(map.shadowRoot?.activeElement).to.equal(container);
+    expect(document.activeElement).to.equal(map);
+  });
+
   it('should not add focus-ring to the host on focus() with focusVisible: false', () => {
     map.focus({ focusVisible: false } as FocusOptions);
     expect(map.hasAttribute('focus-ring')).to.be.false;
+    expect(map.shadowRoot?.activeElement).to.equal(map.shadowRoot?.querySelector('#map'));
   });
 
   it('should add focus-ring to the host on keyboard focus', async () => {
