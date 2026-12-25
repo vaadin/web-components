@@ -484,6 +484,8 @@ export const GridMixin = (superClass) =>
      * It is not guaranteed that the update happens immediately (synchronously) after it is requested.
      */
     requestContentUpdate() {
+      this._debouncerHiddenChanged?.flush();
+
       // Header and footer renderers
       this.__requestHeaderFooterRender({ forceRenderers: true });
       this.__performHeaderFooterRender();
