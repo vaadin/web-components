@@ -336,15 +336,18 @@ export const ScrollMixin = (superClass) =>
         const bodyContentHidden = this._lazyColumns && !this.__isColumnInViewport(column);
 
         if (column._bodyContentHidden !== bodyContentHidden) {
+          column._bodyContentHidden = bodyContentHidden;
           changedColumns.push(column);
-        }
 
-        column._bodyContentHidden = bodyContentHidden;
+          // Refresh cached cells as they return to the viewport.
+          if (!bodyContentHidden) {
+            this.__invalidateBodyRenderers(column);
+          }
+        }
       });
 
       if (changedColumns.length > 0) {
-        this.__requestBodyRender();
-        this.__performBodyRender();
+        this.__renderBody();
 
         changedColumns.forEach((column) => {
           column.performUpdate?.();

@@ -15,6 +15,9 @@ export const ColumnBaseMixin = (superClass) =>
     /** @type {Grid | undefined} */
     #cachedGrid;
 
+    /** @protected */
+    _bodyContentHidden = false;
+
     static get properties() {
       return {
         /**
@@ -136,14 +139,6 @@ export const ColumnBaseMixin = (superClass) =>
         /**
          * @protected
          */
-        _bodyContentHidden: {
-          type: Boolean,
-          value: false,
-        },
-
-        /**
-         * @protected
-         */
         _firstFrozenToEnd: {
           type: Boolean,
           value: false,
@@ -259,7 +254,7 @@ export const ColumnBaseMixin = (superClass) =>
         '_textAlignChanged(textAlign)',
         '_lastFrozenChanged(_lastFrozen)',
         '_firstFrozenToEndChanged(_firstFrozenToEnd)',
-        '_onRendererOrBindingChanged(_renderer, _bodyContentHidden, path)',
+        '_onRendererOrBindingChanged(_renderer, path)',
         '_onHeaderRendererOrBindingChanged(_headerRenderer, path, header)',
         '_onFooterRendererOrBindingChanged(_footerRenderer)',
         '_resizableChanged(resizable)',
@@ -330,7 +325,7 @@ export const ColumnBaseMixin = (superClass) =>
     _flexGrowChanged(flexGrow) {
       this.parentElement?._columnPropChanged?.('flexGrow');
 
-      this._grid?.__requestHeaderFooterRender?.();
+      this._grid?.__scheduleRenderHeaderFooter?.();
 
       this._cells?.forEach((cell) => {
         cell.style.flexGrow = flexGrow;
@@ -341,7 +336,7 @@ export const ColumnBaseMixin = (superClass) =>
     _widthChanged(width) {
       this.parentElement?._columnPropChanged?.('width');
 
-      this._grid?.__requestHeaderFooterRender?.();
+      this._grid?.__scheduleRenderHeaderFooter?.();
 
       this._cells?.forEach((cell) => {
         cell.style.width = width;
@@ -442,7 +437,7 @@ export const ColumnBaseMixin = (superClass) =>
         return;
       }
 
-      this._grid?.__requestHeaderFooterRender?.();
+      this._grid?.__scheduleRenderHeaderFooter?.();
     }
 
     /** @private */
@@ -451,9 +446,9 @@ export const ColumnBaseMixin = (superClass) =>
         return;
       }
 
-      this._grid?.__requestHeaderFooterRender?.();
+      this._grid?.__scheduleRenderHeaderFooter?.();
 
-      this._grid?.__requestBodyRender?.();
+      this._grid?.__scheduleRenderBody?.();
     }
 
     /** @private */
@@ -487,17 +482,19 @@ export const ColumnBaseMixin = (superClass) =>
 
     /** @protected */
     _onHeaderRendererOrBindingChanged() {
-      this._grid?.__requestHeaderFooterRender?.({ column: this, forceRenderers: true });
+      this._grid?.__invalidateHeaderRenderer?.(this);
       if (this._headerCell?.isConnected) {
-        this._grid?.__performHeaderFooterRender?.();
+        this._grid?.__renderHeaderFooter?.();
+      } else {
+        this._grid?.__scheduleRenderHeaderFooter?.();
       }
       // Body rows' aria-rowindex depends on the number of header rows
-      this._grid?.__requestBodyRender?.();
+      this._grid?.__scheduleRenderBody?.();
     }
 
     /** @private */
     __headerFooterPartNameChanged() {
-      this._grid?.__requestHeaderFooterRender?.();
+      this._grid?.__scheduleRenderHeaderFooter?.();
     }
 
     /** @protected */
@@ -507,18 +504,21 @@ export const ColumnBaseMixin = (superClass) =>
 
     /** @protected */
     _onRendererOrBindingChanged() {
-      this._grid?.__requestBodyRender?.({ column: this, forceRenderers: true });
-      // Only flush for connected cells so showing several columns can batch their renderer changes.
+      this._grid?.__invalidateBodyRenderers?.(this);
+      // Batch renderer changes when showing several columns.
       if (this._cells?.some((cell) => cell.isConnected)) {
-        this._grid?.__performBodyRender?.();
+        this._grid?.__renderBody?.();
+      } else {
+        this._grid?.__scheduleRenderBody?.();
       }
     }
 
     /** @protected */
     _onFooterRendererOrBindingChanged() {
-      this._grid?.__requestHeaderFooterRender?.({ column: this, forceRenderers: true });
       if (this._footerCell?.isConnected) {
-        this._grid?.__performHeaderFooterRender?.();
+        this._grid?.__renderHeaderFooter?.();
+      } else {
+        this._grid?.__scheduleRenderHeaderFooter?.();
       }
     }
 

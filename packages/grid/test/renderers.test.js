@@ -310,8 +310,8 @@ describe('renderers', () => {
     flushGrid(grid);
 
     const columns = [column, otherColumn];
-    const bodyRender = sinon.spy(grid, '__performBodyRender');
-    const headerFooterRender = sinon.spy(grid, '__performHeaderFooterRender');
+    const bodyRender = sinon.spy(grid, '__renderBody');
+    const headerFooterRender = sinon.spy(grid, '__renderHeaderFooter');
     columns.forEach((col, index) => {
       col.hidden = false;
       col.renderer = (root) => {

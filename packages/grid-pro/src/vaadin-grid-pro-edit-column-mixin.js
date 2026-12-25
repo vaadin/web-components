@@ -225,7 +225,7 @@ export const GridProEditColumnMixin = (superClass) =>
     }
 
     /** @private */
-    _renderEditor(cell, _model) {
+    _renderEditor(cell) {
       this.__editedCell = cell;
 
       // Remove role to avoid announcing button while editing
@@ -233,12 +233,12 @@ export const GridProEditColumnMixin = (superClass) =>
         cell._focusButton.removeAttribute('role');
       }
 
-      this._grid.__requestBodyRender({ row: cell.__parentRow, column: this, forceRenderers: true });
-      this._grid.__performBodyRender();
+      this._grid.__invalidateBodyRenderers(cell);
+      this._grid.__renderBodyRow(cell.__parentRow);
     }
 
     /** @private */
-    _removeEditor(cell, _model) {
+    _removeEditor(cell) {
       if (this.__editedCell !== cell) {
         return;
       }
@@ -250,8 +250,8 @@ export const GridProEditColumnMixin = (superClass) =>
         cell._focusButton.setAttribute('role', 'button');
       }
 
-      this._grid.__requestBodyRender({ row: cell.__parentRow, column: this, forceRenderers: true });
-      this._grid.__performBodyRender();
+      this._grid.__invalidateBodyRenderers(cell);
+      this._grid.__renderBodyRow(cell.__parentRow);
     }
 
     /** @private */
@@ -290,7 +290,7 @@ export const GridProEditColumnMixin = (superClass) =>
      * @protected
      */
     _startCellEdit(cell, model) {
-      this._renderEditor(cell, model);
+      this._renderEditor(cell);
 
       const editor = this._getEditorComponent(cell);
       editor.addEventListener('focusout', this._grid.__boundEditorFocusOut);
@@ -319,10 +319,10 @@ export const GridProEditColumnMixin = (superClass) =>
 
     /**
      * @param {!HTMLElement} cell
-     * @param {!GridItemModel} model
+     * @param {!GridItemModel} _model
      * @protected
      */
-    _stopCellEdit(cell, model) {
-      this._removeEditor(cell, model);
+    _stopCellEdit(cell, _model) {
+      this._removeEditor(cell);
     }
   };

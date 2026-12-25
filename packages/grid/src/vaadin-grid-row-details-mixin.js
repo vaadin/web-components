@@ -51,10 +51,7 @@ export const RowDetailsMixin = (superClass) =>
     }
 
     static get observers() {
-      return [
-        '_detailsOpenedItemsChanged(detailsOpenedItems, rowDetailsRenderer, itemIdPath)',
-        '_rowDetailsRendererChanged(rowDetailsRenderer)',
-      ];
+      return ['_detailsOpenedItemsChanged(detailsOpenedItems, rowDetailsRenderer, itemIdPath)'];
     }
 
     /** @protected */
@@ -69,20 +66,8 @@ export const RowDetailsMixin = (superClass) =>
     }
 
     /** @private */
-    _rowDetailsRendererChanged() {
-      if (!this._columnTree) {
-        // Only update the rows if the column tree has already been initialized
-        return;
-      }
-
-      this.__requestBodyRender();
-      this.__performBodyRender();
-    }
-
-    /** @private */
     _detailsOpenedItemsChanged() {
-      this.__requestBodyRender();
-      this.__performBodyRender();
+      this.__renderBody();
     }
 
     /** @protected */
