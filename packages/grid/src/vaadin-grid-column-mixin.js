@@ -494,7 +494,9 @@ export const ColumnBaseMixin = (superClass) =>
     /** @protected */
     _onHeaderRendererOrBindingChanged() {
       this._grid?.__requestHeaderFooterRender?.({ column: this, forceRenderers: true });
-      this._grid?.__performHeaderFooterRender?.();
+      if (this._headerCell?.isConnected) {
+        this._grid?.__performHeaderFooterRender?.();
+      }
       // Body rows' aria-rowindex depends on the number of header rows
       this._grid?.__requestBodyRender?.();
     }
@@ -512,13 +514,18 @@ export const ColumnBaseMixin = (superClass) =>
     /** @protected */
     _onRendererOrBindingChanged() {
       this._grid?.__requestBodyRender?.({ column: this, forceRenderers: true });
-      this._grid?.__performBodyRender?.();
+      // Only flush for connected cells so showing several columns can batch their renderer changes.
+      if (this._cells?.some((cell) => cell.isConnected)) {
+        this._grid?.__performBodyRender?.();
+      }
     }
 
     /** @protected */
     _onFooterRendererOrBindingChanged() {
       this._grid?.__requestHeaderFooterRender?.({ column: this, forceRenderers: true });
-      this._grid?.__performHeaderFooterRender?.();
+      if (this._footerCell?.isConnected) {
+        this._grid?.__performHeaderFooterRender?.();
+      }
     }
 
     /** @private */

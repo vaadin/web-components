@@ -299,6 +299,45 @@ describe('renderers', () => {
     });
   });
 
+  it('should batch renderer changes when showing columns', () => {
+    const otherColumn = document.createElement('vaadin-grid-column');
+    otherColumn.hidden = true;
+    grid.appendChild(otherColumn);
+    flushGrid(grid);
+
+    // Show a column with cached cells and one that has never been rendered.
+    column.hidden = true;
+    flushGrid(grid);
+
+    const columns = [column, otherColumn];
+    const bodyRender = sinon.spy(grid, '__performBodyRender');
+    const headerFooterRender = sinon.spy(grid, '__performHeaderFooterRender');
+    columns.forEach((col, index) => {
+      col.hidden = false;
+      col.renderer = (root) => {
+        root.textContent = `body ${index}`;
+      };
+      col.headerRenderer = (root) => {
+        root.textContent = `header ${index}`;
+      };
+      col.footerRenderer = (root) => {
+        root.textContent = `footer ${index}`;
+      };
+    });
+
+    expect(bodyRender).not.to.be.called;
+    expect(headerFooterRender).not.to.be.called;
+
+    grid.__updateVisibleRows();
+    expect(bodyRender).to.be.calledOnce;
+    expect(headerFooterRender).to.be.calledOnce;
+    columns.forEach((_, index) => {
+      expect(getBodyCellContent(grid, 0, index).textContent).to.equal(`body ${index}`);
+      expect(getHeaderCell(grid, index)._content.textContent).to.equal(`header ${index}`);
+      expect(getFooterCell(grid, index)._content.textContent).to.equal(`footer ${index}`);
+    });
+  });
+
   it('should run renderers when requesting content update', () => {
     column.renderer = sinon.spy();
     column.headerRenderer = sinon.spy();

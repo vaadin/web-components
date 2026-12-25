@@ -484,14 +484,12 @@ export const GridMixin = (superClass) =>
      * It is not guaranteed that the update happens immediately (synchronously) after it is requested.
      */
     requestContentUpdate() {
-      this._debouncerHiddenChanged?.flush();
-
-      // Header and footer renderers
       this.__requestHeaderFooterRender({ forceRenderers: true });
-      this.__performHeaderFooterRender();
 
-      // Body and row details renderers
+      // A pending column tree render also updates the header and footer.
+      // Let it create the body cells before the header and footer render measures layout.
       this.__updateVisibleRows();
+      this.__performHeaderFooterRender();
     }
 
     /** @protected */
