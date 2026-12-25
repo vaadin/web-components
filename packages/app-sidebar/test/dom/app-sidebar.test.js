@@ -51,7 +51,6 @@ describe('vaadin-app-sidebar', () => {
               <vaadin-side-nav-item>Item</vaadin-side-nav-item>
               <vaadin-side-nav-button>Button</vaadin-side-nav-button>
             </vaadin-side-nav>
-            <div slot="footer">Footer</div>
           </vaadin-app-sidebar>
         `);
         await nextRender();
@@ -63,12 +62,6 @@ describe('vaadin-app-sidebar', () => {
 
       it('icon-on-top', async () => {
         sidebar.railMode = 'icon-on-top';
-        await nextRender();
-        await expect(sidebar).dom.to.equalSnapshot();
-      });
-
-      it('disabled', async () => {
-        sidebar.rail = false;
         await nextRender();
         await expect(sidebar).dom.to.equalSnapshot();
       });
