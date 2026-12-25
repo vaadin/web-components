@@ -54,14 +54,20 @@ export function isFooterRowVisible(columns, level, columnTree) {
  */
 export const HeaderFooterRenderingMixin = (superClass) =>
   class HeaderFooterRenderingMixin extends superClass {
-    /** @private */
+    /**
+     * @param {HTMLElement} [target] column, or the grid when omitted
+     * @private
+     */
     __invalidateHeaderRenderer(target = this) {
       target.__headerRendererRev = (target.__headerRendererRev ?? 0) + 1;
     }
 
-    /** @private */
-    __invalidateFooterRenderer() {
-      this.__footerRendererRev = (this.__footerRendererRev ?? 0) + 1;
+    /**
+     * @param {HTMLElement} [target] column, or the grid when omitted
+     * @private
+     */
+    __invalidateFooterRenderer(target = this) {
+      target.__footerRendererRev = (target.__footerRendererRev ?? 0) + 1;
     }
 
     /** @private */
