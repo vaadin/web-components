@@ -56,12 +56,12 @@ export const HeaderFooterRenderingMixin = (superClass) =>
   class HeaderFooterRenderingMixin extends superClass {
     /** @private */
     __invalidateHeaderRenderer(target = this) {
-      target.__headerRendererRevision = (target.__headerRendererRevision ?? 0) + 1;
+      target.__headerRendererRev = (target.__headerRendererRev ?? 0) + 1;
     }
 
     /** @private */
     __invalidateFooterRenderer() {
-      this.__footerRendererRevision = (this.__footerRendererRevision ?? 0) + 1;
+      this.__footerRendererRev = (this.__footerRendererRev ?? 0) + 1;
     }
 
     /** @private */
@@ -89,10 +89,10 @@ export const HeaderFooterRenderingMixin = (superClass) =>
       sortedColumnTree.flat().forEach((column) => {
         this.#runRenderer(column, column._headerCell, [
           column._headerRenderer,
-          this.__headerRendererRevision,
-          column.__headerRendererRevision,
+          this.__headerRendererRev,
+          column.__headerRendererRev,
         ]);
-        this.#runRenderer(column, column._footerCell, [column._footerRenderer, this.__footerRendererRevision]);
+        this.#runRenderer(column, column._footerCell, [column._footerRenderer, this.__footerRendererRev]);
       });
 
       this._resetKeyboardNavigation();
