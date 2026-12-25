@@ -37,19 +37,6 @@ import { DashboardItemMixin, getDefaultI18n } from './vaadin-dashboard-item-mixi
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name              | Description
- * -----------------------|-------------
- * `header`               | The header of the section
- * `title`                | The title of the section
- * `button`               | Set on all the buttons (move, remove and others)
- * `move-button`          | The move button
- * `remove-button`        | The remove button
- * `move-backward-button` | The move backward button when in move mode
- * `move-forward-button`  | The move forward button when in move mode
- * `move-apply-button`    | The apply button when in move mode
- *
  * The following state attributes are available for styling:
  *
  * Attribute      | Description
@@ -64,6 +51,16 @@ import { DashboardItemMixin, getDefaultI18n } from './vaadin-dashboard-item-mixi
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The `<vaadin-dashboard-widget>` elements of the section.
+ *
+ * @csspart header - The header of the section.
+ * @csspart title - The title of the section.
+ * @csspart button - Set on all the buttons, such as move and remove.
+ * @csspart move-button - The drag handle that also enters the move mode when clicked.
+ * @csspart remove-button - The button that removes the section.
+ * @csspart move-backward-button - The button that moves the section backward, in the move mode.
+ * @csspart move-forward-button - The button that moves the section forward, in the move mode.
+ * @csspart move-apply-button - The apply button that exits the move mode.
+ *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-dashboard-section
  * @extends HTMLElement
