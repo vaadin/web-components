@@ -379,7 +379,8 @@ export const GridMixin = (superClass) =>
       row.index = index;
       this.__ensureRowItem(row);
       this.__ensureRowHierarchy(row);
-      this.__renderBodyRow(row, { forceRenderers: true });
+      this.__invalidateBodyRenderers(row);
+      this.__renderBodyRow(row);
     }
 
     /** @private */
@@ -412,14 +413,9 @@ export const GridMixin = (superClass) =>
       // This render uses the current hidden state of all columns,
       // so a pending render from a hidden change is not needed
       this._debouncerHiddenChanged?.cancel();
-      this.__requestBodyRender();
-      this.__performBodyRender();
-
-      this.__requestHeaderFooterRender({ forceRenderers: true });
-      this.__performHeaderFooterRender();
-
-      this.__requestSizerRender();
-      this.__performSizerRender();
+      this.__renderBody();
+      this.__renderHeaderFooter();
+      this.__renderSizer();
 
       this._columnTree.at(-1).forEach((column) => {
         column._cells = [...(column._cells ?? [])];
@@ -484,12 +480,14 @@ export const GridMixin = (superClass) =>
      * It is not guaranteed that the update happens immediately (synchronously) after it is requested.
      */
     requestContentUpdate() {
-      this.__requestHeaderFooterRender({ forceRenderers: true });
+      this.__invalidateHeaderRenderer();
+      this.__invalidateFooterRenderer();
+      this.__scheduleRenderHeaderFooter();
 
       // A pending column tree render also updates the header and footer.
       // Let it create the body cells before the header and footer render measures layout.
       this.__updateVisibleRows();
-      this.__performHeaderFooterRender();
+      this.__renderHeaderFooterDebouncer?.flush();
     }
 
     /** @protected */

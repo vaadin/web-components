@@ -299,8 +299,8 @@ export const DataProviderMixin = (superClass) =>
         const shouldLoadAllRenderedRowsAfterPageLoad = this._shouldLoadAllRenderedRowsAfterPageLoad;
         this._shouldLoadAllRenderedRowsAfterPageLoad = false;
 
-        this.__requestBodyRender({ forceRenderers: true });
-        this.__performBodyRender();
+        this.__invalidateBodyRenderers();
+        this.__renderBody();
 
         if (shouldLoadAllRenderedRowsAfterPageLoad) {
           this._getRenderedRows().forEach((row) => {

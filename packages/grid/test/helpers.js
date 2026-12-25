@@ -15,10 +15,10 @@ export const flushGrid = (grid) => {
     grid._debouncerHiddenChanged,
     grid._debouncerApplyCachedData,
     grid.__debounceUpdateFrozenColumn,
+    grid.__renderHeaderFooterDebouncer,
+    grid.__renderBodyDebouncer,
+    grid.__renderSizerDebouncer,
   ].forEach((debouncer) => debouncer?.flush());
-  grid.__performHeaderFooterRender();
-  grid.__performBodyRender();
-  grid.__performSizerRender();
 
   grid.__virtualizer.flush();
   grid.__preventScrollerRotatingCellFocusDebouncer?.flush();

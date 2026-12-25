@@ -118,15 +118,14 @@ export const SelectionMixin = (superClass) =>
 
     /** @private */
     __selectedItemsChanged() {
-      this.__requestBodyRender();
-      this.__performBodyRender();
+      this.__renderBody();
     }
 
     /** @private */
     __isItemSelectableChanged() {
       // Renderers can depend on isItemSelectable, such as the selection column
-      this.__requestBodyRender({ forceRenderers: true });
-      this.__performBodyRender();
+      this.__invalidateBodyRenderers();
+      this.__renderBody();
     }
 
     /** @private */

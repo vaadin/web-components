@@ -51,7 +51,6 @@ export const StylingMixin = (superClass) =>
      * the conditions change.
      */
     generateCellPartNames() {
-      this.__requestBodyRender();
-      this.__performBodyRender();
+      this.__renderBody();
     }
   };
