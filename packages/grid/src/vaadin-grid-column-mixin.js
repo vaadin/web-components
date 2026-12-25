@@ -292,6 +292,15 @@ export const ColumnBaseMixin = (superClass) =>
         .filter((cell) => cell);
     }
 
+    get #parentColumnGroup() {
+      let slot = this.assignedSlot;
+      while (slot?.assignedSlot) {
+        slot = slot.assignedSlot;
+      }
+      const parent = (slot ?? this).parentElement;
+      return parent?._columnPropChanged ? parent : null;
+    }
+
     constructor() {
       super();
 
@@ -334,7 +343,7 @@ export const ColumnBaseMixin = (superClass) =>
 
     /** @private */
     _flexGrowChanged(flexGrow) {
-      this.parentElement?._columnPropChanged?.('flexGrow');
+      this.#parentColumnGroup?._columnPropChanged('flexGrow');
 
       this._grid?.__scheduleRenderHeaderFooter?.();
 
@@ -345,7 +354,7 @@ export const ColumnBaseMixin = (superClass) =>
 
     /** @protected */
     _widthChanged(width) {
-      this.parentElement?._columnPropChanged?.('width');
+      this.#parentColumnGroup?._columnPropChanged('width');
 
       this._grid?.__scheduleRenderHeaderFooter?.();
 
@@ -356,7 +365,7 @@ export const ColumnBaseMixin = (superClass) =>
 
     /** @private */
     _frozenChanged(frozen) {
-      this.parentElement?._columnPropChanged?.('frozen', frozen);
+      this.#parentColumnGroup?._columnPropChanged('frozen', frozen);
 
       this._allCells.forEach((cell) => {
         updateCellState(cell, 'frozen', frozen);
@@ -367,7 +376,7 @@ export const ColumnBaseMixin = (superClass) =>
 
     /** @private */
     _frozenToEndChanged(frozenToEnd) {
-      this.parentElement?._columnPropChanged?.('frozenToEnd', frozenToEnd);
+      this.#parentColumnGroup?._columnPropChanged('frozenToEnd', frozenToEnd);
 
       this._allCells.forEach((cell) => {
         // Skip sizer cells to keep correct scrollWidth.
@@ -387,8 +396,8 @@ export const ColumnBaseMixin = (superClass) =>
         updateCellState(cell, 'last-frozen', lastFrozen);
       });
 
-      if (this.parentElement && this.parentElement._columnPropChanged) {
-        this.parentElement._lastFrozen = lastFrozen;
+      if (this.#parentColumnGroup) {
+        this.#parentColumnGroup._lastFrozen = lastFrozen;
       }
     }
 
@@ -403,8 +412,8 @@ export const ColumnBaseMixin = (superClass) =>
         updateCellState(cell, 'first-frozen-to-end', firstFrozenToEnd);
       });
 
-      if (this.parentElement && this.parentElement._columnPropChanged) {
-        this.parentElement._firstFrozenToEnd = firstFrozenToEnd;
+      if (this.#parentColumnGroup) {
+        this.#parentColumnGroup._firstFrozenToEnd = firstFrozenToEnd;
       }
     }
 
@@ -464,7 +473,7 @@ export const ColumnBaseMixin = (superClass) =>
 
     /** @private */
     _hiddenChanged(hidden) {
-      this.parentElement?._columnPropChanged?.('hidden', hidden);
+      this.#parentColumnGroup?._columnPropChanged('hidden', hidden);
 
       if (!!hidden !== !!this._previousHidden && this._grid) {
         this._grid._debouncerHiddenChanged = Debouncer.debounce(
