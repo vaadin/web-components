@@ -54,7 +54,7 @@ export const SelectionMixin = (superClass) =>
     }
 
     static get observers() {
-      return ['__selectedItemsChanged(itemIdPath, selectedItems)', '__isItemSelectableChanged(isItemSelectable)'];
+      return ['__selectedItemsChanged(itemIdPath, selectedItems, isItemSelectable)'];
     }
 
     /**
@@ -118,13 +118,6 @@ export const SelectionMixin = (superClass) =>
 
     /** @private */
     __selectedItemsChanged() {
-      this.__renderBody();
-    }
-
-    /** @private */
-    __isItemSelectableChanged() {
-      // Renderers can depend on isItemSelectable, such as the selection column
-      this.__invalidateBodyRenderers();
       this.__renderBody();
     }
 
