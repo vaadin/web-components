@@ -217,7 +217,6 @@ export const GridProEditColumnMixin = (superClass) =>
 
     /** @private */
     _renderEditor(cell, model) {
-      cell.__savedRenderer = this._renderer || cell._renderer;
       cell._renderer = this.editModeRenderer || this.__editModeRenderer;
 
       // Remove role to avoid announcing button while editing
@@ -231,21 +230,12 @@ export const GridProEditColumnMixin = (superClass) =>
 
     /** @private */
     _removeEditor(cell, _model) {
-      if (!cell.__savedRenderer) {
-        return;
-      }
-
-      cell._renderer = cell.__savedRenderer;
-      cell.__savedRenderer = undefined;
-
-      this._clearCellContent(cell);
-
       // Restore previously removed role attribute
       if (cell._focusButton) {
         cell._focusButton.setAttribute('role', 'button');
       }
 
-      this.__renderCellsContent(cell._renderer, [cell]);
+      this.__renderCellsContent(this._renderer, [cell]);
     }
 
     /** @private */
