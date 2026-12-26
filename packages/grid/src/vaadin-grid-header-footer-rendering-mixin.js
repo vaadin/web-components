@@ -54,6 +54,22 @@ export function isFooterRowVisible(columns, level, columnTree) {
  */
 export const HeaderFooterRenderingMixin = (superClass) =>
   class HeaderFooterRenderingMixin extends superClass {
+    /**
+     * @param {HTMLElement} [target] column, or the grid when omitted
+     * @private
+     */
+    __invalidateHeaderRenderer(target = this) {
+      target.__headerRendererRev = (target.__headerRendererRev ?? 0) + 1;
+    }
+
+    /**
+     * @param {HTMLElement} [target] column, or the grid when omitted
+     * @private
+     */
+    __invalidateFooterRenderer(target = this) {
+      target.__footerRendererRev = (target.__footerRendererRev ?? 0) + 1;
+    }
+
     /** @private */
     __scheduleRenderHeaderFooter() {
       this.__renderHeaderFooterDebouncer = Debouncer.debounce(this.__renderHeaderFooterDebouncer, microTask, () => {
@@ -76,8 +92,34 @@ export const HeaderFooterRenderingMixin = (superClass) =>
       this.#renderHeader(sortedColumnTree);
       this.#renderFooter(sortedColumnTree);
 
+      sortedColumnTree.flat().forEach((column) => {
+        this.#runRenderer(column, 'header');
+        this.#runRenderer(column, 'footer');
+      });
+
       this._resetKeyboardNavigation();
       this.__a11yUpdateGridSize(this._flatSize, this._columnTree, this.__emptyState);
+    }
+
+    #runRenderer(column, section) {
+      const cell = column[`_${section}Cell`];
+      const renderer = column[`_${section}Renderer`];
+
+      if (!cell || !renderer || column.hidden) {
+        return;
+      }
+
+      const revisionKey = `__${section}RendererRev`;
+      const deps = [renderer, this[revisionKey], column[revisionKey]];
+      if (cell._rendererDeps?.every((dep, i) => dep === deps[i])) {
+        return;
+      }
+
+      if (cell._rendererDeps && cell._rendererDeps[0] !== renderer) {
+        column._clearCellContent(cell);
+      }
+      cell._rendererDeps = deps;
+      renderer.call(column, cell._content, column);
     }
 
     #renderHeader(columnTree) {

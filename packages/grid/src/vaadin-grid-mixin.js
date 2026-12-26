@@ -22,7 +22,7 @@ import { DynamicColumnsMixin } from './vaadin-grid-dynamic-columns-mixin.js';
 import { EventContextMixin } from './vaadin-grid-event-context-mixin.js';
 import { FilterMixin } from './vaadin-grid-filter-mixin.js';
 import { HeaderFooterRenderingMixin } from './vaadin-grid-header-footer-rendering-mixin.js';
-import { getClosestCell, iterateChildren } from './vaadin-grid-helpers.js';
+import { getClosestCell } from './vaadin-grid-helpers.js';
 import { KeyboardNavigationMixin } from './vaadin-grid-keyboard-navigation-mixin.js';
 import { ResizeMixin } from './vaadin-grid-resize-mixin.js';
 import { RowDetailsMixin } from './vaadin-grid-row-details-mixin.js';
@@ -379,7 +379,8 @@ export const GridMixin = (superClass) =>
       row.index = index;
       this.__ensureRowItem(row);
       this.__ensureRowHierarchy(row);
-      this.__renderBodyRow(row, { runRenderers: true });
+      this.__invalidateBodyRenderers(row);
+      this.__renderBodyRow(row);
     }
 
     /** @private */
@@ -412,12 +413,7 @@ export const GridMixin = (superClass) =>
       // This render uses the current hidden state of all columns,
       // so a pending render from a hidden change is not needed
       this._debouncerHiddenChanged?.cancel();
-      this.__renderBodyDebouncer?.cancel();
-
-      iterateChildren(this.$.items, (row) => {
-        this.__renderBodyRow(row, { runRenderers: true });
-      });
-
+      this.__renderBody();
       this.__renderHeaderFooter();
       this.__renderSizer();
 
@@ -427,7 +423,6 @@ export const GridMixin = (superClass) =>
       });
 
       this.__updateHorizontalScrollPosition();
-      this.__updateHeaderAndFooter();
     }
 
     /**
@@ -485,22 +480,11 @@ export const GridMixin = (superClass) =>
      * It is not guaranteed that the update happens immediately (synchronously) after it is requested.
      */
     requestContentUpdate() {
-      // Header and footer renderers
-      this.__updateHeaderAndFooter();
+      this.__invalidateHeaderRenderer();
+      this.__invalidateFooterRenderer();
 
-      // Body and row details renderers
       this.__updateVisibleRows();
-    }
-
-    /** @private */
-    __updateHeaderAndFooter() {
-      (this._columnTree || []).forEach((level) => {
-        level.forEach((column) => {
-          if (column._renderHeaderAndFooter) {
-            column._renderHeaderAndFooter();
-          }
-        });
-      });
+      this.__renderHeaderFooter();
     }
 
     /** @protected */

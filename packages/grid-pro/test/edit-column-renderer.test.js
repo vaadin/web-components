@@ -101,7 +101,7 @@ describe('edit column renderer', () => {
       input = getCellEditor(firstCell);
       input.value = 'new';
       enter(input);
-      expect(firstCell._renderer).to.equal(column.renderer);
+      expect(firstCell._renderer).to.be.undefined;
       expect(firstCell._content.textContent).to.equal('0 new');
     });
 
@@ -111,7 +111,7 @@ describe('edit column renderer', () => {
       input = getCellEditor(firstCell);
       input.value = 'new';
       esc(input);
-      expect(firstCell._renderer).to.equal(column.renderer);
+      expect(firstCell._renderer).to.be.undefined;
       expect(firstCell._content.textContent).to.equal(old);
     });
 

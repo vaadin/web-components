@@ -217,22 +217,26 @@ export const GridProEditColumnMixin = (superClass) =>
 
     /** @private */
     _renderEditor(cell, _model) {
+      cell._renderer = this.editModeRenderer || this.__editModeRenderer;
+
       // Remove role to avoid announcing button while editing
       if (cell._focusButton) {
         cell._focusButton.removeAttribute('role');
       }
 
-      this.__renderCellsContent(this.editModeRenderer || this.__editModeRenderer, [cell]);
+      this._grid.__renderBodyRow(cell.__parentRow);
     }
 
     /** @private */
     _removeEditor(cell, _model) {
+      cell._renderer = undefined;
+
       // Restore previously removed role attribute
       if (cell._focusButton) {
         cell._focusButton.setAttribute('role', 'button');
       }
 
-      this.__renderCellsContent(this._renderer, [cell]);
+      this._grid.__renderBodyRow(cell.__parentRow);
     }
 
     /** @private */

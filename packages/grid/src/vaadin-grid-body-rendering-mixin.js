@@ -50,15 +50,28 @@ export const BodyRenderingMixin = (superClass) =>
       });
     }
 
+    /**
+     * @param {HTMLElement} [target] column, row, or the grid when omitted
+     * @private
+     */
+    __invalidateBodyRenderers(target = this) {
+      target.__bodyRendererRev = (target.__bodyRendererRev ?? 0) + 1;
+    }
+
     /** @private */
-    __renderBodyRow(row, { runRenderers = false } = {}) {
+    __renderBodyRow(row) {
+      // Hidden rows are not in use, the virtualizer renders them again when it reuses them
+      if (row.hidden) {
+        return;
+      }
+
       const item = this.__getRowItem(row);
       if (item) {
         // Set the item before rendering, the row template reads the row model
         row._item = item;
       }
 
-      const state = this.#getRowState(row);
+      const state = this.#getRowState(row, item);
       render(this.#bodyRowTemplate(state), row.__renderRoot, { host: this });
 
       const cells = [...row.children];
@@ -71,26 +84,48 @@ export const BodyRenderingMixin = (superClass) =>
         return;
       }
 
-      const model = this.__getRowModel(row);
+      const { model } = state;
 
       this._filterDragAndDrop(row, model);
       this.__updateDragSourceParts(row, model);
 
-      if (runRenderers) {
-        cells.forEach((cell) => {
-          if (cell._column && !cell._column.isConnected) {
-            return;
-          }
-          if (cell._renderer) {
-            const owner = cell._column || this;
-            cell._renderer.call(owner, cell._content, owner, model);
-          }
-        });
-      }
+      cells.forEach((cell) => {
+        const column = cell._column;
+        if (column && !column.isConnected) {
+          return;
+        }
+
+        this.#runRenderer(cell, model);
+      });
 
       this._updateDetailsCellHeight(row);
 
       this.__a11yUpdateRowExpanded(row, model.expanded);
+    }
+
+    #runRenderer(cell, model) {
+      const renderer = cell._renderer ?? cell._column?._renderer;
+      if (!renderer) {
+        return;
+      }
+      const deps = [
+        renderer,
+        this.__bodyRendererRev,
+        cell._column?.__bodyRendererRev,
+        cell.__parentRow.__bodyRendererRev,
+        this.isItemSelectable,
+        ...Object.values(model),
+      ];
+      if (cell._rendererDeps?.every((dep, i) => dep === deps[i])) {
+        return;
+      }
+      if (cell._rendererDeps && cell._rendererDeps[0] !== renderer) {
+        cell._column?._clearCellContent(cell);
+      }
+      cell._rendererDeps = deps;
+
+      const owner = cell._column ?? this;
+      renderer.call(owner, cell._content, owner, model);
     }
 
     /** @private */
@@ -107,7 +142,7 @@ export const BodyRenderingMixin = (superClass) =>
       render(this.#sizerRowTemplate(), this.$.sizer, { host: this });
     }
 
-    #getRowState(row) {
+    #getRowState(row, item) {
       const columns = this._columnTree.at(-1).toSorted((a, b) => a._order - b._order);
       const visibleColumns = columns.filter((column) => !column.hidden);
       const { index } = row;
@@ -120,7 +155,7 @@ export const BodyRenderingMixin = (superClass) =>
 
       return {
         rowId: row.__id,
-        item: this.__getRowItem(row),
+        item,
         model,
         ariaRowIndex: index === undefined ? undefined : index + this.__a11yGetHeaderRowCount(this._columnTree) + 1,
         ariaLevel: hasLevel ? model.level + 1 : undefined,
