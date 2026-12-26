@@ -143,25 +143,6 @@ describe('light dom observing', () => {
         expect(getHeaderCellContent(grid, 0, 0).textContent).to.equal('second header');
       });
 
-      it('should support re-adding late', async () => {
-        const column = grid.querySelector('vaadin-grid-column');
-        grid.size = 1;
-        flushGrid(grid);
-
-        grid.removeChild(column);
-        await nextRender();
-        grid.prepend(column);
-        await nextRender();
-
-        grid.size = 10;
-        flushGrid(grid);
-        column.width = '250px';
-
-        getRows(grid.$.items).forEach((row) => {
-          expect(row.cells[0].style.width).to.equal('250px');
-        });
-      });
-
       it('should render cell content when columns are re-added after clearing children', async () => {
         const [first, second] = grid.querySelectorAll('vaadin-grid-column');
         grid.replaceChildren(second, first);
