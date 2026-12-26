@@ -393,7 +393,6 @@ export const GridMixin = (superClass) =>
       this.#renderedColumns = columns;
 
       this._renderColumnTree();
-      this.__updateColumnsBodyContentHidden();
     }
 
     /** @private */
@@ -428,6 +427,7 @@ export const GridMixin = (superClass) =>
 
       this.__updateHorizontalScrollPosition();
       this.__updateHeaderAndFooter();
+      this.__updateColumnsBodyContentHidden();
     }
 
     /**
