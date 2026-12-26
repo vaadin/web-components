@@ -85,5 +85,12 @@ describe('vaadin-app-sidebar', () => {
       await nextFrame();
       await expect(sidebar).shadowDom.to.equalSnapshot();
     });
+
+    it('rail icon-only title only', async () => {
+      sidebar.rail = true;
+      sidebar.headerTitle = 'My App';
+      await nextFrame();
+      await expect(sidebar).shadowDom.to.equalSnapshot();
+    });
   });
 });

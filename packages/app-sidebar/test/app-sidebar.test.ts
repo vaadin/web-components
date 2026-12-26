@@ -247,4 +247,42 @@ describe('vaadin-app-sidebar', () => {
       expect(sideNav.mode).to.equal('icon-only');
     });
   });
+
+  describe('rail header', () => {
+    let header: HTMLElement;
+
+    beforeEach(async () => {
+      sidebar = fixtureSync('<vaadin-app-sidebar header-title="My App" rail></vaadin-app-sidebar>');
+      await nextRender();
+      header = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="header"]')!;
+    });
+
+    it('should toggle visually hidden header part with only a title when toggling rail', async () => {
+      expect(getComputedStyle(header).position).to.equal('absolute');
+
+      sidebar.rail = false;
+      await nextRender();
+      expect(getComputedStyle(header).position).to.equal('static');
+    });
+
+    it('should not visually hide header part with only a title in icon-on-top mode', async () => {
+      sidebar.railMode = 'icon-on-top';
+      await nextRender();
+      expect(getComputedStyle(header).position).to.equal('static');
+    });
+
+    ['logo', 'header'].forEach((slotName) => {
+      it(`should toggle visually hidden header part on ${slotName} slot content`, async () => {
+        const element = document.createElement('span');
+        element.slot = slotName;
+        sidebar.appendChild(element);
+        await nextRender();
+        expect(getComputedStyle(header).position).to.equal('static');
+
+        element.remove();
+        await nextRender();
+        expect(getComputedStyle(header).position).to.equal('absolute');
+      });
+    });
+  });
 });
