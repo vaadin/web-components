@@ -1415,23 +1415,14 @@ describe('select row accessible name', () => {
 
       expect(getBodyCheckbox(0).accessibleName).to.equal('Select Row 1');
     });
-  });
 
-  describe('hidden row header', () => {
-    beforeEach(async () => {
-      grid = fixtureSync(`
-        <vaadin-grid style="width: 300px; height: 300px;">
-          <vaadin-grid-selection-column></vaadin-grid-selection-column>
-          <vaadin-grid-column path="name" row-header hidden></vaadin-grid-column>
-        </vaadin-grid>
-      `);
-      grid.items = [{ name: 'John' }];
+    it('should use the row header cell text after the row header column is visible again', async () => {
+      const column = grid.querySelector('[row-header]');
+      column.hidden = true;
       flushGrid(grid);
       await nextRender();
-    });
 
-    it('should use the row header cell text after the column is shown', async () => {
-      grid.querySelector('[row-header]').hidden = false;
+      column.hidden = false;
       flushGrid(grid);
       await nextRender();
 
