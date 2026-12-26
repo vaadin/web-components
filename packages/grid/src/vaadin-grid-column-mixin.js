@@ -506,11 +506,6 @@ export const ColumnBaseMixin = (superClass) =>
     }
 
     /** @protected */
-    _getBodyCellRenderer(_cell) {
-      return this._renderer;
-    }
-
-    /** @protected */
     _onRendererOrBindingChanged() {
       this._grid?.__invalidateBodyRenderers?.(this);
       this._grid?.__scheduleRenderBody?.();

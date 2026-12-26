@@ -104,7 +104,7 @@ export const BodyRenderingMixin = (superClass) =>
     }
 
     #runRenderer(cell, model) {
-      const renderer = cell._column ? cell._column._getBodyCellRenderer?.(cell) : cell._renderer;
+      const renderer = cell._renderer ?? cell._column?._renderer;
       if (!renderer) {
         return;
       }
@@ -122,7 +122,6 @@ export const BodyRenderingMixin = (superClass) =>
       if (cell._rendererDeps && cell._rendererDeps[0] !== renderer) {
         cell._column?._clearCellContent(cell);
       }
-      cell._renderer = renderer;
       cell._rendererDeps = deps;
 
       const owner = cell._column ?? this;
