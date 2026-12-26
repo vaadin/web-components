@@ -46,7 +46,9 @@ export const BodyRenderingMixin = (superClass) =>
       this.__renderBodyDebouncer?.cancel();
 
       [...this.$.items.children].forEach((row) => {
-        this.__renderBodyRow(row);
+        if (!row.hidden) {
+          this.__renderBodyRow(row);
+        }
       });
     }
 
@@ -60,11 +62,6 @@ export const BodyRenderingMixin = (superClass) =>
 
     /** @private */
     __renderBodyRow(row) {
-      // Hidden rows are not in use, the virtualizer renders them again when it reuses them
-      if (row.hidden) {
-        return;
-      }
-
       const item = this.__getRowItem(row);
       if (item) {
         // Set the item before rendering, the row template reads the row model
@@ -95,7 +92,7 @@ export const BodyRenderingMixin = (superClass) =>
           return;
         }
 
-        this.#runRenderer(cell, model);
+        this.__runBodyRenderer(cell, model);
       });
 
       this._updateDetailsCellHeight(row);
@@ -103,7 +100,8 @@ export const BodyRenderingMixin = (superClass) =>
       this.__a11yUpdateRowExpanded(row, model.expanded);
     }
 
-    #runRenderer(cell, model) {
+    /** @private */
+    __runBodyRenderer(cell, model) {
       const renderer = cell._renderer ?? cell._column?._renderer;
       if (!renderer) {
         return;

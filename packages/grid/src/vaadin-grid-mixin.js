@@ -413,7 +413,12 @@ export const GridMixin = (superClass) =>
       // This render uses the current hidden state of all columns,
       // so a pending render from a hidden change is not needed
       this._debouncerHiddenChanged?.cancel();
-      this.__renderBody();
+      this.__renderBodyDebouncer?.cancel();
+
+      [...this.$.items.children].forEach((row) => {
+        this.__renderBodyRow(row);
+      });
+
       this.__renderHeaderFooter();
       this.__renderSizer();
 
@@ -480,6 +485,10 @@ export const GridMixin = (superClass) =>
      * It is not guaranteed that the update happens immediately (synchronously) after it is requested.
      */
     requestContentUpdate() {
+      if (!this.hasUpdated) {
+        return;
+      }
+
       this.__invalidateHeaderRenderer();
       this.__invalidateFooterRenderer();
 

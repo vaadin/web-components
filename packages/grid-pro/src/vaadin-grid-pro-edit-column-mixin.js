@@ -224,7 +224,7 @@ export const GridProEditColumnMixin = (superClass) =>
         cell._focusButton.removeAttribute('role');
       }
 
-      this._grid.__renderBodyRow(cell.__parentRow);
+      this._grid?.__runBodyRenderer(cell, this._grid.__getRowModel(cell.__parentRow));
     }
 
     /** @private */
@@ -236,7 +236,7 @@ export const GridProEditColumnMixin = (superClass) =>
         cell._focusButton.setAttribute('role', 'button');
       }
 
-      this._grid.__renderBodyRow(cell.__parentRow);
+      this._grid?.__runBodyRenderer(cell, this._grid.__getRowModel(cell.__parentRow));
     }
 
     /** @private */
