@@ -378,6 +378,18 @@ describe('edit column', () => {
       expect(hasEditablePart(1, 2)).to.be.true;
     });
 
+    it('should stop editing when the edited column is removed', async () => {
+      const statusColumn = grid.querySelector('[path="status"]');
+      dblclick(getContainerCell(grid.$.items, 0, 1)._content);
+      statusColumn.remove();
+      await nextFrame();
+
+      const cell = getContainerCell(grid.$.items, 0, 1);
+      expect(cell._column).to.equal(amountColumn);
+      dblclick(cell._content);
+      expect(getCellEditor(cell)).to.be.ok;
+    });
+
     it('should not be in navigating state when clicking non-editable cells', () => {
       expect(triggersNavigatingState(0, 1)).to.be.true;
       expect(triggersNavigatingState(0, 2)).to.be.true;
@@ -429,6 +441,23 @@ describe('edit column', () => {
         flushDataProvider();
         grid.clearCache();
         expect(hasEditablePart(1, 2)).to.be.false;
+      });
+
+      it('should render editor when edit starts on a row in loading state', () => {
+        flushDataProvider();
+        grid.clearCache();
+        const cell = getContainerCell(grid.$.items, 1, 2);
+        enter(cell);
+        expect(getCellEditor(cell)).to.be.ok;
+      });
+
+      it('should remove editor when edit stops on a row in loading state', () => {
+        flushDataProvider();
+        grid.clearCache();
+        const cell = getContainerCell(grid.$.items, 1, 2);
+        enter(cell);
+        esc(getCellEditor(cell));
+        expect(getCellEditor(cell)).to.be.not.ok;
       });
     });
 
