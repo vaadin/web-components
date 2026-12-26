@@ -138,43 +138,19 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
         type: String,
         value: 'icon-only',
       },
-
-      /** @private */
-      __hasCustomHeader: {
-        type: Boolean,
-        value: false,
-        attribute: false,
-      },
-
-      /** @private */
-      __hasLogo: {
-        type: Boolean,
-        value: false,
-        attribute: false,
-      },
-
-      /** @private */
-      __hasHeaderTitle: {
-        type: Boolean,
-        value: false,
-        attribute: false,
-      },
     };
   }
 
   /** @protected */
   render() {
-    const titleHidden = this.rail && this.railMode === 'icon-only';
-    const headerHidden = titleHidden && this.__hasHeaderTitle && !this.__hasLogo && !this.__hasCustomHeader;
-
     return html`
-      <div part="header" class="${headerHidden ? 'sr-only' : nothing}">
+      <div part="header">
         <slot name="header" @slotchange="${this.#onSlotChange}">
           <div part="brand">
             <slot name="logo" @slotchange="${this.#onSlotChange}"></slot>
             <slot
               name="title"
-              class="${titleHidden ? 'sr-only' : nothing}"
+              class="${this.rail && this.railMode === 'icon-only' ? 'sr-only' : nothing}"
               @slotchange="${this.#onSlotChange}"
               ${slotContent(this.#renderTitle(), { replaceable: true })}
             ></slot>
@@ -207,10 +183,10 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
   }
 
   #onSlotChange() {
-    this.__hasCustomHeader = !!this.querySelector(':scope > [slot="header"]');
-    this.__hasLogo = !!this.querySelector(':scope > [slot="logo"]');
-    this.__hasHeaderTitle = !!this.querySelector(':scope > [slot="title"]');
-    this.toggleAttribute('has-header', this.__hasCustomHeader || this.__hasLogo || this.__hasHeaderTitle);
+    this.toggleAttribute(
+      'has-header',
+      !!this.querySelector(':scope > :is([slot="header"], [slot="logo"], [slot="title"])'),
+    );
     this.toggleAttribute('has-footer', !!this.querySelector(':scope > [slot="footer"]'));
     this.#updateSideNavMode();
   }

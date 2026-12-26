@@ -151,12 +151,6 @@ describe('app-sidebar', () => {
       await visualDiff(div, 'rail-icon-only');
     });
 
-    it('icon-only title only', async () => {
-      sidebar.querySelector('[slot="logo"]').remove();
-      await nextRender();
-      await visualDiff(div, 'rail-icon-only-title-only');
-    });
-
     it('icon-on-top', async () => {
       sidebar.railMode = 'icon-on-top';
       await nextRender();

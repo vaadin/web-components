@@ -73,27 +73,17 @@ describe('vaadin-app-sidebar', () => {
       await expect(sidebar).shadowDom.to.equalSnapshot();
     });
 
-    describe('rail', () => {
-      beforeEach(async () => {
-        sidebar.rail = true;
-        await nextFrame();
-      });
+    it('rail icon-only', async () => {
+      sidebar.rail = true;
+      await nextFrame();
+      await expect(sidebar).shadowDom.to.equalSnapshot();
+    });
 
-      it('icon-only', async () => {
-        await expect(sidebar).shadowDom.to.equalSnapshot();
-      });
-
-      it('icon-on-top', async () => {
-        sidebar.railMode = 'icon-on-top';
-        await nextFrame();
-        await expect(sidebar).shadowDom.to.equalSnapshot();
-      });
-
-      it('icon-only title only', async () => {
-        sidebar.headerTitle = 'My App';
-        await nextFrame();
-        await expect(sidebar).shadowDom.to.equalSnapshot();
-      });
+    it('rail icon-on-top', async () => {
+      sidebar.rail = true;
+      sidebar.railMode = 'icon-on-top';
+      await nextFrame();
+      await expect(sidebar).shadowDom.to.equalSnapshot();
     });
   });
 });
