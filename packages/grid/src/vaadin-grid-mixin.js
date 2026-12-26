@@ -415,6 +415,8 @@ export const GridMixin = (superClass) =>
       this._debouncerHiddenChanged?.cancel();
       this.__renderBodyDebouncer?.cancel();
 
+      this.__invalidateBodyRenderers();
+
       iterateChildren(this.$.items, (row) => {
         this.__renderBodyRow(row);
       });
