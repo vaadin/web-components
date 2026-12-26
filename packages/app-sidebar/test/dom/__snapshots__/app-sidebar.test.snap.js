@@ -34,84 +34,6 @@ snapshots["vaadin-app-sidebar host footer"] =
 `;
 /* end snapshot vaadin-app-sidebar host footer */
 
-snapshots["vaadin-app-sidebar shadow default"] = 
-`<div part="header">
-  <slot name="header">
-    <div part="brand">
-      <slot name="logo">
-      </slot>
-      <slot name="title">
-      </slot>
-    </div>
-  </slot>
-</div>
-<div
-  id="content"
-  part="content"
->
-  <slot>
-  </slot>
-</div>
-<div part="footer">
-  <slot name="footer">
-  </slot>
-</div>
-`;
-/* end snapshot vaadin-app-sidebar shadow default */
-
-snapshots["vaadin-app-sidebar shadow rail icon-only"] = 
-`<div part="header">
-  <slot name="header">
-    <div part="brand">
-      <slot name="logo">
-      </slot>
-      <slot
-        class="sr-only"
-        name="title"
-      >
-      </slot>
-    </div>
-  </slot>
-</div>
-<div
-  id="content"
-  part="content"
->
-  <slot>
-  </slot>
-</div>
-<div part="footer">
-  <slot name="footer">
-  </slot>
-</div>
-`;
-/* end snapshot vaadin-app-sidebar shadow rail icon-only */
-
-snapshots["vaadin-app-sidebar shadow rail icon-on-top"] = 
-`<div part="header">
-  <slot name="header">
-    <div part="brand">
-      <slot name="logo">
-      </slot>
-      <slot name="title">
-      </slot>
-    </div>
-  </slot>
-</div>
-<div
-  id="content"
-  part="content"
->
-  <slot>
-  </slot>
-</div>
-<div part="footer">
-  <slot name="footer">
-  </slot>
-</div>
-`;
-/* end snapshot vaadin-app-sidebar shadow rail icon-on-top */
-
 snapshots["vaadin-app-sidebar host rail icon-only"] = 
 `<vaadin-app-sidebar rail="">
   <vaadin-side-nav
@@ -189,4 +111,82 @@ snapshots["vaadin-app-sidebar host rail icon-on-top"] =
 </vaadin-app-sidebar>
 `;
 /* end snapshot vaadin-app-sidebar host rail icon-on-top */
+
+snapshots["vaadin-app-sidebar shadow default"] = 
+`<div part="header">
+  <slot name="header">
+    <div part="brand">
+      <slot name="logo">
+      </slot>
+      <slot name="title">
+      </slot>
+    </div>
+  </slot>
+</div>
+<div
+  id="content"
+  part="content"
+>
+  <slot>
+  </slot>
+</div>
+<div part="footer">
+  <slot name="footer">
+  </slot>
+</div>
+`;
+/* end snapshot vaadin-app-sidebar shadow default */
+
+snapshots["vaadin-app-sidebar shadow rail icon-only"] = 
+`<div part="header">
+  <slot name="header">
+    <div part="brand">
+      <slot name="logo">
+      </slot>
+      <slot
+        class="sr-only"
+        name="title"
+      >
+      </slot>
+    </div>
+  </slot>
+</div>
+<div
+  id="content"
+  part="content"
+>
+  <slot>
+  </slot>
+</div>
+<div part="footer">
+  <slot name="footer">
+  </slot>
+</div>
+`;
+/* end snapshot vaadin-app-sidebar shadow rail icon-only */
+
+snapshots["vaadin-app-sidebar shadow rail icon-on-top"] = 
+`<div part="header">
+  <slot name="header">
+    <div part="brand">
+      <slot name="logo">
+      </slot>
+      <slot name="title">
+      </slot>
+    </div>
+  </slot>
+</div>
+<div
+  id="content"
+  part="content"
+>
+  <slot>
+  </slot>
+</div>
+<div part="footer">
+  <slot name="footer">
+  </slot>
+</div>
+`;
+/* end snapshot vaadin-app-sidebar shadow rail icon-on-top */
 
