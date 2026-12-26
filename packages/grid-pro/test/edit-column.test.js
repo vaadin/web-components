@@ -378,16 +378,21 @@ describe('edit column', () => {
       expect(hasEditablePart(1, 2)).to.be.true;
     });
 
-    it('should stop editing when the edited column is removed', async () => {
+    it('should cancel editing when the edited column is removed', async () => {
+      const spy = sinon.spy();
+      grid.addEventListener('item-property-changed', spy);
+
       const statusColumn = grid.querySelector('[path="status"]');
-      dblclick(getContainerCell(grid.$.items, 0, 1)._content);
+      const statusCell = getContainerCell(grid.$.items, 0, 1);
+      dblclick(statusCell._content);
+      getCellEditor(statusCell).value = 'new';
       statusColumn.remove();
       await nextFrame();
 
-      const cell = getContainerCell(grid.$.items, 0, 1);
-      expect(cell._column).to.equal(amountColumn);
-      dblclick(cell._content);
-      expect(getCellEditor(cell)).to.be.ok;
+      const amountCell = getContainerCell(grid.$.items, 0, 1);
+      dblclick(amountCell._content);
+      expect(getCellEditor(amountCell)).to.be.ok;
+      expect(spy).to.be.not.called;
     });
 
     it('should not be in navigating state when clicking non-editable cells', () => {
