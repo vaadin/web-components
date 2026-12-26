@@ -215,6 +215,21 @@ export const GridProEditColumnMixin = (superClass) =>
       return get(path, editor);
     }
 
+    /**
+     * Override method from `ColumnBaseMixin` to keep the editor
+     * in the cell that is being edited.
+     *
+     * @protected
+     * @override
+     */
+    _renderBodyCellsContent(renderer, cells) {
+      const editedCell = this._grid?.__edited?.cell;
+      super._renderBodyCellsContent(
+        renderer,
+        cells?.filter((cell) => cell !== editedCell),
+      );
+    }
+
     /** @private */
     _renderEditor(cell, _model) {
       // Remove role to avoid announcing button while editing
