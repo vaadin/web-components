@@ -41,15 +41,6 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name | Description
- * ----------|-------------
- * `header`  | The container for the header content.
- * `brand`   | The container for the logo and the title.
- * `content` | The scrollable container for the main content.
- * `footer`  | The container for the footer content.
- *
  * The following state attributes are available for styling:
  *
  * Attribute    | Description
@@ -81,6 +72,12 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * @slot title - Custom title content that replaces the `headerTitle` property.
  * @slot header - Custom content above the main content. Replaces the logo and the title.
  * @slot footer - The content below the main content, such as a side nav with secondary links.
+ *
+ * @csspart header - The element that wraps the header content.
+ * @csspart brand - The element that wraps the logo and the title.
+ * @csspart content - The scrollable element that wraps the main content.
+ * @csspart footer - The element that wraps the footer content.
+ *
  * @customElement vaadin-app-sidebar
  * @extends HTMLElement
  */
