@@ -145,14 +145,12 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     return html`
       <div part="header">
         <div part="brand">
-          <div class="brand-content">
-            <slot name="logo"></slot>
-            <slot
-              name="title"
-              class="${this.rail && this.railMode === 'icon-only' ? 'sr-only' : nothing}"
-              ${slotContent(this.#renderTitle(), { replaceable: true })}
-            ></slot>
-          </div>
+          <slot name="logo"></slot>
+          <slot
+            name="title"
+            class="${this.rail && this.railMode === 'icon-only' ? 'sr-only' : nothing}"
+            ${slotContent(this.#renderTitle(), { replaceable: true })}
+          ></slot>
         </div>
         <div part="header-content"><slot name="header-content"></slot></div>
       </div>
