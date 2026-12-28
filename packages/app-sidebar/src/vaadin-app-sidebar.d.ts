@@ -46,9 +46,9 @@ import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
  *
  * Attribute    | Description
  * -------------|-------------
- * `has-header` | Set when the element has header content, a logo or a title.
  * `has-logo`   | Set when the element has a logo.
  * `has-title`  | Set when the element has a title.
+ * `has-header` | Set when the element has header content.
  * `has-footer` | Set when the element has footer content.
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
  * `rail`       | Set when the sidebar is shown as a rail.

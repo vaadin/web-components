@@ -50,22 +50,6 @@ describe('vaadin-app-sidebar', () => {
     });
 
     ['logo', 'title'].forEach((slotName) => {
-      it(`should toggle has-header attribute on ${slotName} slot content`, async () => {
-        sidebar.querySelector('[slot="header-content"]')!.remove();
-
-        const element = document.createElement('span');
-        element.slot = slotName;
-        sidebar.appendChild(element);
-        await nextFrame();
-        expect(sidebar.hasAttribute('has-header')).to.be.true;
-
-        element.remove();
-        await nextFrame();
-        expect(sidebar.hasAttribute('has-header')).to.be.false;
-      });
-    });
-
-    ['logo', 'title'].forEach((slotName) => {
       it(`should toggle has-${slotName} attribute on ${slotName} slot content`, async () => {
         const element = document.createElement('span');
         element.slot = slotName;
@@ -79,16 +63,14 @@ describe('vaadin-app-sidebar', () => {
       });
     });
 
-    it('should toggle has-header attribute on headerTitle property change', async () => {
-      sidebar.querySelector('[slot="header-content"]')!.remove();
-
+    it('should toggle has-title attribute on headerTitle property change', async () => {
       sidebar.headerTitle = 'My App';
       await nextFrame();
-      expect(sidebar.hasAttribute('has-header')).to.be.true;
+      expect(sidebar.hasAttribute('has-title')).to.be.true;
 
       sidebar.headerTitle = null;
       await nextFrame();
-      expect(sidebar.hasAttribute('has-header')).to.be.false;
+      expect(sidebar.hasAttribute('has-title')).to.be.false;
     });
 
     it('should toggle has-footer attribute on footer slot content', async () => {
@@ -195,6 +177,19 @@ describe('vaadin-app-sidebar', () => {
       sidebar.querySelector('[slot="header-content"]')!.remove();
       await nextFrame();
       expect(getComputedStyle(header).display).to.equal('none');
+    });
+
+    ['logo', 'title'].forEach((slotName) => {
+      it(`should not hide header part when there is only ${slotName} slot content`, async () => {
+        sidebar.querySelector('[slot="header-content"]')!.remove();
+
+        const element = document.createElement('span');
+        element.slot = slotName;
+        sidebar.appendChild(element);
+        await nextFrame();
+        const header = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="header"]')!;
+        expect(getComputedStyle(header).display).to.not.equal('none');
+      });
     });
 
     it('should hide brand part when there is no logo and no title', async () => {

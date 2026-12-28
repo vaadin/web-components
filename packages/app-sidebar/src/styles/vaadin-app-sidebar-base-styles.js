@@ -26,7 +26,7 @@ export const appSidebarStyles = css`
     flex-direction: column;
   }
 
-  :host(:not([has-header])) [part~='header'],
+  :host(:not([has-logo], [has-title], [has-header])) [part~='header'],
   :host(:not([has-logo], [has-title])) [part~='brand'],
   :host(:not([has-footer])) [part~='footer'] {
     display: none;
