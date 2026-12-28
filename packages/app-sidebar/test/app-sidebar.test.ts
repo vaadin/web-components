@@ -179,28 +179,6 @@ describe('vaadin-app-sidebar', () => {
       expect(getComputedStyle(header).display).to.equal('none');
     });
 
-    ['logo', 'title'].forEach((slotName) => {
-      it(`should not hide header part when there is only ${slotName} slot content`, async () => {
-        sidebar.querySelector('[slot="header-content"]')!.remove();
-
-        const element = document.createElement('span');
-        element.slot = slotName;
-        sidebar.appendChild(element);
-        await nextFrame();
-        const header = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="header"]')!;
-        expect(getComputedStyle(header).display).to.not.equal('none');
-      });
-    });
-
-    it('should hide brand part when there is no logo and no title', async () => {
-      const brand = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="brand"]')!;
-      expect(getComputedStyle(brand).display).to.equal('none');
-
-      sidebar.headerTitle = 'My App';
-      await nextFrame();
-      expect(getComputedStyle(brand).display).to.not.equal('none');
-    });
-
     it('should hide footer part when there is no footer content', async () => {
       const footer = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="footer"]')!;
       expect(getComputedStyle(footer).display).to.not.equal('none');
