@@ -33,7 +33,7 @@ export const appSidebarStyles = css`
   }
 
   [part~='header'] {
-    gap: var(--vaadin-app-sidebar-header-gap, var(--vaadin-gap-s));
+    gap: var(--vaadin-app-sidebar-header-gap, var(--vaadin-gap-m));
     padding: var(--vaadin-app-sidebar-header-padding, var(--vaadin-padding-s));
   }
 
