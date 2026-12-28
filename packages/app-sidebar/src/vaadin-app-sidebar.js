@@ -3,8 +3,9 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { html, LitElement } from 'lit';
+import { html, LitElement, nothing } from 'lit';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
+import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { OverflowController } from '@vaadin/component-base/src/overflow-controller.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
@@ -16,8 +17,8 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * a scrollable content area and a footer.
  *
  * ```html
- * <vaadin-app-sidebar>
- *   <div slot="header">My App</div>
+ * <vaadin-app-sidebar header-title="My App">
+ *   <img slot="logo" src="logo.svg" alt="">
  *
  *   <vaadin-side-nav>
  *     <vaadin-side-nav-item path="/">Home</vaadin-side-nav-item>
@@ -43,6 +44,7 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * Part name | Description
  * ----------|-------------
  * `header`  | The container for the header content.
+ * `brand`   | The container for the logo and the title.
  * `content` | The scrollable container for the main content.
  * `footer`  | The container for the footer content.
  *
@@ -50,24 +52,31 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  *
  * Attribute    | Description
  * -------------|-------------
- * `has-header` | Set when the element has header content.
+ * `has-header` | Set when the element has header content, a logo or a title.
  * `has-footer` | Set when the element has footer content.
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
  *
  * The following custom CSS properties are available for styling:
  *
- * Custom CSS property                    |
- * :--------------------------------------|
- * `--vaadin-app-sidebar-content-padding` |
- * `--vaadin-app-sidebar-divider-color`   |
- * `--vaadin-app-sidebar-divider-width`   |
- * `--vaadin-app-sidebar-footer-padding`  |
- * `--vaadin-app-sidebar-header-padding`  |
+ * Custom CSS property                      |
+ * :----------------------------------------|
+ * `--vaadin-app-sidebar-brand-gap`         |
+ * `--vaadin-app-sidebar-brand-padding`     |
+ * `--vaadin-app-sidebar-content-padding`   |
+ * `--vaadin-app-sidebar-divider-color`     |
+ * `--vaadin-app-sidebar-divider-width`     |
+ * `--vaadin-app-sidebar-footer-padding`    |
+ * `--vaadin-app-sidebar-header-padding`    |
+ * `--vaadin-app-sidebar-logo-size`         |
+ * `--vaadin-app-sidebar-title-font-size`   |
+ * `--vaadin-app-sidebar-title-font-weight` |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The main navigation content, such as a side nav. Scrolls when it does not fit.
- * @slot header - The content above the main content, such as an app logo and name.
+ * @slot logo - The app logo: an `<img>`, `<svg>` or `<vaadin-icon>` element.
+ * @slot title - Custom title content that replaces the `headerTitle` property.
+ * @slot header - Custom content above the main content. Replaces the logo and the title.
  * @slot footer - The content below the main content, such as a side nav with secondary links.
  * @customElement vaadin-app-sidebar
  * @extends HTMLElement
@@ -85,10 +94,38 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     return appSidebarStyles;
   }
 
+  static get lumoInjector() {
+    return { ...super.lumoInjector, includeBaseStyles: true };
+  }
+
+  static get properties() {
+    return {
+      /**
+       * The title shown next to the logo, such as the application name.
+       *
+       * @attr {string} header-title
+       */
+      headerTitle: {
+        type: String,
+      },
+    };
+  }
+
   /** @protected */
   render() {
     return html`
-      <div part="header"><slot name="header" @slotchange="${this.#onSlotChange}"></slot></div>
+      <div part="header">
+        <slot name="header" @slotchange="${this.#onSlotChange}">
+          <div part="brand">
+            <slot name="logo" @slotchange="${this.#onSlotChange}"></slot>
+            <slot
+              name="title"
+              @slotchange="${this.#onSlotChange}"
+              ${slotContent(this.#renderTitle(), { replaceable: true })}
+            ></slot>
+          </div>
+        </slot>
+      </div>
       <div id="content" part="content"><slot></slot></div>
       <div part="footer"><slot name="footer" @slotchange="${this.#onSlotChange}"></slot></div>
     `;
@@ -101,8 +138,15 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     this.addController(new OverflowController(this, this.$.content));
   }
 
+  #renderTitle() {
+    return this.headerTitle ? html`<span slot="title">${this.headerTitle}</span>` : nothing;
+  }
+
   #onSlotChange() {
-    this.toggleAttribute('has-header', !!this.querySelector(':scope > [slot="header"]'));
+    this.toggleAttribute(
+      'has-header',
+      !!this.querySelector(':scope > :is([slot="header"], [slot="logo"], [slot="title"])'),
+    );
     this.toggleAttribute('has-footer', !!this.querySelector(':scope > [slot="footer"]'));
   }
 }

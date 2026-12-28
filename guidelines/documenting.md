@@ -26,29 +26,32 @@ also reads JSDoc — that's why `@attr` exists, see below.
 
 ## JSDoc tags actually used
 
-| Tag                        | Where          | Why                                                                                              |
-| -------------------------- | -------------- | ------------------------------------------------------------------------------------------------ |
-| `@customElement {tag}`     | Class JSDoc    | CEM doesn't pick up `defineCustomElement()`; this tells it the element's tag name.               |
-| `@extends HTMLElement`     | Class JSDoc    | Hides LitElement's API from CEM output.                                                          |
-| `@attr {type} dash-name`   | Property JSDoc | Maps a camelCase property to its kebab-case attribute (used by `vscode-lit-plugin`).             |
-| `@fires {Event} name`      | Class JSDoc    | Documents an event so it appears in `custom-elements.json` and `web-types.json`.                 |
-| `@slot name - Description` | Class JSDoc    | Documents a slot. `@slot - Description` documents the default slot.                              |
-| `@prop`                    | Class body     | Documents properties **not** declared in `static get properties()`.                              |
-| `@type`                    | Getters        | Documents the type of a getter (e.g. an `i18n` accessor).                                        |
-| `@private` / `@protected`  | Class JSDoc    | Marks the whole element as internal — excluded from `custom-elements.json` and `web-types.json`. |
+| Tag                           | Where          | Why                                                                                              |
+| ----------------------------- | -------------- | ------------------------------------------------------------------------------------------------ |
+| `@customElement {tag}`        | Class JSDoc    | CEM doesn't pick up `defineCustomElement()`; this tells it the element's tag name.               |
+| `@extends HTMLElement`        | Class JSDoc    | Hides LitElement's API from CEM output.                                                          |
+| `@attr {type} dash-name`      | Property JSDoc | Maps a camelCase property to its kebab-case attribute (used by `vscode-lit-plugin`).             |
+| `@fires {Event} name`         | Class JSDoc    | Documents an event so it appears in `custom-elements.json` and `web-types.json`.                 |
+| `@slot name - Description`    | Class JSDoc    | Documents a slot. `@slot - Description` documents the default slot.                              |
+| `@csspart name - Description` | Class JSDoc    | Documents a shadow DOM part so it appears in `custom-elements.json` and `web-types.json`.        |
+| `@prop`                       | Class body     | Documents properties **not** declared in `static get properties()`.                              |
+| `@type`                       | Getters        | Documents the type of a getter (e.g. an `i18n` accessor).                                        |
+| `@private` / `@protected`     | Class JSDoc    | Marks the whole element as internal — excluded from `custom-elements.json` and `web-types.json`. |
 
 Every event a public component dispatches — including the
 `{property}-changed` events emitted by `notify: true` properties — needs
 its own `@fires` line on the class JSDoc. CEM does not infer events from
 `notify: true`. See [Events](events.md).
 
-Put the styling tags, such as `@slot`, on the class JSDoc of the element.
+Put the styling tags, such as `@slot` and `@csspart`, on the class JSDoc of the element.
 The analyzer ignores them on mixins. A subclass element inherits the tags of
 its superclass element. Write the tags in the `.js` and the `.d.ts` file.
 
 ## Component class JSDoc
 
-Use this canonical shape (every public component already follows it):
+Use this canonical shape. Components not yet migrated still list their shadow
+DOM parts in a Markdown table under `### Styling`. A change that edits those
+parts must move them to `@csspart` tags.
 
 ```js
 /**
@@ -59,12 +62,6 @@ Use this canonical shape (every public component already follows it):
  * ```
  *
  * ### Styling
- *
- * The following shadow DOM parts are available for styling:
- *
- * Part name | Description
- * ----------|-------------
- * `label`   | The label element.
  *
  * The following state attributes are available for styling:
  *
@@ -83,6 +80,9 @@ Use this canonical shape (every public component already follows it):
  *
  * @slot - The content of the element.
  * @slot prefix - The content before the label.
+ *
+ * @csspart label - The label element.
+ *
  * @fires {Event} change - Fired when the value changes.
  * @fires {CustomEvent} value-changed - Fired when the `value` property changes.
  *

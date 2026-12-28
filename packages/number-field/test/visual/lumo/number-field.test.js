@@ -69,6 +69,14 @@ describe('number-field', () => {
         await visualDiff(div, `${dir}-label-aside`);
       });
 
+      it('label aside step buttons', async () => {
+        element.setAttribute('theme', 'label-aside');
+        element.label = 'Label';
+        element.value = 10;
+        element.stepButtonsVisible = true;
+        await visualDiff(div, `${dir}-label-aside-step-buttons`);
+      });
+
       it('placeholder', async () => {
         element.placeholder = 'Number';
         await visualDiff(div, `${dir}-placeholder`);

@@ -1185,9 +1185,8 @@ export const DatePickerMixin = (subclass) =>
         return;
       }
 
-      // Clear button click is handled in separate listener
-      // but bubbles to the host, so we need to ignore it.
-      if (!this._isClearButton(event)) {
+      // Ignore already handled clicks, e.g. on the clear button.
+      if (!event.defaultPrevented) {
         this._onHostClick(event);
       }
     }
@@ -1208,8 +1207,7 @@ export const DatePickerMixin = (subclass) =>
      * to validate and dispatch change on clear.
      * @protected
      */
-    _onClearButtonClick(event) {
-      event.preventDefault();
+    _onClearAction() {
       this.__commitDate(null);
     }
 
@@ -1278,6 +1276,8 @@ export const DatePickerMixin = (subclass) =>
       }
 
       if (this.opened) {
+        // Do not trigger global listeners
+        event.stopPropagation();
         // Closing will implicitly select parsed or focused date
         this.close();
       } else {
@@ -1304,7 +1304,8 @@ export const DatePickerMixin = (subclass) =>
         // Stop event from propagating to the host element
         // to avoid closing dialog when clearing on Esc
         event.stopPropagation();
-        this._onClearButtonClick(event);
+        event.preventDefault();
+        this._onClearAction();
         return;
       }
 
@@ -1314,11 +1315,6 @@ export const DatePickerMixin = (subclass) =>
       } else {
         this._applyInputValue(this._selectedDate);
       }
-    }
-
-    /** @protected */
-    _isClearButton(event) {
-      return event.composedPath()[0] === this.clearElement;
     }
 
     /**

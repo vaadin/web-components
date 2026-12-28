@@ -141,7 +141,7 @@ The microtask before animation is essential: layout state (including overlay det
 
 ### Smooth interruption
 
-Each animation is tagged with a shared ID. When a new transition starts, the running animation is found via `getAnimations()` and its progress (0–1) is computed from `currentTime / duration`. The old animation is cancelled and the new one starts from the captured progress using `playbackRate: -1` for reverse. This provides smooth direction changes without reading `getComputedStyle` or managing explicit keyframe captures.
+Each animation is tagged with a shared ID. When a new transition starts, the running animation is found via `getAnimations()` and its progress (0 is hidden, 1 is shown) is computed from `currentTime / duration`, inverted for exit animations. The old animation is cancelled and the new one starts from the captured progress. Exit animations use `direction: 'reverse'`. Do not use a negative `playbackRate`, because Chrome can paint the end state for a frame when the animation starts. This provides smooth direction changes without reading `getComputedStyle` or managing explicit keyframe captures.
 
 ### Backdrop fade
 

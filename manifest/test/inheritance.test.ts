@@ -1,14 +1,18 @@
 import type {
   Attribute,
+  CssCustomProperty,
+  CssPart,
   CustomElementField,
   Event,
   JavaScriptModule,
   Package,
   Reference,
+  Slot,
 } from 'custom-elements-manifest';
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { inheritancePlugin } from '../plugins/inheritance.ts';
+import { analyzeSource } from './analyze-source.ts';
 
 /** A declaration as the tests read it, with the item arrays it is expected to have. */
 interface TestDeclaration {
@@ -16,6 +20,9 @@ interface TestDeclaration {
   members: CustomElementField[];
   attributes: Attribute[];
   events: Event[];
+  slots: Slot[];
+  cssParts: CssPart[];
+  cssProperties: CssCustomProperty[];
 }
 
 const field = (name: string, type: string, extra?: Partial<CustomElementField>): CustomElementField => ({
@@ -29,10 +36,16 @@ const ref = (name: string, module: string): Reference => ({ name, module });
 /**
  * Runs the plugin over the modules like the analyzer does and returns the manifest.
  * @param modules the modules without `kind`, which the plugin does not read
+ * @param sources the JavaScript source of some modules, by module path
  */
-function analyze(modules: object[]): Package {
+function analyze(modules: object[], sources: Record<string, string> = {}): Package {
   const manifest: Package = { schemaVersion: '1.0.0', modules: structuredClone(modules) as JavaScriptModule[] };
   const plugin = inheritancePlugin();
+  for (const moduleDoc of manifest.modules) {
+    if (sources[moduleDoc.path]) {
+      analyzeSource(plugin, sources[moduleDoc.path], moduleDoc);
+    }
+  }
   for (const moduleDoc of manifest.modules) {
     plugin.moduleLinkPhase!({ moduleDoc });
   }
@@ -283,6 +296,72 @@ describe('inheritancePlugin', () => {
     const [checkValidity] = declaration(analyze(modules), 'A').members;
     assert.equal(checkValidity.description, 'Checks the constraints');
     assert.equal(checkValidity.inheritedFrom!.name, 'ConstraintsMixin');
+  });
+
+  // Edit extends Button, which extends Control. Control and Edit define render.
+  const stylingModules = [
+    {
+      path: 'packages/a/src/a.js',
+      declarations: [
+        {
+          kind: 'class',
+          name: 'Control',
+          slots: [{ name: '', description: 'The control content' }, { name: 'prefix' }],
+          cssParts: [{ name: 'label', description: 'The control label' }],
+          cssProperties: [{ name: '--vaadin-control-gap' }],
+        },
+        {
+          kind: 'class',
+          name: 'Button',
+          superclass: ref('Control', '/packages/a/src/a.js'),
+          slots: [{ name: '', description: 'The button content' }],
+          cssParts: [{ name: 'label', description: 'The button label' }],
+        },
+        {
+          kind: 'class',
+          name: 'Edit',
+          superclass: ref('Button', '/packages/a/src/a.js'),
+          slots: [{ name: 'tooltip' }],
+          cssParts: [{ name: 'icon' }],
+        },
+        { kind: 'class', name: 'EditChild', superclass: ref('Edit', '/packages/a/src/a.js') },
+      ],
+    },
+  ];
+  const stylingSources = {
+    'packages/a/src/a.js': `
+      class Control extends LitElement {
+        render() {}
+      }
+      class Button extends Control {}
+      class Edit extends Button {
+        render() {}
+      }
+      class EditChild extends Edit {}
+    `,
+  };
+
+  test('should inherit the styling API and keep own items over inherited ones', () => {
+    const button = declaration(analyze(stylingModules, stylingSources), 'Button');
+    assert.deepEqual(button.slots, [
+      { name: '', description: 'The button content' },
+      { name: 'prefix', inheritedFrom: { name: 'Control', module: 'packages/a/src/a.js' } },
+    ]);
+    assert.deepEqual(button.cssParts, [{ name: 'label', description: 'The button label' }]);
+    assert.deepEqual(names(button.cssProperties), ['--vaadin-control-gap<Control']);
+  });
+
+  test('should not inherit slots and parts into a class that defines render', () => {
+    const edit = declaration(analyze(stylingModules, stylingSources), 'Edit');
+    assert.deepEqual(names(edit.slots), ['tooltip']);
+    assert.deepEqual(names(edit.cssParts), ['icon']);
+    assert.deepEqual(names(edit.cssProperties), ['--vaadin-control-gap<Control']);
+  });
+
+  test('should inherit slots and parts up to the nearest class that defines render', () => {
+    const editChild = declaration(analyze(stylingModules, stylingSources), 'EditChild');
+    assert.deepEqual(names(editChild.slots), ['tooltip<Edit']);
+    assert.deepEqual(names(editChild.cssParts), ['icon<Edit']);
   });
 
   test('should give the same result for any module order', () => {

@@ -69,17 +69,6 @@ export type AppLayoutEventMap = AppLayoutCustomEventMap & HTMLElementEventMap;
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name        | Description
- * -----------------|---------------------------------------------------------|
- * `backdrop`       | Backdrop covering the layout when drawer is open as an overlay
- * `navbar`         | Container for the navigation bar
- * `navbar-top`     | Container for the top navigation bar
- * `navbar-bottom`  | Container for the bottom navigation bar
- * `drawer`         | Container for the drawer area
- * `content`        | Container for the content area
- *
  * The following state attributes are available for styling:
  *
  * Attribute      | Description
@@ -136,6 +125,14 @@ export type AppLayoutEventMap = AppLayoutCustomEventMap & HTMLElementEventMap;
  * @slot - Default container for the page content
  * @slot navbar - Container for the top navbar area
  * @slot drawer - Container for an application menu
+ *
+ * @csspart backdrop - The backdrop that covers the layout when the drawer opens as an overlay.
+ * @csspart navbar - The container for the navigation bar, set on both `navbar-top` and `navbar-bottom`.
+ * @csspart navbar-top - The container for the top navigation bar.
+ * @csspart navbar-bottom - The container for the bottom navigation bar.
+ * @csspart drawer - The container for the drawer area.
+ * @csspart content - The container for the content area.
+ *
  * @fires {CustomEvent} drawer-opened-changed - Fired when the `drawerOpened` property changes.
  * @fires {CustomEvent} overlay-changed - Fired when the `overlay` property changes.
  * @fires {CustomEvent} primary-section-changed - Fired when the `primarySection` property changes.

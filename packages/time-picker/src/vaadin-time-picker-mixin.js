@@ -664,21 +664,6 @@ export const TimePickerMixin = (superClass) =>
     }
 
     /**
-     * Override method from `ComboBoxBaseMixin` to deselect
-     * dropdown item by requesting content update on clear.
-     * @param {Event} event
-     * @protected
-     */
-    _onClearButtonClick(event) {
-      event.stopPropagation();
-      super._onClearButtonClick(event);
-
-      if (this.opened) {
-        this._scroller.requestContentUpdate();
-      }
-    }
-
-    /**
      * Override method inherited from `ComboBoxBaseMixin` to only
      * open overlay when clicking on label or the input container.
      * @param {Event} event

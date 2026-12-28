@@ -639,6 +639,23 @@ describe('column groups', () => {
           expect(console.warn.called).to.be.false;
         });
 
+        it('should not warn when freezing a column added to an empty group', async () => {
+          const grid = fixtureSync(`
+            <vaadin-grid>
+              <vaadin-grid-column-group></vaadin-grid-column-group>
+            </vaadin-grid>
+          `);
+          await nextFrame();
+
+          const column = document.createElement('vaadin-grid-column');
+          grid.querySelector('vaadin-grid-column-group').appendChild(column);
+          column.setAttribute(frozenAttr, '');
+
+          await nextFrame();
+          await nextFrame();
+          expect(console.warn.called).to.be.false;
+        });
+
         it('should warn when grouping frozen and non-frozen columns', async () => {
           fixtureSync(`
             <vaadin-grid>

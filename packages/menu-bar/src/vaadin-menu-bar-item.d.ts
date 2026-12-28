@@ -9,6 +9,9 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
 
 /**
  * An element used internally by `<vaadin-menu-bar>`. Not intended to be used separately.
+ *
+ * @csspart checkmark - The graphical checkmark shown for a checked item.
+ * @csspart content - The element that wraps the item content.
  */
 declare class MenuBarItem extends ItemMixin(DirMixin(ThemableMixin(HTMLElement))) {}
 

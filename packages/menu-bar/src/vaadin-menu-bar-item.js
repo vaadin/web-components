@@ -15,6 +15,9 @@ import { menuBarItemStyles } from './styles/vaadin-menu-bar-item-base-styles.js'
 /**
  * An element used internally by `<vaadin-menu-bar>`. Not intended to be used separately.
  *
+ * @csspart checkmark - The graphical checkmark shown for a checked item.
+ * @csspart content - The element that wraps the item content.
+ *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-menu-bar-item
  * @extends HTMLElement

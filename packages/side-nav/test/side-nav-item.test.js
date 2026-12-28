@@ -124,7 +124,6 @@ describe('side-nav-item', () => {
     beforeEach(async () => {
       item = fixtureSync(`
         <vaadin-side-nav-item path="/parent" mode="icon-only">
-          <span slot="prefix"></span>
           <vaadin-side-nav-item slot="children" path="/child">
             <vaadin-side-nav-item slot="children" path=""></vaadin-side-nav-item>
           </vaadin-side-nav-item>
@@ -149,12 +148,6 @@ describe('side-nav-item', () => {
       item.mode = 'icon-on-top';
       await nextRender();
       expect(item.hasAttribute('has-current-child')).to.be.true;
-    });
-
-    it('should remove has-current-child attribute when the prefix is removed', async () => {
-      item.querySelector('[slot="prefix"]').remove();
-      await nextRender();
-      expect(item.hasAttribute('has-current-child')).to.be.false;
     });
 
     it('should remove has-current-child attribute when the child item is no longer current', async () => {

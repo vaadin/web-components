@@ -16,6 +16,10 @@ import { markdownSlotStyles } from './styles/vaadin-markdown-base-styles.js';
  * `<vaadin-markdown>` is a web component for rendering Markdown content.
  * It takes Markdown source as input and renders the corresponding HTML.
  *
+ * HTML in the Markdown source is filtered with the default DOMPurify
+ * configuration. Custom elements, including Vaadin components, are not
+ * rendered, only their text content is kept.
+ *
  * ### Styling
  *
  * The component does not have specific shadow DOM parts for styling the rendered Markdown content itself,

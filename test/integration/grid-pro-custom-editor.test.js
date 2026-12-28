@@ -143,6 +143,30 @@ describe('grid-pro custom editor', () => {
         expect(cell._content.textContent).to.equal('1984-01-12');
       });
 
+      it('should only close the overlay on Enter in the input when the overlay is opened', async () => {
+        const datePicker = cell._content.querySelector('vaadin-date-picker');
+
+        // Open the overlay
+        await sendKeys({ press: 'ArrowDown' });
+        await untilOverlayRendered(datePicker);
+
+        // Move focus back to the input
+        await sendKeys({ press: 'Shift+Tab' });
+
+        // Change single digit to avoid calendar scroll
+        const input = cell._content.querySelector('input');
+        input.setSelectionRange(3, 4);
+        await sendKeys({ type: '2' });
+
+        await sendKeys({ press: 'Enter' });
+        expect(datePicker.opened).to.be.false;
+        expect(datePicker.value).to.equal('1984-01-12');
+        expect(cell._content.querySelector('vaadin-date-picker')).to.be.ok;
+
+        await sendKeys({ press: 'Enter' });
+        expect(cell._content.textContent).to.equal('1984-01-12');
+      });
+
       it('should not stop editing on input click when focus is in the overlay', async () => {
         // Open the overlay
         await sendKeys({ press: 'ArrowDown' });

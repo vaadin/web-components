@@ -24,13 +24,6 @@ import { AvatarMixin } from './vaadin-avatar-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name | Description
- * --------- | ---------------
- * `abbr`    | The abbreviation element
- * `icon`    | The icon element
- *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                |
@@ -55,6 +48,10 @@ import { AvatarMixin } from './vaadin-avatar-mixin.js';
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ *
+ * @csspart abbr - The element that shows the abbreviation.
+ * @csspart icon - The element that shows the icon.
+ *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-avatar
  * @extends HTMLElement

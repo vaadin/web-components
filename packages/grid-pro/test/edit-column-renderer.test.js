@@ -115,6 +115,16 @@ describe('edit column renderer', () => {
       expect(firstCell._content.textContent).to.equal(old);
     });
 
+    it('should use the new renderer after changing it while editing', async () => {
+      enter(firstCell);
+      column.renderer = (root, _owner, model) => {
+        root.textContent = `new ${model.item.name}`;
+      };
+      await nextFrame();
+      expect(getCellEditor(firstCell)).to.be.not.ok;
+      expect(firstCell._content.textContent).to.equal(`new ${grid.items[0].name}`);
+    });
+
     it('should updated content in the cell of another column using renderer on Enter', () => {
       enter(firstCell);
       input = getCellEditor(firstCell);

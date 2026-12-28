@@ -28,24 +28,6 @@ import { LoginOverlayMixin } from './vaadin-login-overlay-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name                    | Description
- * -----------------------------|--------------------------------
- * `backdrop`                   | Backdrop of the overlay
- * `overlay`                    | The overlay container element
- * `content`                    | The overlay content element
- * `card`                       | Container for the brand and form wrapper
- * `brand`                      | Container for application title and description
- * `description`                | The application description
- * `form-wrapper`               | The login form wrapper element
- * `form`                       | The login form element
- * `form-title`                 | Title of the login form
- * `error-message`              | Container for error message
- * `error-message-title`        | Container for error message title
- * `error-message-description`  | Container for error message description
- * `footer`                     | Container for the footer element
- *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                                |
@@ -72,6 +54,21 @@ import { LoginOverlayMixin } from './vaadin-login-overlay-mixin.js';
  * @slot title - Custom application title content that replaces the `title` property.
  * @slot custom-form-area - Additional form fields with a `name` attribute, submitted with the login form.
  * @slot footer - The content below the form, such as additional information.
+ *
+ * @csspart backdrop - The backdrop of the overlay.
+ * @csspart overlay - The overlay container.
+ * @csspart content - The overlay content.
+ * @csspart card - The container for the brand and the form wrapper.
+ * @csspart brand - The container for the application title and description.
+ * @csspart description - The application description.
+ * @csspart form-wrapper - The login form wrapper element.
+ * @csspart form - The login form element.
+ * @csspart form-title - The title of the login form.
+ * @csspart error-message - The error message container, hidden when there is no error. It contains the `error-message-title` and `error-message-description` parts.
+ * @csspart error-message-title - The title of the error message.
+ * @csspart error-message-description - The description of the error message.
+ * @csspart footer - The element that wraps the slotted footer content and the additional information text from `i18n`.
+ *
  * @fires {CustomEvent} description-changed - Fired when the `description` property changes.
  * @fires {CustomEvent} disabled-changed - Fired when the `disabled` property changes.
  * @fires {CustomEvent} error-changed - Fired when the `error` property changes.

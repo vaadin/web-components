@@ -11,6 +11,7 @@
       import '@vaadin/icon';
       import '@vaadin/icons';
       import '@vaadin/side-nav';
+      import '@vaadin/side-nav/vaadin-side-nav-button.js';
       import '@vaadin/tooltip';
       import '@vaadin/radio-group';
 
@@ -41,17 +42,19 @@
 
       document.querySelector('vaadin-radio-button[value="all"]').addEventListener('click', (e) => {
         document.querySelectorAll('vaadin-side-nav vaadin-icon').forEach((icon) => icon.remove());
-        document.querySelectorAll('vaadin-side-nav-item').forEach((item) => addIcon(item));
+        document.querySelectorAll('vaadin-side-nav-item, vaadin-side-nav-button').forEach((item) => addIcon(item));
       });
 
       document.querySelector('vaadin-radio-button[value="top"]').addEventListener('click', (e) => {
         document.querySelectorAll('vaadin-side-nav vaadin-icon').forEach((icon) => icon.remove());
-        document.querySelectorAll('vaadin-side-nav > vaadin-side-nav-item').forEach((item) => addIcon(item));
+        document
+          .querySelectorAll('vaadin-side-nav > :is(vaadin-side-nav-item, vaadin-side-nav-button)')
+          .forEach((item) => addIcon(item));
       });
 
       document.querySelector('vaadin-radio-button[value="random"]').addEventListener('click', (e) => {
         document.querySelectorAll('vaadin-side-nav vaadin-icon').forEach((icon) => icon.remove());
-        document.querySelectorAll('vaadin-side-nav-item').forEach((item) => {
+        document.querySelectorAll('vaadin-side-nav-item, vaadin-side-nav-button').forEach((item) => {
           if (Math.random() > 0.5) {
             addIcon(item);
           }
@@ -155,6 +158,15 @@
       </vaadin-side-nav-item>
 
       <vaadin-side-nav-item> Label only (no path) </vaadin-side-nav-item>
+
+      <vaadin-side-nav-button id="notifications">
+        Notifications
+        <vaadin-badge slot="suffix" number="3" theme="number-only"></vaadin-badge>
+      </vaadin-side-nav-button>
     </vaadin-side-nav>
+
+    <vaadin-popover for="notifications" position="end-top" theme="arrow">
+      <p>No new notifications</p>
+    </vaadin-popover>
   </body>
 </html>

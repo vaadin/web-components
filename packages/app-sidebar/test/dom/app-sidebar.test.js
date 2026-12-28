@@ -16,6 +16,12 @@ describe('vaadin-app-sidebar', () => {
       await expect(sidebar).dom.to.equalSnapshot();
     });
 
+    it('header title', async () => {
+      sidebar.headerTitle = 'My App';
+      await nextFrame();
+      await expect(sidebar).dom.to.equalSnapshot();
+    });
+
     it('header', async () => {
       const header = document.createElement('div');
       header.setAttribute('slot', 'header');

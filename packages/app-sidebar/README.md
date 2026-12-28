@@ -7,8 +7,8 @@ A web component for an application sidebar, with a header, a scrollable navigati
 [![npm version](https://badgen.net/npm/v/@vaadin/app-sidebar)](https://www.npmjs.com/package/@vaadin/app-sidebar)
 
 ```html
-<vaadin-app-sidebar>
-  <div slot="header">My App</div>
+<vaadin-app-sidebar header-title="My App">
+  <img slot="logo" src="logo.svg" alt="" />
 
   <vaadin-side-nav>
     <vaadin-side-nav-item path="/">Home</vaadin-side-nav-item>

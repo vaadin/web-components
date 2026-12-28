@@ -16,14 +16,6 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name | Description
- * ----------|------------------------------------------------------------
- * `link`    | The interactive `<a>` rendered when `path` is set.
- * `nolink`  | The non-interactive `<span>` rendered when `path` is unset.
- * `label`   | Wraps the item's text content, inside `link` or `nolink`.
- *
  * The following state attributes are available for styling:
  *
  * Attribute    | Description
@@ -45,6 +37,10 @@ import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
  *
  * @slot - The text content of the item.
  * @slot prefix - The content before the item text, such as an icon.
+ *
+ * @csspart link - The interactive `<a>` rendered when `path` is set.
+ * @csspart nolink - The non-interactive `<span>` rendered when `path` is unset.
+ * @csspart label - The element that wraps the item's text content, inside `link` or `nolink`.
  */
 declare class BreadcrumbsItem extends FocusMixin(DisabledMixin(ElementMixin(HTMLElement))) {
   /**

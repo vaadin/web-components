@@ -12,13 +12,6 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * ### Styling
  *
- * The following shadow DOM parts are exposed for styling:
- *
- * Part name  | Description
- * -----------|-------------------
- * `toggle`   | The icon element
- * `content`  | The content wrapper
- *
  * The following state attributes are available for styling:
  *
  * Attribute    | Description
@@ -47,6 +40,9 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The summary text.
+ *
+ * @csspart toggle - The toggle icon.
+ * @csspart content - The wrapper for the summary text.
  */
 declare class DetailsSummary extends ButtonMixin(DirMixin(ThemableMixin(HTMLElement))) {
   /**

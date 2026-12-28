@@ -26,12 +26,6 @@ import { drawerToggle } from './styles/vaadin-drawer-toggle-base-styles.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name    | Description
- * -------------|------------
- * `icon`       | The icon element
- *
  * The following state attributes are available for styling:
  *
  * Attribute    | Description
@@ -59,6 +53,9 @@ import { drawerToggle } from './styles/vaadin-drawer-toggle-base-styles.js';
  *
  * @slot - Custom content, such as an icon, that replaces the default toggle icon.
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ *
+ * @csspart icon - The default icon, shown when the toggle has no slotted content.
+ *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-drawer-toggle
  * @extends HTMLElement

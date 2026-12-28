@@ -58,14 +58,6 @@ export type NavigateEvent = {
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name       | Description
- * ----------------|----------------
- * `label`         | The label element
- * `children`      | The element that wraps child items
- * `toggle-button` | The toggle button
- *
  * The following state attributes are available for styling:
  *
  * Attribute    | Description
@@ -88,8 +80,13 @@ export type NavigateEvent = {
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
- * @slot - The `<vaadin-side-nav-item>` elements of the navigation.
+ * @slot - The `<vaadin-side-nav-item>` and `<vaadin-side-nav-button>` elements of the navigation.
  * @slot label - The label (text) inside the side nav.
+ *
+ * @csspart label - The element that wraps the `label` slot. When `collapsible` is set, it is the button that toggles the nav.
+ * @csspart children - The element that wraps child items.
+ * @csspart toggle-button - The toggle button.
+ *
  * @fires {CustomEvent} collapsed-changed - Fired when the `collapsed` property changes.
  */
 declare class SideNav extends SideNavChildrenMixin(FocusMixin(ElementMixin(ThemableMixin(HTMLElement)))) {
@@ -104,16 +101,18 @@ declare class SideNav extends SideNavChildrenMixin(FocusMixin(ElementMixin(Thema
   collapsed: boolean;
 
   /**
-   * The display mode of the root items. When not set, the items show
+   * The display mode of the root items and buttons. When not set, they show
    * the prefix, the label and the suffix. Supported values:
-   * - `icon-only`: the items only show the prefix. The label shows as
+   * - `icon-only`: they only show the prefix. The label shows as
    *   a tooltip on hover and keyboard focus. The side nav label is visually
    *   hidden, and only the toggle button stays visible.
-   * - `icon-on-top`: the items show the label under the prefix, in a smaller
+   * - `icon-on-top`: they show the label under the prefix, in a smaller
    *   font. The side nav label is visually hidden, and only the toggle button
    *   stays visible.
    *
-   * In both icon modes, the root items show their child items in a popover.
+   * In both icon modes, root items and buttons without a prefix show
+   * a placeholder icon instead, and the root items show their child items
+   * in a popover.
    */
   mode: SideNavMode | null | undefined;
 

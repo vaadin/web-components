@@ -37,14 +37,6 @@ import { AvatarGroupMixin } from './vaadin-avatar-group-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are exposed for styling:
- *
- * Part name   | Description
- * ----------- | ---------------
- * `container` | The container element
- * `overlay`   | The overflow avatar menu overlay
- * `content`   | The overflow avatar menu overlay content
- *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                |
@@ -64,6 +56,10 @@ import { AvatarGroupMixin } from './vaadin-avatar-group-mixin.js';
  *
  * - `<vaadin-avatar-group-menu>` - has the same API as [`<vaadin-list-box>`](#/elements/vaadin-list-box).
  * - `<vaadin-avatar-group-menu-item>` - has the same API as [`<vaadin-item>`](#/elements/vaadin-item).
+ *
+ * @csspart container - The element that wraps the avatars.
+ * @csspart overlay - The overlay container.
+ * @csspart content - The overlay content.
  *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-avatar-group

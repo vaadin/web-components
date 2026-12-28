@@ -5,7 +5,7 @@
  */
 @media lumo_components_side-nav-item {
   [part='content']:has([href]),
-  :host([mode^='icon'][has-prefix][has-children]) [part='toggle-button'] {
+  :host([mode^='icon'][has-children]:not([disabled])) [part='toggle-button'] {
     cursor: pointer;
   }
 
@@ -26,6 +26,10 @@
     gap: var(--vaadin-side-nav-items-gap, 0);
   }
 
+  vaadin-popover::part(content) {
+    padding: var(--vaadin-gap-s);
+  }
+
   :host([current]) [part='popover-label'] {
     transition: none;
     --vaadin-side-nav-item-background: var(--lumo-primary-color-10pct);
@@ -33,7 +37,7 @@
   }
 
   @media (any-hover: hover) {
-    [part='toggle-button']:hover {
+    :host(:not([disabled])) [part='toggle-button']:hover {
       color: var(--lumo-body-text-color);
     }
   }

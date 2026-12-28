@@ -41,14 +41,11 @@ export interface TooltipEventMap extends HTMLElementEventMap, TooltipCustomEvent
  * </vaadin-tooltip>
  * ```
  *
+ * HTML in the Markdown source is filtered with the default DOMPurify
+ * configuration. Custom elements, including Vaadin components, are not
+ * rendered, only their text content is kept.
+ *
  * ### Styling
- *
- * The following shadow DOM parts are available for styling:
- *
- * Part name   | Description
- * ----------- | ---------------
- * `overlay`   | The overlay element
- * `content`   | The overlay content element
  *
  * The following state attributes are available for styling:
  *
@@ -78,6 +75,9 @@ export interface TooltipEventMap extends HTMLElementEventMap, TooltipCustomEvent
  * | `--vaadin-tooltip-text-color`    |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @csspart overlay - The overlay container.
+ * @csspart content - The overlay content.
  *
  * @fires {CustomEvent} content-changed - Fired when the tooltip text content is changed.
  */

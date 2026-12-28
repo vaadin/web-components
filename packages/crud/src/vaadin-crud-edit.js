@@ -22,6 +22,8 @@ import { crudEditStyles } from './styles/vaadin-crud-edit-base-styles.js';
  * Typical usage is in a `<vaadin-grid-column>` of a custom `<vaadin-grid>` inside
  * a `<vaadin-crud>` to enable editing.
  *
+ * @slot tooltip - A `<vaadin-tooltip>` element.
+ *
  * @customElement vaadin-crud-edit
  * @extends Button
  */

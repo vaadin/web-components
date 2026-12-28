@@ -1,6 +1,6 @@
 import { expect } from '@vaadin/chai-plugins';
 import { sendKeys } from '@vaadin/test-runner-commands';
-import { fixtureSync, nextRender, nextResize, oneEvent } from '@vaadin/testing-helpers';
+import { fixtureSync, mousedown, nextRender, nextResize, nextUpdate, oneEvent } from '@vaadin/testing-helpers';
 import '../vaadin-breadcrumbs.js';
 import { getDeepActiveElement } from '@vaadin/a11y-base/src/focus-utils.js';
 
@@ -95,6 +95,45 @@ describe('overflow', () => {
       await nextResize(breadcrumbs);
 
       expect(breadcrumbs.hasAttribute('has-overflow')).to.be.false;
+    });
+
+    it('should focus the root item when the focused overflow button gets hidden', async () => {
+      breadcrumbs.style.maxWidth = '280px';
+      await nextResize(breadcrumbs);
+      await sendKeys({ press: 'Shift' });
+      button.focus();
+
+      breadcrumbs.style.maxWidth = '100%';
+      await nextResize(breadcrumbs);
+
+      expectFocusedItem(items[0]);
+      expect(getDeepActiveElement().matches(':focus-visible')).to.be.true;
+    });
+
+    it('should not show focus ring on the root item after mousedown', async () => {
+      breadcrumbs.style.maxWidth = '280px';
+      await nextResize(breadcrumbs);
+      await sendKeys({ press: 'Shift' });
+      button.focus();
+      mousedown(document.body);
+
+      breadcrumbs.style.maxWidth = '100%';
+      await nextResize(breadcrumbs);
+
+      expectFocusedItem(items[0]);
+      expect(getDeepActiveElement().matches(':focus-visible')).to.be.false;
+    });
+
+    it('should not move focus from outside when the overflow button gets hidden', async () => {
+      breadcrumbs.style.maxWidth = '280px';
+      await nextResize(breadcrumbs);
+      const input = fixtureSync('<input>');
+      input.focus();
+
+      breadcrumbs.style.maxWidth = '100%';
+      await nextResize(breadcrumbs);
+
+      expect(document.activeElement).to.equal(input);
     });
 
     it('should re-run detection when items are added', async () => {
@@ -521,6 +560,24 @@ describe('overflow', () => {
   });
 
   describe('focus()', () => {
+    it('should focus the root item by default', () => {
+      breadcrumbs.focus();
+
+      expectFocusedItem(items[0]);
+    });
+
+    it('should not throw when called before adding to the DOM', () => {
+      expect(() => document.createElement('vaadin-breadcrumbs').focus()).to.not.throw();
+    });
+
+    it('should focus the root item when the host has tabindex', () => {
+      breadcrumbs.tabIndex = 0;
+
+      breadcrumbs.focus();
+
+      expectFocusedItem(items[0]);
+    });
+
     it('should focus the overflow button when the root item is disabled', async () => {
       breadcrumbs.style.maxWidth = '600px';
       await nextResize(breadcrumbs);
@@ -529,6 +586,25 @@ describe('overflow', () => {
       breadcrumbs.focus();
 
       expect(breadcrumbs.shadowRoot.activeElement).to.equal(button);
+    });
+
+    it('should focus the first focusable item when the root item is disabled and there is no overflow', () => {
+      items[0].disabled = true;
+      items[1].disabled = true;
+      items[2].hidden = true;
+
+      breadcrumbs.focus();
+
+      expectFocusedItem(items[3]);
+    });
+
+    it('should focus the next item when the root item has no path', async () => {
+      items[0].path = null;
+      await nextUpdate(items[0]);
+
+      breadcrumbs.focus();
+
+      expectFocusedItem(items[1]);
     });
 
     it('should focus the overflow button when the root item is collapsed', async () => {

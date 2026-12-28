@@ -41,12 +41,6 @@ export type MessageListEventMap = HTMLElementEventMap & {
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name | Description
- * ----------|----------------
- * `list`    | The container wrapping messages.
- *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                |
@@ -67,6 +61,8 @@ export type MessageListEventMap = HTMLElementEventMap & {
  * theme variants, state attributes and stylable shadow parts of message elements.
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
+ *
+ * @csspart list - The element with `role="list"` that wraps the messages.
  *
  * @fires {CustomEvent} attachment-click - Fired when an attachment is clicked.
  */

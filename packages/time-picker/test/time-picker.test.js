@@ -1,9 +1,10 @@
 import { expect } from '@vaadin/chai-plugins';
+import { resetMouse, sendMouseToElement } from '@vaadin/test-runner-commands';
 import { enter, fixtureSync, nextFrame, nextRender } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../src/vaadin-time-picker.js';
 import { isTouch } from '@vaadin/component-base/src/browser-utils.js';
-import { setInputValue } from './helpers.js';
+import { getAllItems, setInputValue } from './helpers.js';
 
 describe('time-picker', () => {
   let timePicker, inputElement;
@@ -164,6 +165,10 @@ describe('time-picker', () => {
       await nextFrame();
     });
 
+    afterEach(async () => {
+      await resetMouse();
+    });
+
     it('should not show clear button when disabled', () => {
       timePicker.disabled = true;
       expect(getComputedStyle(clearButton).display).to.equal('none');
@@ -180,6 +185,17 @@ describe('time-picker', () => {
       expect(timePicker.opened).to.be.false;
     });
 
+    it('should de-select dropdown item on clear button click', () => {
+      timePicker.value = '00:00';
+      timePicker.open();
+
+      const item = getAllItems(timePicker)[0];
+      expect(item.hasAttribute('selected')).to.be.true;
+
+      clearButton.click();
+      expect(item.hasAttribute('selected')).to.be.false;
+    });
+
     it('should prevent mousedown event to avoid input blur', () => {
       timePicker.open();
 
@@ -187,6 +203,14 @@ describe('time-picker', () => {
       clearButton.dispatchEvent(event);
 
       expect(event.defaultPrevented).to.be.true;
+    });
+
+    (isTouch ? it : it.skip)('should blur other focused element on clear button click on touch', async () => {
+      const lastGlobalFocusable = fixtureSync('<input />');
+      timePicker.value = '00:00';
+      lastGlobalFocusable.focus();
+      await sendMouseToElement({ type: 'click', element: clearButton });
+      expect(document.activeElement).to.equal(document.body);
     });
   });
 

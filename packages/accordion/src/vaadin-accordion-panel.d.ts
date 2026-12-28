@@ -22,12 +22,6 @@ export type AccordionPanelEventMap = AccordionPanelCustomEventMap & HTMLElementE
  *
  * ### Styling
  *
- * The following shadow DOM parts are exposed for styling:
- *
- * Part name        | Description
- * -----------------|----------------
- * `content`        | The wrapper for the collapsible panel content.
- *
  * The following state attributes are available for styling:
  *
  * Attribute      | Description
@@ -43,6 +37,9 @@ export type AccordionPanelEventMap = AccordionPanelCustomEventMap & HTMLElementE
  * @slot - The content of the panel.
  * @slot summary - A `<vaadin-accordion-heading>` element with the panel summary.
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ *
+ * @csspart content - The wrapper for the collapsible panel content.
+ *
  * @fires {CustomEvent} opened-changed - Fired when the `opened` property changes.
  */
 declare class AccordionPanel extends AccordionPanelMixin(ThemableMixin(HTMLElement)) {

@@ -147,13 +147,6 @@ export interface SplitLayoutEventMap extends HTMLElementEventMap, SplitLayoutCus
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name  | Description
- * -----------|--------------
- * `splitter` | Split element
- * `handle`   | The handle of the splitter
- *
  * The following state attributes are available for styling:
  *
  * Attribute      | Description
@@ -187,6 +180,10 @@ export interface SplitLayoutEventMap extends HTMLElementEventMap, SplitLayoutCus
  *
  * @slot primary - The first content element, placed before the splitter.
  * @slot secondary - The second content element, placed after the splitter.
+ *
+ * @csspart splitter - The splitter element between the primary and secondary content.
+ * @csspart handle - The handle of the splitter.
+ *
  * @fires {Event} splitter-dragend - Fired after resizing the splitter via pointer or keyboard has ended.
  */
 declare class SplitLayout extends SplitLayoutMixin(

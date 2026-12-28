@@ -29,17 +29,6 @@ import { LoginFormMixin } from './vaadin-login-form-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name      | Description
- * ---------------|---------------------------------------------------------|
- * `form`         | Container for the entire component's content
- * `form-title`   | Title of the login form
- * `error-message`| Container for error message, contains error-message-title and error-message-description parts. Hidden by default.
- * `error-message-title`       | Container for error message title
- * `error-message-description` | Container for error message description
- * `footer`  | Container additional information text from `i18n` object
- *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                        |
@@ -63,6 +52,14 @@ import { LoginFormMixin } from './vaadin-login-form-mixin.js';
  *
  * @slot custom-form-area - Additional form fields with a `name` attribute, submitted with the login form.
  * @slot footer - The content below the form, such as additional information.
+ *
+ * @csspart form - The login form element.
+ * @csspart form-title - The title of the login form.
+ * @csspart error-message - The error message container, hidden when there is no error. It contains the `error-message-title` and `error-message-description` parts.
+ * @csspart error-message-title - The title of the error message.
+ * @csspart error-message-description - The description of the error message.
+ * @csspart footer - The element that wraps the slotted footer content and the additional information text from `i18n`.
+ *
  * @fires {CustomEvent} disabled-changed - Fired when the `disabled` property changes.
  * @fires {CustomEvent} error-changed - Fired when the `error` property changes.
  * @fires {CustomEvent} forgot-password - Fired when user clicks on the "Forgot password" button.

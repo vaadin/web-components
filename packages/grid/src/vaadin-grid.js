@@ -308,6 +308,12 @@ class Grid extends GridMixin(I18nMixin(ElementMixin(ThemableMixin(PolylitMixin(L
     return 'vaadin-grid';
   }
 
+  static get shadowRootOptions() {
+    // Named slot matching slows down with many cells, because browsers repeat
+    // it whenever cell contents or their slots are added or removed.
+    return { ...super.shadowRootOptions, slotAssignment: 'manual' };
+  }
+
   static get styles() {
     return [gridStyles, screenReaderOnly];
   }
@@ -351,6 +357,38 @@ class Grid extends GridMixin(I18nMixin(ElementMixin(ThemableMixin(PolylitMixin(L
 
   set i18n(value) {
     super.i18n = value;
+  }
+
+  /** @protected */
+  ready() {
+    super.ready();
+
+    // Assign the public slots. Cell slots are assigned by CellContentDirective.
+    const slots = this.shadowRoot.querySelectorAll('slot[name]:not(.cell slot)');
+    const assignedNodes = new Map();
+    const assignSlots = () => {
+      slots.forEach((slot) => {
+        const nodes = [...this.querySelectorAll(`:scope > [slot="${slot.name}"]`)];
+        // Not slot.assignedNodes(): it omits removed nodes, which must be
+        // assigned again when added back for slotchange to fire in all browsers.
+        const assigned = assignedNodes.get(slot) ?? [];
+        // Even an unchanged assignment can invalidate the entire grid.
+        if (assigned.length !== nodes.length || assigned.some((node, i) => node !== nodes[i])) {
+          slot.assign(...nodes);
+          assignedNodes.set(slot, nodes);
+        }
+      });
+    };
+    assignSlots();
+
+    // Observe slot attributes separately to avoid tracking child list changes
+    // inside every cell when its renderer updates.
+    new MutationObserver(assignSlots).observe(this, { childList: true });
+    new MutationObserver((mutations) => {
+      if (mutations.some(({ target }) => target.parentNode === this)) {
+        assignSlots();
+      }
+    }).observe(this, { attributeFilter: ['slot'], subtree: true });
   }
 
   /** @protected */

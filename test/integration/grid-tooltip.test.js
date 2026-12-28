@@ -12,6 +12,7 @@ import {
   mousedown,
   nextFrame,
   nextRender,
+  nextUpdate,
   tabKeyDown,
 } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
@@ -88,6 +89,16 @@ describe('tooltip', () => {
       clock.tick(DEFAULT_DELAY);
 
       expect(tooltip.opened).to.be.true;
+    });
+
+    it('should render tooltip content on cell mouseenter', async () => {
+      mouseenter(cell);
+      clock.tick(DEFAULT_DELAY);
+      await nextUpdate(tooltip);
+
+      const content = tooltip.querySelector('[slot="overlay"]');
+      expect(content.textContent).to.equal('firstName: John');
+      expect(content.offsetHeight).to.be.above(0);
     });
 
     it('should hide tooltip on cell mouseleave', () => {

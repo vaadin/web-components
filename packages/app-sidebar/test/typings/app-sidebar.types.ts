@@ -8,3 +8,4 @@ const sidebar = document.createElement('vaadin-app-sidebar');
 
 assertType<AppSidebar>(sidebar);
 assertType<ElementMixinClass>(sidebar);
+assertType<string | null | undefined>(sidebar.headerTitle);

@@ -24,16 +24,6 @@ import { CustomFieldMixin } from './vaadin-custom-field-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name            | Description
- * ---------------------|----------------
- * `label`              | The slotted label element wrapper
- * `helper-text`        | The slotted helper text element wrapper
- * `error-message`      | The slotted error message element wrapper
- * `required-indicator` | The `required` state indicator element
- * `input-fields`       | The slotted input elements wrapper
- *
  * The following state attributes are available for styling:
  *
  * Attribute           | Description
@@ -73,11 +63,18 @@ import { CustomFieldMixin } from './vaadin-custom-field-mixin.js';
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
- * @slot label - A `<label>` element with custom label content.
  * @slot - The field elements that make up the custom field, such as `<vaadin-text-field>`.
+ * @slot label - A `<label>` element with custom label content.
  * @slot helper - Custom helper content, displayed below the field.
  * @slot error-message - Custom error message content, displayed when the field is invalid.
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ *
+ * @csspart label - The slotted label element wrapper.
+ * @csspart helper-text - The slotted helper text element wrapper.
+ * @csspart error-message - The slotted error message element wrapper.
+ * @csspart required-indicator - The `required` state indicator element.
+ * @csspart input-fields - The slotted input elements wrapper.
+ *
  * @fires {Event} change - Fired when the user commits a value change for any of the internal inputs.
  * @fires {CustomEvent} invalid-changed - Fired when the `invalid` property changes.
  * @fires {CustomEvent} value-changed - Fired when the `value` property changes.

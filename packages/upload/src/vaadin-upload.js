@@ -27,13 +27,6 @@ import { UploadMixin } from './vaadin-upload-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name          | Description
- * -------------------|-------------------------------------
- * `primary-buttons`  | Upload container
- * `drop-label`       | Element wrapping drop label and icon
- *
  * The following state attributes are available for styling:
  *
  * Attribute            | Description
@@ -93,6 +86,10 @@ import { UploadMixin } from './vaadin-upload-mixin.js';
  * @slot drop-label-icon - A custom icon for the drop label, replacing the default one.
  * @slot drop-label - A custom drop label, replacing the default one.
  * @slot file-list - A custom file list element that replaces the default `<vaadin-upload-file-list>`.
+ *
+ * @csspart primary-buttons - The element that wraps the upload button and the drop label.
+ * @csspart drop-label - The element that wraps the drop label and its icon.
+ *
  * @fires {CustomEvent} file-reject - Fired when a file cannot be added to the queue due to a constraint: file size, file type, or maxFiles.
  * @fires {CustomEvent} file-remove - Fired when a file is removed from the list.
  * @fires {CustomEvent} files-changed - Fired when the `files` property changes.

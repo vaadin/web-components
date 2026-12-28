@@ -20,13 +20,17 @@ import type { Plugin } from '../lib/plugin-types.ts';
  * names the nearest declaring module in `inheritedFrom`.
  */
 
-// The arrays of a class or mixin declaration that inheritance applies to. Slots,
-// parts, states and CSS properties are documented on each component class instead.
-const ITEM_FIELDS = ['attributes', 'members', 'events'] as const;
+// The arrays of a class or mixin declaration that inheritance applies to. The analyzer
+// reads styling tags on classes only, so a mixin has no slots, parts, states or CSS properties.
+const ITEM_FIELDS = ['attributes', 'members', 'events', 'slots', 'cssParts', 'cssProperties', 'cssStates'] as const;
 
 type ItemField = (typeof ITEM_FIELDS)[number];
 
-/** An attribute, a member or an event. */
+// The fields that come from the shadow DOM template. A declaration that defines
+// `render()` replaces the template, so it does not inherit them from its ancestors.
+const TEMPLATE_FIELDS: readonly ItemField[] = ['slots', 'cssParts'];
+
+/** An attribute, a member, an event or an item of the styling API. */
 interface Item {
   name: string;
   inheritedFrom?: Reference;
@@ -88,6 +92,10 @@ export function inheritancePlugin(): Plugin {
   // What every class and mixin declares itself, by declaration key
   const snapshots = new Map<string, Snapshot>();
 
+  // The classes that define `render()`, by declaration key. The analyzer drops
+  // `render` from the members of a LitElement, so this reads the source instead.
+  const rendering = new Set<string>();
+
   /** @return the snapshot of the declaration a `mixins` entry or `superclass` points to */
   function referencedSnapshot(reference: Reference): Snapshot | undefined {
     const modulePath = referencedModulePath(reference);
@@ -122,10 +130,12 @@ export function inheritancePlugin(): Plugin {
   /** Replaces the items of the declaration with its own items and the inherited ones. */
   function applyInheritance(declaration: ItemHolder, snapshot: Snapshot): void {
     const chain = [snapshot, ...ancestorsNearestFirst(snapshot)];
+    const renderIndex = chain.findIndex(({ module, name }) => rendering.has(declarationKey(module, name)));
+    const templateChain = renderIndex < 0 ? chain : chain.slice(0, renderIndex + 1);
     for (const field of ITEM_FIELDS) {
       // The item of each name from the nearest declaration in the chain, and that declaration
       const itemsByName = new Map<string, { item: Item; declaredBy: Snapshot }>();
-      for (const declaredBy of chain) {
+      for (const declaredBy of TEMPLATE_FIELDS.includes(field) ? templateChain : chain) {
         for (const item of declaredBy.items[field]) {
           const nearer = itemsByName.get(item.name);
           if (nearer) {
@@ -150,6 +160,17 @@ export function inheritancePlugin(): Plugin {
 
   return {
     name: 'vaadin-inheritance',
+
+    analyzePhase({ ts, node, moduleDoc }) {
+      if (
+        ts.isClassDeclaration(node) &&
+        node.name &&
+        moduleDoc.path &&
+        node.members.some((member) => ts.isMethodDeclaration(member) && member.name.getText() === 'render')
+      ) {
+        rendering.add(declarationKey(moduleDoc.path, node.name.text));
+      }
+    },
 
     moduleLinkPhase({ moduleDoc }) {
       for (const declaration of moduleDoc.declarations || []) {

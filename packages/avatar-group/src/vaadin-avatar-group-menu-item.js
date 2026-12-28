@@ -15,6 +15,9 @@ import { avatarGroupMenuItemStyles } from './styles/vaadin-avatar-group-menu-ite
 /**
  * An element used internally by `<vaadin-avatar-group>`. Not intended to be used separately.
  *
+ * @csspart checkmark - The graphical checkmark shown for a selected item.
+ * @csspart content - The element that wraps the item content.
+ *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-avatar-group-menu-item
  * @extends HTMLElement

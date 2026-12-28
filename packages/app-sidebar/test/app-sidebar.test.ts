@@ -48,6 +48,34 @@ describe('vaadin-app-sidebar', () => {
       expect(sidebar.hasAttribute('has-header')).to.be.true;
     });
 
+    ['logo', 'title'].forEach((slotName) => {
+      it(`should toggle has-header attribute on ${slotName} slot content`, async () => {
+        sidebar.querySelector('[slot="header"]')!.remove();
+
+        const element = document.createElement('span');
+        element.slot = slotName;
+        sidebar.appendChild(element);
+        await nextFrame();
+        expect(sidebar.hasAttribute('has-header')).to.be.true;
+
+        element.remove();
+        await nextFrame();
+        expect(sidebar.hasAttribute('has-header')).to.be.false;
+      });
+    });
+
+    it('should toggle has-header attribute on headerTitle property change', async () => {
+      sidebar.querySelector('[slot="header"]')!.remove();
+
+      sidebar.headerTitle = 'My App';
+      await nextFrame();
+      expect(sidebar.hasAttribute('has-header')).to.be.true;
+
+      sidebar.headerTitle = null;
+      await nextFrame();
+      expect(sidebar.hasAttribute('has-header')).to.be.false;
+    });
+
     it('should toggle has-footer attribute on footer slot content', async () => {
       expect(sidebar.hasAttribute('has-footer')).to.be.true;
 
@@ -59,6 +87,24 @@ describe('vaadin-app-sidebar', () => {
       sidebar.appendChild(footer);
       await nextFrame();
       expect(sidebar.hasAttribute('has-footer')).to.be.true;
+    });
+  });
+
+  describe('header title', () => {
+    it('should render headerTitle only while title slot has no custom element', async () => {
+      sidebar.headerTitle = 'My App';
+      await nextFrame();
+      expect(sidebar.querySelector('[slot="title"]')!.textContent).to.equal('My App');
+
+      const title = document.createElement('span');
+      title.slot = 'title';
+      sidebar.appendChild(title);
+      await nextFrame();
+      expect([...sidebar.querySelectorAll('[slot="title"]')]).to.eql([title]);
+
+      title.remove();
+      await nextFrame();
+      expect(sidebar.querySelector('[slot="title"]')!.textContent).to.equal('My App');
     });
   });
 

@@ -43,6 +43,8 @@
   "devDependencies": {
     "@vaadin/aura": "25.5.0-alpha1",
     "@vaadin/chai-plugins": "25.5.0-alpha1",
+    "@vaadin/icon": "25.5.0-alpha1",
+    "@vaadin/icons": "25.5.0-alpha1",
     "@vaadin/side-nav": "25.5.0-alpha1",
     "@vaadin/testing-helpers": "^2.0.0",
     "@vaadin/vaadin-lumo-styles": "25.5.0-alpha1"

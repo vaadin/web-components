@@ -15,14 +15,6 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name  | Description
- * -----------|-------------
- * `icon`     | The container for the icon slot
- * `number`   | The container for the number value
- * `content`  | The container for the default slot
- *
  * The following state attributes are available for styling:
  *
  * Attribute      | Description
@@ -51,6 +43,10 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
  *
  * @slot - Default slot for the badge text content
  * @slot icon - Slot for an icon to place before the text
+ *
+ * @csspart icon - The element that wraps the `icon` slot.
+ * @csspart number - The element that shows the `number` value.
+ * @csspart content - The element that wraps the default slot.
  */
 declare class Badge extends ElementMixin(ThemableMixin(HTMLElement)) {
   /**

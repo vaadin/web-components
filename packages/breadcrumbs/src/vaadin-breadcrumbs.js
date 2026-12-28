@@ -6,7 +6,12 @@
 import './vaadin-breadcrumbs-item.js';
 import './vaadin-breadcrumbs-overlay.js';
 import { html, LitElement } from 'lit';
-import { isElementHidden } from '@vaadin/a11y-base/src/focus-utils.js';
+import {
+  getTabbableElements,
+  isElementFocused,
+  isElementHidden,
+  isKeyboardActive,
+} from '@vaadin/a11y-base/src/focus-utils.js';
 import { KeyboardDirectionMixin } from '@vaadin/a11y-base/src/keyboard-direction-mixin.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { setOrRemoveAttribute } from '@vaadin/component-base/src/dom-utils.js';
@@ -36,16 +41,6 @@ const DEFAULT_I18N = {
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name          | Description
- * -------------------|------------
- * `list`             | The element with `role="list"` wrapping all items.
- * `overflow`         | The element wrapping the overflow button.
- * `overflow-button`  | The button that reveals collapsed items.
- * `overlay`          | The outer panel of the overflow overlay.
- * `overlay-content`  | The inner wrapper of the overflow overlay.
- *
  * The following state attributes are available for styling:
  *
  * Attribute      | Description
@@ -68,6 +63,13 @@ const DEFAULT_I18N = {
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot - The `<vaadin-breadcrumbs-item>` elements of the trail.
+ *
+ * @csspart list - The element with `role="list"` wrapping all items.
+ * @csspart overflow - The element wrapping the overflow button.
+ * @csspart overflow-button - The button that reveals collapsed items.
+ * @csspart overlay - The outer panel of the overflow overlay.
+ * @csspart overlay-content - The inner wrapper of the overflow overlay.
+ *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-breadcrumbs
  * @extends HTMLElement
@@ -197,6 +199,15 @@ class Breadcrumbs extends KeyboardDirectionMixin(
       attributeFilter: ['path'],
       subtree: true,
     });
+  }
+
+  /** @protected */
+  updated(props) {
+    super.updated(props);
+
+    if (props.has('__hasOverflow') && !this.__hasOverflow && isElementFocused(this.$.overflow)) {
+      this.focus({ focusVisible: isKeyboardActive(), preventScroll: true });
+    }
   }
 
   /** @private */
@@ -372,25 +383,19 @@ class Breadcrumbs extends KeyboardDirectionMixin(
 
   /**
    * Override the method inherited from `KeyboardDirectionMixin` to make
-   * `breadcrumbs.focus()` lands on the root item. When the root item is
-   * disabled or collapsed to overlay, focus the overflow button instead.
+   * `breadcrumbs.focus()` land on the first focusable element of the trail:
+   * the root item, or the overflow button or next item when the root item
+   * is disabled, collapsed to overlay or has no path.
    *
    * @param {FocusOptions=} options
    * @protected
    * @override
    */
   focus(options) {
-    const rootItem = this.querySelector('vaadin-breadcrumbs-item');
-    if (!rootItem) {
-      return;
+    const list = this.$?.list;
+    if (list) {
+      getTabbableElements(list)[0]?.focus(options);
     }
-
-    if (rootItem.disabled || rootItem.slot === 'overlay') {
-      this.$.overflow.focus(options);
-      return;
-    }
-
-    rootItem.focus(options);
   }
 }
 
