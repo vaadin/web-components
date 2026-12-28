@@ -65,10 +65,10 @@ import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
  * @slot header - Custom content above the main content. Replaces the logo and the title.
  * @slot footer - The content below the main content, such as a side nav with secondary links.
  *
- * @csspart header - The element that wraps the header content.
- * @csspart brand - The element that wraps the logo and the title.
- * @csspart content - The scrollable element that wraps the main content.
- * @csspart footer - The element that wraps the footer content.
+ * @csspart header - The container for the header content.
+ * @csspart brand - The container for the logo and the title.
+ * @csspart content - The scrollable container for the main content.
+ * @csspart footer - The container for the footer content.
  */
 declare class AppSidebar extends ElementMixin(HTMLElement) {
   /**
