@@ -59,77 +59,41 @@ describe('columns slotted in custom element', () => {
     expect(getBodyCellContent(grid, 0, 0).textContent).to.equal('Person 0');
   });
 
-  it('should update column-group colspan when a slotted column is hidden', async () => {
-    const wrapper = fixtureSync(`
-      <grid-wrapper>
-        <vaadin-grid-column slot="group" path="name"></vaadin-grid-column>
-        <vaadin-grid-column slot="group" path="name"></vaadin-grid-column>
-      </grid-wrapper>
-    `);
-    const grid = await initGrid(wrapper);
-    expect(getHeaderCell(grid, 0, 0).getAttribute('colspan')).to.equal('2');
+  describe('column-group', () => {
+    let wrapper, grid, group;
 
-    wrapper.firstElementChild.hidden = true;
-    flushGrid(grid);
-    expect(getHeaderCell(grid, 0, 0).getAttribute('colspan')).to.equal('1');
-  });
+    beforeEach(async () => {
+      wrapper = fixtureSync(`
+        <grid-wrapper>
+          <vaadin-grid-column slot="group" path="name"></vaadin-grid-column>
+          <vaadin-grid-column slot="group" path="name"></vaadin-grid-column>
+        </grid-wrapper>
+      `);
+      grid = await initGrid(wrapper);
+      group = grid.querySelector('vaadin-grid-column-group');
+    });
 
-  it('should update column-group width when a slotted column width changes', async () => {
-    const wrapper = fixtureSync(`
-      <grid-wrapper>
-        <vaadin-grid-column slot="group" path="name"></vaadin-grid-column>
-        <vaadin-grid-column slot="group" path="name"></vaadin-grid-column>
-      </grid-wrapper>
-    `);
-    const grid = await initGrid(wrapper);
-    const group = grid.querySelector('vaadin-grid-column-group');
-    expect(group.width).to.equal('calc(100px + 100px)');
+    it('should update column-group colspan when a slotted column is hidden', () => {
+      expect(getHeaderCell(grid, 0, 0).getAttribute('colspan')).to.equal('2');
 
-    wrapper.firstElementChild.width = '200px';
-    expect(group.width).to.equal('calc(200px + 100px)');
-  });
+      wrapper.firstElementChild.hidden = true;
+      flushGrid(grid);
+      expect(getHeaderCell(grid, 0, 0).getAttribute('colspan')).to.equal('1');
+    });
 
-  it('should update column-group flexGrow when a slotted column flexGrow changes', async () => {
-    const wrapper = fixtureSync(`
-      <grid-wrapper>
-        <vaadin-grid-column slot="group" path="name"></vaadin-grid-column>
-        <vaadin-grid-column slot="group" path="name"></vaadin-grid-column>
-      </grid-wrapper>
-    `);
-    const grid = await initGrid(wrapper);
-    const group = grid.querySelector('vaadin-grid-column-group');
-    expect(group.flexGrow).to.equal(2);
+    it('should update column-group width when a slotted column width changes', () => {
+      expect(group.width).to.equal('calc(100px + 100px)');
 
-    wrapper.firstElementChild.flexGrow = 3;
-    expect(group.flexGrow).to.equal(4);
-  });
+      wrapper.firstElementChild.width = '200px';
+      expect(group.width).to.equal('calc(200px + 100px)');
+    });
 
-  it('should freeze column-group when a slotted column is frozen', async () => {
-    const wrapper = fixtureSync(`
-      <grid-wrapper>
-        <vaadin-grid-column slot="group" path="name"></vaadin-grid-column>
-      </grid-wrapper>
-    `);
-    const grid = await initGrid(wrapper);
+    it('should update column-group flexGrow when a slotted column flexGrow changes', () => {
+      expect(group.flexGrow).to.equal(2);
 
-    wrapper.firstElementChild.frozen = true;
-    flushGrid(grid);
-    expect(getHeaderCell(grid, 0, 0).hasAttribute('frozen')).to.be.true;
-    expect(getHeaderCell(grid, 0, 0).hasAttribute('last-frozen')).to.be.true;
-  });
-
-  it('should freeze column-group to end when a slotted column is frozen to end', async () => {
-    const wrapper = fixtureSync(`
-      <grid-wrapper>
-        <vaadin-grid-column slot="group" path="name"></vaadin-grid-column>
-      </grid-wrapper>
-    `);
-    const grid = await initGrid(wrapper);
-
-    wrapper.firstElementChild.frozenToEnd = true;
-    flushGrid(grid);
-    expect(getHeaderCell(grid, 0, 0).hasAttribute('frozen-to-end')).to.be.true;
-    expect(getHeaderCell(grid, 0, 0).hasAttribute('first-frozen-to-end')).to.be.true;
+      wrapper.firstElementChild.flexGrow = 3;
+      expect(group.flexGrow).to.equal(4);
+    });
   });
 
   it('should freeze empty column-group when a slotted column is added and frozen', async () => {
@@ -143,6 +107,7 @@ describe('columns slotted in custom element', () => {
     await nextFrame();
 
     expect(getHeaderCell(grid, 0, 0).hasAttribute('frozen')).to.be.true;
+    expect(getHeaderCell(grid, 0, 0).hasAttribute('last-frozen')).to.be.true;
   });
 
   it('should freeze empty column-group to end when a slotted column is added and frozen to end', async () => {
@@ -156,5 +121,6 @@ describe('columns slotted in custom element', () => {
     await nextFrame();
 
     expect(getHeaderCell(grid, 0, 0).hasAttribute('frozen-to-end')).to.be.true;
+    expect(getHeaderCell(grid, 0, 0).hasAttribute('first-frozen-to-end')).to.be.true;
   });
 });
