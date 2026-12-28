@@ -9,6 +9,8 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
 
 /**
  * An element used internally by `<vaadin-message-input>`. Not intended to be used separately.
+ *
+ * @csspart label - The element that wraps the button's text content.
  */
 declare class MessageInputButton extends ButtonMixin(DirMixin(ThemableMixin(HTMLElement))) {}
 
