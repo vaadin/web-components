@@ -29,6 +29,10 @@ describe('app-sidebar', () => {
                 <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
                 Inbox
               </vaadin-side-nav-item>
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:calendar" slot="prefix"></vaadin-icon>
+                Calendar
+              </vaadin-side-nav-item>
               <vaadin-side-nav-button>
                 <vaadin-icon icon="vaadin:bell" slot="prefix"></vaadin-icon>
                 Notifications
@@ -50,6 +54,20 @@ describe('app-sidebar', () => {
 
     it('default', async () => {
       await visualDiff(div, 'default');
+    });
+
+    it('overflow top', async () => {
+      div.style.height = '240px';
+      const scroller = sidebar.shadowRoot.querySelector('[part~="content"]');
+      scroller.scrollTop = scroller.scrollHeight;
+      await nextRender();
+      await visualDiff(div, 'default-overflow-top');
+    });
+
+    it('overflow bottom', async () => {
+      div.style.height = '240px';
+      await nextRender();
+      await visualDiff(div, 'default-overflow-bottom');
     });
   });
 
@@ -73,37 +91,6 @@ describe('app-sidebar', () => {
     });
   });
 
-  describe('overflow', () => {
-    beforeEach(async () => {
-      div.style.height = '300px';
-      sidebar = fixtureSync(
-        `
-          <vaadin-app-sidebar header-title="App name">
-            <vaadin-side-nav>
-              ${Array.from({ length: 10 }, (_, i) => `<vaadin-side-nav-item>Item ${i + 1}</vaadin-side-nav-item>`).join('')}
-            </vaadin-side-nav>
-            <vaadin-side-nav slot="footer">
-              <vaadin-side-nav-item>Footer item</vaadin-side-nav-item>
-            </vaadin-side-nav>
-          </vaadin-app-sidebar>
-        `,
-        div,
-      );
-      await nextRender();
-    });
-
-    it('top', async () => {
-      const scroller = sidebar.shadowRoot.querySelector('[part~="content"]');
-      scroller.scrollTop = scroller.scrollHeight;
-      await nextRender();
-      await visualDiff(div, 'overflow-top');
-    });
-
-    it('bottom', async () => {
-      await visualDiff(div, 'overflow-bottom');
-    });
-  });
-
   describe('rail', () => {
     beforeEach(async () => {
       sidebar = fixtureSync(
@@ -115,6 +102,10 @@ describe('app-sidebar', () => {
               <vaadin-side-nav-item>
                 <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
                 Inbox
+              </vaadin-side-nav-item>
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:calendar" slot="prefix"></vaadin-icon>
+                Calendar
               </vaadin-side-nav-item>
               <vaadin-side-nav-button>
                 <vaadin-icon icon="vaadin:bell" slot="prefix"></vaadin-icon>
