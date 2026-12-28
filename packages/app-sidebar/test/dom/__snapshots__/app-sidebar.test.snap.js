@@ -7,6 +7,13 @@ snapshots["vaadin-app-sidebar host default"] =
 `;
 /* end snapshot vaadin-app-sidebar host default */
 
+snapshots["vaadin-app-sidebar host logo"] = 
+`<vaadin-app-sidebar has-logo="">
+  <img slot="logo">
+</vaadin-app-sidebar>
+`;
+/* end snapshot vaadin-app-sidebar host logo */
+
 snapshots["vaadin-app-sidebar host header title"] = 
 `<vaadin-app-sidebar has-title="">
   <span slot="title">

@@ -18,6 +18,14 @@ describe('vaadin-app-sidebar', () => {
       await expect(sidebar).dom.to.equalSnapshot();
     });
 
+    it('logo', async () => {
+      const logo = document.createElement('img');
+      logo.setAttribute('slot', 'logo');
+      sidebar.appendChild(logo);
+      await nextFrame();
+      await expect(sidebar).dom.to.equalSnapshot();
+    });
+
     it('header title', async () => {
       sidebar.headerTitle = 'My App';
       await nextFrame();
