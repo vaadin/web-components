@@ -19,7 +19,6 @@ export const appSidebarStyles = css`
     display: none !important;
   }
 
-  [part~='header'],
   [part~='header-content'],
   [part~='content'],
   [part~='footer'] {
