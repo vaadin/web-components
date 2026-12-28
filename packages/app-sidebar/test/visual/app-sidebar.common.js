@@ -11,7 +11,7 @@ describe('app-sidebar', () => {
 
   beforeEach(() => {
     div = document.createElement('div');
-    div.style.width = 'fit-content';
+    div.style.display = 'inline-block';
   });
 
   describe('default', () => {
