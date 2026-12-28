@@ -145,21 +145,30 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
   render() {
     return html`
       <div part="header">
-        <slot name="header" @slotchange="${this.#onSlotChange}">
+        <slot name="header">
           <div part="brand">
-            <slot name="logo" @slotchange="${this.#onSlotChange}"></slot>
+            <slot name="logo"></slot>
             <slot
               name="title"
               class="${this.rail && this.railMode === 'icon-only' ? 'sr-only' : nothing}"
-              @slotchange="${this.#onSlotChange}"
               ${slotContent(this.#renderTitle(), { replaceable: true })}
             ></slot>
           </div>
         </slot>
       </div>
-      <div id="content" part="content"><slot @slotchange="${this.#onSlotChange}"></slot></div>
-      <div part="footer"><slot name="footer" @slotchange="${this.#onSlotChange}"></slot></div>
+      <div id="content" part="content"><slot></slot></div>
+      <div part="footer"><slot name="footer"></slot></div>
     `;
+  }
+
+  /**
+   * @protected
+   * @override
+   */
+  createRenderRoot() {
+    const root = super.createRenderRoot();
+    root.addEventListener('slotchange', () => this.#onSlotChange());
+    return root;
   }
 
   /** @protected */
