@@ -19,6 +19,8 @@ import { Button } from '@vaadin/button/src/vaadin-button.js';
  * a `<vaadin-crud>` to enable editing.
  *
  * @slot tooltip - A `<vaadin-tooltip>` element.
+ *
+ * @csspart icon - The edit icon.
  */
 declare class CrudEdit extends Button {
   ariaLabel: string;

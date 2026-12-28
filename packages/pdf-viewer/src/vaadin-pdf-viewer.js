@@ -83,23 +83,6 @@ const DEFAULT_I18N = {
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name       | Description
- * ----------------|------------
- * `header`        | The header above the toolbar.
- * `title`         | The title in the header.
- * `header-toggle` | The icon in the header that shows whether the toolbar is hidden.
- * `toolbar`       | The toolbar above the pages.
- * `toolbar-group` | A group of related controls in the toolbar: sidebar and navigation, zoom, and actions.
- * `sidebar`       | The sidebar with the page thumbnails.
- * `thumbnails`    | The scrollable list of page thumbnails in the sidebar.
- * `thumbnail`     | A page thumbnail. Also has the `current` part name for the current page.
- * `backdrop`      | The layer that covers the pages while the sidebar shows over them.
- * `content`       | The scrollable area that contains the pages.
- * `page`          | A page of the document.
- * `loader`        | The loading indicator shown while the document loads.
- *
  * The following state attributes are available for styling:
  *
  * Attribute         | Description
@@ -133,6 +116,21 @@ const DEFAULT_I18N = {
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
  * @slot toolbar-actions - Application controls, e.g. buttons, at the end of the toolbar, before the download button.
+ *
+ * @csspart header - The header above the toolbar.
+ * @csspart title - The title in the header.
+ * @csspart header-toggle - The icon in the header that shows whether the toolbar is hidden.
+ * @csspart toolbar - The toolbar above the pages.
+ * @csspart toolbar-group - A group of related controls in the toolbar: sidebar and navigation, zoom, and actions.
+ * @csspart sidebar - The sidebar with the page thumbnails.
+ * @csspart thumbnails - The scrollable list of page thumbnails in the sidebar.
+ * @csspart thumbnail - A page thumbnail.
+ * @csspart current - Set on the `thumbnail` part of the current page.
+ * @csspart backdrop - The layer that covers the pages while the sidebar shows over them.
+ * @csspart content - The scrollable area that contains the pages.
+ * @csspart page - A page of the document.
+ * @csspart loader - The loading indicator shown while the document loads.
+ *
  * @fires {CustomEvent} document-error - Fired when the document could not be loaded.
  * @fires {CustomEvent} document-load - Fired when the document has loaded.
  * @fires {CustomEvent} page-changed - Fired when the `page` property changes.

@@ -180,72 +180,6 @@ export interface GridI18n {
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name                  | Description
- * ---------------------------|----------------
- * `row`                      | Row in the internal table
- * `body-row`                 | Body row in the internal table
- * `header-row`               | Header row in the internal table
- * `footer-row`               | Footer row in the internal table
- * `collapsed-row`            | Collapsed row
- * `expanded-row`             | Expanded row
- * `selected-row`             | Selected row
- * `nonselectable-row`        | Row that the user may not select or deselect
- * `details-opened-row`       | Row with details open
- * `odd-row`                  | Odd row
- * `even-row`                 | Even row
- * `first-row`                | The first body row
- * `first-header-row`         | The first header row
- * `first-footer-row`         | The first footer row
- * `last-row`                 | The last body row
- * `last-header-row`          | The last header row
- * `last-footer-row`          | The last footer row
- * `dragstart-row`            | Set on the row for one frame when drag is starting.
- * `dragover-above-row`       | Set on the row when the a row is dragged over above
- * `dragover-below-row`       | Set on the row when the a row is dragged over below
- * `dragover-on-top-row`      | Set on the row when the a row is dragged over on top
- * `drag-disabled-row`        | Set to a row that isn't available for dragging
- * `drop-disabled-row`        | Set to a row that can't be dropped on top of
- * `cell`                     | Cell in the internal table
- * `header-cell`              | Header cell in the internal table
- * `body-cell`                | Body cell in the internal table
- * `footer-cell`              | Footer cell in the internal table
- * `details-cell`             | Row details cell in the internal table
- * `focused-cell`             | Focused cell in the internal table
- * `odd-row-cell`             | Cell in an odd row
- * `even-row-cell`            | Cell in an even row
- * `first-row-cell`           | Cell in the first body row
- * `last-row-cell`            | Cell in the last body row
- * `first-header-row-cell`    | Cell in the first header row
- * `first-footer-row-cell`    | Cell in the first footer row
- * `last-header-row-cell`     | Cell in the last header row
- * `last-footer-row-cell`     | Cell in the last footer row
- * `loading-row-cell`         | Cell in a row that is waiting for data from data provider
- * `selected-row-cell`        | Cell in a selected row
- * `nonselectable-row-cell`   | Cell in a row that the user may not select or deselect
- * `collapsed-row-cell`       | Cell in a collapsed row
- * `expanded-row-cell`        | Cell in an expanded row
- * `details-opened-row-cell`  | Cell in an row with details open
- * `dragstart-row-cell`       | Cell in the ghost image row, but not in a source row
- * `drag-source-row-cell`     | Cell in a source row, but not in the ghost image
- * `dragover-above-row-cell`  | Cell in a row that has another row dragged over above
- * `dragover-below-row-cell`  | Cell in a row that has another row dragged over below
- * `dragover-on-top-row-cell` | Cell in a row that has another row dragged over on top
- * `drag-disabled-row-cell`   | Cell in a row that isn't available for dragging
- * `drop-disabled-row-cell`   | Cell in a row that can't be dropped on top of
- * `frozen-cell`              | Frozen cell in the internal table
- * `frozen-to-end-cell`       | Frozen to end cell in the internal table
- * `last-frozen-cell`         | Last frozen cell
- * `first-frozen-to-end-cell` | First cell frozen to end
- * `first-column-cell`        | First visible cell on a row
- * `last-column-cell`         | Last visible cell on a row
- * `reorder-allowed-cell`     | Cell in a column where another column can be reordered
- * `reorder-dragging-cell`    | Cell in a column currently being reordered
- * `resize-handle`            | Handle for resizing the columns
- * `empty-state`              | The container for the content to be displayed when there are no body rows to show
- * `reorder-ghost`            | Ghost element of the header cell being dragged
- *
  * The following state attributes are available for styling:
  *
  * Attribute              | Description                                                                                       | Part name
@@ -303,6 +237,69 @@ export interface GridI18n {
  *
  * @slot empty-state - The content to display when the grid has no items.
  * @slot tooltip - A `<vaadin-tooltip>` element for the cell tooltips.
+ *
+ * @csspart row - Row in the internal table.
+ * @csspart body-row - Body row in the internal table.
+ * @csspart header-row - Header row in the internal table.
+ * @csspart footer-row - Footer row in the internal table.
+ * @csspart collapsed-row - Collapsed row.
+ * @csspart expanded-row - Expanded row.
+ * @csspart selected-row - Selected row.
+ * @csspart nonselectable-row - Row that the user may not select or deselect.
+ * @csspart details-opened-row - Row with details open.
+ * @csspart odd-row - Odd row.
+ * @csspart even-row - Even row.
+ * @csspart first-row - The first body row.
+ * @csspart first-header-row - The first header row.
+ * @csspart first-footer-row - The first footer row.
+ * @csspart last-row - The last body row.
+ * @csspart last-header-row - The last header row.
+ * @csspart last-footer-row - The last footer row.
+ * @csspart dragstart-row - Set on the row for one frame when drag is starting.
+ * @csspart dragover-above-row - Set on the row when a row is dragged over above.
+ * @csspart dragover-below-row - Set on the row when a row is dragged over below.
+ * @csspart dragover-on-top-row - Set on the row when a row is dragged over on top.
+ * @csspart drag-disabled-row - Set to a row that isn't available for dragging.
+ * @csspart drop-disabled-row - Set to a row that can't be dropped on top of.
+ * @csspart cell - Cell in the internal table.
+ * @csspart header-cell - Header cell in the internal table.
+ * @csspart body-cell - Body cell in the internal table.
+ * @csspart footer-cell - Footer cell in the internal table.
+ * @csspart details-cell - Row details cell in the internal table.
+ * @csspart focused-cell - Focused cell in the internal table.
+ * @csspart odd-row-cell - Cell in an odd row.
+ * @csspart even-row-cell - Cell in an even row.
+ * @csspart first-row-cell - Cell in the first body row.
+ * @csspart last-row-cell - Cell in the last body row.
+ * @csspart first-header-row-cell - Cell in the first header row.
+ * @csspart first-footer-row-cell - Cell in the first footer row.
+ * @csspart last-header-row-cell - Cell in the last header row.
+ * @csspart last-footer-row-cell - Cell in the last footer row.
+ * @csspart loading-row-cell - Cell in a row that is waiting for data from data provider.
+ * @csspart selected-row-cell - Cell in a selected row.
+ * @csspart nonselectable-row-cell - Cell in a row that the user may not select or deselect.
+ * @csspart collapsed-row-cell - Cell in a collapsed row.
+ * @csspart expanded-row-cell - Cell in an expanded row.
+ * @csspart details-opened-row-cell - Cell in a row with details open.
+ * @csspart dragstart-row-cell - Cell in the ghost image row, but not in a source row.
+ * @csspart drag-source-row-cell - Cell in a source row, but not in the ghost image.
+ * @csspart dragover-above-row-cell - Cell in a row that has another row dragged over above.
+ * @csspart dragover-below-row-cell - Cell in a row that has another row dragged over below.
+ * @csspart dragover-on-top-row-cell - Cell in a row that has another row dragged over on top.
+ * @csspart drag-disabled-row-cell - Cell in a row that isn't available for dragging.
+ * @csspart drop-disabled-row-cell - Cell in a row that can't be dropped on top of.
+ * @csspart frozen-cell - Frozen cell in the internal table.
+ * @csspart frozen-to-end-cell - Frozen to end cell in the internal table.
+ * @csspart last-frozen-cell - Last frozen cell.
+ * @csspart first-frozen-to-end-cell - First cell frozen to end.
+ * @csspart first-column-cell - First visible cell on a row.
+ * @csspart last-column-cell - Last visible cell on a row.
+ * @csspart reorder-allowed-cell - Cell in a column where another column can be reordered.
+ * @csspart reorder-dragging-cell - Cell in a column currently being reordered.
+ * @csspart resize-handle - Handle for resizing the columns.
+ * @csspart empty-state - The container for the content to be displayed when there are no body rows to show.
+ * @csspart reorder-ghost - Ghost element of the header cell being dragged.
+ *
  * @fires {CustomEvent} active-item-changed - Fired when the `activeItem` property changes.
  * @fires {CustomEvent} cell-activate - Fired when the cell is activated with click or keyboard.
  * @fires {CustomEvent} cell-focus - Fired when a cell is focused with click or keyboard navigation. Use the `context` property to read event details.

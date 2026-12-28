@@ -130,27 +130,6 @@ import { CrudMixin } from './vaadin-crud-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling when the editor is rendered next to, or below, the grid:
- *
- * Part name | Description
- * ----------------|----------------
- * `toolbar`  | Toolbar container at the bottom of the grid. By default, it contains the `new` button
- * `editor`   | The editor container
- * `scroller` | The wrapper for the header and the form
- * `header`   | The header of the editor
- * `footer`   | The footer of the editor
- *
- * The following shadow DOM parts are available for styling when the editor renders as a dialog:
- *
- * Part name | Description
- * ----------------|----------------
- * `toolbar`  | Toolbar container at the bottom of the grid. By default, it contains the `new` button
- * `overlay`  | The dialog overlay
- * `backdrop` | The dialog backdrop
- * `header`   | The header of the dialog
- * `footer`   | The footer of the dialog
- * `content`  | The wrapper for the form
- *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                    |
@@ -183,6 +162,16 @@ import { CrudMixin } from './vaadin-crud-mixin.js';
  * @slot delete-button - To replace the "Delete" button.
  * @slot toolbar - To provide the toolbar content (by default, it's empty).
  * @slot new-button - To replace the "New item" button.
+ *
+ * @csspart toolbar - The toolbar container at the bottom of the grid. By default, it contains the `new` button.
+ * @csspart editor - The editor container, when the editor renders next to or below the grid.
+ * @csspart scroller - The wrapper for the header and the form, when the editor renders next to or below the grid.
+ * @csspart header - The header of the editor or the dialog.
+ * @csspart footer - The footer of the editor or the dialog.
+ * @csspart backdrop - The backdrop of the overlay, when the editor renders as a dialog.
+ * @csspart overlay - The overlay container, when the editor renders as a dialog.
+ * @csspart content - The wrapper for the form, when the editor renders as a dialog.
+ *
  * @fires {CustomEvent} editor-opened-changed - Fired when the `editorOpened` property changes.
  * @fires {CustomEvent} edited-item-changed - Fired when the `editedItem` property changes.
  * @fires {CustomEvent} items-changed - Fired when the `items` property changes.

@@ -31,14 +31,6 @@ export * from './vaadin-grid-sorter-mixin.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name | Description
- * ----------------|----------------
- * `content` | The slotted content wrapper
- * `indicators` | The internal sorter indicators.
- * `order` | The internal sorter order
- *
  * The following state attributes are available for styling:
  *
  * Attribute    | Description
@@ -46,6 +38,11 @@ export * from './vaadin-grid-sorter-mixin.js';
  * `direction`  | Sort direction of a sorter
  *
  * @slot - The label content of the sorter.
+ *
+ * @csspart content - The element that wraps the slotted content.
+ * @csspart indicators - The element that wraps the sorter indicators.
+ * @csspart order - The sort order number of the column.
+ *
  * @fires {CustomEvent} direction-changed - Fired when the `direction` property changes.
  * @fires {CustomEvent} sorter-changed - Fired when the `path` or `direction` property changes.
  */
