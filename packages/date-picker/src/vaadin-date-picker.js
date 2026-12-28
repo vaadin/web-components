@@ -154,7 +154,6 @@ import { DatePickerMixin } from './vaadin-date-picker-mixin.js';
  * `month-header`        | Month title
  * `weekdays`            | Weekday container
  * `weekday`             | Weekday element
- * `week-numbers`        | Week numbers container
  * `week-number`         | Week number element
  * `date`                | Date element
  * `disabled`            | Disabled date element

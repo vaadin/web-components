@@ -9,6 +9,8 @@ import { ThemableMixin } from '@vaadin/vaadin-themable-mixin/vaadin-themable-mix
 
 /**
  * An element used internally by `<vaadin-avatar-group>`. Not intended to be used separately.
+ *
+ * @csspart items - The items container.
  */
 declare class AvatarGroupMenu extends ListMixin(DirMixin(ThemableMixin(HTMLElement))) {}
 

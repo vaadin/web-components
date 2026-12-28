@@ -256,6 +256,7 @@ export interface GridI18n {
  * @csspart last-header-row - The last header row.
  * @csspart last-footer-row - The last footer row.
  * @csspart dragstart-row - Set on the row for one frame when drag is starting.
+ * @csspart drag-source-row - Set on the rows that are being dragged.
  * @csspart dragover-above-row - Set on the row when a row is dragged over above.
  * @csspart dragover-below-row - Set on the row when a row is dragged over below.
  * @csspart dragover-on-top-row - Set on the row when a row is dragged over on top.
