@@ -2,6 +2,7 @@ import { expect } from '@vaadin/chai-plugins';
 import { fixtureSync, nextFrame, nextRender } from '@vaadin/testing-helpers';
 import './enable-feature-flag.js';
 import '../vaadin-app-sidebar.js';
+import type { SideNav } from '@vaadin/side-nav/src/vaadin-side-nav.js';
 import type { AppSidebar } from '../vaadin-app-sidebar.js';
 
 describe('vaadin-app-sidebar', () => {
@@ -189,6 +190,61 @@ describe('vaadin-app-sidebar', () => {
       sidebar.querySelector('[slot="footer"]')!.remove();
       await nextFrame();
       expect(getComputedStyle(footer).display).to.equal('none');
+    });
+  });
+
+  describe('rail', () => {
+    let sideNavs: SideNav[];
+
+    beforeEach(async () => {
+      sidebar = fixtureSync(`
+        <vaadin-app-sidebar>
+          <vaadin-side-nav slot="header"></vaadin-side-nav>
+          <vaadin-side-nav></vaadin-side-nav>
+          <vaadin-side-nav slot="footer"></vaadin-side-nav>
+        </vaadin-app-sidebar>
+      `);
+      await nextRender();
+      sideNavs = [...sidebar.querySelectorAll('vaadin-side-nav')];
+    });
+
+    it('should not set mode on side navs by default', () => {
+      sideNavs.forEach((sideNav) => {
+        expect(sideNav.mode).to.be.undefined;
+      });
+    });
+
+    it('should toggle mode on side navs when toggling rail', async () => {
+      sidebar.rail = true;
+      await nextRender();
+      sideNavs.forEach((sideNav) => {
+        expect(sideNav.mode).to.equal('icon-only');
+      });
+
+      sidebar.rail = false;
+      await nextRender();
+      sideNavs.forEach((sideNav) => {
+        expect(sideNav.mode).to.be.undefined;
+      });
+    });
+
+    it('should update mode on side navs when changing railMode', async () => {
+      sidebar.rail = true;
+      sidebar.railMode = 'icon-on-top';
+      await nextRender();
+      sideNavs.forEach((sideNav) => {
+        expect(sideNav.mode).to.equal('icon-on-top');
+      });
+    });
+
+    it('should set mode on a side nav added dynamically', async () => {
+      sidebar.rail = true;
+      await nextRender();
+
+      const sideNav = document.createElement('vaadin-side-nav');
+      sidebar.appendChild(sideNav);
+      await nextRender();
+      expect(sideNav.mode).to.equal('icon-only');
     });
   });
 });
