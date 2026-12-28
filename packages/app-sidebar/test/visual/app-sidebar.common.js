@@ -11,7 +11,7 @@ describe('app-sidebar', () => {
 
   beforeEach(() => {
     div = document.createElement('div');
-    div.style.width = '240px';
+    div.style.width = 'fit-content';
   });
 
   describe('default', () => {
@@ -127,7 +127,6 @@ describe('app-sidebar', () => {
 
   describe('rail', () => {
     beforeEach(async () => {
-      div.style.width = 'fit-content';
       sidebar = fixtureSync(
         `
           <vaadin-app-sidebar header-title="App name" rail>
