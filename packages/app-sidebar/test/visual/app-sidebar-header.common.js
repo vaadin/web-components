@@ -2,6 +2,8 @@ import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/icon';
 import '@vaadin/icons';
+import '@vaadin/side-nav';
+import '@vaadin/text-field';
 
 const SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect width="200" height="100" rx="40" fill="teal" /></svg>';
@@ -20,6 +22,12 @@ describe('app-sidebar header', () => {
         `
           <vaadin-app-sidebar>
             <vaadin-icon icon="vaadin:vaadin-h" slot="logo"></vaadin-icon>
+            <vaadin-side-nav>
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
+                Item
+              </vaadin-side-nav-item>
+            </vaadin-side-nav>
           </vaadin-app-sidebar>
         `,
         div,
@@ -38,6 +46,12 @@ describe('app-sidebar header', () => {
         `
           <vaadin-app-sidebar>
             <img slot="logo" src="data:image/svg+xml,${encodeURIComponent(SVG)}" />
+            <vaadin-side-nav>
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
+                Item
+              </vaadin-side-nav-item>
+            </vaadin-side-nav>
           </vaadin-app-sidebar>
         `,
         div,
@@ -53,7 +67,19 @@ describe('app-sidebar header', () => {
 
   describe('title', () => {
     beforeEach(async () => {
-      sidebar = fixtureSync('<vaadin-app-sidebar header-title="App name"></vaadin-app-sidebar>', div);
+      sidebar = fixtureSync(
+        `
+          <vaadin-app-sidebar header-title="App name">
+            <vaadin-side-nav>
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
+                Item
+              </vaadin-side-nav-item>
+            </vaadin-side-nav>
+          </vaadin-app-sidebar>
+        `,
+        div,
+      );
       await nextRender();
     });
 
@@ -81,6 +107,12 @@ describe('app-sidebar header', () => {
         `
           <vaadin-app-sidebar header-title="App name">
             <vaadin-icon icon="vaadin:vaadin-h" slot="logo"></vaadin-icon>
+            <vaadin-side-nav>
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
+                Item
+              </vaadin-side-nav-item>
+            </vaadin-side-nav>
           </vaadin-app-sidebar>
         `,
         div,
@@ -111,7 +143,15 @@ describe('app-sidebar header', () => {
       sidebar = fixtureSync(
         `
           <vaadin-app-sidebar>
-            <vaadin-icon icon="vaadin:search" slot="header-content"></vaadin-icon>
+            <vaadin-text-field slot="header-content" placeholder="Search">
+              <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
+            </vaadin-text-field>
+            <vaadin-side-nav>
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
+                Item
+              </vaadin-side-nav-item>
+            </vaadin-side-nav>
           </vaadin-app-sidebar>
         `,
         div,
@@ -142,7 +182,15 @@ describe('app-sidebar header', () => {
       sidebar = fixtureSync(
         `
           <vaadin-app-sidebar header-title="App name">
-            <vaadin-icon icon="vaadin:search" slot="header-content"></vaadin-icon>
+            <vaadin-text-field slot="header-content" placeholder="Search">
+              <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
+            </vaadin-text-field>
+            <vaadin-side-nav>
+              <vaadin-side-nav-item>
+                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
+                Item
+              </vaadin-side-nav-item>
+            </vaadin-side-nav>
           </vaadin-app-sidebar>
         `,
         div,

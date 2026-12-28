@@ -5,6 +5,7 @@ import '@vaadin/icon';
 import '@vaadin/icons';
 import '@vaadin/side-nav';
 import '@vaadin/side-nav/vaadin-side-nav-button.js';
+import '@vaadin/text-field';
 
 describe('app-sidebar', () => {
   let div, sidebar;
@@ -20,7 +21,9 @@ describe('app-sidebar', () => {
         `
           <vaadin-app-sidebar header-title="App name">
             <vaadin-icon icon="vaadin:vaadin-h" slot="logo"></vaadin-icon>
-            <vaadin-icon icon="vaadin:search" slot="header-content"></vaadin-icon>
+            <vaadin-text-field slot="header-content" placeholder="Search">
+              <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
+            </vaadin-text-field>
             <vaadin-side-nav>
               <vaadin-side-nav-item>
                 <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
@@ -90,7 +93,9 @@ describe('app-sidebar', () => {
         `
           <vaadin-app-sidebar header-title="App name" rail>
             <vaadin-icon icon="vaadin:vaadin-h" slot="logo"></vaadin-icon>
-            <vaadin-icon icon="vaadin:search" slot="header-content"></vaadin-icon>
+            <vaadin-text-field slot="header-content" placeholder="Search">
+              <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
+            </vaadin-text-field>
             <vaadin-side-nav>
               <vaadin-side-nav-item>
                 <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
