@@ -8,7 +8,7 @@ snapshots["vaadin-app-sidebar host default"] =
 /* end snapshot vaadin-app-sidebar host default */
 
 snapshots["vaadin-app-sidebar host header title"] = 
-`<vaadin-app-sidebar has-header="">
+`<vaadin-app-sidebar has-title="">
   <span slot="title">
     My App
   </span>
@@ -16,14 +16,14 @@ snapshots["vaadin-app-sidebar host header title"] =
 `;
 /* end snapshot vaadin-app-sidebar host header title */
 
-snapshots["vaadin-app-sidebar host header"] = 
+snapshots["vaadin-app-sidebar host header content"] = 
 `<vaadin-app-sidebar has-header="">
-  <div slot="header">
+  <div slot="header-content">
     Header
   </div>
 </vaadin-app-sidebar>
 `;
-/* end snapshot vaadin-app-sidebar host header */
+/* end snapshot vaadin-app-sidebar host header content */
 
 snapshots["vaadin-app-sidebar host footer"] = 
 `<vaadin-app-sidebar has-footer="">
@@ -114,13 +114,13 @@ snapshots["vaadin-app-sidebar host rail icon-on-top"] =
 
 snapshots["vaadin-app-sidebar shadow default"] = 
 `<div part="header">
-  <slot name="header">
-    <div part="brand">
-      <slot name="logo">
-      </slot>
-      <slot name="title">
-      </slot>
-    </div>
+  <div part="brand">
+    <slot name="logo">
+    </slot>
+    <slot name="title">
+    </slot>
+  </div>
+  <slot name="header-content">
   </slot>
 </div>
 <div
@@ -139,16 +139,16 @@ snapshots["vaadin-app-sidebar shadow default"] =
 
 snapshots["vaadin-app-sidebar shadow rail icon-only"] = 
 `<div part="header">
-  <slot name="header">
-    <div part="brand">
-      <slot name="logo">
-      </slot>
-      <slot
-        class="sr-only"
-        name="title"
-      >
-      </slot>
-    </div>
+  <div part="brand">
+    <slot name="logo">
+    </slot>
+    <slot
+      class="sr-only"
+      name="title"
+    >
+    </slot>
+  </div>
+  <slot name="header-content">
   </slot>
 </div>
 <div
@@ -167,13 +167,13 @@ snapshots["vaadin-app-sidebar shadow rail icon-only"] =
 
 snapshots["vaadin-app-sidebar shadow rail icon-on-top"] = 
 `<div part="header">
-  <slot name="header">
-    <div part="brand">
-      <slot name="logo">
-      </slot>
-      <slot name="title">
-      </slot>
-    </div>
+  <div part="brand">
+    <slot name="logo">
+    </slot>
+    <slot name="title">
+    </slot>
+  </div>
+  <slot name="header-content">
   </slot>
 </div>
 <div

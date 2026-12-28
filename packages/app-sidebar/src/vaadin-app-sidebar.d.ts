@@ -46,7 +46,9 @@ import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
  *
  * Attribute    | Description
  * -------------|-------------
- * `has-header` | Set when the element has header content, a logo or a title.
+ * `has-logo`   | Set when the element has a logo.
+ * `has-title`  | Set when the element has a title.
+ * `has-header` | Set when the element has header content.
  * `has-footer` | Set when the element has footer content.
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
  * `rail`       | Set when the sidebar is shown as a rail.
@@ -71,7 +73,7 @@ import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
  * @slot - The main navigation content, such as a side nav. Scrolls when it does not fit.
  * @slot logo - The app logo: an `<img>`, `<svg>` or `<vaadin-icon>` element.
  * @slot title - Custom title content that replaces the `headerTitle` property.
- * @slot header - Custom content above the main content. Replaces the logo and the title.
+ * @slot header-content - Custom header content shown after the logo and the title.
  * @slot footer - The content below the main content, such as a side nav with secondary links.
  */
 declare class AppSidebar extends ElementMixin(HTMLElement) {

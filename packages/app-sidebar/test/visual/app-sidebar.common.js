@@ -76,6 +76,15 @@ describe('app-sidebar', () => {
       await nextRender();
       await visualDiff(div, 'title-img-logo');
     });
+
+    it('header content', async () => {
+      const icon = document.createElement('vaadin-icon');
+      icon.setAttribute('icon', 'vaadin:cog');
+      icon.setAttribute('slot', 'header-content');
+      sidebar.appendChild(icon);
+      await nextRender();
+      await visualDiff(div, 'title-header-content');
+    });
   });
 
   describe('header and footer', () => {
@@ -83,7 +92,7 @@ describe('app-sidebar', () => {
       sidebar = fixtureSync(
         `
           <vaadin-app-sidebar>
-            <div slot="header">Header</div>
+            <div slot="header-content">Header</div>
             <vaadin-side-nav>
               ${Array.from({ length: 5 }, (_, i) => `<vaadin-side-nav-item>Item ${i + 1}</vaadin-side-nav-item>`).join('')}
             </vaadin-side-nav>
@@ -155,6 +164,15 @@ describe('app-sidebar', () => {
       sidebar.railMode = 'icon-on-top';
       await nextRender();
       await visualDiff(div, 'rail-icon-on-top');
+    });
+
+    it('header content', async () => {
+      const icon = document.createElement('vaadin-icon');
+      icon.setAttribute('icon', 'vaadin:cog');
+      icon.setAttribute('slot', 'header-content');
+      sidebar.appendChild(icon);
+      await nextRender();
+      await visualDiff(div, 'rail-header-content');
     });
   });
 });

@@ -24,9 +24,9 @@ describe('vaadin-app-sidebar', () => {
       await expect(sidebar).dom.to.equalSnapshot();
     });
 
-    it('header', async () => {
+    it('header content', async () => {
       const header = document.createElement('div');
-      header.setAttribute('slot', 'header');
+      header.setAttribute('slot', 'header-content');
       header.textContent = 'Header';
       sidebar.appendChild(header);
       await nextFrame();

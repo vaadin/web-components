@@ -54,7 +54,9 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  *
  * Attribute    | Description
  * -------------|-------------
- * `has-header` | Set when the element has header content, a logo or a title.
+ * `has-logo`   | Set when the element has a logo.
+ * `has-title`  | Set when the element has a title.
+ * `has-header` | Set when the element has header content.
  * `has-footer` | Set when the element has footer content.
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
  * `rail`       | Set when the sidebar is shown as a rail.
@@ -79,7 +81,7 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * @slot - The main navigation content, such as a side nav. Scrolls when it does not fit.
  * @slot logo - The app logo: an `<img>`, `<svg>` or `<vaadin-icon>` element.
  * @slot title - Custom title content that replaces the `headerTitle` property.
- * @slot header - Custom content above the main content. Replaces the logo and the title.
+ * @slot header-content - Custom header content shown after the logo and the title.
  * @slot footer - The content below the main content, such as a side nav with secondary links.
  * @customElement vaadin-app-sidebar
  * @extends HTMLElement
@@ -145,16 +147,15 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
   render() {
     return html`
       <div part="header">
-        <slot name="header">
-          <div part="brand">
-            <slot name="logo"></slot>
-            <slot
-              name="title"
-              class="${this.rail && this.railMode === 'icon-only' ? 'sr-only' : nothing}"
-              ${slotContent(this.#renderTitle(), { replaceable: true })}
-            ></slot>
-          </div>
-        </slot>
+        <div part="brand">
+          <slot name="logo"></slot>
+          <slot
+            name="title"
+            class="${this.rail && this.railMode === 'icon-only' ? 'sr-only' : nothing}"
+            ${slotContent(this.#renderTitle(), { replaceable: true })}
+          ></slot>
+        </div>
+        <slot name="header-content"></slot>
       </div>
       <div id="content" part="content"><slot></slot></div>
       <div part="footer"><slot name="footer"></slot></div>
@@ -192,10 +193,9 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
   }
 
   #onSlotChange() {
-    this.toggleAttribute(
-      'has-header',
-      !!this.querySelector(':scope > :is([slot="header"], [slot="logo"], [slot="title"])'),
-    );
+    this.toggleAttribute('has-logo', !!this.querySelector(':scope > [slot="logo"]'));
+    this.toggleAttribute('has-title', !!this.querySelector(':scope > [slot="title"]'));
+    this.toggleAttribute('has-header', !!this.querySelector(':scope > [slot="header-content"]'));
     this.toggleAttribute('has-footer', !!this.querySelector(':scope > [slot="footer"]'));
     this.#updateSideNavMode();
   }

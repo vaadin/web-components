@@ -11,7 +11,7 @@ describe('vaadin-app-sidebar', () => {
   beforeEach(async () => {
     sidebar = fixtureSync(`
       <vaadin-app-sidebar>
-        <div slot="header">Header</div>
+        <div slot="header-content">Header</div>
         <div>Content</div>
         <div slot="footer">Footer</div>
       </vaadin-app-sidebar>
@@ -36,10 +36,10 @@ describe('vaadin-app-sidebar', () => {
   });
 
   describe('state attributes', () => {
-    it('should toggle has-header attribute on header slot content', async () => {
+    it('should toggle has-header attribute on header-content slot content', async () => {
       expect(sidebar.hasAttribute('has-header')).to.be.true;
 
-      const header = sidebar.querySelector('[slot="header"]')!;
+      const header = sidebar.querySelector('[slot="header-content"]')!;
       header.remove();
       await nextFrame();
       expect(sidebar.hasAttribute('has-header')).to.be.false;
@@ -50,31 +50,27 @@ describe('vaadin-app-sidebar', () => {
     });
 
     ['logo', 'title'].forEach((slotName) => {
-      it(`should toggle has-header attribute on ${slotName} slot content`, async () => {
-        sidebar.querySelector('[slot="header"]')!.remove();
-
+      it(`should toggle has-${slotName} attribute on ${slotName} slot content`, async () => {
         const element = document.createElement('span');
         element.slot = slotName;
         sidebar.appendChild(element);
         await nextFrame();
-        expect(sidebar.hasAttribute('has-header')).to.be.true;
+        expect(sidebar.hasAttribute(`has-${slotName}`)).to.be.true;
 
         element.remove();
         await nextFrame();
-        expect(sidebar.hasAttribute('has-header')).to.be.false;
+        expect(sidebar.hasAttribute(`has-${slotName}`)).to.be.false;
       });
     });
 
-    it('should toggle has-header attribute on headerTitle property change', async () => {
-      sidebar.querySelector('[slot="header"]')!.remove();
-
+    it('should toggle has-title attribute on headerTitle property change', async () => {
       sidebar.headerTitle = 'My App';
       await nextFrame();
-      expect(sidebar.hasAttribute('has-header')).to.be.true;
+      expect(sidebar.hasAttribute('has-title')).to.be.true;
 
       sidebar.headerTitle = null;
       await nextFrame();
-      expect(sidebar.hasAttribute('has-header')).to.be.false;
+      expect(sidebar.hasAttribute('has-title')).to.be.false;
     });
 
     it('should toggle has-footer attribute on footer slot content', async () => {
@@ -178,9 +174,31 @@ describe('vaadin-app-sidebar', () => {
       const header = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="header"]')!;
       expect(getComputedStyle(header).display).to.not.equal('none');
 
-      sidebar.querySelector('[slot="header"]')!.remove();
+      sidebar.querySelector('[slot="header-content"]')!.remove();
       await nextFrame();
       expect(getComputedStyle(header).display).to.equal('none');
+    });
+
+    ['logo', 'title'].forEach((slotName) => {
+      it(`should not hide header part when there is only ${slotName} slot content`, async () => {
+        const header = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="header"]')!;
+        sidebar.querySelector('[slot="header-content"]')!.remove();
+
+        const element = document.createElement('span');
+        element.slot = slotName;
+        sidebar.appendChild(element);
+        await nextFrame();
+        expect(getComputedStyle(header).display).to.not.equal('none');
+      });
+    });
+
+    it('should hide brand part when there is no logo and no title', async () => {
+      const brand = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="brand"]')!;
+      expect(getComputedStyle(brand).display).to.equal('none');
+
+      sidebar.headerTitle = 'My App';
+      await nextFrame();
+      expect(getComputedStyle(brand).display).to.not.equal('none');
     });
 
     it('should hide footer part when there is no footer content', async () => {
@@ -199,7 +217,7 @@ describe('vaadin-app-sidebar', () => {
     beforeEach(async () => {
       sidebar = fixtureSync(`
         <vaadin-app-sidebar>
-          <vaadin-side-nav slot="header"></vaadin-side-nav>
+          <vaadin-side-nav slot="header-content"></vaadin-side-nav>
           <vaadin-side-nav></vaadin-side-nav>
           <vaadin-side-nav slot="footer"></vaadin-side-nav>
         </vaadin-app-sidebar>
