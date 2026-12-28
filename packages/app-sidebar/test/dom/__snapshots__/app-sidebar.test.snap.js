@@ -115,13 +115,17 @@ snapshots["vaadin-app-sidebar host rail icon-on-top"] =
 snapshots["vaadin-app-sidebar shadow default"] = 
 `<div part="header">
   <div part="brand">
-    <slot name="logo">
-    </slot>
-    <slot name="title">
+    <div class="brand-content">
+      <slot name="logo">
+      </slot>
+      <slot name="title">
+      </slot>
+    </div>
+  </div>
+  <div part="header-content">
+    <slot name="header-content">
     </slot>
   </div>
-  <slot name="header-content">
-  </slot>
 </div>
 <div
   id="content"
@@ -140,16 +144,20 @@ snapshots["vaadin-app-sidebar shadow default"] =
 snapshots["vaadin-app-sidebar shadow rail icon-only"] = 
 `<div part="header">
   <div part="brand">
-    <slot name="logo">
-    </slot>
-    <slot
-      class="sr-only"
-      name="title"
-    >
+    <div class="brand-content">
+      <slot name="logo">
+      </slot>
+      <slot
+        class="sr-only"
+        name="title"
+      >
+      </slot>
+    </div>
+  </div>
+  <div part="header-content">
+    <slot name="header-content">
     </slot>
   </div>
-  <slot name="header-content">
-  </slot>
 </div>
 <div
   id="content"
@@ -168,13 +176,17 @@ snapshots["vaadin-app-sidebar shadow rail icon-only"] =
 snapshots["vaadin-app-sidebar shadow rail icon-on-top"] = 
 `<div part="header">
   <div part="brand">
-    <slot name="logo">
-    </slot>
-    <slot name="title">
+    <div class="brand-content">
+      <slot name="logo">
+      </slot>
+      <slot name="title">
+      </slot>
+    </div>
+  </div>
+  <div part="header-content">
+    <slot name="header-content">
     </slot>
   </div>
-  <slot name="header-content">
-  </slot>
 </div>
 <div
   id="content"
