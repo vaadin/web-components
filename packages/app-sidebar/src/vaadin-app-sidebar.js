@@ -54,9 +54,7 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  *
  * Attribute    | Description
  * -------------|-------------
- * `has-logo`   | Set when the element has a logo.
- * `has-title`  | Set when the element has a title.
- * `has-header` | Set when the element has header content.
+ * `has-header` | Set when the element has header content, a logo or a title.
  * `has-footer` | Set when the element has footer content.
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
  * `rail`       | Set when the sidebar is shown as a rail.
@@ -81,7 +79,7 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * @slot - The main navigation content, such as a side nav. Scrolls when it does not fit.
  * @slot logo - The app logo: an `<img>`, `<svg>` or `<vaadin-icon>` element.
  * @slot title - Custom title content that replaces the `headerTitle` property.
- * @slot header-content - Custom header content shown after the logo and the title.
+ * @slot header-content - Custom header content shown below the logo and the title.
  * @slot footer - The content below the main content, such as a side nav with secondary links.
  * @customElement vaadin-app-sidebar
  * @extends HTMLElement
@@ -193,9 +191,10 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
   }
 
   #onSlotChange() {
-    this.toggleAttribute('has-logo', !!this.querySelector(':scope > [slot="logo"]'));
-    this.toggleAttribute('has-title', !!this.querySelector(':scope > [slot="title"]'));
-    this.toggleAttribute('has-header', !!this.querySelector(':scope > [slot="header-content"]'));
+    this.toggleAttribute(
+      'has-header',
+      !!this.querySelector(':scope > :is([slot="header-content"], [slot="logo"], [slot="title"])'),
+    );
     this.toggleAttribute('has-footer', !!this.querySelector(':scope > [slot="footer"]'));
     this.#updateSideNavMode();
   }

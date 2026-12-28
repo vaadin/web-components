@@ -26,16 +26,12 @@ export const appSidebarStyles = css`
     flex-direction: column;
   }
 
-  :host(:not([has-logo], [has-title], [has-header])) [part~='header'],
-  :host(:not([has-logo], [has-title])) [part~='brand'],
+  :host(:not([has-header])) [part~='header'],
   :host(:not([has-footer])) [part~='footer'] {
     display: none;
   }
 
   [part~='header'] {
-    flex-direction: row;
-    align-items: center;
-    gap: var(--vaadin-gap-s);
     padding: var(--vaadin-app-sidebar-header-padding, var(--vaadin-padding-s));
   }
 
@@ -54,9 +50,7 @@ export const appSidebarStyles = css`
     --_icon-size: var(--vaadin-icon-size, 1lh);
     --_logo-size: var(--vaadin-app-sidebar-logo-size, calc(var(--_icon-size) * 1.4));
     display: flex;
-    flex: auto;
     align-items: center;
-    min-width: 0;
     gap: var(--vaadin-app-sidebar-brand-gap, var(--vaadin-side-nav-item-gap, var(--vaadin-gap-s)));
     padding: var(--vaadin-app-sidebar-brand-padding, revert-layer);
     border-inline: var(--vaadin-side-nav-item-border-width, 0) solid transparent;
@@ -77,14 +71,6 @@ export const appSidebarStyles = css`
 
   slot.sr-only {
     display: block;
-  }
-
-  :host(:not([has-logo], [has-title])) ::slotted([slot='header-content']) {
-    flex: 1;
-  }
-
-  :host([rail]) [part~='header'] {
-    flex-direction: column;
   }
 
   :host([rail]) [part~='brand'] {

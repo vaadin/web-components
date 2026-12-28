@@ -78,10 +78,10 @@ describe('app-sidebar', () => {
     });
 
     it('header content', async () => {
-      const icon = document.createElement('vaadin-icon');
-      icon.setAttribute('icon', 'vaadin:cog');
-      icon.setAttribute('slot', 'header-content');
-      sidebar.appendChild(icon);
+      const content = document.createElement('div');
+      content.setAttribute('slot', 'header-content');
+      content.textContent = 'Header content';
+      sidebar.appendChild(content);
       await nextRender();
       await visualDiff(div, 'title-header-content');
     });
@@ -164,15 +164,6 @@ describe('app-sidebar', () => {
       sidebar.railMode = 'icon-on-top';
       await nextRender();
       await visualDiff(div, 'rail-icon-on-top');
-    });
-
-    it('header content', async () => {
-      const icon = document.createElement('vaadin-icon');
-      icon.setAttribute('icon', 'vaadin:cog');
-      icon.setAttribute('slot', 'header-content');
-      sidebar.appendChild(icon);
-      await nextRender();
-      await visualDiff(div, 'rail-header-content');
     });
   });
 });
