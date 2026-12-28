@@ -71,6 +71,7 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * `--vaadin-app-sidebar-divider-color`     |
  * `--vaadin-app-sidebar-divider-width`     |
  * `--vaadin-app-sidebar-footer-padding`    |
+ * `--vaadin-app-sidebar-header-gap`        |
  * `--vaadin-app-sidebar-header-padding`    |
  * `--vaadin-app-sidebar-logo-size`         |
  * `--vaadin-app-sidebar-title-font-size`   |
