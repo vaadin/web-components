@@ -8,6 +8,15 @@ import '@vaadin/text-field';
 const SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect width="200" height="100" rx="40" fill="teal" /></svg>';
 
+const SIDE_NAV = `
+  <vaadin-side-nav>
+    <vaadin-side-nav-item>
+      <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
+      Item
+    </vaadin-side-nav-item>
+  </vaadin-side-nav>
+`;
+
 describe('app-sidebar header', () => {
   let div, sidebar;
 
@@ -22,12 +31,7 @@ describe('app-sidebar header', () => {
         `
           <vaadin-app-sidebar>
             <vaadin-icon icon="vaadin:vaadin-h" slot="logo"></vaadin-icon>
-            <vaadin-side-nav>
-              <vaadin-side-nav-item>
-                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
-                Item
-              </vaadin-side-nav-item>
-            </vaadin-side-nav>
+            ${SIDE_NAV}
           </vaadin-app-sidebar>
         `,
         div,
@@ -46,12 +50,7 @@ describe('app-sidebar header', () => {
         `
           <vaadin-app-sidebar>
             <img slot="logo" src="data:image/svg+xml,${encodeURIComponent(SVG)}" />
-            <vaadin-side-nav>
-              <vaadin-side-nav-item>
-                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
-                Item
-              </vaadin-side-nav-item>
-            </vaadin-side-nav>
+            ${SIDE_NAV}
           </vaadin-app-sidebar>
         `,
         div,
@@ -70,12 +69,7 @@ describe('app-sidebar header', () => {
       sidebar = fixtureSync(
         `
           <vaadin-app-sidebar header-title="App name">
-            <vaadin-side-nav>
-              <vaadin-side-nav-item>
-                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
-                Item
-              </vaadin-side-nav-item>
-            </vaadin-side-nav>
+            ${SIDE_NAV}
           </vaadin-app-sidebar>
         `,
         div,
@@ -107,12 +101,7 @@ describe('app-sidebar header', () => {
         `
           <vaadin-app-sidebar header-title="App name">
             <vaadin-icon icon="vaadin:vaadin-h" slot="logo"></vaadin-icon>
-            <vaadin-side-nav>
-              <vaadin-side-nav-item>
-                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
-                Item
-              </vaadin-side-nav-item>
-            </vaadin-side-nav>
+            ${SIDE_NAV}
           </vaadin-app-sidebar>
         `,
         div,
@@ -139,80 +128,88 @@ describe('app-sidebar header', () => {
   });
 
   describe('custom content', () => {
-    beforeEach(async () => {
+    it('default', async () => {
       sidebar = fixtureSync(
         `
           <vaadin-app-sidebar>
             <vaadin-text-field slot="header-content" placeholder="Search">
               <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
             </vaadin-text-field>
-            <vaadin-side-nav>
-              <vaadin-side-nav-item>
-                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
-                Item
-              </vaadin-side-nav-item>
-            </vaadin-side-nav>
+            ${SIDE_NAV}
           </vaadin-app-sidebar>
         `,
         div,
       );
       await nextRender();
-    });
-
-    it('default', async () => {
       await visualDiff(div, 'custom-content');
     });
 
-    it('rail icon-only', async () => {
-      sidebar.rail = true;
-      await nextRender();
-      await visualDiff(div, 'custom-content-rail-icon-only');
-    });
+    describe('rail', () => {
+      beforeEach(async () => {
+        sidebar = fixtureSync(
+          `
+            <vaadin-app-sidebar rail>
+              <vaadin-icon icon="vaadin:search" slot="header-content"></vaadin-icon>
+              ${SIDE_NAV}
+            </vaadin-app-sidebar>
+          `,
+          div,
+        );
+        await nextRender();
+      });
 
-    it('rail icon-on-top', async () => {
-      sidebar.rail = true;
-      sidebar.railMode = 'icon-on-top';
-      await nextRender();
-      await visualDiff(div, 'custom-content-rail-icon-on-top');
+      it('icon-only', async () => {
+        await visualDiff(div, 'custom-content-rail-icon-only');
+      });
+
+      it('icon-on-top', async () => {
+        sidebar.railMode = 'icon-on-top';
+        await nextRender();
+        await visualDiff(div, 'custom-content-rail-icon-on-top');
+      });
     });
   });
 
   describe('custom content and title', () => {
-    beforeEach(async () => {
+    it('default', async () => {
       sidebar = fixtureSync(
         `
           <vaadin-app-sidebar header-title="App name">
             <vaadin-text-field slot="header-content" placeholder="Search">
               <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
             </vaadin-text-field>
-            <vaadin-side-nav>
-              <vaadin-side-nav-item>
-                <vaadin-icon icon="vaadin:home" slot="prefix"></vaadin-icon>
-                Item
-              </vaadin-side-nav-item>
-            </vaadin-side-nav>
+            ${SIDE_NAV}
           </vaadin-app-sidebar>
         `,
         div,
       );
       await nextRender();
-    });
-
-    it('default', async () => {
       await visualDiff(div, 'custom-content-and-title');
     });
 
-    it('rail icon-only', async () => {
-      sidebar.rail = true;
-      await nextRender();
-      await visualDiff(div, 'custom-content-and-title-rail-icon-only');
-    });
+    describe('rail', () => {
+      beforeEach(async () => {
+        sidebar = fixtureSync(
+          `
+            <vaadin-app-sidebar header-title="App name" rail>
+              <vaadin-icon icon="vaadin:search" slot="header-content"></vaadin-icon>
+              ${SIDE_NAV}
+            </vaadin-app-sidebar>
+          `,
+          div,
+        );
+        await nextRender();
+      });
 
-    it('rail icon-on-top', async () => {
-      sidebar.rail = true;
-      sidebar.railMode = 'icon-on-top';
-      await nextRender();
-      await visualDiff(div, 'custom-content-and-title-rail-icon-on-top');
+      it('icon-only', async () => {
+        await visualDiff(div, 'custom-content-and-title-rail-icon-only');
+      });
+
+      it('icon-on-top', async () => {
+        sidebar.railMode = 'icon-on-top';
+        await nextRender();
+        await visualDiff(div, 'custom-content-and-title-rail-icon-on-top');
+      });
     });
   });
 });

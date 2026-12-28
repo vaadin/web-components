@@ -93,9 +93,7 @@ describe('app-sidebar', () => {
         `
           <vaadin-app-sidebar header-title="App name" rail>
             <vaadin-icon icon="vaadin:vaadin-h" slot="logo"></vaadin-icon>
-            <vaadin-text-field slot="header-content" placeholder="Search">
-              <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
-            </vaadin-text-field>
+            <vaadin-icon icon="vaadin:search" slot="header-content"></vaadin-icon>
             <vaadin-side-nav>
               <vaadin-side-nav-item>
                 <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
