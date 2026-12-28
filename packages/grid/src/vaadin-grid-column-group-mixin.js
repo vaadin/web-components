@@ -213,7 +213,7 @@ export const GridColumnGroupMixin = (superClass) =>
      * @private
      */
     __scheduleAutoFreezeWarning(columns, frozenProp) {
-      if (this._grid) {
+      if (this._grid && columns.length > 0) {
         // Derive the attribute name from the property name
         const frozenAttr = frozenProp.replace(/([A-Z])/gu, '-$1').toLowerCase();
 
