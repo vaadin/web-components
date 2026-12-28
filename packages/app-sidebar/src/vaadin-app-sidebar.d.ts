@@ -68,7 +68,7 @@ import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
  * @slot header-content - Custom header content shown below the logo and the title.
  * @slot footer - The content below the main content, such as a side nav with secondary links.
  *
- * @csspart header - The container for the header content.
+ * @csspart header - The container for the logo, the title and the header content.
  * @csspart brand - The container for the logo and the title.
  * @csspart content - The scrollable container for the main content.
  * @csspart footer - The container for the footer content.
