@@ -51,20 +51,6 @@ describe('app-sidebar', () => {
     it('default', async () => {
       await visualDiff(div, 'default');
     });
-
-    it('overflow top', async () => {
-      div.style.height = '200px';
-      const scroller = sidebar.shadowRoot.querySelector('[part~="content"]');
-      scroller.scrollTop = scroller.scrollHeight;
-      await nextRender();
-      await visualDiff(div, 'default-overflow-top');
-    });
-
-    it('overflow bottom', async () => {
-      div.style.height = '200px';
-      await nextRender();
-      await visualDiff(div, 'default-overflow-bottom');
-    });
   });
 
   describe('content only', () => {
@@ -84,6 +70,37 @@ describe('app-sidebar', () => {
 
     it('default', async () => {
       await visualDiff(div, 'content-only');
+    });
+  });
+
+  describe('overflow', () => {
+    beforeEach(async () => {
+      div.style.height = '300px';
+      sidebar = fixtureSync(
+        `
+          <vaadin-app-sidebar header-title="App name">
+            <vaadin-side-nav>
+              ${Array.from({ length: 10 }, (_, i) => `<vaadin-side-nav-item>Item ${i + 1}</vaadin-side-nav-item>`).join('')}
+            </vaadin-side-nav>
+            <vaadin-side-nav slot="footer">
+              <vaadin-side-nav-item>Footer item</vaadin-side-nav-item>
+            </vaadin-side-nav>
+          </vaadin-app-sidebar>
+        `,
+        div,
+      );
+      await nextRender();
+    });
+
+    it('top', async () => {
+      const scroller = sidebar.shadowRoot.querySelector('[part~="content"]');
+      scroller.scrollTop = scroller.scrollHeight;
+      await nextRender();
+      await visualDiff(div, 'overflow-top');
+    });
+
+    it('bottom', async () => {
+      await visualDiff(div, 'overflow-bottom');
     });
   });
 
