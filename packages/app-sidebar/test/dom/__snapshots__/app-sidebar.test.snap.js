@@ -8,7 +8,10 @@ snapshots["vaadin-app-sidebar host default"] =
 /* end snapshot vaadin-app-sidebar host default */
 
 snapshots["vaadin-app-sidebar host header title"] = 
-`<vaadin-app-sidebar has-header="">
+`<vaadin-app-sidebar
+  has-header=""
+  has-title=""
+>
   <span slot="title">
     My App
   </span>

@@ -55,6 +55,8 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * Attribute    | Description
  * -------------|-------------
  * `has-header` | Set when the element has header content, a logo or a title.
+ * `has-logo`   | Set when the element has a logo.
+ * `has-title`  | Set when the element has a title.
  * `has-footer` | Set when the element has footer content.
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
  * `rail`       | Set when the sidebar is shown as a rail.
@@ -195,6 +197,8 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
       'has-header',
       !!this.querySelector(':scope > :is([slot="header-content"], [slot="logo"], [slot="title"])'),
     );
+    this.toggleAttribute('has-logo', !!this.querySelector(':scope > [slot="logo"]'));
+    this.toggleAttribute('has-title', !!this.querySelector(':scope > [slot="title"]'));
     this.toggleAttribute('has-footer', !!this.querySelector(':scope > [slot="footer"]'));
     this.#updateSideNavMode();
   }

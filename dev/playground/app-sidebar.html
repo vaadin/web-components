@@ -35,7 +35,6 @@
     <script type="module">
       import '@vaadin/app-sidebar';
       import '@vaadin/badge';
-      import '@vaadin/button';
       import '@vaadin/checkbox';
       import '@vaadin/icon';
       import '@vaadin/icons';
@@ -49,11 +48,14 @@
       const logo = sidebar.querySelector('[slot="logo"]');
       const footer = sidebar.querySelector('[slot="footer"]');
 
-      const headerContent = document.createElement('vaadin-button');
+      const headerContent = document.createElement('vaadin-side-nav');
       headerContent.slot = 'header-content';
-      headerContent.setAttribute('theme', 'tertiary icon');
-      headerContent.setAttribute('aria-label', 'Search');
-      headerContent.innerHTML = '<vaadin-icon icon="vaadin:search"></vaadin-icon>';
+      headerContent.innerHTML = `
+        <vaadin-side-nav-button>
+          <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
+          Search
+        </vaadin-side-nav-button>
+      `;
 
       const extraItems = Array.from({ length: 20 }, (_, i) => {
         const item = document.createElement('vaadin-side-nav-item');
@@ -99,7 +101,7 @@
 
       document.querySelector('#header-content').addEventListener('checked-changed', (e) => {
         if (e.detail.value) {
-          sidebar.append(headerContent);
+          sidebar.prepend(headerContent);
         } else {
           headerContent.remove();
         }

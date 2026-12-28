@@ -27,11 +27,13 @@ export const appSidebarStyles = css`
   }
 
   :host(:not([has-header])) [part~='header'],
+  :host(:not([has-logo], [has-title])) [part~='brand'],
   :host(:not([has-footer])) [part~='footer'] {
     display: none;
   }
 
   [part~='header'] {
+    gap: var(--vaadin-gap-s);
     padding: var(--vaadin-app-sidebar-header-padding, var(--vaadin-padding-s));
   }
 
