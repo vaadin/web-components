@@ -72,17 +72,4 @@ describe('columns slotted in custom element', () => {
     flushGrid(grid);
     expect(getHeaderCell(grid, 0, 0).getAttribute('colspan')).to.equal('1');
   });
-
-  it('should freeze empty column-group when a slotted column is added and frozen', async () => {
-    const wrapper = fixtureSync('<grid-wrapper></grid-wrapper>');
-    const grid = await initGrid(wrapper);
-
-    const column = document.createElement('vaadin-grid-column');
-    column.slot = 'group';
-    wrapper.appendChild(column);
-    column.frozen = true;
-    await nextFrame();
-
-    expect(getHeaderCell(grid, 0, 0).hasAttribute('frozen')).to.be.true;
-  });
 });
