@@ -1407,6 +1407,27 @@ describe('select row accessible name', () => {
       expect(getBodyCheckbox(0).accessibleName).to.equal('Select Row John');
       expect(getBodyCheckbox(1).accessibleName).to.equal('Select Row Jane');
     });
+
+    it('should use the row index after the row header column is hidden', async () => {
+      grid.querySelector('[row-header]').hidden = true;
+      flushGrid(grid);
+      await nextRender();
+
+      expect(getBodyCheckbox(0).accessibleName).to.equal('Select Row 1');
+    });
+
+    it('should use the row header cell text after the row header column is visible again', async () => {
+      const column = grid.querySelector('[row-header]');
+      column.hidden = true;
+      flushGrid(grid);
+      await nextRender();
+
+      column.hidden = false;
+      flushGrid(grid);
+      await nextRender();
+
+      expect(getBodyCheckbox(0).accessibleName).to.equal('Select Row John');
+    });
   });
 
   describe('multiple row headers reordered', () => {

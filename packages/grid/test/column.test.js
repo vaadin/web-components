@@ -584,6 +584,23 @@ describe('column', () => {
 
       expect(emptyColumn._cells.length).to.equal(cellCount);
     });
+
+    it('should restore cells of hidden rows when column is added back', async () => {
+      const group = column.parentElement;
+      const cellCount = column._cells.length;
+      grid.size = 1;
+      flushGrid(grid);
+
+      column.remove();
+      await nextFrame();
+      group.insertBefore(column, group.firstElementChild);
+      await nextFrame();
+
+      grid.size = 10;
+      flushGrid(grid);
+
+      expect(column._cells.length).to.equal(cellCount);
+    });
   });
 
   describe('removed column', () => {
