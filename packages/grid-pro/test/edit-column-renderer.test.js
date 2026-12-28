@@ -121,6 +121,8 @@ describe('edit column renderer', () => {
         root.textContent = `new ${model.item.name}`;
       };
       await nextFrame();
+      expect(getCellEditor(firstCell)).to.be.ok;
+      esc(getCellEditor(firstCell));
       expect(getCellEditor(firstCell)).to.be.not.ok;
       expect(firstCell._content.textContent).to.equal(`new ${grid.items[0].name}`);
     });
