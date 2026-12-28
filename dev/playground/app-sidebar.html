@@ -42,10 +42,12 @@
       import '@vaadin/radio-group';
       import '@vaadin/side-nav';
       import '@vaadin/side-nav/vaadin-side-nav-button.js';
+      import '@vaadin/text-field';
 
       const sidebar = document.querySelector('vaadin-app-sidebar');
       const sideNav = sidebar.querySelector('vaadin-side-nav:not([slot])');
       const logo = sidebar.querySelector('[slot="logo"]');
+      const headerContent = sidebar.querySelector('[slot="header-content"]');
       const footer = sidebar.querySelector('[slot="footer"]');
 
       const extraItems = Array.from({ length: 20 }, (_, i) => {
@@ -90,6 +92,14 @@
         sidebar.headerTitle = e.detail.value ? 'HR App' : null;
       });
 
+      document.querySelector('#header-content').addEventListener('checked-changed', (e) => {
+        if (e.detail.value) {
+          sidebar.append(headerContent);
+        } else {
+          headerContent.remove();
+        }
+      });
+
       document.querySelector('#footer').addEventListener('checked-changed', (e) => {
         if (e.detail.value) {
           sidebar.append(footer);
@@ -126,6 +136,10 @@
           <circle cx="9" cy="7" r="4" />
         </g>
       </svg>
+
+      <vaadin-text-field slot="header-content" placeholder="Search" aria-label="Search" clear-button-visible>
+        <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
+      </vaadin-text-field>
 
       <vaadin-side-nav>
         <vaadin-side-nav-item path="/home">
@@ -182,6 +196,7 @@
 
       <vaadin-checkbox id="logo" label="Logo" checked></vaadin-checkbox>
       <vaadin-checkbox id="title" label="Title" checked></vaadin-checkbox>
+      <vaadin-checkbox id="header-content" label="Header content" checked></vaadin-checkbox>
       <vaadin-checkbox id="footer" label="Footer" checked></vaadin-checkbox>
       <vaadin-checkbox id="long-content" label="Long content"></vaadin-checkbox>
     </div>

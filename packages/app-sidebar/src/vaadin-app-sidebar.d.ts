@@ -37,7 +37,9 @@ import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
  *
  * Attribute    | Description
  * -------------|-------------
- * `has-header` | Set when the element has header content, a logo or a title.
+ * `has-logo`   | Set when the element has a logo.
+ * `has-title`  | Set when the element has a title.
+ * `has-header` | Set when the element has header content.
  * `has-footer` | Set when the element has footer content.
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
  * `rail`       | Set when the sidebar is shown as a rail.
@@ -52,6 +54,7 @@ import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
  * `--vaadin-app-sidebar-divider-color`     |
  * `--vaadin-app-sidebar-divider-width`     |
  * `--vaadin-app-sidebar-footer-padding`    |
+ * `--vaadin-app-sidebar-header-gap`        |
  * `--vaadin-app-sidebar-header-padding`    |
  * `--vaadin-app-sidebar-logo-size`         |
  * `--vaadin-app-sidebar-title-font-size`   |
@@ -62,10 +65,10 @@ import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
  * @slot - The main navigation content, such as a side nav. Scrolls when it does not fit.
  * @slot logo - The app logo: an `<img>`, `<svg>` or `<vaadin-icon>` element.
  * @slot title - Custom title content that replaces the `headerTitle` property.
- * @slot header - Custom content above the main content. Replaces the logo and the title.
+ * @slot header-content - Custom header content shown below the logo and the title.
  * @slot footer - The content below the main content, such as a side nav with secondary links.
  *
- * @csspart header - The container for the header content.
+ * @csspart header - The container for the logo, the title and the header content.
  * @csspart brand - The container for the logo and the title.
  * @csspart content - The scrollable container for the main content.
  * @csspart footer - The container for the footer content.

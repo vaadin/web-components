@@ -76,6 +76,15 @@ describe('app-sidebar', () => {
       await nextRender();
       await visualDiff(div, 'title-img-logo');
     });
+
+    it('header content', async () => {
+      const content = document.createElement('div');
+      content.setAttribute('slot', 'header-content');
+      content.textContent = 'Header content';
+      sidebar.appendChild(content);
+      await nextRender();
+      await visualDiff(div, 'title-header-content');
+    });
   });
 
   describe('header and footer', () => {
@@ -83,7 +92,7 @@ describe('app-sidebar', () => {
       sidebar = fixtureSync(
         `
           <vaadin-app-sidebar>
-            <div slot="header">Header</div>
+            <div slot="header-content">Header</div>
             <vaadin-side-nav>
               ${Array.from({ length: 5 }, (_, i) => `<vaadin-side-nav-item>Item ${i + 1}</vaadin-side-nav-item>`).join('')}
             </vaadin-side-nav>
