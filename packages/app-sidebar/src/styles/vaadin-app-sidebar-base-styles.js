@@ -19,25 +19,33 @@ export const appSidebarStyles = css`
     display: none !important;
   }
 
-  [part~='header-content'],
+  [part~='header'],
   [part~='content'],
   [part~='footer'] {
     display: flex;
     flex-direction: column;
   }
 
+  :host(:not([has-logo], [has-title], [has-header])) [part~='header'],
   :host(:not([has-logo], [has-title])) [part~='brand'],
-  :host(:not([has-header])) [part~='header-content'],
   :host(:not([has-footer])) [part~='footer'] {
     display: none;
   }
 
-  [part~='header-content'] {
-    padding: var(--vaadin-app-sidebar-header-content-padding, var(--vaadin-padding-s));
+  [part~='header'] {
+    gap: var(--vaadin-gap-s);
+    padding: var(--vaadin-app-sidebar-header-padding, var(--vaadin-padding-s));
   }
 
   [part~='footer'] {
     padding: var(--vaadin-app-sidebar-footer-padding, var(--vaadin-padding-s));
+  }
+
+  @layer {
+    [part~='brand'] {
+      padding: var(--vaadin-side-nav-item-padding, 0 var(--vaadin-padding-inline-container));
+      padding-block: 0;
+    }
   }
 
   [part~='brand'] {
@@ -46,10 +54,7 @@ export const appSidebarStyles = css`
     display: flex;
     align-items: center;
     gap: var(--vaadin-app-sidebar-brand-gap, var(--vaadin-side-nav-item-gap, var(--vaadin-gap-s)));
-    padding: var(
-      --vaadin-app-sidebar-brand-padding,
-      var(--vaadin-padding-s) calc(var(--vaadin-padding-s) + var(--vaadin-padding-inline-container))
-    );
+    padding: var(--vaadin-app-sidebar-brand-padding, revert-layer);
     border-inline: var(--vaadin-side-nav-item-border-width, 0) solid transparent;
   }
 
@@ -72,6 +77,7 @@ export const appSidebarStyles = css`
 
   :host([rail]) [part~='brand'] {
     flex-direction: column;
+    align-self: stretch;
   }
 
   :host([rail]) ::slotted([slot='title']) {
@@ -85,7 +91,7 @@ export const appSidebarStyles = css`
     margin-inline: calc((var(--_icon-size) - var(--_logo-size)) / 2);
   }
 
-  :host([rail]) :is([part~='header-content'], [part~='content'], [part~='footer']) {
+  :host([rail]) :is([part~='header'], [part~='content'], [part~='footer']) {
     align-items: center;
   }
 

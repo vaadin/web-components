@@ -120,10 +120,8 @@ snapshots["vaadin-app-sidebar shadow default"] =
     <slot name="title">
     </slot>
   </div>
-  <div part="header-content">
-    <slot name="header-content">
-    </slot>
-  </div>
+  <slot name="header-content">
+  </slot>
 </div>
 <div
   id="content"
@@ -150,10 +148,8 @@ snapshots["vaadin-app-sidebar shadow rail icon-only"] =
     >
     </slot>
   </div>
-  <div part="header-content">
-    <slot name="header-content">
-    </slot>
-  </div>
+  <slot name="header-content">
+  </slot>
 </div>
 <div
   id="content"
@@ -177,10 +173,8 @@ snapshots["vaadin-app-sidebar shadow rail icon-on-top"] =
     <slot name="title">
     </slot>
   </div>
-  <div part="header-content">
-    <slot name="header-content">
-    </slot>
-  </div>
+  <slot name="header-content">
+  </slot>
 </div>
 <div
   id="content"

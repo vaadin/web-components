@@ -33,6 +33,15 @@ import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
  *
  * ### Styling
  *
+ * The following shadow DOM parts are available for styling:
+ *
+ * Part name | Description
+ * ----------|-------------
+ * `header`  | The container for the header content.
+ * `brand`   | The container for the logo and the title.
+ * `content` | The scrollable container for the main content.
+ * `footer`  | The container for the footer content.
+ *
  * The following state attributes are available for styling:
  *
  * Attribute    | Description
@@ -46,18 +55,18 @@ import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
  *
  * The following custom CSS properties are available for styling:
  *
- * Custom CSS property                           |
- * :---------------------------------------------|
- * `--vaadin-app-sidebar-brand-gap`              |
- * `--vaadin-app-sidebar-brand-padding`          |
- * `--vaadin-app-sidebar-content-padding`        |
- * `--vaadin-app-sidebar-divider-color`          |
- * `--vaadin-app-sidebar-divider-width`          |
- * `--vaadin-app-sidebar-footer-padding`         |
- * `--vaadin-app-sidebar-header-content-padding` |
- * `--vaadin-app-sidebar-logo-size`              |
- * `--vaadin-app-sidebar-title-font-size`        |
- * `--vaadin-app-sidebar-title-font-weight`      |
+ * Custom CSS property                      |
+ * :----------------------------------------|
+ * `--vaadin-app-sidebar-brand-gap`         |
+ * `--vaadin-app-sidebar-brand-padding`     |
+ * `--vaadin-app-sidebar-content-padding`   |
+ * `--vaadin-app-sidebar-divider-color`     |
+ * `--vaadin-app-sidebar-divider-width`     |
+ * `--vaadin-app-sidebar-footer-padding`    |
+ * `--vaadin-app-sidebar-header-padding`    |
+ * `--vaadin-app-sidebar-logo-size`         |
+ * `--vaadin-app-sidebar-title-font-size`   |
+ * `--vaadin-app-sidebar-title-font-weight` |
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
@@ -66,12 +75,6 @@ import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
  * @slot title - Custom title content that replaces the `headerTitle` property.
  * @slot header-content - Custom header content shown below the logo and the title.
  * @slot footer - The content below the main content, such as a side nav with secondary links.
- *
- * @csspart header - The container for the brand and the header content.
- * @csspart brand - The container for the logo and the title.
- * @csspart header-content - The container for the header content.
- * @csspart content - The scrollable container for the main content.
- * @csspart footer - The container for the footer content.
  */
 declare class AppSidebar extends ElementMixin(HTMLElement) {
   /**
