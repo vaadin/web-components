@@ -32,7 +32,7 @@ vaadin-date-picker input:placeholder-shown {
 }
 
 /* Stop focused day animation */
-vaadin-month-calendar::part(focused)::before {
+vaadin-month-calendar::part(focused)::after {
   animation: none !important;
 }
 
