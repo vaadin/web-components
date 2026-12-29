@@ -74,6 +74,8 @@ fi
 # - -v $(pwd):/work: Mount repository source into container
 # - -v $VOL:/work/node_modules: Use a named volume for node_modules (overlays host's)
 # - PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1: Use pre-installed browsers from the image
+# - CI=true: Make `patch-package` fail when the volume has an older version of a
+#   patch applied, then reinstall with --force to apply the new one
 TTY_FLAGS=()
 [ -t 0 ] && TTY_FLAGS+=("-i" "-t")
 
@@ -86,4 +88,4 @@ docker run --rm --ipc=host \
   -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 \
   -e TEST_ENV \
   "$IMAGE" \
-  /bin/bash -c 'yarn --frozen-lockfile --no-progress --non-interactive && yarn "$@"' -- "$@"
+  /bin/bash -c 'install="yarn --frozen-lockfile --no-progress --non-interactive"; (CI=true $install || $install --force) && yarn "$@"' -- "$@"
