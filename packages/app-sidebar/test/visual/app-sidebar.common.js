@@ -125,6 +125,45 @@ describe('app-sidebar', () => {
     });
   });
 
+  describe('multiple children', () => {
+    beforeEach(async () => {
+      sidebar = fixtureSync(
+        `
+          <vaadin-app-sidebar>
+            <vaadin-side-nav>
+              <vaadin-side-nav-item>Item 1</vaadin-side-nav-item>
+              <vaadin-side-nav-item>Item 2</vaadin-side-nav-item>
+            </vaadin-side-nav>
+            <vaadin-side-nav>
+              <vaadin-side-nav-item>Item 3</vaadin-side-nav-item>
+              <vaadin-side-nav-item>Item 4</vaadin-side-nav-item>
+            </vaadin-side-nav>
+            <vaadin-side-nav slot="footer">
+              <vaadin-side-nav-item>Footer item 1</vaadin-side-nav-item>
+              <vaadin-side-nav-item>Footer item 2</vaadin-side-nav-item>
+            </vaadin-side-nav>
+            <vaadin-side-nav slot="footer">
+              <vaadin-side-nav-item>Footer item 3</vaadin-side-nav-item>
+              <vaadin-side-nav-item>Footer item 4</vaadin-side-nav-item>
+            </vaadin-side-nav>
+          </vaadin-app-sidebar>
+        `,
+        div,
+      );
+      await nextRender();
+    });
+
+    it('default', async () => {
+      await visualDiff(div, 'multiple-children');
+    });
+
+    it('custom gap', async () => {
+      sidebar.style.setProperty('--vaadin-app-sidebar-content-gap', '2rem');
+      sidebar.style.setProperty('--vaadin-app-sidebar-footer-gap', '3rem');
+      await visualDiff(div, 'multiple-children-custom-gap');
+    });
+  });
+
   describe('rail', () => {
     beforeEach(async () => {
       div.style.width = 'fit-content';

@@ -37,7 +37,12 @@ export const appSidebarStyles = css`
     padding: var(--vaadin-app-sidebar-header-padding, var(--vaadin-padding-s));
   }
 
+  [part~='content'] {
+    gap: var(--vaadin-app-sidebar-content-gap, var(--vaadin-side-nav-items-gap, var(--vaadin-gap-s)));
+  }
+
   [part~='footer'] {
+    gap: var(--vaadin-app-sidebar-footer-gap, var(--vaadin-side-nav-items-gap, var(--vaadin-gap-s)));
     padding: var(--vaadin-app-sidebar-footer-padding, var(--vaadin-padding-s));
   }
 
