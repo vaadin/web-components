@@ -176,4 +176,4 @@ Do not use real timers for tasks that take longer than 100ms. Set up `sinon.useF
 
 Call `resetUniqueId()` from `@vaadin/component-base/src/unique-id-utils.js` in the `beforeEach` of snapshot tests, so that generated IDs (e.g. the ones used for FieldMixin ARIA attributes) are stable between runs.
 
-When testing components that use animations (e.g. overlay open/close), import the package's `not-animated-styles.css` or create a similar one for that package if none exists. Animations lead to flaky visual tests or break timing-sensitive unit tests.
+When testing components that use animations, import the package's `not-animated-styles.css` or create a similar one for that package if none exists. Animations lead to flaky visual tests or break timing-sensitive unit tests. Visual tests disable overlay animations globally in `wtr-utils.js`.

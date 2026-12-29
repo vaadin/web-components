@@ -1,7 +1,6 @@
 import { fixtureSync, oneEvent } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/aura/aura.css';
-import '../../not-animated-styles.css';
 import '../../../vaadin-confirm-dialog.js';
 
 describe('confirm-dialog', () => {
