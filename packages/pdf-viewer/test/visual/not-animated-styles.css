@@ -4,20 +4,18 @@ vaadin-button::after {
   transition: none !important;
 }
 
-vaadin-integer-field {
-  &[focused] input {
-    caret-color: transparent;
-  }
+vaadin-integer-field[focused] input {
+  caret-color: transparent;
+}
 
-  &::part(input-field),
-  &::part(error-message) {
-    &,
-    &::before,
-    &::after {
-      animation: none !important;
-      transition: none !important;
-    }
-  }
+vaadin-integer-field::part(input-field),
+vaadin-integer-field::part(input-field)::before,
+vaadin-integer-field::part(input-field)::after,
+vaadin-integer-field::part(error-message),
+vaadin-integer-field::part(error-message)::before,
+vaadin-integer-field::part(error-message)::after {
+  animation: none !important;
+  transition: none !important;
 }
 
 vaadin-tooltip[opening]::part(overlay),
