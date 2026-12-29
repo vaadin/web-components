@@ -80,8 +80,8 @@ export const appSidebarStyles = css`
     display: block;
   }
 
-  :host([has-title]:not([has-logo])) [part~='brand']:has(> slot.sr-only),
-  :host([has-title]:not([has-logo], [has-header])) [part~='header']:has(slot.sr-only) {
+  :host([has-title]:not([has-logo])) .title-hidden [part~='brand'],
+  :host([has-title]:not([has-logo], [has-header])) .title-hidden[part~='header'] {
     display: contents;
   }
 

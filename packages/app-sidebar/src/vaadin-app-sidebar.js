@@ -145,13 +145,15 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
 
   /** @protected */
   render() {
+    const isTitleHidden = this.rail && this.railMode === 'icon-only';
+
     return html`
-      <div part="header">
+      <div part="header" class="${isTitleHidden ? 'title-hidden' : nothing}">
         <div part="brand">
           <slot name="logo"></slot>
           <slot
             name="title"
-            class="${this.rail && this.railMode === 'icon-only' ? 'sr-only' : nothing}"
+            class="${isTitleHidden ? 'sr-only' : nothing}"
             ${slotContent(this.#renderTitle(), { replaceable: true })}
           ></slot>
         </div>
