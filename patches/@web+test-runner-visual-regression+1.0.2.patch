@@ -25,3 +25,18 @@ index 16d9a94..85e8c64 100644
          await options.saveBaseline({
              filePath: resolveImagePath(baseDir, baselineName),
              baseDir,
+diff --git a/node_modules/@web/test-runner-visual-regression/dist/visualRegressionPlugin.js b/node_modules/@web/test-runner-visual-regression/dist/visualRegressionPlugin.js
+index 68f0ddf..f53e6a8 100644
+--- a/node_modules/@web/test-runner-visual-regression/dist/visualRegressionPlugin.js
++++ b/node_modules/@web/test-runner-visual-regression/dist/visualRegressionPlugin.js
+@@ -63,7 +63,9 @@ function visualRegressionPlugin(options = {}) {
+                         if (!element) {
+                             throw new VisualRegressionError_js_1.VisualRegressionError('Something went wrong diffing element, the browser could not find it.');
+                         }
+-                        const screenshot = await element.screenshot();
++                        // Finish transitions and finite animations, and cancel infinite
++                        // ones, so that a screenshot never captures a random frame.
++                        const screenshot = await element.screenshot({ animations: 'disabled' });
+                         return (0, visualDiffCommand_js_1.visualDiffCommand)(mergedOptions, screenshot, payload.name, context);
+                     }
+                     if (session.browser.type === 'webdriver') {
