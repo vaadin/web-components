@@ -7,6 +7,7 @@ import { html, LitElement, nothing } from 'lit';
 import { screenReaderOnly } from '@vaadin/a11y-base/src/styles/sr-only-styles.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
+import { setOrRemoveAttribute } from '@vaadin/component-base/src/dom-utils.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { OverflowController } from '@vaadin/component-base/src/overflow-controller.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
@@ -218,11 +219,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
 
   #updateChildren() {
     [...this.children].forEach((child) => {
-      if (this.rail) {
-        child.setAttribute('data-app-sidebar-rail', this.railMode);
-      } else {
-        child.removeAttribute('data-app-sidebar-rail');
-      }
+      setOrRemoveAttribute(child, 'data-app-sidebar-rail', this.rail && this.railMode);
 
       if (child instanceof SideNav) {
         child.mode = this.rail ? this.railMode : undefined;
