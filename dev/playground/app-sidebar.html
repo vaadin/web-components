@@ -43,6 +43,7 @@
 
     <script type="module">
       import '@vaadin/app-sidebar';
+      import '@vaadin/app-sidebar/vaadin-app-sidebar-rail-toggle.js';
       import '@vaadin/badge';
       import '@vaadin/button';
       import '@vaadin/checkbox';
@@ -62,7 +63,8 @@
       const searchField = sidebar.querySelector('#search-field');
       const searchButton = sidebar.querySelector('#search-button');
       const railCheckbox = document.querySelector('#rail');
-      const footer = sidebar.querySelector('[slot="footer"]');
+      const footer = sidebar.querySelectorAll('[slot="footer"]');
+      const railToggle = sidebar.querySelector('vaadin-app-sidebar-rail-toggle');
 
       const extraItems = Array.from({ length: 20 }, (_, i) => {
         const item = document.createElement('vaadin-side-nav-item');
@@ -88,6 +90,10 @@
 
       railCheckbox.addEventListener('checked-changed', (e) => {
         sidebar.rail = e.detail.value;
+      });
+
+      railToggle.addEventListener('click', () => {
+        railCheckbox.checked = sidebar.rail;
       });
 
       searchButton.addEventListener('click', async () => {
@@ -123,9 +129,9 @@
 
       document.querySelector('#footer').addEventListener('checked-changed', (e) => {
         if (e.detail.value) {
-          sidebar.append(footer);
+          sidebar.append(...footer);
         } else {
-          footer.remove();
+          footer.forEach((el) => el.remove());
         }
       });
 
@@ -212,6 +218,8 @@
           <vaadin-badge slot="suffix" theme="dot success" aria-label="(online)"></vaadin-badge>
         </vaadin-side-nav-item>
       </vaadin-side-nav>
+
+      <vaadin-app-sidebar-rail-toggle slot="footer"></vaadin-app-sidebar-rail-toggle>
     </vaadin-app-sidebar>
 
     <vaadin-popover for="notifications" position="end-bottom" theme="arrow" accessible-name="Notifications">

@@ -12,6 +12,7 @@
     <script type="module" src="./common.js"></script>
     <script type="module">
       import '@vaadin/app-sidebar';
+      import '@vaadin/app-sidebar/vaadin-app-sidebar-rail-toggle.js';
       import '@vaadin/icon';
       import '@vaadin/side-nav';
     </script>
@@ -23,6 +24,10 @@
       vaadin-app-sidebar {
         width: 16rem;
         height: 100vh;
+      }
+
+      vaadin-app-sidebar[rail] {
+        width: fit-content;
       }
     </style>
   </head>
@@ -67,6 +72,8 @@
           Support
         </vaadin-side-nav-item>
       </vaadin-side-nav>
+
+      <vaadin-app-sidebar-rail-toggle slot="footer"></vaadin-app-sidebar-rail-toggle>
     </vaadin-app-sidebar>
   </body>
 </html>

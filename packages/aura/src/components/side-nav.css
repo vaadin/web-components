@@ -18,7 +18,8 @@ vaadin-side-nav::part(label) {
 
 vaadin-side-nav-item::part(content),
 vaadin-side-nav-item::part(popover-label),
-vaadin-side-nav-button::part(content) {
+vaadin-side-nav-button::part(content),
+vaadin-app-sidebar-rail-toggle::part(content) {
   --aura-surface-level: 4;
   --aura-surface-opacity: 0.5;
   transition: color 80ms;
@@ -26,6 +27,7 @@ vaadin-side-nav-button::part(content) {
 
 vaadin-side-nav-item:not([disabled], [current], [has-current-child])::part(content):active,
 vaadin-side-nav-button:not([disabled])::part(content):active,
+vaadin-app-sidebar-rail-toggle::part(content):active,
 vaadin-side-nav-item:not([current])::part(popover-label):any-link:active {
   --vaadin-side-nav-item-background: var(--vaadin-background-container);
 }
@@ -37,6 +39,7 @@ vaadin-side-nav-item:not([current])::part(popover-label):any-link:active {
 
   vaadin-side-nav-item:not([disabled], [current], [has-current-child])::part(content):hover,
   vaadin-side-nav-button:not([disabled])::part(content):hover,
+  vaadin-app-sidebar-rail-toggle::part(content):hover,
   vaadin-side-nav-item:not([current])::part(popover-label):any-link:hover {
     --vaadin-side-nav-item-text-color: var(--vaadin-text-color);
   }

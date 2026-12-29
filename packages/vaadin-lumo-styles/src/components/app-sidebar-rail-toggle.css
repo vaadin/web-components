@@ -1,0 +1,13 @@
+/**
+ * @license
+ * Copyright (c) 2000 - 2026 Vaadin Ltd.
+ * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
+ */
+@media lumo_components_app-sidebar-rail-toggle {
+  [part~='icon'] {
+    width: var(--vaadin-icon-size, var(--lumo-icon-size-m));
+    height: var(--vaadin-icon-size, var(--lumo-icon-size-m));
+    color: var(--lumo-contrast-60pct);
+    mask-size: var(--vaadin-icon-visual-size, calc(100% - 0.2em));
+  }
+}

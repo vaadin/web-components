@@ -42,6 +42,24 @@ Once installed, import the component in your application:
 import '@vaadin/app-sidebar';
 ```
 
+## Rail toggle
+
+`<vaadin-app-sidebar-rail-toggle>` is a button that switches its parent sidebar between the expanded state and the rail. It only works as a direct child of the sidebar:
+
+```html
+<vaadin-app-sidebar>
+  <vaadin-side-nav>
+    <vaadin-side-nav-item path="/">Home</vaadin-side-nav-item>
+  </vaadin-side-nav>
+
+  <vaadin-app-sidebar-rail-toggle slot="footer"></vaadin-app-sidebar-rail-toggle>
+</vaadin-app-sidebar>
+```
+
+```js
+import '@vaadin/app-sidebar/vaadin-app-sidebar-rail-toggle.js';
+```
+
 ## Contributing
 
 Read the [contributing guide](https://vaadin.com/docs/latest/contributing) to learn about our development process, how to propose bugfixes and improvements, and how to test your changes to Vaadin components.

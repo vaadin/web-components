@@ -6,3 +6,7 @@
 vaadin-app-sidebar > vaadin-side-nav + vaadin-side-nav {
   margin-top: 0;
 }
+
+vaadin-app-sidebar-rail-toggle::part(icon) {
+  opacity: 0.8;
+}
