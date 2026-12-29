@@ -7,9 +7,11 @@ vaadin-side-nav-item::before,
 vaadin-side-nav-item::after,
 vaadin-side-nav-item::part(content),
 vaadin-side-nav-item::part(link),
+vaadin-side-nav-item::part(popover-label),
 vaadin-side-nav-item::part(toggle-button),
 vaadin-side-nav-item::part(toggle-button)::before,
-vaadin-side-nav-item::part(toggle-button)::after {
+vaadin-side-nav-item::part(toggle-button)::after,
+vaadin-side-nav-button::part(content) {
   transition: none !important;
 }
 
