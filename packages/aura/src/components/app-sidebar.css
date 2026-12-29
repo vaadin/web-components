@@ -3,9 +3,6 @@
   --vaadin-app-sidebar-title-font-size: var(--aura-font-size-l);
 }
 
-/* Side navs in different slots are already separated, only keep the spacing within a slot */
-vaadin-app-sidebar
-  > vaadin-side-nav
-  + vaadin-side-nav:where(:nth-child(1 of :not([slot])), :nth-child(1 of [slot='footer'])) {
+vaadin-app-sidebar > vaadin-side-nav + vaadin-side-nav {
   margin-top: 0;
 }

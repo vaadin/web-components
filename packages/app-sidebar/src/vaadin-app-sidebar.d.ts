@@ -50,9 +50,11 @@ import type { SideNavMode } from '@vaadin/side-nav/src/vaadin-side-nav.js';
  * :----------------------------------------|
  * `--vaadin-app-sidebar-brand-gap`         |
  * `--vaadin-app-sidebar-brand-padding`     |
+ * `--vaadin-app-sidebar-content-gap`       |
  * `--vaadin-app-sidebar-content-padding`   |
  * `--vaadin-app-sidebar-divider-color`     |
  * `--vaadin-app-sidebar-divider-width`     |
+ * `--vaadin-app-sidebar-footer-gap`        |
  * `--vaadin-app-sidebar-footer-padding`    |
  * `--vaadin-app-sidebar-header-gap`        |
  * `--vaadin-app-sidebar-header-padding`    |

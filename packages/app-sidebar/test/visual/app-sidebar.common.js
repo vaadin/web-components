@@ -91,6 +91,39 @@ describe('app-sidebar', () => {
     });
   });
 
+  describe('multiple side navs', () => {
+    beforeEach(async () => {
+      sidebar = fixtureSync(
+        `
+          <vaadin-app-sidebar>
+            <vaadin-side-nav>
+              <vaadin-side-nav-item>Item 1</vaadin-side-nav-item>
+              <vaadin-side-nav-item>Item 2</vaadin-side-nav-item>
+            </vaadin-side-nav>
+            <vaadin-side-nav>
+              <vaadin-side-nav-item>Item 3</vaadin-side-nav-item>
+              <vaadin-side-nav-item>Item 4</vaadin-side-nav-item>
+            </vaadin-side-nav>
+            <vaadin-side-nav slot="footer">
+              <vaadin-side-nav-item>Footer item 1</vaadin-side-nav-item>
+              <vaadin-side-nav-item>Footer item 2</vaadin-side-nav-item>
+            </vaadin-side-nav>
+            <vaadin-side-nav slot="footer">
+              <vaadin-side-nav-item>Footer item 3</vaadin-side-nav-item>
+              <vaadin-side-nav-item>Footer item 4</vaadin-side-nav-item>
+            </vaadin-side-nav>
+          </vaadin-app-sidebar>
+        `,
+        div,
+      );
+      await nextRender();
+    });
+
+    it('default', async () => {
+      await visualDiff(div, 'multiple-side-navs');
+    });
+  });
+
   describe('rail', () => {
     beforeEach(async () => {
       sidebar = fixtureSync(
