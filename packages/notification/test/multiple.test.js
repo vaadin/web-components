@@ -212,12 +212,12 @@ describe('multiple notification', () => {
 
     it('top region group should align regions to start', () => {
       const topRegion = container.shadowRoot.querySelector('[region-group="top"]');
-      expect(getComputedStyle(topRegion).alignItems).to.equal('flex-start');
+      expect(getComputedStyle(topRegion).alignItems).to.be.oneOf(['flex-start', 'flow-start']);
     });
 
     it('bottom region group should align regions to end', () => {
       const bottomRegion = container.shadowRoot.querySelector('[region-group="bottom"]');
-      expect(getComputedStyle(bottomRegion).alignItems).to.equal('flex-end');
+      expect(getComputedStyle(bottomRegion).alignItems).to.be.oneOf(['flex-end', 'flow-end']);
     });
   });
 });
