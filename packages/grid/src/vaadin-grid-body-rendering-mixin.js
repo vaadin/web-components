@@ -282,7 +282,7 @@ export const BodyRenderingMixin = (superClass) =>
                   ${cellContent(this, `vaadin-grid-body-cell-content-${rowId}-${column._id}`, {
                     textAlign: column.textAlign,
                     focusButton: column._focusButtonMode,
-                    draggable: isDragDisabled === false,
+                    draggable: !isDragDisabled,
                   })}
                 </td>
               `);
@@ -310,7 +310,7 @@ export const BodyRenderingMixin = (superClass) =>
                     ${detailsCell(this)}
                   >
                     ${cellContent(this, `vaadin-grid-details-cell-content-${rowId}`, {
-                      draggable: isDragDisabled === false,
+                      draggable: !isDragDisabled,
                     })}
                   </td>
                 `
