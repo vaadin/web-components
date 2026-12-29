@@ -1,7 +1,6 @@
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/aura/aura.css';
-import '@vaadin/tooltip/test/not-animated-styles.css';
 import '../../../vaadin-drawer-toggle.js';
 import { Tooltip } from '@vaadin/tooltip/src/vaadin-tooltip.js';
 import { mouseenter } from '@vaadin/tooltip/test/helpers.js';
