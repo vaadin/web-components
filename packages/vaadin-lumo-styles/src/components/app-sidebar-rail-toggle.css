@@ -4,6 +4,46 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 @media lumo_components_app-sidebar-rail-toggle {
+  [part~='button'] {
+    padding: var(--vaadin-app-sidebar-rail-toggle-padding, var(--vaadin-side-nav-item-padding, var(--lumo-space-s)));
+    gap: var(--vaadin-app-sidebar-rail-toggle-gap, var(--vaadin-side-nav-item-gap, var(--lumo-space-xs)));
+    color: var(
+      --vaadin-app-sidebar-rail-toggle-text-color,
+      var(--vaadin-side-nav-item-text-color, var(--lumo-body-text-color))
+    );
+    border-radius: var(
+      --vaadin-app-sidebar-rail-toggle-border-radius,
+      var(--vaadin-side-nav-item-border-radius, var(--lumo-border-radius-m))
+    );
+    cursor: var(--lumo-clickable-cursor);
+    transition:
+      background-color 140ms,
+      color 140ms;
+  }
+
+  @media (any-hover: hover) {
+    [part~='button']:hover {
+      color: var(--lumo-header-text-color);
+    }
+  }
+
+  [part~='button']:active {
+    color: var(--lumo-header-text-color);
+  }
+
+  [part~='button']:active:focus {
+    background: var(--lumo-contrast-5pct);
+  }
+
+  [part~='button']:focus-visible {
+    box-shadow: 0 0 0 var(--vaadin-focus-ring-width, 2px)
+      var(--vaadin-focus-ring-color, var(--lumo-primary-color-50pct));
+  }
+
+  :host(:not([rail])) [part~='label'] {
+    margin-inline: var(--lumo-space-s);
+  }
+
   [part~='icon'] {
     width: var(--vaadin-icon-size, var(--lumo-icon-size-m));
     height: var(--vaadin-icon-size, var(--lumo-icon-size-m));

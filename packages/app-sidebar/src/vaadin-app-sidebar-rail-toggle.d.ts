@@ -46,10 +46,10 @@ export interface AppSidebarRailToggleI18n {
  *
  * The following state attributes are available for styling:
  *
- * Attribute | Description
- * ----------|-------------
- * `rail`    | Set when the `rail` property is enabled.
- * `mode`    | Set to the value of `railMode` when `rail` is enabled.
+ * Attribute   | Description
+ * ------------|-------------
+ * `rail`      | Set when the `rail` property is enabled.
+ * `rail-mode` | Reflects the `railMode` property.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -72,7 +72,6 @@ export interface AppSidebarRailToggleI18n {
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
- * @csspart content - The element that wraps the button.
  * @csspart button - The native button element.
  * @csspart icon - The icon, which depends on the state of the sidebar.
  * @csspart label - The label, which depends on the state of the sidebar.

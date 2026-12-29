@@ -8,8 +8,6 @@ import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
-import { sideNavItemContentStyles } from '@vaadin/side-nav/src/styles/vaadin-side-nav-item-content-base-styles.js';
-import { sharedStyles } from '@vaadin/side-nav/src/styles/vaadin-side-nav-shared-base-styles.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { appSidebarRailToggleStyles } from './styles/vaadin-app-sidebar-rail-toggle-base-styles.js';
 import { AppSidebar } from './vaadin-app-sidebar.js';
@@ -46,10 +44,10 @@ const DEFAULT_I18N = {
  *
  * The following state attributes are available for styling:
  *
- * Attribute | Description
- * ----------|-------------
- * `rail`    | Set when the `rail` property is enabled.
- * `mode`    | Set to the value of `railMode` when `rail` is enabled.
+ * Attribute   | Description
+ * ------------|-------------
+ * `rail`      | Set when the `rail` property is enabled.
+ * `rail-mode` | Reflects the `railMode` property.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -72,7 +70,6 @@ const DEFAULT_I18N = {
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
- * @csspart content - The element that wraps the button.
  * @csspart button - The native button element.
  * @csspart icon - The icon, which depends on the state of the sidebar.
  * @csspart label - The label, which depends on the state of the sidebar.
@@ -94,7 +91,7 @@ class AppSidebarRailToggle extends I18nMixin(ElementMixin(PolylitMixin(LumoInjec
   }
 
   static get styles() {
-    return [sharedStyles, sideNavItemContentStyles, appSidebarRailToggleStyles];
+    return appSidebarRailToggleStyles;
   }
 
   static get lumoInjector() {
@@ -131,6 +128,7 @@ class AppSidebarRailToggle extends I18nMixin(ElementMixin(PolylitMixin(LumoInjec
       railMode: {
         type: String,
         value: 'icon-only',
+        reflectToAttribute: true,
       },
     };
   }
@@ -170,27 +168,12 @@ class AppSidebarRailToggle extends I18nMixin(ElementMixin(PolylitMixin(LumoInjec
   }
 
   /** @protected */
-  updated(props) {
-    super.updated(props);
-
-    if (props.has('rail') || props.has('railMode')) {
-      if (this.rail && this.railMode) {
-        this.setAttribute('mode', this.railMode);
-      } else {
-        this.removeAttribute('mode');
-      }
-    }
-  }
-
-  /** @protected */
   render() {
     return html`
-      <div part="content">
-        <button id="button" part="button" type="button">
-          <span part="icon"></span>
-          <span part="label">${this.rail ? this.__effectiveI18n.expand : this.__effectiveI18n.collapse}</span>
-        </button>
-      </div>
+      <button part="button" type="button">
+        <span part="icon"></span>
+        <span part="label">${this.rail ? this.__effectiveI18n.expand : this.__effectiveI18n.collapse}</span>
+      </button>
     `;
   }
 

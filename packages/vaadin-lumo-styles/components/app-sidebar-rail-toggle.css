@@ -3,13 +3,10 @@
  * Copyright (c) 2000 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-@import '../src/mixins/side-nav-item-content.css';
 @import '../src/components/app-sidebar-rail-toggle.css';
 
 :root,
 :host {
   --_lumo-vaadin-app-sidebar-rail-toggle-inject: 1;
-  --_lumo-vaadin-app-sidebar-rail-toggle-inject-modules:
-    lumo_mixins_side-nav-item-content,
-    lumo_components_app-sidebar-rail-toggle;
+  --_lumo-vaadin-app-sidebar-rail-toggle-inject-modules: lumo_components_app-sidebar-rail-toggle;
 }

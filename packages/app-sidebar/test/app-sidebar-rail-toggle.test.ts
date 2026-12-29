@@ -69,21 +69,10 @@ describe('vaadin-app-sidebar-rail-toggle', () => {
       expect(toggle.hasAttribute('rail')).to.be.false;
     });
 
-    it('should toggle mode attribute when toggling rail on the sidebar', async () => {
-      sidebar.rail = true;
-      await nextRender();
-      expect(toggle.getAttribute('mode')).to.equal('icon-only');
-
-      sidebar.rail = false;
-      await nextRender();
-      expect(toggle.hasAttribute('mode')).to.be.false;
-    });
-
-    it('should update mode attribute when changing railMode on the sidebar', async () => {
-      sidebar.rail = true;
+    it('should update rail-mode attribute when changing railMode on the sidebar', async () => {
       sidebar.railMode = 'icon-on-top';
       await nextRender();
-      expect(toggle.getAttribute('mode')).to.equal('icon-on-top');
+      expect(toggle.getAttribute('rail-mode')).to.equal('icon-on-top');
     });
   });
 
@@ -100,23 +89,10 @@ describe('vaadin-app-sidebar-rail-toggle', () => {
       expect(toggle.hasAttribute('rail')).to.be.true;
     });
 
-    it('should set mode attribute to icon-only by default when rail is set', async () => {
-      toggle.rail = true;
-      await nextRender();
-      expect(toggle.getAttribute('mode')).to.equal('icon-only');
-    });
-
-    it('should set mode attribute to railMode when rail is set', async () => {
-      toggle.rail = true;
+    it('should reflect railMode property to attribute', async () => {
       toggle.railMode = 'icon-on-top';
       await nextRender();
-      expect(toggle.getAttribute('mode')).to.equal('icon-on-top');
-    });
-
-    it('should not set mode attribute when only railMode is set', async () => {
-      toggle.railMode = 'icon-on-top';
-      await nextRender();
-      expect(toggle.hasAttribute('mode')).to.be.false;
+      expect(toggle.getAttribute('rail-mode')).to.equal('icon-on-top');
     });
 
     it('should show the expand label when rail is set', async () => {
