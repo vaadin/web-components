@@ -13,13 +13,6 @@ vaadin-ai-field-marker .badge,
   transition: none !important;
 }
 
-/* Freeze the infinite "AI is working" shimmer halfway through a slide so the
-   dimmed band shows at a deterministic position in the middle of the field. */
-[ai-working] {
-  animation-delay: -0.5s !important;
-  animation-play-state: paused !important;
-}
-
 /* Disable the badge tooltip and popover overlay animations. */
 vaadin-tooltip[opening]::part(overlay),
 vaadin-tooltip[closing]::part(overlay),

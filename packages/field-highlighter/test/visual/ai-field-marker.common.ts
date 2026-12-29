@@ -140,9 +140,17 @@ describe('ai-field-marker', () => {
       await createField();
     });
 
+    // Playwright cancels infinite animations unless their playback rate is 0
+    function freezeShimmer() {
+      const [animation] = field.getAnimations();
+      animation.playbackRate = 0;
+      animation.currentTime = 500;
+    }
+
     it('working', async () => {
       mark({ working: true });
       await nextRender();
+      freezeShimmer();
       await visualDiff(div, 'ai-marker-working');
     });
 
@@ -153,6 +161,7 @@ describe('ai-field-marker', () => {
       await nextRender();
       marker.working = true;
       await nextRender();
+      freezeShimmer();
       await visualDiff(div, 'ai-marker-working-marked');
     });
   });
