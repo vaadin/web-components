@@ -80,9 +80,14 @@ export const appSidebarStyles = css`
     display: block;
   }
 
-  :host([has-title]:not([has-logo])) .title-hidden [part~='brand'],
-  :host([has-title]:not([has-logo], [has-header])) .title-hidden[part~='header'] {
-    display: contents;
+  /* Firefox does not update :has() combined with :host() when the slot class changes */
+  [part~='header']:has(slot.sr-only) {
+    --_collapsed-display: contents;
+  }
+
+  :host([has-title]:not([has-logo])) [part~='brand'],
+  :host([has-title]:not([has-logo], [has-header])) [part~='header'] {
+    display: var(--_collapsed-display, flex);
   }
 
   :host([rail]) [part~='brand'] {

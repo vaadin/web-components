@@ -145,10 +145,7 @@ snapshots["vaadin-app-sidebar shadow default"] =
 /* end snapshot vaadin-app-sidebar shadow default */
 
 snapshots["vaadin-app-sidebar shadow rail icon-only"] = 
-`<div
-  class="title-hidden"
-  part="header"
->
+`<div part="header">
   <div part="brand">
     <slot name="logo">
     </slot>
