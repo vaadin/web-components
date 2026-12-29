@@ -6,7 +6,6 @@ import '@vaadin/vaadin-lumo-styles/src/props/index.css';
 import '@vaadin/vaadin-lumo-styles/components/side-nav.css';
 import '@vaadin/vaadin-lumo-styles/components/icon.css';
 import '@vaadin/vaadin-lumo-styles/components/tooltip.css';
-import '@vaadin/tooltip/test/not-animated-styles.css';
 import '@vaadin/vaadin-lumo-styles/components/badge.css';
 import '../not-animated-styles.css';
 import '../../../vaadin-side-nav.js';

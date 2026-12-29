@@ -2,7 +2,6 @@ import { resetMouse, sendKeys, sendMouseToElement } from '@vaadin/test-runner-co
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '../not-animated-styles.css';
-import '@vaadin/tooltip/test/not-animated-styles.css';
 import '../../../vaadin-side-nav-button.js';
 import '../../../vaadin-side-nav.js';
 import '@vaadin/badge';
