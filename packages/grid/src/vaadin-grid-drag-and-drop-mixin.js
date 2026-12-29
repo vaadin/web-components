@@ -4,7 +4,13 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import { isChrome, isSafari } from '@vaadin/component-base/src/browser-utils.js';
-import { getBodyRowCells, getClosestCell, iterateChildren, updateStringRowStates } from './vaadin-grid-helpers.js';
+import {
+  getBodyRowCells,
+  getClosestCell,
+  iterateChildren,
+  updateBooleanRowStates,
+  updateStringRowStates,
+} from './vaadin-grid-helpers.js';
 
 const DropMode = {
   BETWEEN: 'between',
@@ -183,13 +189,12 @@ export const DragAndDropMixin = (superClass) =>
         // Set the default transfer data
         e.dataTransfer.setData('text', this.__formatDefaultTransferData(rows));
 
-        this.__dragStart = { row, count: rows.length > 1 ? `${rows.length}` : '' };
-        this.__renderBodyRow(row);
+        updateBooleanRowStates(row, { dragstart: rows.length > 1 ? `${rows.length}` : '' });
         this.style.setProperty('--_grid-drag-start-x', `${e.clientX - rowRect.left + 20}px`);
         this.style.setProperty('--_grid-drag-start-y', `${e.clientY - rowRect.top + 10}px`);
 
         requestAnimationFrame(() => {
-          this.__dragStart = undefined;
+          updateBooleanRowStates(row, { dragstart: false });
           this.style.setProperty('--_grid-drag-start-x', '');
           this.style.setProperty('--_grid-drag-start-y', '');
           this.requestContentUpdate();
@@ -199,10 +204,7 @@ export const DragAndDropMixin = (superClass) =>
           detail: {
             draggedItems: [...this.__draggedItems],
             setDragData: (type, data) => e.dataTransfer.setData(type, data),
-            setDraggedItemsCount: (count) => {
-              this.__dragStart = { row, count };
-              this.__renderBodyRow(row);
-            },
+            setDraggedItemsCount: (count) => row.setAttribute('dragstart', count),
           },
         });
         event.originalEvent = e;
