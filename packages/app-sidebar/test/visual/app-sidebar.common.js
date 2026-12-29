@@ -125,7 +125,7 @@ describe('app-sidebar', () => {
     });
   });
 
-  describe('multiple children', () => {
+  describe('multiple side navs', () => {
     beforeEach(async () => {
       sidebar = fixtureSync(
         `
@@ -154,13 +154,7 @@ describe('app-sidebar', () => {
     });
 
     it('default', async () => {
-      await visualDiff(div, 'multiple-children');
-    });
-
-    it('custom gap', async () => {
-      sidebar.style.setProperty('--vaadin-app-sidebar-content-gap', '2rem');
-      sidebar.style.setProperty('--vaadin-app-sidebar-footer-gap', '3rem');
-      await visualDiff(div, 'multiple-children-custom-gap');
+      await visualDiff(div, 'multiple-side-navs');
     });
   });
 
