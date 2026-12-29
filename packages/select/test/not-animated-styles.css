@@ -4,16 +4,24 @@ vaadin-select[closing]::part(overlay) {
 }
 
 vaadin-select::part(label),
+vaadin-select::part(label)::before,
+vaadin-select::part(label)::after,
 vaadin-select::part(field-button),
+vaadin-select::part(field-button)::before,
+vaadin-select::part(field-button)::after,
 vaadin-select::part(helper-text),
+vaadin-select::part(helper-text)::before,
+vaadin-select::part(helper-text)::after,
 vaadin-select::part(input-field),
+vaadin-select::part(input-field)::before,
+vaadin-select::part(input-field)::after,
 vaadin-select::part(error-message),
+vaadin-select::part(error-message)::before,
+vaadin-select::part(error-message)::after,
 vaadin-select::part(required-indicator),
+vaadin-select::part(required-indicator)::before,
+vaadin-select::part(required-indicator)::after,
 vaadin-select input:placeholder-shown {
-  &,
-  &::before,
-  &::after {
-    animation: none !important;
-    transition: none !important;
-  }
+  animation: none !important;
+  transition: none !important;
 }
