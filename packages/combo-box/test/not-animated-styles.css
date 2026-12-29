@@ -15,16 +15,24 @@ vaadin-combo-box[loading]::part(loader) {
 }
 
 vaadin-combo-box::part(label),
+vaadin-combo-box::part(label)::before,
+vaadin-combo-box::part(label)::after,
 vaadin-combo-box::part(field-button),
+vaadin-combo-box::part(field-button)::before,
+vaadin-combo-box::part(field-button)::after,
 vaadin-combo-box::part(helper-text),
+vaadin-combo-box::part(helper-text)::before,
+vaadin-combo-box::part(helper-text)::after,
 vaadin-combo-box::part(input-field),
+vaadin-combo-box::part(input-field)::before,
+vaadin-combo-box::part(input-field)::after,
 vaadin-combo-box::part(error-message),
+vaadin-combo-box::part(error-message)::before,
+vaadin-combo-box::part(error-message)::after,
 vaadin-combo-box::part(required-indicator),
+vaadin-combo-box::part(required-indicator)::before,
+vaadin-combo-box::part(required-indicator)::after,
 vaadin-combo-box input:placeholder-shown {
-  &,
-  &::before,
-  &::after {
-    animation: none !important;
-    transition: none !important;
-  }
+  animation: none !important;
+  transition: none !important;
 }
