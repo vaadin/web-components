@@ -2,20 +2,26 @@
 export const snapshots = {};
 
 snapshots["vaadin-app-sidebar host default"] = 
-`<vaadin-app-sidebar>
+`<vaadin-app-sidebar rail-mode="icon-only">
 </vaadin-app-sidebar>
 `;
 /* end snapshot vaadin-app-sidebar host default */
 
 snapshots["vaadin-app-sidebar host logo"] = 
-`<vaadin-app-sidebar has-logo="">
+`<vaadin-app-sidebar
+  has-logo=""
+  rail-mode="icon-only"
+>
   <img slot="logo">
 </vaadin-app-sidebar>
 `;
 /* end snapshot vaadin-app-sidebar host logo */
 
 snapshots["vaadin-app-sidebar host header title"] = 
-`<vaadin-app-sidebar has-title="">
+`<vaadin-app-sidebar
+  has-title=""
+  rail-mode="icon-only"
+>
   <span slot="title">
     My App
   </span>
@@ -24,7 +30,10 @@ snapshots["vaadin-app-sidebar host header title"] =
 /* end snapshot vaadin-app-sidebar host header title */
 
 snapshots["vaadin-app-sidebar host header content"] = 
-`<vaadin-app-sidebar has-header="">
+`<vaadin-app-sidebar
+  has-header=""
+  rail-mode="icon-only"
+>
   <div slot="header-content">
     Header
   </div>
@@ -33,7 +42,10 @@ snapshots["vaadin-app-sidebar host header content"] =
 /* end snapshot vaadin-app-sidebar host header content */
 
 snapshots["vaadin-app-sidebar host footer"] = 
-`<vaadin-app-sidebar has-footer="">
+`<vaadin-app-sidebar
+  has-footer=""
+  rail-mode="icon-only"
+>
   <div slot="footer">
     Footer
   </div>
@@ -42,7 +54,10 @@ snapshots["vaadin-app-sidebar host footer"] =
 /* end snapshot vaadin-app-sidebar host footer */
 
 snapshots["vaadin-app-sidebar host rail icon-only"] = 
-`<vaadin-app-sidebar rail="">
+`<vaadin-app-sidebar
+  rail=""
+  rail-mode="icon-only"
+>
   <vaadin-side-nav
     has-children=""
     mode="icon-only"
@@ -96,7 +111,10 @@ snapshots["vaadin-app-sidebar host rail icon-only"] =
 /* end snapshot vaadin-app-sidebar host rail icon-only */
 
 snapshots["vaadin-app-sidebar host rail icon-on-top"] = 
-`<vaadin-app-sidebar rail="">
+`<vaadin-app-sidebar
+  rail=""
+  rail-mode="icon-on-top"
+>
   <vaadin-side-nav
     has-children=""
     mode="icon-on-top"

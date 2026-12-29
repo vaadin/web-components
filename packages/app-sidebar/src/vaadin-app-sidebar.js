@@ -139,6 +139,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
       railMode: {
         type: String,
         value: 'icon-only',
+        reflectToAttribute: true,
       },
     };
   }

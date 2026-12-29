@@ -80,6 +80,11 @@ export const appSidebarStyles = css`
     display: block;
   }
 
+  :host([rail][rail-mode='icon-only'][has-title]:not([has-logo])) [part~='brand'],
+  :host([rail][rail-mode='icon-only'][has-title]:not([has-logo], [has-header])) [part~='header'] {
+    display: contents;
+  }
+
   :host([rail]) [part~='brand'] {
     flex-direction: column;
     align-self: stretch;
