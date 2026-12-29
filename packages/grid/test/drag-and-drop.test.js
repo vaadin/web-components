@@ -342,6 +342,17 @@ describe('drag and drop', () => {
         }
       });
 
+      it('should not add drag-source- part to dragged rows when drop mode is enabled on grid-dragstart', () => {
+        grid.dropMode = undefined;
+        listenOnce(grid, 'grid-dragstart', () => {
+          grid.dropMode = 'between';
+        });
+        fireDragStart();
+        for (const cell of getRowBodyCells(getRows(grid.$.items)[0])) {
+          expect(cell.getAttribute('part')).to.not.contain('drag-source-row-cell');
+        }
+      });
+
       // The test only concerns Safari
       const isSafari = /^((?!chrome|android).)*safari/iu.test(navigator.userAgent);
       (isSafari ? it : it.skip)('should use top on Safari for drag image', async () => {
@@ -554,7 +565,7 @@ describe('drag and drop', () => {
       it('should indicate drop over an empty grid', () => {
         grid.dropMode = 'between';
         grid.items = [];
-        fireDragOver();
+        fireDragOver(grid.$.items);
         expect(grid.hasAttribute('dragover')).to.be.true;
       });
 
@@ -1211,10 +1222,11 @@ describe('drag and drop', () => {
       expect(grid.$.table.scrollTop).to.be.within(scrollTop - 200, scrollTop - 100);
     });
 
-    it('should add/remove drag-source- part when scrolling', () => {
+    it('should add/remove drag-source- part when scrolling', async () => {
       grid.rowsDraggable = true;
       grid.selectItem(grid.items[0]);
       fireDragStart();
+      await nextFrame();
 
       // Scroll down so that the drag source cell leaves the viewport
       grid.scrollToIndex(50);

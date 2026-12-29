@@ -83,9 +83,6 @@ export const BodyRenderingMixin = (superClass) =>
 
       const { model } = state;
 
-      this._filterDragAndDrop(row, model);
-      this.__updateDragSourceParts(row, model);
-
       cells.forEach((cell) => {
         const column = cell._column;
         if (column && !column.isConnected) {
@@ -166,6 +163,9 @@ export const BodyRenderingMixin = (superClass) =>
         isSelected: !!model.selected,
         isNonselectable: this.__isItemSelectable(model.item) === false,
         isDetailsOpened: !!model.detailsOpened,
+        isDragDisabled: !this.rowsDraggable || !item || (!!this.dragFilter && !this.dragFilter(model)),
+        isDropDisabled: !this.dropMode || !item || (!!this.dropFilter && !this.dropFilter(model)),
+        isDragSource: !!item && this.__draggedItems.includes(item) && !row.hasAttribute('dragstart'),
         cells: columns.map((column) => {
           return {
             column,
@@ -191,6 +191,9 @@ export const BodyRenderingMixin = (superClass) =>
       isSelected,
       isNonselectable,
       isDetailsOpened,
+      isDragDisabled,
+      isDropDisabled,
+      isDragSource,
       cells,
     } = {}) => {
       const rowParts = {
@@ -203,6 +206,9 @@ export const BodyRenderingMixin = (superClass) =>
         'selected-row': isSelected,
         'nonselectable-row': isNonselectable,
         'details-opened-row': isDetailsOpened,
+        'drag-disabled-row': isDragDisabled,
+        'drop-disabled-row': isDropDisabled,
+        'drag-source-row': isDragSource,
       };
 
       return html`
@@ -223,6 +229,9 @@ export const BodyRenderingMixin = (superClass) =>
           ?selected="${isSelected}"
           ?nonselectable="${isNonselectable}"
           ?details-opened="${isDetailsOpened}"
+          ?drag-disabled="${isDragDisabled}"
+          ?drop-disabled="${isDropDisabled}"
+          ?drag-source="${isDragSource}"
           ?loading="${!item}"
           ${bodyRow()}
         >
@@ -246,6 +255,9 @@ export const BodyRenderingMixin = (superClass) =>
                 'selected-row-cell': isSelected,
                 'nonselectable-row-cell': isNonselectable,
                 'details-opened-row-cell': isDetailsOpened,
+                'drag-disabled-row-cell': isDragDisabled,
+                'drop-disabled-row-cell': isDropDisabled,
+                'drag-source-row-cell': isDragSource,
                 'loading-row-cell': !item,
               };
 
@@ -270,6 +282,7 @@ export const BodyRenderingMixin = (superClass) =>
                   ${cellContent(this, `vaadin-grid-body-cell-content-${rowId}-${column._id}`, {
                     textAlign: column.textAlign,
                     focusButton: column._focusButtonMode,
+                    draggable: !isDragDisabled,
                   })}
                 </td>
               `);
@@ -296,7 +309,9 @@ export const BodyRenderingMixin = (superClass) =>
                     @mouseleave="${this.__onCellMouseLeave}"
                     ${detailsCell(this)}
                   >
-                    ${cellContent(this, `vaadin-grid-details-cell-content-${rowId}`)}
+                    ${cellContent(this, `vaadin-grid-details-cell-content-${rowId}`, {
+                      draggable: !isDragDisabled,
+                    })}
                   </td>
                 `
               : nothing
