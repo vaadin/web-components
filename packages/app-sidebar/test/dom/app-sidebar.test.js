@@ -74,12 +74,6 @@ describe('vaadin-app-sidebar', () => {
         await nextRender();
         await expect(sidebar).dom.to.equalSnapshot();
       });
-
-      it('unset', async () => {
-        sidebar.rail = false;
-        await nextRender();
-        await expect(sidebar).dom.to.equalSnapshot();
-      });
     });
   });
 

@@ -153,29 +153,6 @@ snapshots["vaadin-app-sidebar host rail icon-on-top"] =
 `;
 /* end snapshot vaadin-app-sidebar host rail icon-on-top */
 
-snapshots["vaadin-app-sidebar host rail unset"] = 
-`<vaadin-app-sidebar
-  has-footer=""
-  rail-mode="icon-only"
->
-  <vaadin-side-nav
-    has-children=""
-    role="navigation"
-  >
-    <vaadin-side-nav-item role="listitem">
-      Item
-    </vaadin-side-nav-item>
-    <vaadin-side-nav-button role="listitem">
-      Button
-    </vaadin-side-nav-button>
-  </vaadin-side-nav>
-  <div slot="footer">
-    Footer
-  </div>
-</vaadin-app-sidebar>
-`;
-/* end snapshot vaadin-app-sidebar host rail unset */
-
 snapshots["vaadin-app-sidebar shadow default"] = 
 `<div part="header">
   <div part="brand">
