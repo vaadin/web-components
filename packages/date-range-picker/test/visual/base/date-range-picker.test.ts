@@ -2,7 +2,6 @@ import { resetMouse, sendKeys, sendMouseToElement } from '@vaadin/test-runner-co
 import { fixtureSync, mousedown, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '../../enable-feature-flag.js';
-import '../not-animated-styles.css';
 import '../../../src/vaadin-date-range-picker.js';
 import type { DateRangePicker } from '../../../src/vaadin-date-range-picker.js';
 import { getOverlayContent, getOverlayPart, open, setInputValue, untilOverlayRendered } from '../../helpers.js';

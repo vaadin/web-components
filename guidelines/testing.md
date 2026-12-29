@@ -82,8 +82,8 @@ set on the host and slotted children) and `shadow` for the template.
 Location: `packages/{name}/test/visual/{base,lumo,aura}/{name}.test.js`.
 Baseline screenshots are placed under `screenshots/{name}/baseline/`.
 
-- **Per-theme `common.js`** disables animations and transitions so
-  screenshots are stable across runs.
+- **The test runner disables animations and transitions** for every
+  screenshot, so tests do not import styles for that.
 - **Prefer visual tests over unit tests for CSS** — a screenshot
   catches what a `getComputedStyle` assertion can't. Cover every
   affected style layer, and add a screenshot for the specific state
