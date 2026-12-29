@@ -147,6 +147,7 @@ export const BodyRenderingMixin = (superClass) =>
 
       // Set level for the expandable rows itself, and all the nested rows.
       const hasLevel = model.level > 0 || isExpanded || isCollapsed;
+      const isDragStart = row === this.__dragStart?.row;
 
       return {
         rowId: row.__id,
@@ -165,7 +166,9 @@ export const BodyRenderingMixin = (superClass) =>
         isDetailsOpened: !!model.detailsOpened,
         isDragDisabled: !this.rowsDraggable || !item || (!!this.dragFilter && !this.dragFilter(model)),
         isDropDisabled: !this.dropMode || !item || (!!this.dropFilter && !this.dropFilter(model)),
-        isDragSource: !!item && this.__draggedItems.includes(item),
+        isDragStart,
+        dragStartCount: isDragStart ? this.__dragStart.count : undefined,
+        isDragSource: !!item && !isDragStart && this.__draggedItems.includes(item),
         cells: columns.map((column) => {
           return {
             column,
@@ -193,6 +196,8 @@ export const BodyRenderingMixin = (superClass) =>
       isDetailsOpened,
       isDragDisabled,
       isDropDisabled,
+      isDragStart,
+      dragStartCount,
       isDragSource,
       cells,
     } = {}) => {
@@ -208,6 +213,7 @@ export const BodyRenderingMixin = (superClass) =>
         'details-opened-row': isDetailsOpened,
         'drag-disabled-row': isDragDisabled,
         'drop-disabled-row': isDropDisabled,
+        'dragstart-row': isDragStart,
         'drag-source-row': isDragSource,
       };
 
@@ -231,6 +237,7 @@ export const BodyRenderingMixin = (superClass) =>
           ?details-opened="${isDetailsOpened}"
           ?drag-disabled="${isDragDisabled}"
           ?drop-disabled="${isDropDisabled}"
+          dragstart="${ifDefined(dragStartCount)}"
           ?drag-source="${isDragSource}"
           ?loading="${!item}"
           ${bodyRow()}
@@ -257,6 +264,7 @@ export const BodyRenderingMixin = (superClass) =>
                 'details-opened-row-cell': isDetailsOpened,
                 'drag-disabled-row-cell': isDragDisabled,
                 'drop-disabled-row-cell': isDropDisabled,
+                'dragstart-row-cell': isDragStart,
                 'drag-source-row-cell': isDragSource,
                 'loading-row-cell': !item,
               };

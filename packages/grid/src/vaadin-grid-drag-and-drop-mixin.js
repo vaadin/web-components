@@ -4,13 +4,7 @@
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import { isChrome, isSafari } from '@vaadin/component-base/src/browser-utils.js';
-import {
-  getBodyRowCells,
-  getClosestCell,
-  iterateChildren,
-  updateBooleanRowStates,
-  updateStringRowStates,
-} from './vaadin-grid-helpers.js';
+import { getBodyRowCells, getClosestCell, iterateChildren, updateStringRowStates } from './vaadin-grid-helpers.js';
 
 const DropMode = {
   BETWEEN: 'between',
@@ -184,32 +178,31 @@ export const DragAndDropMixin = (superClass) =>
             .filter((row) => !this.dragFilter || this.dragFilter(this.__getRowModel(row)));
         }
 
-        const draggedItems = rows.map((row) => row._item);
+        this.__draggedItems = rows.map((row) => row._item);
 
         // Set the default transfer data
         e.dataTransfer.setData('text', this.__formatDefaultTransferData(rows));
 
-        updateBooleanRowStates(row, { dragstart: rows.length > 1 ? `${rows.length}` : '' });
+        this.__dragStart = { row, count: rows.length > 1 ? `${rows.length}` : '' };
+        this.__renderBodyRow(row);
         this.style.setProperty('--_grid-drag-start-x', `${e.clientX - rowRect.left + 20}px`);
         this.style.setProperty('--_grid-drag-start-y', `${e.clientY - rowRect.top + 10}px`);
 
         requestAnimationFrame(() => {
-          updateBooleanRowStates(row, { dragstart: false });
+          this.__dragStart = undefined;
           this.style.setProperty('--_grid-drag-start-x', '');
           this.style.setProperty('--_grid-drag-start-y', '');
-          // Mark the dragged rows only after the browser has taken the drag image,
-          // so that drag source styles don't show in the image
-          if (this.hasAttribute('dragging-rows')) {
-            this.__draggedItems = draggedItems;
-            this.requestContentUpdate();
-          }
+          this.requestContentUpdate();
         });
 
         const event = new CustomEvent('grid-dragstart', {
           detail: {
-            draggedItems: [...draggedItems],
+            draggedItems: [...this.__draggedItems],
             setDragData: (type, data) => e.dataTransfer.setData(type, data),
-            setDraggedItemsCount: (count) => row.setAttribute('dragstart', count),
+            setDraggedItemsCount: (count) => {
+              this.__dragStart = { row, count };
+              this.__renderBodyRow(row);
+            },
           },
         });
         event.originalEvent = e;
