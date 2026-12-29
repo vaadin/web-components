@@ -1,17 +1,27 @@
 vaadin-slider,
 vaadin-range-slider {
   &::part(label),
+  &::part(label)::before,
+  &::part(label)::after,
   &::part(helper-text),
+  &::part(helper-text)::before,
+  &::part(helper-text)::after,
   &::part(error-message),
+  &::part(error-message)::before,
+  &::part(error-message)::after,
   &::part(required-indicator),
+  &::part(required-indicator)::before,
+  &::part(required-indicator)::after,
   &::part(track),
+  &::part(track)::before,
+  &::part(track)::after,
   &::part(track-fill),
-  &::part(thumb) {
-    &,
-    &::before,
-    &::after {
-      animation: none !important;
-      transition: none !important;
-    }
+  &::part(track-fill)::before,
+  &::part(track-fill)::after,
+  &::part(thumb),
+  &::part(thumb)::before,
+  &::part(thumb)::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

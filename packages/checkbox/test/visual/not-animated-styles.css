@@ -1,12 +1,18 @@
 vaadin-checkbox::part(label),
+vaadin-checkbox::part(label)::before,
+vaadin-checkbox::part(label)::after,
 vaadin-checkbox::part(checkbox),
+vaadin-checkbox::part(checkbox)::before,
+vaadin-checkbox::part(checkbox)::after,
 vaadin-checkbox::part(helper-text),
+vaadin-checkbox::part(helper-text)::before,
+vaadin-checkbox::part(helper-text)::after,
 vaadin-checkbox::part(error-message),
-vaadin-checkbox::part(required-indicator) {
-  &,
-  &::before,
-  &::after {
-    animation: none !important;
-    transition: none !important;
-  }
+vaadin-checkbox::part(error-message)::before,
+vaadin-checkbox::part(error-message)::after,
+vaadin-checkbox::part(required-indicator),
+vaadin-checkbox::part(required-indicator)::before,
+vaadin-checkbox::part(required-indicator)::after {
+  animation: none !important;
+  transition: none !important;
 }
