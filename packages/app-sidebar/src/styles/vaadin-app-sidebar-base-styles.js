@@ -80,14 +80,9 @@ export const appSidebarStyles = css`
     display: block;
   }
 
-  /* Firefox does not update :has() combined with :host() when the slot class changes */
-  [part~='header']:has(slot.sr-only) {
-    --_collapsed-display: contents;
-  }
-
-  :host([has-title]:not([has-logo])) [part~='brand'],
-  :host([has-title]:not([has-logo], [has-header])) [part~='header'] {
-    display: var(--_collapsed-display, flex);
+  :host([rail][rail-mode='icon-only'][has-title]:not([has-logo])) [part~='brand'],
+  :host([rail][rail-mode='icon-only'][has-title]:not([has-logo], [has-header])) [part~='header'] {
+    display: contents;
   }
 
   :host([rail]) [part~='brand'] {
