@@ -9,18 +9,26 @@ vaadin-date-picker[closing]::part(overlay) {
 }
 
 vaadin-date-picker::part(label),
+vaadin-date-picker::part(label)::before,
+vaadin-date-picker::part(label)::after,
 vaadin-date-picker::part(field-button),
+vaadin-date-picker::part(field-button)::before,
+vaadin-date-picker::part(field-button)::after,
 vaadin-date-picker::part(helper-text),
+vaadin-date-picker::part(helper-text)::before,
+vaadin-date-picker::part(helper-text)::after,
 vaadin-date-picker::part(input-field),
+vaadin-date-picker::part(input-field)::before,
+vaadin-date-picker::part(input-field)::after,
 vaadin-date-picker::part(error-message),
+vaadin-date-picker::part(error-message)::before,
+vaadin-date-picker::part(error-message)::after,
 vaadin-date-picker::part(required-indicator),
+vaadin-date-picker::part(required-indicator)::before,
+vaadin-date-picker::part(required-indicator)::after,
 vaadin-date-picker input:placeholder-shown {
-  &,
-  &::before,
-  &::after {
-    animation: none !important;
-    transition: none !important;
-  }
+  animation: none !important;
+  transition: none !important;
 }
 
 /* Stop focused day animation */
