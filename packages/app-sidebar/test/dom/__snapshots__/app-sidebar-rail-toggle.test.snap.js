@@ -12,6 +12,7 @@ snapshots["vaadin-app-sidebar-rail-toggle host default"] =
 
 snapshots["vaadin-app-sidebar-rail-toggle host rail icon-only"] = 
 `<vaadin-app-sidebar-rail-toggle
+  data-app-sidebar-rail="icon-only"
   rail=""
   rail-mode="icon-only"
   slot="footer"
@@ -22,6 +23,7 @@ snapshots["vaadin-app-sidebar-rail-toggle host rail icon-only"] =
 
 snapshots["vaadin-app-sidebar-rail-toggle host rail icon-on-top"] = 
 `<vaadin-app-sidebar-rail-toggle
+  data-app-sidebar-rail="icon-on-top"
   rail=""
   rail-mode="icon-on-top"
   slot="footer"
