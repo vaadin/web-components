@@ -202,7 +202,6 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
 
     if (props.has('rail') || props.has('railMode')) {
       this.#updateChildren();
-      this.#updateRailToggles();
     }
   }
 
@@ -216,7 +215,6 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     this.toggleAttribute('has-header', !!this.querySelector(':scope > [slot="header-content"]'));
     this.toggleAttribute('has-footer', !!this.querySelector(':scope > [slot="footer"]'));
     this.#updateChildren();
-    this.#updateRailToggles();
   }
 
   #updateChildren() {
@@ -226,13 +224,11 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
       if (child instanceof SideNav) {
         child.mode = this.rail ? this.railMode : undefined;
       }
-    });
-  }
 
-  #updateRailToggles() {
-    this.querySelectorAll(':scope > vaadin-app-sidebar-rail-toggle').forEach((toggle) => {
-      toggle.toggleAttribute('rail', this.rail);
-      toggle.setAttribute('rail-mode', this.railMode);
+      if (child.localName === 'vaadin-app-sidebar-rail-toggle') {
+        child.toggleAttribute('rail', this.rail);
+        child.setAttribute('rail-mode', this.railMode);
+      }
     });
   }
 }
