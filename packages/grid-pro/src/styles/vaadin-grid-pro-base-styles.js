@@ -69,12 +69,8 @@ export const gridProStyles = css`
   }
 
   /* Loading editor cell styles are used by Flow GridPro */
-  :host([loading-editor]) [part~='focused-cell']::before {
+  :host([loading-editor]) [part~='cell']:is([part~='focused-cell'], :has([part~='focused-cell']))::after {
     content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    box-shadow: inset 0 0 0 var(--vaadin-focus-ring-width) var(--vaadin-focus-ring-color);
     animation: loading-editor 1.4s infinite;
     opacity: 0;
   }
@@ -85,10 +81,11 @@ export const gridProStyles = css`
     }
   }
 
-  [part~='updating-cell']::after {
+  /* Uses ::before since ::after is the focus outline */
+  [part~='updating-cell']::before {
     content: '';
     position: absolute;
-    inset: var(--_cell-padding);
+    inset: var(--vaadin-grid-cell-padding, var(--_default-cell-padding));
     margin: var(--vaadin-focus-ring-width);
     border-radius: 4px;
     background-size: max(4em, 50%);
