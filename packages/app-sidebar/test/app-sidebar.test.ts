@@ -242,5 +242,26 @@ describe('vaadin-app-sidebar', () => {
       await nextRender();
       expect(sideNav.mode).to.equal('icon-only');
     });
+
+    it('should remove data-app-sidebar-rail from children when disabling rail', async () => {
+      sidebar.rail = true;
+      await nextRender();
+
+      sidebar.rail = false;
+      await nextRender();
+      sideNavs.forEach((sideNav) => {
+        expect(sideNav.hasAttribute('data-app-sidebar-rail')).to.be.false;
+      });
+    });
+
+    it('should set data-app-sidebar-rail on a child added dynamically', async () => {
+      sidebar.rail = true;
+      await nextRender();
+
+      const div = document.createElement('div');
+      sidebar.appendChild(div);
+      await nextRender();
+      expect(div.getAttribute('data-app-sidebar-rail')).to.equal('icon-only');
+    });
   });
 });

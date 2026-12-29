@@ -7,6 +7,7 @@ import { html, LitElement, nothing } from 'lit';
 import { screenReaderOnly } from '@vaadin/a11y-base/src/styles/sr-only-styles.js';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
+import { setOrRemoveAttribute } from '@vaadin/component-base/src/dom-utils.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { OverflowController } from '@vaadin/component-base/src/overflow-controller.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
@@ -51,6 +52,12 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * `has-footer` | Set when the element has footer content.
  * `overflow`   | Set to `top`, `bottom`, both, or none, depending on where the content overflows.
  * `rail`       | Set when the sidebar is shown as a rail.
+ *
+ * The following attributes are set on the direct children of the sidebar:
+ *
+ * Attribute               | Description
+ * ------------------------|-------------
+ * `data-app-sidebar-rail` | Set to the current `railMode` when the sidebar is shown as a rail.
  *
  * The following custom CSS properties are available for styling:
  *
@@ -132,7 +139,16 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
        *   The title is shown under the logo.
        *
        * Components that support it, such as `<vaadin-side-nav>`, adapt
-       * automatically.
+       * automatically, and custom content can be styled using the
+       * `data-app-sidebar-rail` attribute set on each direct child.
+       * For example, to hide the label of a custom element in `icon-only`
+       * mode, add this to its styles:
+       *
+       * ```css
+       * :host([data-app-sidebar-rail='icon-only']) .label {
+       *   display: none;
+       * }
+       * ```
        *
        * @attr {string} rail-mode
        */
@@ -185,7 +201,7 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     super.updated(props);
 
     if (props.has('rail') || props.has('railMode')) {
-      this.#updateSideNavMode();
+      this.#updateChildren();
     }
   }
 
@@ -198,11 +214,13 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     this.toggleAttribute('has-title', !!this.querySelector(':scope > [slot="title"]'));
     this.toggleAttribute('has-header', !!this.querySelector(':scope > [slot="header-content"]'));
     this.toggleAttribute('has-footer', !!this.querySelector(':scope > [slot="footer"]'));
-    this.#updateSideNavMode();
+    this.#updateChildren();
   }
 
-  #updateSideNavMode() {
+  #updateChildren() {
     [...this.children].forEach((child) => {
+      setOrRemoveAttribute(child, 'data-app-sidebar-rail', this.rail && this.railMode);
+
       if (child instanceof SideNav) {
         child.mode = this.rail ? this.railMode : undefined;
       }

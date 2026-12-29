@@ -59,6 +59,7 @@ describe('vaadin-app-sidebar', () => {
               <vaadin-side-nav-item>Item</vaadin-side-nav-item>
               <vaadin-side-nav-button>Button</vaadin-side-nav-button>
             </vaadin-side-nav>
+            <div slot="footer">Footer</div>
           </vaadin-app-sidebar>
         `);
         await nextRender();
