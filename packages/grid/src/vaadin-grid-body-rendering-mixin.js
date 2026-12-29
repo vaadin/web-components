@@ -163,8 +163,8 @@ export const BodyRenderingMixin = (superClass) =>
         isSelected: !!model.selected,
         isNonselectable: this.__isItemSelectable(model.item) === false,
         isDetailsOpened: !!model.detailsOpened,
-        isDragDisabled: !this.rowsDraggable || this.loading || !item || (!!this.dragFilter && !this.dragFilter(model)),
-        isDropDisabled: !this.dropMode || this.loading || !item || (!!this.dropFilter && !this.dropFilter(model)),
+        isDragDisabled: !this.rowsDraggable || !item || (!!this.dragFilter && !this.dragFilter(model)),
+        isDropDisabled: !this.dropMode || !item || (!!this.dropFilter && !this.dropFilter(model)),
         isDragSource: !!item && this.__draggedItems.includes(item),
         cells: columns.map((column) => {
           return {
