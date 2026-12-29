@@ -2,7 +2,6 @@ import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/form-layout/vaadin-form-layout.js';
 import '@vaadin/text-field/vaadin-text-field.js';
-import '../../not-animated-styles.css';
 import '../../../src/vaadin-crud.js';
 
 describe('crud', () => {
