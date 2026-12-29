@@ -5,7 +5,6 @@ import '@vaadin/vaadin-lumo-styles/src/props/index.css';
 import '@vaadin/vaadin-lumo-styles/components/grid-pro.css';
 import '@vaadin/vaadin-lumo-styles/components/grid-pro-edit-column.css';
 import '@vaadin/vaadin-lumo-styles/components/grid-selection-column.css';
-import '../../not-animated-styles.css';
 import '../../../vaadin-grid-pro.js';
 import '../../../vaadin-grid-pro-edit-column.js';
 import '@vaadin/grid/vaadin-grid-selection-column.js';
