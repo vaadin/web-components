@@ -58,7 +58,7 @@ describe('grid-pro', () => {
       // Freeze the animation at a fixed point where the outline is semi-transparent
       element.shadowRoot.getAnimations().forEach((animation) => {
         animation.playbackRate = 0;
-        animation.currentTime = 350;
+        animation.currentTime = 210;
       });
 
       await visualDiff(div, 'loading-editor');
