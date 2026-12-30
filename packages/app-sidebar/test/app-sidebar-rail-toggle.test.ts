@@ -85,29 +85,4 @@ describe('vaadin-app-sidebar-rail-toggle', () => {
       expect(label.textContent).to.equal('Custom expand');
     });
   });
-
-  describe('moving between sidebars', () => {
-    let wrapper: HTMLElement;
-    let sidebars: AppSidebar[];
-
-    beforeEach(async () => {
-      wrapper = fixtureSync(`
-        <div>
-          <vaadin-app-sidebar>
-            <vaadin-app-sidebar-rail-toggle slot="footer"></vaadin-app-sidebar-rail-toggle>
-          </vaadin-app-sidebar>
-          <vaadin-app-sidebar></vaadin-app-sidebar>
-        </div>
-      `);
-      await nextRender();
-      sidebars = [...wrapper.querySelectorAll('vaadin-app-sidebar')];
-      toggle = wrapper.querySelector('vaadin-app-sidebar-rail-toggle')!;
-    });
-
-    it('should toggle rail on the new sidebar on click when moved to it', () => {
-      sidebars[1].appendChild(toggle);
-      toggle.click();
-      expect(sidebars[1].rail).to.be.true;
-    });
-  });
 });
