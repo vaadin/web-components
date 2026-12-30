@@ -212,6 +212,48 @@ describe('items interactions', () => {
     });
   });
 
+  describe('fullscreen submenu activation', () => {
+    beforeEach(async () => {
+      await openMenu(target);
+      await nextFrame();
+      subMenu = getSubMenu(rootMenu);
+
+      // Change layout after the overlay's activation listeners are registered.
+      rootMenu._fullscreen = true;
+      await nextRender();
+    });
+
+    it('should open a fullscreen submenu only once after click, not mouseover', async () => {
+      const item = getMenuItems(rootMenu)[0];
+      const openSpy = sinon.spy();
+      item.addEventListener('opensubmenu', openSpy);
+
+      activateItem(item, 'mouseover');
+      await nextFrame();
+      expect(subMenu.opened).to.be.false;
+      expect(openSpy).to.not.be.called;
+
+      activateItem(item, 'click');
+      await nextFrame();
+      expect(subMenu.opened).to.be.true;
+      expect(openSpy).to.be.calledOnce;
+    });
+
+    (isTouch ? it.skip : it)('should use hover again when leaving the fullscreen layout', async () => {
+      rootMenu._fullscreen = false;
+      await nextRender();
+
+      const item = getMenuItems(rootMenu)[0];
+      activateItem(item, 'click');
+      await nextFrame();
+      expect(subMenu.opened).to.be.false;
+
+      activateItem(item, 'mouseover');
+      await nextFrame();
+      expect(subMenu.opened).to.be.true;
+    });
+  });
+
   describe('closing with keyboard', () => {
     beforeEach(async () => {
       await openMenu(target);
