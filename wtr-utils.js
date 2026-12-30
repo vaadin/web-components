@@ -317,7 +317,7 @@ const createVisualTestsConfig = (theme) => {
   });
 
   return {
-    concurrency: 1,
+    concurrency: 4,
     nodeResolve: true,
     testFramework: {
       config: {
