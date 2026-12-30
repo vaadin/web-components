@@ -3,6 +3,7 @@ import { fixtureSync, nextFrame, nextRender, nextResize } from '@vaadin/testing-
 import sinon from 'sinon';
 import './enable-feature-flag.js';
 import '../vaadin-pdf-viewer.js';
+import { acquireWorker, loadPdfjs, releaseWorker } from '../src/pdfjs-loader.js';
 import type { PdfViewer } from '../vaadin-pdf-viewer.js';
 import { createPdf, fixtureUrl, getContentBoxSize, getViewCenter, loadAndRender, nextRenderIdle } from './helpers.js';
 
@@ -11,6 +12,16 @@ const A4_WIDTH = (595.92 * 96) / 72;
 describe('zoom', () => {
   let viewer: PdfViewer;
   let content: HTMLElement;
+  let workerHandle: ReturnType<typeof acquireWorker>;
+
+  before(async () => {
+    // Keep the worker alive between tests, as starting it for each test is slow
+    workerHandle = acquireWorker(await loadPdfjs());
+  });
+
+  after(() => {
+    releaseWorker(workerHandle);
+  });
 
   beforeEach(async () => {
     viewer = fixtureSync('<vaadin-pdf-viewer style="width: 400px; height: 400px"></vaadin-pdf-viewer>');

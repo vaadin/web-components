@@ -8,6 +8,7 @@ import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
 import type { Button } from '@vaadin/button';
 import { clearWarnings } from '@vaadin/component-base/src/warnings.js';
 import type { Tooltip } from '@vaadin/tooltip';
+import { acquireWorker, loadPdfjs, releaseWorker } from '../src/pdfjs-loader.js';
 import type { PdfViewer } from '../vaadin-pdf-viewer.js';
 import {
   createPdf,
@@ -31,6 +32,7 @@ describe('sidebar', () => {
   let content: HTMLElement;
   let url: string | undefined;
   let setDevicePixelRatio: (ratio: number) => void;
+  let workerHandle: ReturnType<typeof acquireWorker>;
 
   function getThumbnails() {
     return [...viewer.shadowRoot!.querySelectorAll<HTMLElement>('[part~="thumbnail"]')];
@@ -65,6 +67,15 @@ describe('sidebar', () => {
     expect(thumbnail.top).to.be.at.least(listRect.top - 1);
     expect(thumbnail.bottom).to.be.at.most(listRect.bottom + 1);
   }
+
+  before(async () => {
+    // Keep the worker alive between tests, as starting it for each test is slow
+    workerHandle = acquireWorker(await loadPdfjs());
+  });
+
+  after(() => {
+    releaseWorker(workerHandle);
+  });
 
   beforeEach(async () => {
     setDevicePixelRatio = stubDevicePixelRatio();

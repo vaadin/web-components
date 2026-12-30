@@ -4,12 +4,23 @@ import { aTimeout, fixtureSync, nextFrame, nextRender, oneEvent } from '@vaadin/
 import sinon from 'sinon';
 import './enable-feature-flag.js';
 import '../vaadin-pdf-viewer.js';
+import { acquireWorker, loadPdfjs, releaseWorker } from '../src/pdfjs-loader.js';
 import type { PdfViewer } from '../vaadin-pdf-viewer.js';
 import { loadDocument, nextRenderIdle, scrollSettled } from './helpers.js';
 
 describe('keyboard', () => {
   let viewer: PdfViewer;
   let content: HTMLElement;
+  let workerHandle: ReturnType<typeof acquireWorker>;
+
+  before(async () => {
+    // Keep the worker alive between tests, as starting it for each test is slow
+    workerHandle = acquireWorker(await loadPdfjs());
+  });
+
+  after(() => {
+    releaseWorker(workerHandle);
+  });
 
   beforeEach(async () => {
     viewer = fixtureSync('<vaadin-pdf-viewer style="width: 400px; height: 400px"></vaadin-pdf-viewer>');
