@@ -387,10 +387,16 @@ describe('keyboard navigation', () => {
     });
 
     it('should focus the focus button on click while cell is updating', async () => {
-      // Render a focus button inside the cell, as on macOS
-      grid.querySelector('vaadin-grid-pro-edit-column')._focusButtonMode = true;
+      // Render a focus button inside the cell, as on macOS. The mode must be set
+      // before the column's cells are created, so add a new column with it.
+      const column = document.createElement('vaadin-grid-pro-edit-column');
+      column.path = 'name';
+      column._focusButtonMode = true;
+      grid.insertBefore(column, grid.firstElementChild);
       grid.cellPartNameGenerator = () => 'updating-cell';
-      grid.requestContentUpdate();
+      flushGrid(grid);
+      grid._observer.flush();
+      flushGrid(grid);
       await nextFrame();
 
       const cell = getContainerCell(grid.$.items, 0, 0);
