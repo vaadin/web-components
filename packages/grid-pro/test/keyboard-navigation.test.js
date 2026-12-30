@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { sendKeys } from '@vaadin/test-runner-commands';
+import { resetMouse, sendKeys, sendMouseToElement } from '@vaadin/test-runner-commands';
 import { aTimeout, fixtureSync, nextFrame, nextResize } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../src/vaadin-grid-pro.js';
@@ -384,6 +384,25 @@ describe('keyboard navigation', () => {
       await nextFrame();
       const container = getContainerCellContent(grid.$.items, 0, 0);
       expect(getComputedStyle(container).opacity).to.equal('0');
+    });
+
+    it('should focus the focus button on click while cell is updating', async () => {
+      // Render a focus button inside the cell, as on macOS. The mode must be set
+      // before the column's cells are created, so add a new column with it.
+      const column = document.createElement('vaadin-grid-pro-edit-column');
+      column.path = 'name';
+      column._focusButtonMode = true;
+      grid.insertBefore(column, grid.firstElementChild);
+      grid.cellPartNameGenerator = () => 'updating-cell';
+      flushGrid(grid);
+      grid._observer.flush();
+      flushGrid(grid);
+      await nextFrame();
+
+      const cell = getContainerCell(grid.$.items, 0, 0);
+      await sendMouseToElement({ type: 'click', element: cell });
+      await resetMouse();
+      expect(grid.shadowRoot.activeElement).to.equal(cell._focusButton);
     });
   });
 
