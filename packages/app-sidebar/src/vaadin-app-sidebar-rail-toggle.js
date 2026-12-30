@@ -155,15 +155,6 @@ class AppSidebarRailToggle extends I18nMixin(ElementMixin(PolylitMixin(LumoInjec
     super.i18n = value;
   }
 
-  constructor() {
-    super();
-
-    this.addEventListener('click', () => {
-      /** @internal to not document it in CEM */
-      this.dispatchEvent(new CustomEvent('app-sidebar-rail-toggle-click', { bubbles: true }));
-    });
-  }
-
   /** @protected */
   render() {
     return html`
