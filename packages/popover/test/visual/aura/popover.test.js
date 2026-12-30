@@ -31,8 +31,9 @@ describe('popover', () => {
     await visualDiff(div, 'bottom-start');
   });
 
-  // Aura applies its shadow to the arrow, which is rotated differently on each side
-  ['top', 'bottom', 'start', 'end'].forEach((position) => {
+  // Aura applies its shadow to the arrow, which is rotated differently on each side.
+  // `top-start` covers the Aura arrow inset, which centered arrows do not use.
+  ['top-start', 'top', 'bottom', 'start', 'end'].forEach((position) => {
     it(`${position} arrow`, async () => {
       element.setAttribute('theme', 'arrow');
       element.position = position;
