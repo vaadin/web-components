@@ -11,9 +11,10 @@ import { setOrRemoveAttribute } from '@vaadin/component-base/src/dom-utils.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { OverflowController } from '@vaadin/component-base/src/overflow-controller.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
+import { SlotStylesMixin } from '@vaadin/component-base/src/slot-styles-mixin.js';
 import { SideNav } from '@vaadin/side-nav/src/vaadin-side-nav.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
-import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
+import { appSidebarSlotStyles, appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
 
 /**
  * `<vaadin-app-sidebar>` is a sidebar for application navigation, with a header,
@@ -93,7 +94,7 @@ import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
  * @customElement vaadin-app-sidebar
  * @extends HTMLElement
  */
-class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement))) {
+class AppSidebar extends SlotStylesMixin(ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement)))) {
   static get is() {
     return 'vaadin-app-sidebar';
   }
@@ -138,6 +139,9 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
        * - `icon-on-top`: the labels are shown under the icons, in a smaller font.
        *   The title is shown under the logo.
        *
+       * In both modes, the label of a `<vaadin-side-nav>` is shown as a divider
+       * line, unless the side nav is collapsible.
+       *
        * Components that support it, such as `<vaadin-side-nav>`, adapt
        * automatically, and custom content can be styled using the
        * `data-app-sidebar-rail` attribute set on each direct child.
@@ -158,6 +162,11 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
         reflectToAttribute: true,
       },
     };
+  }
+
+  /** @protected */
+  get slotStyles() {
+    return [appSidebarSlotStyles];
   }
 
   /** @protected */

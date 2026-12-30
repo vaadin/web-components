@@ -6,3 +6,5 @@
 import type { CSSResult } from 'lit';
 
 export const appSidebarStyles: CSSResult;
+
+export const appSidebarSlotStyles: CSSResult;

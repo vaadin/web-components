@@ -127,3 +127,12 @@ export const appSidebarStyles = css`
     border-bottom-color: var(--vaadin-app-sidebar-divider-color, var(--vaadin-border-color-secondary));
   }
 `;
+
+export const appSidebarSlotStyles = css`
+  vaadin-app-sidebar[rail] > vaadin-side-nav:not([collapsible]):has(> [slot='label'])::before {
+    content: '';
+    margin: var(--vaadin-gap-s) var(--vaadin-padding-s);
+    border-top: var(--vaadin-app-sidebar-divider-width, 1px) solid
+      var(--vaadin-app-sidebar-divider-color, var(--vaadin-border-color-secondary));
+  }
+`;
