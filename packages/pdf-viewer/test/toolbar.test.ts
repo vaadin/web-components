@@ -1,6 +1,6 @@
 import { expect } from '@vaadin/chai-plugins';
 import { sendKeys, setViewport } from '@vaadin/test-runner-commands';
-import { fixtureSync, nextFrame, nextRender, nextResize, oneEvent } from '@vaadin/testing-helpers';
+import { fixtureSync, nextFrame, nextRender, nextResize, nextUpdate, oneEvent } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import './enable-feature-flag.js';
 import '../vaadin-pdf-viewer.js';
@@ -10,6 +10,7 @@ import type { IntegerField } from '@vaadin/integer-field';
 import type { Select } from '@vaadin/select';
 import type { SelectItem } from '@vaadin/select/src/vaadin-select-item.js';
 import type { Tooltip } from '@vaadin/tooltip';
+import { acquireWorker, loadPdfjs, releaseWorker } from '../src/pdfjs-loader.js';
 import type { PdfViewer } from '../vaadin-pdf-viewer.js';
 import {
   fixtureUrl,
@@ -32,6 +33,7 @@ describe('toolbar', () => {
   let zoomOutButton: Button;
   let zoomInButton: Button;
   let zoomSelect: Select;
+  let workerHandle: ReturnType<typeof acquireWorker>;
 
   function getToolbarControls() {
     return [...viewer.querySelectorAll<HTMLElement>(':scope > [slot^="toolbar-"]')];
@@ -65,6 +67,15 @@ describe('toolbar', () => {
     await sendKeys({ press: 'Enter' });
   }
 
+  before(async () => {
+    // Keep the worker alive between tests, as starting it for each test is slow
+    workerHandle = acquireWorker(await loadPdfjs());
+  });
+
+  after(() => {
+    releaseWorker(workerHandle);
+  });
+
   beforeEach(async () => {
     viewer = fixtureSync('<vaadin-pdf-viewer style="width: 600px; height: 400px"></vaadin-pdf-viewer>');
     await nextRender();
@@ -83,7 +94,7 @@ describe('toolbar', () => {
   describe('without document', () => {
     it('should disable the controls while a document loads', async () => {
       viewer.src = fixtureUrl('multi-page.pdf');
-      await nextFrame();
+      await nextUpdate(viewer);
       expectControlsDisabled();
     });
 
