@@ -8,7 +8,6 @@ import '@vaadin/vaadin-lumo-styles/components/integer-field.css';
 import '@vaadin/vaadin-lumo-styles/components/pdf-viewer.css';
 import '@vaadin/vaadin-lumo-styles/components/select.css';
 import '@vaadin/vaadin-lumo-styles/components/tooltip.css';
-import '../not-animated-styles.css';
 import '../../enable-feature-flag.js';
 import '../../../vaadin-pdf-viewer.js';
 import type { IntegerField } from '@vaadin/integer-field';

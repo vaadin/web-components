@@ -82,8 +82,6 @@ set on the host and slotted children) and `shadow` for the template.
 Location: `packages/{name}/test/visual/{base,lumo,aura}/{name}.test.js`.
 Baseline screenshots are placed under `screenshots/{name}/baseline/`.
 
-- **Per-theme `common.js`** disables animations and transitions so
-  screenshots are stable across runs.
 - **Prefer visual tests over unit tests for CSS** — a screenshot
   catches what a `getComputedStyle` assertion can't. Cover every
   affected style layer, and add a screenshot for the specific state
@@ -99,6 +97,25 @@ Baseline screenshots are placed under `screenshots/{name}/baseline/`.
   (label, helper, error, focus ring, validity) already have visual
   tests in `field-base`. Per-component visual tests should focus on
   what's specific to the component.
+
+### Animations in visual tests
+
+The test runner makes screenshots stable, so most tests need no extra
+styles:
+
+- **Transitions and finite animations** jump to their end state.
+- **Infinite animations** are canceled, so the element shows its styles
+  without the animation.
+- **The text caret** is hidden.
+- **Overlay animations** are disabled globally in `wtr-utils.js`, since
+  overlays measure their position while the opening animation runs.
+
+Import a `not-animated-styles` file in a visual test only when an animation
+affects more than the screenshot:
+
+- **JavaScript runs the animation**, as in `charts`.
+- **A closing animation keeps an element in the DOM** when the next test
+  starts, as in `notification`.
 
 ## Integration tests
 
