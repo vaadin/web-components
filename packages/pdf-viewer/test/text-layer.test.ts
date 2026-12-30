@@ -6,6 +6,7 @@ import './enable-feature-flag.js';
 import '../vaadin-pdf-viewer.js';
 import { isSafari } from '@vaadin/component-base/src/browser-utils.js';
 import { getSelectionRanges } from '../src/pdf-viewer-text-selection-controller.js';
+import { acquireWorker, loadPdfjs, releaseWorker } from '../src/pdfjs-loader.js';
 import type { PdfViewer } from '../vaadin-pdf-viewer.js';
 import {
   createPdf,
@@ -23,6 +24,7 @@ describe('text layer', () => {
   // A live collection, which follows the pages of the loaded document
   let pages: HTMLCollectionOf<HTMLElement>;
   let url: string | undefined;
+  let workerHandle: ReturnType<typeof acquireWorker>;
 
   function getTextLayer(pageNumber: number) {
     return pages[pageNumber - 1].querySelector<HTMLElement>('.text-layer');
@@ -44,6 +46,15 @@ describe('text layer', () => {
     url = createPdf(pdfPages, options);
     await loadAndRender(viewer, url);
   }
+
+  before(async () => {
+    // Keep the worker alive between tests, as starting it for each test is slow
+    workerHandle = acquireWorker(await loadPdfjs());
+  });
+
+  after(() => {
+    releaseWorker(workerHandle);
+  });
 
   beforeEach(async () => {
     url = undefined;
