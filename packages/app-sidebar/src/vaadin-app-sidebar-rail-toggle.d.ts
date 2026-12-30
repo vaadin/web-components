@@ -82,8 +82,7 @@ declare class AppSidebarRailToggle extends I18nMixin<typeof HTMLElement, AppSide
   /**
    * Whether the toggle shows the state of a sidebar that is shown as a rail:
    * the icon and the label for expanding it, in the look defined by
-   * `railMode`. The parent sidebar sets this automatically. Set it manually
-   * only when the toggle is used without a sidebar, for example in tests.
+   * `railMode`.
    */
   rail: boolean;
 
@@ -93,10 +92,6 @@ declare class AppSidebarRailToggle extends I18nMixin<typeof HTMLElement, AppSide
    *   hidden but stays in the accessibility tree.
    * - `icon-on-top`: the toggle shows the label under the icon, in a
    *   smaller font.
-   *
-   * The parent sidebar sets this automatically to its own `railMode`.
-   * Set it manually only when the toggle is used without a sidebar,
-   * for example in tests.
    *
    * @attr {string} rail-mode
    */
