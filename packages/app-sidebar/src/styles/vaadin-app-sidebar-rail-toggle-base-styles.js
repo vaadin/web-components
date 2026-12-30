@@ -10,8 +10,6 @@ export const appSidebarRailToggleStyles = css`
   :host {
     display: flex;
     flex-direction: column;
-    min-width: 0;
-    max-width: 100%;
     -webkit-tap-highlight-color: transparent;
   }
 
