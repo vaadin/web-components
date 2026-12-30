@@ -1,7 +1,6 @@
 import { sendKeys } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextFrame, nextRender, nextResize } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
-import '../not-animated-styles.css';
 import '../../enable-feature-flag.js';
 import '../../../vaadin-pdf-viewer.js';
 import type { IntegerField } from '@vaadin/integer-field';
