@@ -1,8 +1,8 @@
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/button/src/vaadin-button.js';
-import '../../not-animated-styles.css';
 import '../../../src/vaadin-notification.js';
+import { close } from '../helpers.js';
 
 describe('notification', () => {
   let element;
@@ -14,8 +14,8 @@ describe('notification', () => {
     };
   });
 
-  afterEach(() => {
-    element.opened = false;
+  afterEach(async () => {
+    await close(element);
   });
 
   ['ltr', 'rtl'].forEach((dir) => {

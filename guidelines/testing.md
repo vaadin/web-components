@@ -110,12 +110,12 @@ styles:
 - **Overlay animations** are disabled globally in `wtr-utils.js`, since
   overlays measure their position while the opening animation runs.
 
-Import a `not-animated-styles` file in a visual test only when an animation
-affects more than the screenshot:
+Import a `not-animated-styles` file in a visual test only when JavaScript
+runs the animation, as in `charts`.
 
-- **JavaScript runs the animation**, as in `charts`.
-- **A closing animation keeps an element in the DOM** when the next test
-  starts, as in `notification`.
+A closing animation can keep an element in the DOM when the next test starts.
+In that case, finish the animation and wait for the element to be removed in
+`afterEach`, as in `notification`.
 
 ## Integration tests
 

@@ -5,8 +5,8 @@ import '@vaadin/vaadin-lumo-styles/src/props/index.css';
 import '@vaadin/vaadin-lumo-styles/components/button.css';
 import '@vaadin/vaadin-lumo-styles/components/notification.css';
 import '@vaadin/button';
-import '../../not-animated-styles.css';
 import '../../../vaadin-notification.js';
+import { close } from '../helpers.js';
 
 describe('notification', () => {
   let element;
@@ -18,8 +18,8 @@ describe('notification', () => {
     };
   });
 
-  afterEach(() => {
-    element.opened = false;
+  afterEach(async () => {
+    await close(element);
   });
 
   [
@@ -52,8 +52,8 @@ describe('themes', () => {
     element.opened = true;
   });
 
-  afterEach(() => {
-    element.opened = false;
+  afterEach(async () => {
+    await close(element);
   });
 
   ['info', 'primary', 'warning', 'success', 'error'].forEach((variant) => {
