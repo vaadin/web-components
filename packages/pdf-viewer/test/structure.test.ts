@@ -5,6 +5,7 @@ import './enable-feature-flag.js';
 import '../vaadin-pdf-viewer.js';
 import type { PDFPageProxy } from 'pdfjs-dist';
 import type { PdfViewerStructTreeNode } from '../src/pdf-viewer-structure-layer.js';
+import { acquireWorker, loadPdfjs, releaseWorker } from '../src/pdfjs-loader.js';
 import type { PdfViewer } from '../vaadin-pdf-viewer.js';
 import {
   createPdf,
@@ -20,6 +21,7 @@ import {
 
 describe('structure', () => {
   let viewer: PdfViewer;
+  let workerHandle: ReturnType<typeof acquireWorker>;
 
   let url: string | undefined;
 
@@ -78,6 +80,15 @@ describe('structure', () => {
       ],
     };
   }
+
+  before(async () => {
+    // Keep the worker alive between tests, as starting it for each test is slow
+    workerHandle = acquireWorker(await loadPdfjs());
+  });
+
+  after(() => {
+    releaseWorker(workerHandle);
+  });
 
   beforeEach(async () => {
     viewer = fixtureSync('<vaadin-pdf-viewer style="width: 600px; height: 800px"></vaadin-pdf-viewer>');

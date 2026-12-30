@@ -7,6 +7,7 @@ import '../vaadin-pdf-viewer.js';
 import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
 import { getDeepActiveElement } from '@vaadin/a11y-base/src/focus-utils.js';
 import { getSelectionRanges } from '../src/pdf-viewer-text-selection-controller.js';
+import { acquireWorker, loadPdfjs, releaseWorker } from '../src/pdfjs-loader.js';
 import type { PdfViewer } from '../vaadin-pdf-viewer.js';
 import {
   createPdf,
@@ -29,6 +30,7 @@ describe('links', () => {
   // A live collection, which follows the pages of the loaded document
   let pages: HTMLCollectionOf<HTMLElement>;
   let url: string | undefined;
+  let workerHandle: ReturnType<typeof acquireWorker>;
 
   // Courier at 20pt has 12pt wide characters, so "Vaadin" is at x=110-182 and "documentation" at x=242-398.
   const sentence = 'BT /F2 20 Tf 50 700 Td (Read Vaadin for documentation today) Tj ET';
@@ -86,6 +88,15 @@ describe('links', () => {
   async function loadLinkToPosition(dest: string, { rotate = 0 } = {}) {
     await loadPdf([{ content: '', annotations: [destLink(dest)] }, { content: '', rotate }, { content: '' }]);
   }
+
+  before(async () => {
+    // Keep the worker alive between tests, as starting it for each test is slow
+    workerHandle = acquireWorker(await loadPdfjs());
+  });
+
+  after(() => {
+    releaseWorker(workerHandle);
+  });
 
   beforeEach(async () => {
     url = undefined;
