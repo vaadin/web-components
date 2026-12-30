@@ -20,8 +20,6 @@ export const appSidebarRailToggleStyles = css`
   }
 
   [part~='button'] {
-    appearance: none;
-    box-sizing: border-box;
     display: flex;
     align-items: center;
     margin: 0;
@@ -40,7 +38,6 @@ export const appSidebarRailToggleStyles = css`
       var(--vaadin-side-nav-item-text-color, var(--vaadin-text-color-secondary))
     );
     background: var(--vaadin-app-sidebar-rail-toggle-background, var(--vaadin-side-nav-item-background, transparent));
-    background-origin: border-box;
     border: var(--vaadin-app-sidebar-rail-toggle-border-width, var(--vaadin-side-nav-item-border-width, 0)) solid
       var(--vaadin-app-sidebar-rail-toggle-border-color, var(--vaadin-side-nav-item-border-color, transparent));
     border-radius: var(
@@ -56,8 +53,6 @@ export const appSidebarRailToggleStyles = css`
   }
 
   [part~='label'] {
-    flex: auto;
-    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     /* Don't clip ascenders or descenders */
@@ -70,7 +65,6 @@ export const appSidebarRailToggleStyles = css`
   }
 
   :host([rail][rail-mode='icon-only']) [part~='label'] {
-    flex: none;
     max-width: 0;
     white-space: nowrap;
   }

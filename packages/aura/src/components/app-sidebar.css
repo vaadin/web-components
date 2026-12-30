@@ -8,8 +8,6 @@ vaadin-app-sidebar > vaadin-side-nav + vaadin-side-nav {
 }
 
 vaadin-app-sidebar-rail-toggle::part(button) {
-  --aura-surface-level: 4;
-  --aura-surface-opacity: 0.5;
   transition: color 80ms;
 }
 
