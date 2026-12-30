@@ -3,8 +3,10 @@
  * Copyright (c) 2026 - 2026 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
-import { html, LitElement } from 'lit';
+import '@vaadin/tooltip/src/vaadin-tooltip.js';
+import { html, LitElement, nothing } from 'lit';
 import { defineCustomElement } from '@vaadin/component-base/src/define.js';
+import { slotContent } from '@vaadin/component-base/src/directives/slot-content.js';
 import { ElementMixin } from '@vaadin/component-base/src/element-mixin.js';
 import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
@@ -113,7 +115,8 @@ class AppSidebarRailToggle extends I18nMixin(ElementMixin(PolylitMixin(LumoInjec
       /**
        * How the toggle looks when `rail` is enabled. Supported values:
        * - `icon-only`: the toggle only shows the icon. The label is visually
-       *   hidden but stays in the accessibility tree.
+       *   hidden but stays in the accessibility tree, and shows as a tooltip
+       *   on hover and keyboard focus.
        * - `icon-on-top`: the toggle shows the label under the icon, in a
        *   smaller font.
        *
@@ -157,11 +160,31 @@ class AppSidebarRailToggle extends I18nMixin(ElementMixin(PolylitMixin(LumoInjec
 
   /** @protected */
   render() {
+    const label = this.rail ? this.__effectiveI18n.expand : this.__effectiveI18n.collapse;
+
     return html`
       <button part="button" type="button">
         <span part="icon"></span>
-        <span part="label">${this.rail ? this.__effectiveI18n.expand : this.__effectiveI18n.collapse}</span>
+        <span part="label">${label}</span>
       </button>
+      <slot name="tooltip" ${slotContent(this.#renderTooltip(label))}></slot>
+    `;
+  }
+
+  #renderTooltip(label) {
+    if (!this.rail || this.railMode !== 'icon-only') {
+      return nothing;
+    }
+
+    return html`
+      <vaadin-tooltip
+        slot="tooltip"
+        aria-hidden="true"
+        position="end"
+        .target="${this}"
+        .ariaTarget="${null}"
+        .text="${label}"
+      ></vaadin-tooltip>
     `;
   }
 }

@@ -89,7 +89,8 @@ declare class AppSidebarRailToggle extends I18nMixin<typeof HTMLElement, AppSide
   /**
    * How the toggle looks when `rail` is enabled. Supported values:
    * - `icon-only`: the toggle only shows the icon. The label is visually
-   *   hidden but stays in the accessibility tree.
+   *   hidden but stays in the accessibility tree, and shows as a tooltip
+   *   on hover and keyboard focus.
    * - `icon-on-top`: the toggle shows the label under the icon, in a
    *   smaller font.
    *

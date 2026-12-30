@@ -1,9 +1,10 @@
 import { expect } from '@vaadin/chai-plugins';
 import { sendKeys } from '@vaadin/test-runner-commands';
-import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
+import { fire, fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import './enable-feature-flag.js';
 import '../vaadin-app-sidebar.js';
 import '../vaadin-app-sidebar-rail-toggle.js';
+import { Tooltip } from '@vaadin/tooltip/src/vaadin-tooltip.js';
 import type { AppSidebar } from '../vaadin-app-sidebar.js';
 import type { AppSidebarRailToggle } from '../vaadin-app-sidebar-rail-toggle.js';
 
@@ -68,6 +69,33 @@ describe('vaadin-app-sidebar-rail-toggle', () => {
       sidebar.rail = false;
       await nextRender();
       expect(toggle.hasAttribute('rail')).to.be.false;
+    });
+  });
+
+  describe('tooltip', () => {
+    let tooltip: Tooltip;
+
+    before(() => {
+      Tooltip.setDefaultFocusDelay(0);
+      Tooltip.setDefaultHoverDelay(0);
+      Tooltip.setDefaultHideDelay(0);
+    });
+
+    beforeEach(async () => {
+      sidebar.rail = true;
+      await nextRender();
+      tooltip = toggle.querySelector('vaadin-tooltip')!;
+    });
+
+    it('should show the label in a tooltip on mouseenter', () => {
+      fire(toggle, 'mouseenter');
+      expect(tooltip.opened).to.be.true;
+      expect(tooltip.text).to.equal('Expand sidebar');
+    });
+
+    it('should show the tooltip on keyboard focus', async () => {
+      await sendKeys({ press: 'Tab' });
+      expect(tooltip.opened).to.be.true;
     });
   });
 
