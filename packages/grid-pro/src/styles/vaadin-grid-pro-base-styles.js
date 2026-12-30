@@ -85,6 +85,7 @@ export const gridProStyles = css`
   [part~='updating-cell']::before {
     content: '';
     position: absolute;
+    pointer-events: none;
     inset: var(--vaadin-grid-cell-padding, var(--_default-cell-padding));
     margin: var(--vaadin-focus-ring-width);
     border-radius: 4px;
