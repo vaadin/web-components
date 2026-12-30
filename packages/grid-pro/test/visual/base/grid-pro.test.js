@@ -67,6 +67,64 @@ describe('grid-pro', () => {
 
         await visualDiff(div, 'read-only-cell-focus');
       });
+
+      it('loading-editor', async () => {
+        // Focus the header cell
+        await sendKeys({ press: 'Tab' });
+
+        // Focus the editable cell
+        await sendKeys({ press: 'Tab' });
+
+        element.setAttribute('loading-editor', '');
+
+        // Freeze the animation at a fixed point where the outline is semi-transparent
+        element.shadowRoot.getAnimations().forEach((animation) => {
+          animation.playbackRate = 0;
+          animation.currentTime = 210;
+        });
+
+        await visualDiff(div, 'loading-editor');
+      });
+
+      it('loading-editor focus button', async () => {
+        // Render a focus button inside the editable cell, as on macOS
+        element.querySelector('vaadin-grid-pro-edit-column')._focusButtonMode = true;
+        element.requestContentUpdate();
+
+        // Focus the header cell
+        await sendKeys({ press: 'Tab' });
+
+        // Focus the editable cell
+        await sendKeys({ press: 'Tab' });
+
+        element.setAttribute('loading-editor', '');
+
+        // Freeze the animation at a fixed point where the outline is semi-transparent
+        element.shadowRoot.getAnimations().forEach((animation) => {
+          animation.playbackRate = 0;
+          animation.currentTime = 210;
+        });
+
+        await visualDiff(div, 'loading-editor-focus-button');
+      });
+
+      it('updating-cell', async () => {
+        element.cellPartNameGenerator = (_column, { index }) => (index === 0 ? 'updating-cell' : '');
+
+        // Focus the header cell
+        await sendKeys({ press: 'Tab' });
+
+        // Focus the editable cell
+        await sendKeys({ press: 'Tab' });
+
+        // Freeze the animation at a fixed point where the shimmer is visible
+        element.shadowRoot.getAnimations().forEach((animation) => {
+          animation.playbackRate = 0;
+          animation.currentTime = 400;
+        });
+
+        await visualDiff(div, 'updating-cell');
+      });
     });
 
     ['highlight-editable-cells', 'highlight-read-only-cells'].forEach((theme) => {
