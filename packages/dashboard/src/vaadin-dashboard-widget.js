@@ -43,26 +43,6 @@ import { DashboardSection } from './vaadin-dashboard-section.js';
  *
  * ### Styling
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name                     | Description
- * ------------------------------|-------------
- * `header`                      | The header of the widget
- * `title`                       | The title of the widget
- * `content`                     | The content of the widget
- * `button`                      | Set on all the buttons (move, resize and others)
- * `move-button`                 | The move button
- * `remove-button`               | The remove button
- * `resize-button`               | The resize button
- * `move-backward-button`        | The move backward button when in move mode
- * `move-forward-button`         | The move forward button when in move mode
- * `move-apply-button`           | The apply button when in move mode
- * `resize-shrink-width-button`  | The shrink width button when in resize mode
- * `resize-grow-width-button`    | The grow width button when in resize mode
- * `resize-shrink-height-button` | The shrink height button when in resize mode
- * `resize-grow-height-button`   | The grow height button when in resize mode
- * `resize-apply-button`         | The apply button when in resize mode
- *
  * The following custom properties are available:
  *
  * Custom Property                             | Description
@@ -95,6 +75,23 @@ import { DashboardSection } from './vaadin-dashboard-section.js';
  *
  * @slot - The content of the widget.
  * @slot header-content - A slot for the widget header content.
+ *
+ * @csspart header - The header of the widget.
+ * @csspart title - The title of the widget.
+ * @csspart content - The element that wraps the widget content.
+ * @csspart button - Set on all the buttons, such as move, remove and resize.
+ * @csspart move-button - The drag handle that also enters the move mode when clicked.
+ * @csspart remove-button - The button that removes the widget.
+ * @csspart resize-button - The resize handle that also enters the resize mode when clicked.
+ * @csspart move-backward-button - The button that moves the widget backward, in the move mode.
+ * @csspart move-forward-button - The button that moves the widget forward, in the move mode.
+ * @csspart move-apply-button - The apply button that exits the move mode.
+ * @csspart resize-shrink-width-button - The button that shrinks the widget width, in the resize mode.
+ * @csspart resize-grow-width-button - The button that grows the widget width, in the resize mode.
+ * @csspart resize-shrink-height-button - The button that shrinks the widget height, in the resize mode.
+ * @csspart resize-grow-height-button - The button that grows the widget height, in the resize mode.
+ * @csspart resize-apply-button - The apply button that exits the resize mode.
+ *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-dashboard-widget
  * @extends HTMLElement

@@ -20,6 +20,9 @@ import { richTextEditorPopupOverlayStyles } from './styles/vaadin-rich-text-edit
 /**
  * An element used internally by `<vaadin-rich-text-editor>`. Not intended to be used separately.
  *
+ * @csspart overlay - The overlay container.
+ * @csspart content - The overlay content.
+ *
  * @customElement vaadin-rich-text-editor-popup
  * @extends HTMLElement
  * @private

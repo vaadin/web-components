@@ -14,6 +14,8 @@ import { valueButton } from './styles/vaadin-select-value-button-base-styles.js'
 /**
  * An element used internally by `<vaadin-select>`. Not intended to be used separately.
  *
+ * @csspart label - The element that wraps the slotted value content.
+ *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-select-value-button
  * @extends HTMLElement

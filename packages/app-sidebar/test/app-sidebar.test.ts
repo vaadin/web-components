@@ -2,6 +2,7 @@ import { expect } from '@vaadin/chai-plugins';
 import { fixtureSync, nextFrame, nextRender } from '@vaadin/testing-helpers';
 import './enable-feature-flag.js';
 import '../vaadin-app-sidebar.js';
+import type { SideNav } from '@vaadin/side-nav/src/vaadin-side-nav.js';
 import type { AppSidebar } from '../vaadin-app-sidebar.js';
 
 describe('vaadin-app-sidebar', () => {
@@ -10,7 +11,7 @@ describe('vaadin-app-sidebar', () => {
   beforeEach(async () => {
     sidebar = fixtureSync(`
       <vaadin-app-sidebar>
-        <div slot="header">Header</div>
+        <div slot="header-content">Header</div>
         <div>Content</div>
         <div slot="footer">Footer</div>
       </vaadin-app-sidebar>
@@ -35,10 +36,10 @@ describe('vaadin-app-sidebar', () => {
   });
 
   describe('state attributes', () => {
-    it('should toggle has-header attribute on header slot content', async () => {
+    it('should toggle has-header attribute on header-content slot content', async () => {
       expect(sidebar.hasAttribute('has-header')).to.be.true;
 
-      const header = sidebar.querySelector('[slot="header"]')!;
+      const header = sidebar.querySelector('[slot="header-content"]')!;
       header.remove();
       await nextFrame();
       expect(sidebar.hasAttribute('has-header')).to.be.false;
@@ -49,31 +50,27 @@ describe('vaadin-app-sidebar', () => {
     });
 
     ['logo', 'title'].forEach((slotName) => {
-      it(`should toggle has-header attribute on ${slotName} slot content`, async () => {
-        sidebar.querySelector('[slot="header"]')!.remove();
-
+      it(`should toggle has-${slotName} attribute on ${slotName} slot content`, async () => {
         const element = document.createElement('span');
         element.slot = slotName;
         sidebar.appendChild(element);
         await nextFrame();
-        expect(sidebar.hasAttribute('has-header')).to.be.true;
+        expect(sidebar.hasAttribute(`has-${slotName}`)).to.be.true;
 
         element.remove();
         await nextFrame();
-        expect(sidebar.hasAttribute('has-header')).to.be.false;
+        expect(sidebar.hasAttribute(`has-${slotName}`)).to.be.false;
       });
     });
 
-    it('should toggle has-header attribute on headerTitle property change', async () => {
-      sidebar.querySelector('[slot="header"]')!.remove();
-
+    it('should toggle has-title attribute on headerTitle property change', async () => {
       sidebar.headerTitle = 'My App';
       await nextFrame();
-      expect(sidebar.hasAttribute('has-header')).to.be.true;
+      expect(sidebar.hasAttribute('has-title')).to.be.true;
 
       sidebar.headerTitle = null;
       await nextFrame();
-      expect(sidebar.hasAttribute('has-header')).to.be.false;
+      expect(sidebar.hasAttribute('has-title')).to.be.false;
     });
 
     it('should toggle has-footer attribute on footer slot content', async () => {
@@ -177,7 +174,7 @@ describe('vaadin-app-sidebar', () => {
       const header = sidebar.shadowRoot!.querySelector<HTMLElement>('[part~="header"]')!;
       expect(getComputedStyle(header).display).to.not.equal('none');
 
-      sidebar.querySelector('[slot="header"]')!.remove();
+      sidebar.querySelector('[slot="header-content"]')!.remove();
       await nextFrame();
       expect(getComputedStyle(header).display).to.equal('none');
     });
@@ -189,6 +186,82 @@ describe('vaadin-app-sidebar', () => {
       sidebar.querySelector('[slot="footer"]')!.remove();
       await nextFrame();
       expect(getComputedStyle(footer).display).to.equal('none');
+    });
+  });
+
+  describe('rail', () => {
+    let sideNavs: SideNav[];
+
+    beforeEach(async () => {
+      sidebar = fixtureSync(`
+        <vaadin-app-sidebar>
+          <vaadin-side-nav slot="header-content"></vaadin-side-nav>
+          <vaadin-side-nav></vaadin-side-nav>
+          <vaadin-side-nav slot="footer"></vaadin-side-nav>
+        </vaadin-app-sidebar>
+      `);
+      await nextRender();
+      sideNavs = [...sidebar.querySelectorAll('vaadin-side-nav')];
+    });
+
+    it('should not set mode on side navs by default', () => {
+      sideNavs.forEach((sideNav) => {
+        expect(sideNav.mode).to.be.undefined;
+      });
+    });
+
+    it('should toggle mode on side navs when toggling rail', async () => {
+      sidebar.rail = true;
+      await nextRender();
+      sideNavs.forEach((sideNav) => {
+        expect(sideNav.mode).to.equal('icon-only');
+      });
+
+      sidebar.rail = false;
+      await nextRender();
+      sideNavs.forEach((sideNav) => {
+        expect(sideNav.mode).to.be.undefined;
+      });
+    });
+
+    it('should update mode on side navs when changing railMode', async () => {
+      sidebar.rail = true;
+      sidebar.railMode = 'icon-on-top';
+      await nextRender();
+      sideNavs.forEach((sideNav) => {
+        expect(sideNav.mode).to.equal('icon-on-top');
+      });
+    });
+
+    it('should set mode on a side nav added dynamically', async () => {
+      sidebar.rail = true;
+      await nextRender();
+
+      const sideNav = document.createElement('vaadin-side-nav');
+      sidebar.appendChild(sideNav);
+      await nextRender();
+      expect(sideNav.mode).to.equal('icon-only');
+    });
+
+    it('should remove data-app-sidebar-rail from children when disabling rail', async () => {
+      sidebar.rail = true;
+      await nextRender();
+
+      sidebar.rail = false;
+      await nextRender();
+      sideNavs.forEach((sideNav) => {
+        expect(sideNav.hasAttribute('data-app-sidebar-rail')).to.be.false;
+      });
+    });
+
+    it('should set data-app-sidebar-rail on a child added dynamically', async () => {
+      sidebar.rail = true;
+      await nextRender();
+
+      const div = document.createElement('div');
+      sidebar.appendChild(div);
+      await nextRender();
+      expect(div.getAttribute('data-app-sidebar-rail')).to.equal('icon-only');
     });
   });
 });

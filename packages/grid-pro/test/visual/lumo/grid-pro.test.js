@@ -5,7 +5,6 @@ import '@vaadin/vaadin-lumo-styles/src/props/index.css';
 import '@vaadin/vaadin-lumo-styles/components/grid-pro.css';
 import '@vaadin/vaadin-lumo-styles/components/grid-pro-edit-column.css';
 import '@vaadin/vaadin-lumo-styles/components/grid-selection-column.css';
-import '../../not-animated-styles.css';
 import '../../../vaadin-grid-pro.js';
 import '../../../vaadin-grid-pro-edit-column.js';
 import '@vaadin/grid/vaadin-grid-selection-column.js';
@@ -59,6 +58,34 @@ describe('grid-pro', () => {
         await sendKeys({ press: 'ArrowRight' });
 
         await visualDiff(div, 'read-only-cell-focus');
+      });
+
+      it('loading-editor', async () => {
+        // Focus the editable cell
+        await sendKeys({ press: 'Tab' });
+
+        element.setAttribute('loading-editor', '');
+
+        element.shadowRoot.getAnimations().forEach((animation) => {
+          animation.playbackRate = 0;
+          animation.currentTime = 210;
+        });
+
+        await visualDiff(div, 'loading-editor');
+      });
+
+      it('updating-cell', async () => {
+        element.cellPartNameGenerator = (_column, { index }) => (index === 0 ? 'updating-cell' : '');
+
+        // Focus the editable cell
+        await sendKeys({ press: 'Tab' });
+
+        element.shadowRoot.getAnimations().forEach((animation) => {
+          animation.playbackRate = 0;
+          animation.currentTime = 400;
+        });
+
+        await visualDiff(div, 'updating-cell');
       });
     });
 

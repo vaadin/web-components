@@ -19,16 +19,30 @@ export const appSidebarStyles = css`
     display: none !important;
   }
 
-  :host(:not([has-header])) [part~='header'],
+  [part~='header'],
+  [part~='content'],
+  [part~='footer'] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  :host(:not([has-logo], [has-title], [has-header])) [part~='header'],
+  :host(:not([has-logo], [has-title])) [part~='brand'],
   :host(:not([has-footer])) [part~='footer'] {
     display: none;
   }
 
   [part~='header'] {
+    gap: var(--vaadin-app-sidebar-header-gap, var(--vaadin-gap-m));
     padding: var(--vaadin-app-sidebar-header-padding, var(--vaadin-padding-s));
   }
 
+  [part~='content'] {
+    gap: var(--vaadin-app-sidebar-content-gap, var(--vaadin-side-nav-items-gap, var(--vaadin-gap-s)));
+  }
+
   [part~='footer'] {
+    gap: var(--vaadin-app-sidebar-footer-gap, var(--vaadin-side-nav-items-gap, var(--vaadin-gap-s)));
     padding: var(--vaadin-app-sidebar-footer-padding, var(--vaadin-padding-s));
   }
 
@@ -62,6 +76,35 @@ export const appSidebarStyles = css`
     font-weight: var(--vaadin-app-sidebar-title-font-weight, 600);
   }
 
+  slot.sr-only {
+    display: block;
+  }
+
+  :host([rail][rail-mode='icon-only'][has-title]:not([has-logo])) [part~='brand'],
+  :host([rail][rail-mode='icon-only'][has-title]:not([has-logo], [has-header])) [part~='header'] {
+    display: contents;
+  }
+
+  :host([rail]) [part~='brand'] {
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  :host([rail]) ::slotted([slot='title']) {
+    align-self: stretch;
+    /* The title wraps to the rail width instead of making the rail wider */
+    contain: inline-size;
+    text-align: center;
+  }
+
+  :host([rail]) ::slotted([slot='logo']) {
+    margin-inline: calc((var(--_icon-size) - var(--_logo-size)) / 2);
+  }
+
+  :host([rail]) :is([part~='header'], [part~='content'], [part~='footer']) {
+    align-items: center;
+  }
+
   #content {
     flex: 1;
     min-height: 0;
@@ -70,6 +113,10 @@ export const appSidebarStyles = css`
     scrollbar-width: thin;
     padding: var(--vaadin-app-sidebar-content-padding, var(--vaadin-padding-s));
     border-block: var(--vaadin-app-sidebar-divider-width, 1px) solid transparent;
+  }
+
+  #content ::slotted(*) {
+    flex-shrink: 0;
   }
 
   :host([overflow~='top']) #content {

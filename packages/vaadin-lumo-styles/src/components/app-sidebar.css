@@ -18,4 +18,12 @@
       calc(var(--vaadin-side-nav-item-gap, var(--lumo-space-xs)) + var(--lumo-space-s))
     );
   }
+
+  [part~='content'] {
+    gap: var(--vaadin-app-sidebar-content-gap, var(--vaadin-side-nav-items-gap, 0));
+  }
+
+  [part~='footer'] {
+    gap: var(--vaadin-app-sidebar-footer-gap, var(--vaadin-side-nav-items-gap, 0));
+  }
 }

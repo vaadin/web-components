@@ -72,13 +72,6 @@ import { FormItemMixin } from './vaadin-form-item-mixin.js';
  * **Deprecation note:** The `label-position` attribute is deprecated and will be removed
  * in Vaadin 26. Use `labelsAside` property on the form-layout instead.
  *
- * The following shadow DOM parts are available for styling:
- *
- * Part name            | Description
- * ---------------------|-------------
- * `label`              | The slotted label element wrapper
- * `required-indicator` | The `required` state indicator element
- *
  * The following custom CSS properties are available for styling:
  *
  * Custom CSS property                                |
@@ -97,6 +90,9 @@ import { FormItemMixin } from './vaadin-form-item-mixin.js';
  *
  * @slot - The field element.
  * @slot label - The label of the field, displayed next to or above it.
+ *
+ * @csspart label - The slotted label element wrapper.
+ * @csspart required-indicator - The `required` state indicator element.
  */
 declare class FormItem extends FormItemMixin(ThemableMixin(HTMLElement)) {}
 

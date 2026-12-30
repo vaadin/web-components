@@ -16,6 +16,8 @@ import { messageInputButtonStyles } from './styles/vaadin-message-input-button-s
 /**
  * An element used internally by `<vaadin-message-input>`. Not intended to be used separately.
  *
+ * @csspart label - The element that wraps the button's text content.
+ *
  * @attr {string} theme - The theme variants to apply to the component.
  * @customElement vaadin-message-input-button
  * @extends HTMLElement

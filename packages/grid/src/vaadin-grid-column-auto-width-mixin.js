@@ -102,7 +102,7 @@ export const ColumnAutoWidthMixin = (superClass) =>
 
       const columnWidth = Math.max(
         this.__getIntrinsicWidth(col),
-        this.__getDistributedWidth(this.__getParentColumnGroup(col), col),
+        this.__getDistributedWidth(col.__parentColumnGroup, col),
       );
 
       // We're processing a regular grid-column and not a grid-column-group
@@ -153,10 +153,10 @@ export const ColumnAutoWidthMixin = (superClass) =>
       // Get all ancestor groups of the columns
       const ancestorColumnGroups = new Set();
       for (const col of cols) {
-        let parent = this.__getParentColumnGroup(col);
+        let parent = col.__parentColumnGroup;
         while (parent && !ancestorColumnGroups.has(parent)) {
           ancestorColumnGroups.add(parent);
-          parent = this.__getParentColumnGroup(parent);
+          parent = parent.__parentColumnGroup;
         }
       }
 
@@ -169,16 +169,6 @@ export const ColumnAutoWidthMixin = (superClass) =>
 
       // Clear the column-width cache to avoid a memory leak
       this.__intrinsicWidthCache.clear();
-    }
-
-    /**
-     * Returns the parent column group of the given column.
-     *
-     * @private
-     */
-    __getParentColumnGroup(col) {
-      const parent = (col.assignedSlot || col).parentElement;
-      return parent && parent !== this ? parent : null;
     }
 
     /**

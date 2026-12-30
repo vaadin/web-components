@@ -190,4 +190,8 @@ Do not use real timers for tasks that take longer than 100ms. Set up `sinon.useF
 
 Call `resetUniqueId()` from `@vaadin/component-base/src/unique-id-utils.js` in the `beforeEach` of snapshot tests, so that generated IDs (e.g. the ones used for FieldMixin ARIA attributes) are stable between runs.
 
-When testing components that use animations (e.g. overlay open/close), import the package's `not-animated-styles.css` or create a similar one for that package if none exists. Animations lead to flaky visual tests or break timing-sensitive unit tests.
+Do not disable CSS animations or hide the caret in a visual test only to make its screenshot stable, since the test runner does both. See "Animations in visual tests" in `guidelines/testing.md` for exceptions.
+
+To freeze an infinite animation at a specific frame in a visual test, set its `playbackRate` to `0` and its `currentTime` to a fixed value. Do not use `pause()`, since taking a screenshot cancels a paused infinite animation.
+
+When animations break a timing-sensitive unit test, import a `not-animated-styles` file from the `test` folder of the package, or create one if none exists.

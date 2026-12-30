@@ -24,6 +24,8 @@ import { crudEditStyles } from './styles/vaadin-crud-edit-base-styles.js';
  *
  * @slot tooltip - A `<vaadin-tooltip>` element.
  *
+ * @csspart icon - The edit icon.
+ *
  * @customElement vaadin-crud-edit
  * @extends Button
  */

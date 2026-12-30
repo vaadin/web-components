@@ -1,7 +1,6 @@
 import { sendKeys } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
-import './ai-field-marker-not-animated-styles.css';
 import '@vaadin/text-field/src/vaadin-text-field.js';
 import '../../src/vaadin-ai-field-marker.js';
 import type { TextField } from '@vaadin/text-field/src/vaadin-text-field.js';
@@ -140,9 +139,17 @@ describe('ai-field-marker', () => {
       await createField();
     });
 
+    // Playwright cancels infinite animations unless their playback rate is 0
+    function freezeShimmer() {
+      const [animation] = field.getAnimations();
+      animation.playbackRate = 0;
+      animation.currentTime = 500;
+    }
+
     it('working', async () => {
       mark({ working: true });
       await nextRender();
+      freezeShimmer();
       await visualDiff(div, 'ai-marker-working');
     });
 
@@ -153,6 +160,7 @@ describe('ai-field-marker', () => {
       await nextRender();
       marker.working = true;
       await nextRender();
+      freezeShimmer();
       await visualDiff(div, 'ai-marker-working-marked');
     });
   });

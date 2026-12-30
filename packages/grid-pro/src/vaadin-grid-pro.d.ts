@@ -88,6 +88,8 @@ export interface GridProEventMap<TItem>
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  *
+ * @csspart editable-cell - Body cell that the user can edit. On macOS, set on the focusable button inside the cell instead.
+ *
  * @fires {CustomEvent} active-item-changed - Fired when the `activeItem` property changes.
  * @fires {CustomEvent} cell-activate - Fired when the cell is activated with click or keyboard.
  * @fires {CustomEvent} cell-edit-started - Fired when the user starts editing a grid cell.

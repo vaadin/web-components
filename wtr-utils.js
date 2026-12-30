@@ -178,6 +178,14 @@ const getVisualTestGroups = (packages, theme) => {
   });
 };
 
+// Overlays measure their position while the opening animation runs
+const overlayNotAnimatedStyles = `
+  ::part(overlay),
+  ::part(backdrop) {
+    animation: none !important;
+  }
+`;
+
 const getTestRunnerHtml = (theme) => (testFramework) =>
   `
   <!DOCTYPE html>
@@ -195,6 +203,8 @@ const getTestRunnerHtml = (theme) => (testFramework) =>
         }
 
         ${theme === 'aura' && argv.dark ? 'html { color-scheme: dark }' : ''}
+
+        ${theme ? overlayNotAnimatedStyles : ''}
       </style>
       <script>
         /* Force development mode for element-mixin */

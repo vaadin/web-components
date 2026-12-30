@@ -22,6 +22,15 @@
         border-inline-end: 1px solid var(--vaadin-border-color-secondary);
       }
 
+      vaadin-app-sidebar[rail] > #search-field,
+      vaadin-app-sidebar:not([rail]) > #search-button {
+        display: none;
+      }
+
+      #search-button {
+        border-inline-width: 0;
+      }
+
       .controls {
         display: flex;
         flex-direction: column;
@@ -35,16 +44,24 @@
     <script type="module">
       import '@vaadin/app-sidebar';
       import '@vaadin/badge';
+      import '@vaadin/button';
       import '@vaadin/checkbox';
       import '@vaadin/icon';
       import '@vaadin/icons';
       import '@vaadin/popover';
+      import '@vaadin/radio-group';
       import '@vaadin/side-nav';
       import '@vaadin/side-nav/vaadin-side-nav-button.js';
+      import '@vaadin/text-field';
+      import '@vaadin/tooltip';
 
       const sidebar = document.querySelector('vaadin-app-sidebar');
       const sideNav = sidebar.querySelector('vaadin-side-nav:not([slot])');
       const logo = sidebar.querySelector('[slot="logo"]');
+      const headerContent = sidebar.querySelectorAll('[slot="header-content"]');
+      const searchField = sidebar.querySelector('#search-field');
+      const searchButton = sidebar.querySelector('#search-button');
+      const railCheckbox = document.querySelector('#rail');
       const footer = sidebar.querySelector('[slot="footer"]');
 
       const extraItems = Array.from({ length: 20 }, (_, i) => {
@@ -69,6 +86,21 @@
         }
       });
 
+      railCheckbox.addEventListener('checked-changed', (e) => {
+        sidebar.rail = e.detail.value;
+      });
+
+      searchButton.addEventListener('click', async () => {
+        railCheckbox.checked = false;
+        sidebar.rail = false;
+        await sidebar.updateComplete;
+        searchField.focus();
+      });
+
+      document.querySelector('#rail-mode').addEventListener('value-changed', (e) => {
+        sidebar.setAttribute('rail-mode', e.detail.value);
+      });
+
       document.querySelector('#logo').addEventListener('checked-changed', (e) => {
         if (e.detail.value) {
           sidebar.append(logo);
@@ -79,6 +111,14 @@
 
       document.querySelector('#title').addEventListener('checked-changed', (e) => {
         sidebar.headerTitle = e.detail.value ? 'HR App' : null;
+      });
+
+      document.querySelector('#header-content').addEventListener('checked-changed', (e) => {
+        if (e.detail.value) {
+          sidebar.append(...headerContent);
+        } else {
+          headerContent.forEach((el) => el.remove());
+        }
       });
 
       document.querySelector('#footer').addEventListener('checked-changed', (e) => {
@@ -117,6 +157,21 @@
           <circle cx="9" cy="7" r="4" />
         </g>
       </svg>
+
+      <vaadin-text-field
+        id="search-field"
+        slot="header-content"
+        placeholder="Search"
+        aria-label="Search"
+        clear-button-visible
+      >
+        <vaadin-icon icon="vaadin:search" slot="prefix"></vaadin-icon>
+      </vaadin-text-field>
+
+      <vaadin-button id="search-button" slot="header-content" theme="tertiary">
+        <vaadin-icon icon="vaadin:search"></vaadin-icon>
+        <vaadin-tooltip slot="tooltip" text="Search" position="end" aria-link-mode="aria-labelledby"></vaadin-tooltip>
+      </vaadin-button>
 
       <vaadin-side-nav>
         <vaadin-side-nav-item path="/home">
@@ -164,8 +219,16 @@
     </vaadin-popover>
 
     <div class="controls">
+      <vaadin-checkbox id="rail" label="Rail"></vaadin-checkbox>
+
+      <vaadin-radio-group id="rail-mode" label="Rail mode" theme="vertical">
+        <vaadin-radio-button label="Icon only" value="icon-only" checked></vaadin-radio-button>
+        <vaadin-radio-button label="Icon on top" value="icon-on-top"></vaadin-radio-button>
+      </vaadin-radio-group>
+
       <vaadin-checkbox id="logo" label="Logo" checked></vaadin-checkbox>
       <vaadin-checkbox id="title" label="Title" checked></vaadin-checkbox>
+      <vaadin-checkbox id="header-content" label="Header content" checked></vaadin-checkbox>
       <vaadin-checkbox id="footer" label="Footer" checked></vaadin-checkbox>
       <vaadin-checkbox id="long-content" label="Long content"></vaadin-checkbox>
     </div>

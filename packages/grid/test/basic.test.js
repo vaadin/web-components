@@ -39,6 +39,11 @@ describe('basic features', () => {
     expect(grid.allRowsVisible).to.be.false;
   });
 
+  it('should not throw on requestContentUpdate before the first render', () => {
+    const grid = document.createElement('vaadin-grid');
+    expect(() => grid.requestContentUpdate()).to.not.throw();
+  });
+
   it('should update first and last column parts for newly created rows', async () => {
     const initialRowCount = getPhysicalItems(grid).length;
 

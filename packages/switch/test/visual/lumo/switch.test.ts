@@ -4,7 +4,6 @@ import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/vaadin-lumo-styles/src/global/index.css';
 import '@vaadin/vaadin-lumo-styles/src/props/index.css';
 import '@vaadin/vaadin-lumo-styles/components/switch.css';
-import '../not-animated-styles.css';
 import '../../../src/vaadin-switch.js';
 import type { Switch } from '../../../src/vaadin-switch.js';
 
