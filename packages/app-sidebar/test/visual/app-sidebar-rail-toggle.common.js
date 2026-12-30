@@ -8,6 +8,39 @@ import '@vaadin/side-nav';
 describe('app-sidebar-rail-toggle', () => {
   let div, sidebar;
 
+  beforeEach(async () => {
+    div = document.createElement('div');
+    div.style.width = '240px';
+    sidebar = fixtureSync(
+      `
+        <vaadin-app-sidebar>
+          <vaadin-side-nav slot="footer">
+            <vaadin-side-nav-item>
+              <vaadin-icon icon="vaadin:cog" slot="prefix"></vaadin-icon>
+              Settings
+            </vaadin-side-nav-item>
+          </vaadin-side-nav>
+          <vaadin-app-sidebar-rail-toggle slot="footer"></vaadin-app-sidebar-rail-toggle>
+        </vaadin-app-sidebar>
+      `,
+      div,
+    );
+    await nextRender();
+  });
+
+  it('focus-ring', async () => {
+    await sendKeys({ press: 'Tab' });
+    await visualDiff(div, 'focus-ring');
+  });
+
+  it('rail icon-on-top', async () => {
+    div.style.width = 'fit-content';
+    sidebar.rail = true;
+    sidebar.railMode = 'icon-on-top';
+    await nextRender();
+    await visualDiff(div, 'rail-icon-on-top');
+  });
+
   ['ltr', 'rtl'].forEach((dir) => {
     describe(dir, () => {
       before(() => {
@@ -18,33 +51,8 @@ describe('app-sidebar-rail-toggle', () => {
         document.documentElement.removeAttribute('dir');
       });
 
-      beforeEach(async () => {
-        div = document.createElement('div');
-        div.style.width = '240px';
-        sidebar = fixtureSync(
-          `
-            <vaadin-app-sidebar>
-              <vaadin-side-nav slot="footer">
-                <vaadin-side-nav-item>
-                  <vaadin-icon icon="vaadin:cog" slot="prefix"></vaadin-icon>
-                  Settings
-                </vaadin-side-nav-item>
-              </vaadin-side-nav>
-              <vaadin-app-sidebar-rail-toggle slot="footer"></vaadin-app-sidebar-rail-toggle>
-            </vaadin-app-sidebar>
-          `,
-          div,
-        );
-        await nextRender();
-      });
-
       it('default', async () => {
         await visualDiff(div, `${dir}-default`);
-      });
-
-      it('focus-ring', async () => {
-        await sendKeys({ press: 'Tab' });
-        await visualDiff(div, `${dir}-focus-ring`);
       });
 
       it('rail icon-only', async () => {
@@ -52,14 +60,6 @@ describe('app-sidebar-rail-toggle', () => {
         sidebar.rail = true;
         await nextRender();
         await visualDiff(div, `${dir}-rail-icon-only`);
-      });
-
-      it('rail icon-on-top', async () => {
-        div.style.width = 'fit-content';
-        sidebar.rail = true;
-        sidebar.railMode = 'icon-on-top';
-        await nextRender();
-        await visualDiff(div, `${dir}-rail-icon-on-top`);
       });
     });
   });

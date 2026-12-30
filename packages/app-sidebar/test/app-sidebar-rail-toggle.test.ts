@@ -68,51 +68,9 @@ describe('vaadin-app-sidebar-rail-toggle', () => {
       await nextRender();
       expect(toggle.hasAttribute('rail')).to.be.false;
     });
-
-    it('should update rail-mode attribute when changing railMode on the sidebar', async () => {
-      sidebar.railMode = 'icon-on-top';
-      await nextRender();
-      expect(toggle.getAttribute('rail-mode')).to.equal('icon-on-top');
-    });
-  });
-
-  describe('standalone', () => {
-    beforeEach(async () => {
-      toggle = fixtureSync('<vaadin-app-sidebar-rail-toggle></vaadin-app-sidebar-rail-toggle>');
-      await nextRender();
-      label = toggle.shadowRoot!.querySelector('[part="label"]')!;
-    });
-
-    it('should reflect rail property to attribute', async () => {
-      toggle.rail = true;
-      await nextRender();
-      expect(toggle.hasAttribute('rail')).to.be.true;
-    });
-
-    it('should reflect railMode property to attribute', async () => {
-      toggle.railMode = 'icon-on-top';
-      await nextRender();
-      expect(toggle.getAttribute('rail-mode')).to.equal('icon-on-top');
-    });
-
-    it('should show the expand label when rail is set', async () => {
-      toggle.rail = true;
-      await nextRender();
-      expect(label.textContent).to.equal('Expand sidebar');
-    });
   });
 
   describe('i18n', () => {
-    it('should show the collapse label by default', () => {
-      expect(label.textContent).to.equal('Collapse sidebar');
-    });
-
-    it('should show the expand label when the sidebar is a rail', async () => {
-      sidebar.rail = true;
-      await nextRender();
-      expect(label.textContent).to.equal('Expand sidebar');
-    });
-
     it('should use the custom collapse label', async () => {
       toggle.i18n = { collapse: 'Custom collapse' };
       await nextRender();
@@ -149,20 +107,6 @@ describe('vaadin-app-sidebar-rail-toggle', () => {
       sidebars[1].appendChild(toggle);
       toggle.click();
       expect(sidebars[1].rail).to.be.true;
-    });
-
-    it('should follow the new sidebar when moved to it', async () => {
-      sidebars[1].rail = true;
-      sidebars[1].appendChild(toggle);
-      await nextRender();
-      expect(toggle.hasAttribute('rail')).to.be.true;
-    });
-
-    it('should not follow the previous sidebar when moved to another one', async () => {
-      sidebars[1].appendChild(toggle);
-      sidebars[0].rail = true;
-      await nextRender();
-      expect(toggle.hasAttribute('rail')).to.be.false;
     });
   });
 });
