@@ -151,4 +151,33 @@ export const DynamicColumnsMixin = (superClass) =>
     _isColumnElement(node) {
       return node.nodeType === Node.ELEMENT_NODE && /\bcolumn\b/u.test(node.localName);
     }
+
+    /**
+     * Shows or hides the given leaf columns on behalf of the user, and fires
+     * one `column-visibility-change` event with the columns that changed.
+     * Columns with `hidingDisabled` and columns that are already in the
+     * requested state are left out. No event is fired when nothing changed.
+     *
+     * @param {!Array<!GridColumn>} columns the leaf columns to show or hide
+     * @param {boolean} hidden whether to hide the columns
+     * @protected
+     */
+    _setColumnsHidden(columns, hidden) {
+      const changedColumns = columns.filter((column) => !column.hidingDisabled && !!column.hidden !== hidden);
+      if (changedColumns.length === 0) {
+        return;
+      }
+
+      changedColumns.forEach((column) => {
+        column.hidden = hidden;
+      });
+
+      this.dispatchEvent(
+        new CustomEvent('column-visibility-change', {
+          detail: {
+            columns: changedColumns,
+          },
+        }),
+      );
+    }
   };

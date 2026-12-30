@@ -70,6 +70,14 @@ export declare class ColumnBaseMixinClass<TItem, Column extends ColumnBaseMixinC
   header: string | null | undefined;
 
   /**
+   * The human-friendly name of the column, shown in places that list
+   * the columns of the grid, for example to let the user show or hide
+   * them. When not set, the header text of the column is used instead.
+   * The grid itself does not render the label.
+   */
+  label: string | null | undefined;
+
+  /**
    * Aligns the columns cell content horizontally.
    *
    * @attr {start|center|end|left|right} text-align
@@ -135,6 +143,16 @@ export declare class GridColumnMixinClass<
    * @attr {number} flex-grow
    */
   flexGrow: number;
+
+  /**
+   * When true, the user cannot show or hide the column, for example
+   * in a component that lists the columns of the grid. Showing and
+   * hiding the column from code with the `hidden` property is not
+   * affected.
+   *
+   * @attr {boolean} hiding-disabled
+   */
+  hidingDisabled: boolean;
 
   /**
    * Custom function for rendering the cell content.

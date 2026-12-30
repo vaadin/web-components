@@ -77,13 +77,24 @@ export type GridCellFocusEvent<TItem> = CustomEvent<{ context: GridEventContext<
 
 /**
  * Fired when the columns in the grid are reordered.
+ * `columns` holds the visible leaf columns in their new order,
+ * `allColumns` holds every leaf column in order, hidden ones included.
  */
-export type GridColumnReorderEvent<TItem> = CustomEvent<{ columns: Array<GridColumn<TItem>> }>;
+export type GridColumnReorderEvent<TItem> = CustomEvent<{
+  columns: Array<GridColumn<TItem>>;
+  allColumns: Array<GridColumn<TItem>>;
+}>;
 
 /**
  * Fired when the grid column resize is finished.
  */
 export type GridColumnResizeEvent<TItem> = CustomEvent<{ resizedColumn: GridColumn<TItem> }>;
+
+/**
+ * Fired when the user shows or hides columns of the grid.
+ * `columns` holds the leaf columns whose `hidden` property changed.
+ */
+export type GridColumnVisibilityChangeEvent<TItem> = CustomEvent<{ columns: Array<GridColumn<TItem>> }>;
 
 /**
  * Fired when the `dataProvider` property changes.
@@ -143,6 +154,8 @@ export interface GridCustomEventMap<TItem> {
   'column-reorder': GridColumnReorderEvent<TItem>;
 
   'column-resize': GridColumnResizeEvent<TItem>;
+
+  'column-visibility-change': GridColumnVisibilityChangeEvent<TItem>;
 
   'data-provider-changed': GridDataProviderChangedEvent<TItem>;
 

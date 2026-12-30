@@ -306,6 +306,7 @@ export interface GridI18n {
  * @fires {CustomEvent} cell-focus - Fired when a cell is focused with click or keyboard navigation. Use the `context` property to read event details.
  * @fires {CustomEvent} column-reorder - Fired when the columns in the grid are reordered.
  * @fires {CustomEvent} column-resize - Fired when the grid column resize is finished.
+ * @fires {CustomEvent} column-visibility-change - Fired when the user shows or hides columns of the grid.
  * @fires {CustomEvent} data-provider-changed - Fired when the `dataProvider` property changes.
  * @fires {CustomEvent} expanded-items-changed - Fired when the `expandedItems` property changes.
  * @fires {CustomEvent} grid-dragstart - Fired when starting to drag grid rows.

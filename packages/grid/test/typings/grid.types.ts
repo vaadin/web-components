@@ -39,6 +39,7 @@ import {
   type GridCellFocusEvent,
   type GridColumnReorderEvent,
   type GridColumnResizeEvent,
+  type GridColumnVisibilityChangeEvent,
   type GridDataProvider,
   type GridDataProviderCallback,
   type GridDataProviderChangedEvent,
@@ -108,11 +109,17 @@ narrowedGrid.addEventListener('cell-focus', (event) => {
 narrowedGrid.addEventListener('column-reorder', (event) => {
   assertType<GridColumnReorderEvent<TestGridItem>>(event);
   assertType<Array<GridColumn<TestGridItem>>>(event.detail.columns);
+  assertType<Array<GridColumn<TestGridItem>>>(event.detail.allColumns);
 });
 
 narrowedGrid.addEventListener('column-resize', (event) => {
   assertType<GridColumnResizeEvent<TestGridItem>>(event);
   assertType<GridColumn<TestGridItem>>(event.detail.resizedColumn);
+});
+
+narrowedGrid.addEventListener('column-visibility-change', (event) => {
+  assertType<GridColumnVisibilityChangeEvent<TestGridItem>>(event);
+  assertType<Array<GridColumn<TestGridItem>>>(event.detail.columns);
 });
 
 narrowedGrid.addEventListener('loading-changed', (event) => {
@@ -263,6 +270,8 @@ assertType<boolean>(narrowedColumn.frozenToEnd);
 assertType<boolean>(narrowedColumn.hidden);
 assertType<boolean>(narrowedColumn.rowHeader);
 assertType<string | null | undefined>(narrowedColumn.header);
+assertType<string | null | undefined>(narrowedColumn.label);
+assertType<boolean>(narrowedColumn.hidingDisabled);
 assertType<GridColumnTextAlign | null | undefined>(narrowedColumn.textAlign);
 assertType<string | null | undefined>(narrowedColumn.path);
 assertType<boolean>(narrowedColumn.autoWidth);
@@ -276,6 +285,7 @@ assertType<GridColumnGroup>(genericColumnGroup);
 const narrowedColumnGroup = genericColumnGroup as GridColumnGroup<TestGridItem>;
 assertType<HTMLElement>(narrowedColumnGroup);
 assertType<ColumnBaseMixinClass<TestGridItem, GridColumnGroup>>(narrowedColumnGroup);
+assertType<string | null | undefined>(narrowedColumnGroup.label);
 assertType<string | null | undefined>(narrowedColumnGroup.headerPartName);
 assertType<string | null | undefined>(narrowedColumnGroup.footerPartName);
 
@@ -304,6 +314,8 @@ const narrowedFilterColumn = genericFilterColumn as GridFilterColumn<TestGridIte
 assertType<GridColumn<TestGridItem>>(narrowedFilterColumn);
 assertType<string | null | undefined>(narrowedFilterColumn.header);
 assertType<string | null | undefined>(narrowedFilterColumn.path);
+assertType<string | null | undefined>(narrowedFilterColumn.label);
+assertType<boolean>(narrowedFilterColumn.hidingDisabled);
 
 /* GridSelectionColumn */
 const genericSelectionColumn = document.createElement('vaadin-grid-selection-column');
@@ -322,6 +334,8 @@ assertType<string | null | undefined>(narrowedSelectionColumn.width);
 assertType<number>(narrowedSelectionColumn.flexGrow);
 assertType<boolean>(narrowedSelectionColumn.selectAll);
 assertType<boolean>(narrowedSelectionColumn.autoSelect);
+assertType<string | null | undefined>(narrowedSelectionColumn.label);
+assertType<boolean>(narrowedSelectionColumn.hidingDisabled);
 
 /* GridSortColumn */
 const genericSortColumn = document.createElement('vaadin-grid-sort-column');
@@ -331,6 +345,8 @@ const narrowedSortColumn = genericSortColumn as GridSortColumn<TestGridItem>;
 assertType<GridColumn<TestGridItem>>(narrowedSortColumn);
 assertType<string | null | undefined>(narrowedSortColumn.path);
 assertType<GridSorterDirection | null | undefined>(narrowedSortColumn.direction);
+assertType<string | null | undefined>(narrowedSortColumn.label);
+assertType<boolean>(narrowedSortColumn.hidingDisabled);
 
 narrowedSortColumn.addEventListener('direction-changed', (event) => {
   assertType<GridSortColumnDirectionChangedEvent>(event);
@@ -362,6 +378,8 @@ assertType<GridTreeColumn>(genericTreeColumn);
 const narrowedTreeColumn = genericTreeColumn as GridTreeColumn<TestGridItem>;
 assertType<GridColumn<TestGridItem>>(narrowedTreeColumn);
 assertType<string | null | undefined>(narrowedTreeColumn.path);
+assertType<string | null | undefined>(narrowedTreeColumn.label);
+assertType<boolean>(narrowedTreeColumn.hidingDisabled);
 
 /* GridTreeToggle */
 const treeToggle = document.createElement('vaadin-grid-tree-toggle');
