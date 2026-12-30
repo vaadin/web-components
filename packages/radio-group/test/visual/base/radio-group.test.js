@@ -1,7 +1,6 @@
 import { sendKeys } from '@vaadin/test-runner-commands';
 import { fixtureSync } from '@vaadin/testing-helpers/dist/fixture.js';
 import { visualDiff } from '@web/test-runner-visual-regression';
-import '../not-animated-styles.css';
 import '../../../src/vaadin-radio-group.js';
 
 describe('radio-group', () => {

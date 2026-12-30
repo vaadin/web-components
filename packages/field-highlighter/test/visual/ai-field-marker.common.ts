@@ -1,7 +1,6 @@
 import { sendKeys } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
-import './ai-field-marker-not-animated-styles.css';
 import '@vaadin/text-field/src/vaadin-text-field.js';
 import '../../src/vaadin-ai-field-marker.js';
 import type { TextField } from '@vaadin/text-field/src/vaadin-text-field.js';
