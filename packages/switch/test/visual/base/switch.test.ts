@@ -1,7 +1,6 @@
 import { sendKeys } from '@vaadin/test-runner-commands';
 import { fixtureSync } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
-import '../not-animated-styles.css';
 import '../../../src/vaadin-switch.js';
 import type { Switch } from '../../../src/vaadin-switch.js';
 
