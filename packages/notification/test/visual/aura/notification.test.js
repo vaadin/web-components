@@ -1,8 +1,8 @@
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/aura/aura.css';
-import '../../not-animated-styles.css';
 import '../../../vaadin-notification.js';
+import { closeNotification } from '../helpers.js';
 
 describe('notification', () => {
   let element;
@@ -14,8 +14,8 @@ describe('notification', () => {
     };
   });
 
-  afterEach(() => {
-    element.opened = false;
+  afterEach(async () => {
+    await closeNotification(element);
   });
 
   [
@@ -48,8 +48,8 @@ describe('variants', () => {
     };
   });
 
-  afterEach(() => {
-    element.opened = false;
+  afterEach(async () => {
+    await closeNotification(element);
   });
 
   describe('class', () => {
