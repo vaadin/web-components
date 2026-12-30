@@ -2,6 +2,7 @@ import { expect } from '@vaadin/chai-plugins';
 import { sendKeys } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import './enable-feature-flag.js';
+import '../vaadin-app-sidebar.js';
 import '../vaadin-app-sidebar-rail-toggle.js';
 import type { AppSidebar } from '../vaadin-app-sidebar.js';
 import type { AppSidebarRailToggle } from '../vaadin-app-sidebar-rail-toggle.js';

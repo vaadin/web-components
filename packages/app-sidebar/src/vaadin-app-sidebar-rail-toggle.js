@@ -10,7 +10,6 @@ import { I18nMixin } from '@vaadin/component-base/src/i18n-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { appSidebarRailToggleStyles } from './styles/vaadin-app-sidebar-rail-toggle-base-styles.js';
-import { AppSidebar } from './vaadin-app-sidebar.js';
 
 const DEFAULT_I18N = {
   collapse: 'Collapse sidebar',
@@ -164,7 +163,10 @@ class AppSidebarRailToggle extends I18nMixin(ElementMixin(PolylitMixin(LumoInjec
   constructor() {
     super();
 
-    this.addEventListener('click', () => this.#onClick());
+    this.addEventListener('click', () => {
+      /** @internal to not document it in CEM */
+      this.dispatchEvent(new CustomEvent('app-sidebar-rail-toggle-click', { bubbles: true }));
+    });
   }
 
   /** @protected */
@@ -175,13 +177,6 @@ class AppSidebarRailToggle extends I18nMixin(ElementMixin(PolylitMixin(LumoInjec
         <span part="label">${this.rail ? this.__effectiveI18n.expand : this.__effectiveI18n.collapse}</span>
       </button>
     `;
-  }
-
-  #onClick() {
-    const sidebar = this.parentElement;
-    if (sidebar instanceof AppSidebar) {
-      sidebar.rail = !sidebar.rail;
-    }
   }
 }
 

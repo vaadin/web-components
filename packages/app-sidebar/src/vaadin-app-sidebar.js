@@ -160,6 +160,12 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     };
   }
 
+  constructor() {
+    super();
+
+    this.addEventListener('app-sidebar-rail-toggle-click', (e) => this.#onRailToggleClick(e));
+  }
+
   /** @protected */
   render() {
     return html`
@@ -215,6 +221,12 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     this.toggleAttribute('has-header', !!this.querySelector(':scope > [slot="header-content"]'));
     this.toggleAttribute('has-footer', !!this.querySelector(':scope > [slot="footer"]'));
     this.#updateChildren();
+  }
+
+  #onRailToggleClick(e) {
+    if (e.target.parentElement === this) {
+      this.rail = !this.rail;
+    }
   }
 
   #updateChildren() {
