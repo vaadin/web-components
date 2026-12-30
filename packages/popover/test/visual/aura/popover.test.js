@@ -23,28 +23,16 @@ describe('popover', () => {
     await nextRender();
   });
 
-  [
-    'top-start',
-    'top',
-    'top-end',
-    'bottom-start',
-    'bottom',
-    'bottom-end',
-    'start-top',
-    'start',
-    'start-bottom',
-    'end-top',
-    'end',
-    'end-bottom',
-  ].forEach((position) => {
-    it(position, async () => {
-      element.position = position;
-      await nextUpdate(element);
-      target.click();
-      await nextRender();
-      await visualDiff(div, position);
-    });
+  it('bottom-start', async () => {
+    element.position = 'bottom-start';
+    await nextUpdate(element);
+    target.click();
+    await nextRender();
+    await visualDiff(div, 'bottom-start');
+  });
 
+  // Aura applies its shadow to the arrow, which is rotated differently on each side
+  ['top', 'bottom', 'start', 'end'].forEach((position) => {
     it(`${position} arrow`, async () => {
       element.setAttribute('theme', 'arrow');
       element.position = position;
