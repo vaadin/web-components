@@ -2,7 +2,7 @@ import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/button/src/vaadin-button.js';
 import '../../../src/vaadin-notification.js';
-import { closeNotification } from '../helpers.js';
+import { close } from '../helpers.js';
 
 describe('notification', () => {
   let element;
@@ -15,7 +15,7 @@ describe('notification', () => {
   });
 
   afterEach(async () => {
-    await closeNotification(element);
+    await close(element);
   });
 
   ['ltr', 'rtl'].forEach((dir) => {

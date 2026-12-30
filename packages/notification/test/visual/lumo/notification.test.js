@@ -6,7 +6,7 @@ import '@vaadin/vaadin-lumo-styles/components/button.css';
 import '@vaadin/vaadin-lumo-styles/components/notification.css';
 import '@vaadin/button';
 import '../../../vaadin-notification.js';
-import { closeNotification } from '../helpers.js';
+import { close } from '../helpers.js';
 
 describe('notification', () => {
   let element;
@@ -19,7 +19,7 @@ describe('notification', () => {
   });
 
   afterEach(async () => {
-    await closeNotification(element);
+    await close(element);
   });
 
   [
@@ -53,7 +53,7 @@ describe('themes', () => {
   });
 
   afterEach(async () => {
-    await closeNotification(element);
+    await close(element);
   });
 
   ['info', 'primary', 'warning', 'success', 'error'].forEach((variant) => {
