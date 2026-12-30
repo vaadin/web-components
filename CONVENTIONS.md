@@ -190,10 +190,8 @@ Do not use real timers for tasks that take longer than 100ms. Set up `sinon.useF
 
 Call `resetUniqueId()` from `@vaadin/component-base/src/unique-id-utils.js` in the `beforeEach` of snapshot tests, so that generated IDs (e.g. the ones used for FieldMixin ARIA attributes) are stable between runs.
 
-Do not disable CSS animations or hide the caret in a visual test only to make its screenshot stable. Every screenshot finishes CSS transitions and finite animations, cancels infinite animations and hides the caret. Overlay animations are disabled globally in `wtr-utils.js`. To capture a frame of an infinite animation, set its `playbackRate` to `0` and its `currentTime` to a fixed value.
+Do not disable CSS animations or hide the caret in a visual test only to make its screenshot stable, since the test runner does both. See "Animations in visual tests" in `guidelines/testing.md` for exceptions.
 
-Import a `not-animated-styles` file from the `test` folder of the package, or create one, only when an animation affects more than the screenshot:
+To freeze an infinite animation at a specific frame in a visual test, set its `playbackRate` to `0` and its `currentTime` to a fixed value. Do not use `pause()`, since taking a screenshot cancels a paused infinite animation.
 
-- The animation breaks a timing-sensitive unit test.
-- JavaScript runs the animation, as in `charts`.
-- The closing animation keeps an element in the DOM when the next test starts, as in `notification`.
+When animations break a timing-sensitive unit test, import a `not-animated-styles` file from the `test` folder of the package, or create one if none exists.
