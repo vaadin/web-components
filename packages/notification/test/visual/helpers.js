@@ -7,7 +7,6 @@ import { oneEvent } from '@vaadin/testing-helpers';
 export async function close(notification) {
   const closed = oneEvent(notification, 'closed');
   notification.opened = false;
-  const card = document.querySelector('vaadin-notification-card');
-  card.getAnimations().forEach((animation) => animation.finish());
+  notification._card.getAnimations().forEach((animation) => animation.finish());
   await closed;
 }
