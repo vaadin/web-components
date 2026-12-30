@@ -1,30 +1,15 @@
 import { sendKeys } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
-import '@vaadin/icon';
-import '@vaadin/icons';
-import '@vaadin/side-nav';
 
 describe('app-sidebar-rail-toggle', () => {
-  let div, sidebar;
+  let div, element;
 
   beforeEach(async () => {
     div = document.createElement('div');
-    div.style.width = '240px';
-    sidebar = fixtureSync(
-      `
-        <vaadin-app-sidebar>
-          <vaadin-side-nav slot="footer">
-            <vaadin-side-nav-item>
-              <vaadin-icon icon="vaadin:cog" slot="prefix"></vaadin-icon>
-              Settings
-            </vaadin-side-nav-item>
-          </vaadin-side-nav>
-          <vaadin-app-sidebar-rail-toggle slot="footer"></vaadin-app-sidebar-rail-toggle>
-        </vaadin-app-sidebar>
-      `,
-      div,
-    );
+    div.style.display = 'inline-block';
+    div.style.padding = '10px';
+    element = fixtureSync('<vaadin-app-sidebar-rail-toggle></vaadin-app-sidebar-rail-toggle>', div);
     await nextRender();
   });
 
@@ -34,9 +19,8 @@ describe('app-sidebar-rail-toggle', () => {
   });
 
   it('rail icon-on-top', async () => {
-    div.style.width = 'fit-content';
-    sidebar.rail = true;
-    sidebar.railMode = 'icon-on-top';
+    element.rail = true;
+    element.railMode = 'icon-on-top';
     await nextRender();
     await visualDiff(div, 'rail-icon-on-top');
   });
@@ -56,8 +40,7 @@ describe('app-sidebar-rail-toggle', () => {
       });
 
       it('rail icon-only', async () => {
-        div.style.width = 'fit-content';
-        sidebar.rail = true;
+        element.rail = true;
         await nextRender();
         await visualDiff(div, `${dir}-rail-icon-only`);
       });
