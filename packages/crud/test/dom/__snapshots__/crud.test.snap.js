@@ -109,7 +109,7 @@ snapshots["vaadin-crud host default"] =
     </vaadin-grid-column-group>
     <vaadin-crud-edit-column>
     </vaadin-crud-edit-column>
-    <vaadin-grid-cell-content slot="vaadin-grid-header-cell-content-0-0">
+    <vaadin-grid-cell-content>
       <vaadin-grid-sorter
         aria-label="Sort by Name"
         path="name"
@@ -117,7 +117,7 @@ snapshots["vaadin-crud host default"] =
         Name
       </vaadin-grid-sorter>
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-header-cell-content-0-2">
+    <vaadin-grid-cell-content>
       <vaadin-grid-sorter
         aria-label="Sort by Age"
         path="age"
@@ -125,9 +125,9 @@ snapshots["vaadin-crud host default"] =
         Age
       </vaadin-grid-sorter>
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-header-cell-content-0-4">
+    <vaadin-grid-cell-content>
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-header-cell-content-1-1">
+    <vaadin-grid-cell-content>
       <vaadin-grid-filter
         aria-label="Filter by Name"
         path="name"
@@ -158,7 +158,7 @@ snapshots["vaadin-crud host default"] =
         </vaadin-text-field>
       </vaadin-grid-filter>
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-header-cell-content-1-3">
+    <vaadin-grid-cell-content>
       <vaadin-grid-filter
         aria-label="Filter by Age"
         path="age"
@@ -189,33 +189,33 @@ snapshots["vaadin-crud host default"] =
         </vaadin-text-field>
       </vaadin-grid-filter>
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-header-cell-content-1-4">
+    <vaadin-grid-cell-content>
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-footer-cell-content-1-1">
+    <vaadin-grid-cell-content>
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-footer-cell-content-1-3">
+    <vaadin-grid-cell-content>
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-footer-cell-content-1-4">
+    <vaadin-grid-cell-content>
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-footer-cell-content-0-0">
+    <vaadin-grid-cell-content>
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-footer-cell-content-0-2">
+    <vaadin-grid-cell-content>
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-footer-cell-content-0-4">
+    <vaadin-grid-cell-content>
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-sizer-cell-content-1">
+    <vaadin-grid-cell-content>
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-sizer-cell-content-3">
+    <vaadin-grid-cell-content>
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-sizer-cell-content-4">
+    <vaadin-grid-cell-content>
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-body-cell-content-13-1">
+    <vaadin-grid-cell-content>
       John
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-body-cell-content-13-3">
+    <vaadin-grid-cell-content>
       30
     </vaadin-grid-cell-content>
-    <vaadin-grid-cell-content slot="vaadin-grid-body-cell-content-13-4">
+    <vaadin-grid-cell-content>
       <vaadin-crud-edit
         aria-label="Edit"
         role="button"

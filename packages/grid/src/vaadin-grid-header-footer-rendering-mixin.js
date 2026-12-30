@@ -97,7 +97,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
       });
     }
 
-    #headerRowTemplate = ({ level, cells, isLastRow, isFirstRow, isRowVisible }) => {
+    #headerRowTemplate = ({ cells, isLastRow, isFirstRow, isRowVisible }) => {
       const rowParts = {
         'first-header-row': isFirstRow,
         'last-header-row': isLastRow,
@@ -151,9 +151,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
                   tabindex="-1"
                   ._column=${column}
                 >
-                  ${cellContent(this, `vaadin-grid-header-cell-content-${level}-${column._id}`, {
-                    textAlign: column.textAlign,
-                  })}
+                  ${cellContent(this, { textAlign: column.textAlign })}
                   ${column.resizable ? html`<div part="resize-handle" class="resize-handle"></div>` : nothing}
                 </th>
               `);
@@ -180,7 +178,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
       });
     }
 
-    #footerRowTemplate = ({ level, cells, isLastRow, isFirstRow, isRowVisible }) => {
+    #footerRowTemplate = ({ cells, isLastRow, isFirstRow, isRowVisible }) => {
       const rowParts = {
         'first-footer-row': isFirstRow,
         'last-footer-row': isLastRow,
@@ -234,9 +232,7 @@ export const HeaderFooterRenderingMixin = (superClass) =>
                   tabindex="-1"
                   ._column=${column}
                 >
-                  ${cellContent(this, `vaadin-grid-footer-cell-content-${level}-${column._id}`, {
-                    textAlign: column.textAlign,
-                  })}
+                  ${cellContent(this, { textAlign: column.textAlign })}
                 </td>
               `);
             },
@@ -250,7 +246,6 @@ export const HeaderFooterRenderingMixin = (superClass) =>
         const visibleColumns = columns.filter((column) => !column.hidden);
 
         return {
-          level,
           cells: columns.map((column) => {
             return {
               column,

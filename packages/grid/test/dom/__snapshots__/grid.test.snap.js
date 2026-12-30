@@ -7,30 +7,30 @@ snapshots["vaadin-grid basic host default"] =
   </vaadin-grid-column>
   <vaadin-grid-column path="name.last">
   </vaadin-grid-column>
-  <vaadin-grid-cell-content slot="vaadin-grid-header-cell-content-0-0">
+  <vaadin-grid-cell-content>
     First
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content slot="vaadin-grid-header-cell-content-0-1">
+  <vaadin-grid-cell-content>
     Last
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content slot="vaadin-grid-footer-cell-content-0-0">
+  <vaadin-grid-cell-content>
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content slot="vaadin-grid-footer-cell-content-0-1">
+  <vaadin-grid-cell-content>
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content slot="vaadin-grid-sizer-cell-content-0">
+  <vaadin-grid-cell-content>
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content slot="vaadin-grid-sizer-cell-content-1">
+  <vaadin-grid-cell-content>
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content slot="vaadin-grid-body-cell-content-2-0">
+  <vaadin-grid-cell-content>
     Laura
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content slot="vaadin-grid-body-cell-content-2-1">
+  <vaadin-grid-cell-content>
     Arnaud
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content slot="vaadin-grid-body-cell-content-3-0">
+  <vaadin-grid-cell-content>
     Fabien
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content slot="vaadin-grid-body-cell-content-3-1">
+  <vaadin-grid-cell-content>
     Le gall
   </vaadin-grid-cell-content>
 </vaadin-grid>
@@ -64,7 +64,7 @@ snapshots["vaadin-grid basic shadow default"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -73,7 +73,7 @@ snapshots["vaadin-grid basic shadow default"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -99,7 +99,7 @@ snapshots["vaadin-grid basic shadow default"] =
           style="width:100px;flex-grow:1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-header-cell-content-0-0">
+          <slot>
           </slot>
         </th>
         <th
@@ -110,7 +110,7 @@ snapshots["vaadin-grid basic shadow default"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-header-cell-content-0-1">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -142,7 +142,7 @@ snapshots["vaadin-grid basic shadow default"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-body-cell-content-2-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -154,7 +154,7 @@ snapshots["vaadin-grid basic shadow default"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-2-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -180,7 +180,7 @@ snapshots["vaadin-grid basic shadow default"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-3-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -192,7 +192,7 @@ snapshots["vaadin-grid basic shadow default"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-3-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -233,7 +233,7 @@ snapshots["vaadin-grid basic shadow default"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-0-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -244,7 +244,7 @@ snapshots["vaadin-grid basic shadow default"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-0-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -293,7 +293,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -302,7 +302,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -328,7 +328,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           style="width:100px;flex-grow:1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-header-cell-content-0-0">
+          <slot>
           </slot>
         </th>
         <th
@@ -339,7 +339,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-header-cell-content-0-1">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -372,7 +372,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-body-cell-content-2-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -384,7 +384,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-2-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -410,7 +410,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-3-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -422,7 +422,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-3-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -463,7 +463,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-0-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -474,7 +474,7 @@ snapshots["vaadin-grid basic shadow selected"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-0-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -523,7 +523,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -532,7 +532,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -558,7 +558,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           style="width:100px;flex-grow:1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-header-cell-content-0-0">
+          <slot>
           </slot>
         </th>
         <th
@@ -569,7 +569,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-header-cell-content-0-1">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -601,7 +601,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-body-cell-content-2-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -613,7 +613,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-2-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -639,7 +639,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-3-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -651,7 +651,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-3-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -692,7 +692,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-0-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -703,7 +703,7 @@ snapshots["vaadin-grid basic shadow details opened"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-0-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -752,7 +752,7 @@ snapshots["vaadin-grid basic shadow hidden column"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -779,7 +779,7 @@ snapshots["vaadin-grid basic shadow hidden column"] =
           style="width:100px;flex-grow:1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-header-cell-content-0-1">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -812,7 +812,7 @@ snapshots["vaadin-grid basic shadow hidden column"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-body-cell-content-2-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -839,7 +839,7 @@ snapshots["vaadin-grid basic shadow hidden column"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-3-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -881,7 +881,7 @@ snapshots["vaadin-grid basic shadow hidden column"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-0-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -930,7 +930,7 @@ snapshots["vaadin-grid basic shadow hidden column selected"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -957,7 +957,7 @@ snapshots["vaadin-grid basic shadow hidden column selected"] =
           style="width:100px;flex-grow:1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-header-cell-content-0-1">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -991,7 +991,7 @@ snapshots["vaadin-grid basic shadow hidden column selected"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-body-cell-content-2-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1018,7 +1018,7 @@ snapshots["vaadin-grid basic shadow hidden column selected"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-3-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1060,7 +1060,7 @@ snapshots["vaadin-grid basic shadow hidden column selected"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-0-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1110,7 +1110,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -1119,7 +1119,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1145,7 +1145,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           style="width:100px;flex-grow:1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-header-cell-content-0-0">
+          <slot>
           </slot>
         </th>
         <th
@@ -1156,7 +1156,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-header-cell-content-0-1">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -1188,7 +1188,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-body-cell-content-2-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -1200,7 +1200,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-2-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1226,7 +1226,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-3-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -1238,7 +1238,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-3-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1279,7 +1279,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           style="width:100px;flex-grow:1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-footer-cell-content-0-0">
+          <slot>
           </slot>
         </td>
         <td
@@ -1290,7 +1290,7 @@ snapshots["vaadin-grid basic shadow with footer"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-0-1">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1340,7 +1340,7 @@ snapshots["vaadin-grid column groups default"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-1">
+          <slot>
           </slot>
         </td>
         <td
@@ -1349,7 +1349,7 @@ snapshots["vaadin-grid column groups default"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-2">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1377,7 +1377,7 @@ snapshots["vaadin-grid column groups default"] =
           style="width:calc(100px + 100px);flex-grow:2;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-header-cell-content-0-0">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -1397,7 +1397,7 @@ snapshots["vaadin-grid column groups default"] =
           style="width:100px;flex-grow:1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-header-cell-content-1-1">
+          <slot>
           </slot>
         </th>
         <th
@@ -1408,7 +1408,7 @@ snapshots["vaadin-grid column groups default"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-header-cell-content-1-2">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -1440,7 +1440,7 @@ snapshots["vaadin-grid column groups default"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-body-cell-content-3-1">
+          <slot>
           </slot>
         </td>
         <td
@@ -1452,7 +1452,7 @@ snapshots["vaadin-grid column groups default"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-3-2">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1478,7 +1478,7 @@ snapshots["vaadin-grid column groups default"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-4-1">
+          <slot>
           </slot>
         </td>
         <td
@@ -1490,7 +1490,7 @@ snapshots["vaadin-grid column groups default"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-4-2">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1532,7 +1532,7 @@ snapshots["vaadin-grid column groups default"] =
           style="width:100px;flex-grow:1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-footer-cell-content-1-1">
+          <slot>
           </slot>
         </td>
         <td
@@ -1543,7 +1543,7 @@ snapshots["vaadin-grid column groups default"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-1-2">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1565,7 +1565,7 @@ snapshots["vaadin-grid column groups default"] =
           style="width:calc(100px + 100px);flex-grow:2;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-0-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1611,7 +1611,7 @@ snapshots["vaadin-grid column groups with header"] =
       style="width:calc(100px + 100px);flex-grow:2;"
       tabindex="-1"
     >
-      <slot name="vaadin-grid-header-cell-content-0-0">
+      <slot>
       </slot>
     </th>
   </tr>
@@ -1631,7 +1631,7 @@ snapshots["vaadin-grid column groups with header"] =
       style="width:100px;flex-grow:1;"
       tabindex="0"
     >
-      <slot name="vaadin-grid-header-cell-content-1-1">
+      <slot>
       </slot>
     </th>
     <th
@@ -1642,7 +1642,7 @@ snapshots["vaadin-grid column groups with header"] =
       style="width:100px;flex-grow:1;"
       tabindex="-1"
     >
-      <slot name="vaadin-grid-header-cell-content-1-2">
+      <slot>
       </slot>
     </th>
   </tr>
@@ -1672,7 +1672,7 @@ snapshots["vaadin-grid column groups with footer"] =
       style="width:100px;flex-grow:1;"
       tabindex="0"
     >
-      <slot name="vaadin-grid-footer-cell-content-1-1">
+      <slot>
       </slot>
     </td>
     <td
@@ -1683,7 +1683,7 @@ snapshots["vaadin-grid column groups with footer"] =
       style="width:100px;flex-grow:1;"
       tabindex="-1"
     >
-      <slot name="vaadin-grid-footer-cell-content-1-2">
+      <slot>
       </slot>
     </td>
   </tr>
@@ -1705,7 +1705,7 @@ snapshots["vaadin-grid column groups with footer"] =
       style="width:calc(100px + 100px);flex-grow:2;"
       tabindex="-1"
     >
-      <slot name="vaadin-grid-footer-cell-content-0-0">
+      <slot>
       </slot>
     </td>
   </tr>
@@ -1739,7 +1739,7 @@ snapshots["vaadin-grid hidden column group with group header"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1765,7 +1765,7 @@ snapshots["vaadin-grid hidden column group with group header"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-header-cell-content-0-0">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -1785,7 +1785,7 @@ snapshots["vaadin-grid hidden column group with group header"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-header-cell-content-1-0">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -1818,7 +1818,7 @@ snapshots["vaadin-grid hidden column group with group header"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-body-cell-content-3-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1845,7 +1845,7 @@ snapshots["vaadin-grid hidden column group with group header"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-4-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1887,7 +1887,7 @@ snapshots["vaadin-grid hidden column group with group header"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-1-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1907,7 +1907,7 @@ snapshots["vaadin-grid hidden column group with group header"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-0-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1956,7 +1956,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -1982,7 +1982,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-header-cell-content-0-0">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -2003,7 +2003,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
           style="width:100px;flex-grow:1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-header-cell-content-1-0">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -2036,7 +2036,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-body-cell-content-3-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -2063,7 +2063,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-4-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -2105,7 +2105,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-1-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -2125,7 +2125,7 @@ snapshots["vaadin-grid hidden column group with group and column header"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-0-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -2173,7 +2173,7 @@ snapshots["vaadin-grid hidden column group with group footer"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -2199,7 +2199,7 @@ snapshots["vaadin-grid hidden column group with group footer"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-header-cell-content-0-0">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -2219,7 +2219,7 @@ snapshots["vaadin-grid hidden column group with group footer"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-header-cell-content-1-0">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -2252,7 +2252,7 @@ snapshots["vaadin-grid hidden column group with group footer"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-body-cell-content-3-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -2279,7 +2279,7 @@ snapshots["vaadin-grid hidden column group with group footer"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-4-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -2321,7 +2321,7 @@ snapshots["vaadin-grid hidden column group with group footer"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-1-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -2341,7 +2341,7 @@ snapshots["vaadin-grid hidden column group with group footer"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-0-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -2384,7 +2384,7 @@ snapshots["vaadin-grid column reordering reordered"] =
       role="gridcell"
       style="width: 100px; flex-grow: 1;"
     >
-      <slot name="vaadin-grid-sizer-cell-content-1">
+      <slot>
       </slot>
     </td>
     <td
@@ -2394,7 +2394,7 @@ snapshots["vaadin-grid column reordering reordered"] =
       role="gridcell"
       style="width: 100px; flex-grow: 1;"
     >
-      <slot name="vaadin-grid-sizer-cell-content-0">
+      <slot>
       </slot>
     </td>
   </caption>
@@ -2420,7 +2420,7 @@ snapshots["vaadin-grid column reordering reordered"] =
         style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-header-cell-content-0-1">
+        <slot>
         </slot>
       </th>
       <th
@@ -2432,7 +2432,7 @@ snapshots["vaadin-grid column reordering reordered"] =
         style="width:100px;flex-grow:1;"
         tabindex="0"
       >
-        <slot name="vaadin-grid-header-cell-content-0-0">
+        <slot>
         </slot>
       </th>
     </tr>
@@ -2465,7 +2465,7 @@ snapshots["vaadin-grid column reordering reordered"] =
         style="width: 100px; flex-grow: 1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-body-cell-content-2-1">
+        <slot>
         </slot>
       </td>
       <td
@@ -2478,7 +2478,7 @@ snapshots["vaadin-grid column reordering reordered"] =
         style="width: 100px; flex-grow: 1;"
         tabindex="0"
       >
-        <slot name="vaadin-grid-body-cell-content-2-0">
+        <slot>
         </slot>
       </td>
     </tr>
@@ -2505,7 +2505,7 @@ snapshots["vaadin-grid column reordering reordered"] =
         style="width: 100px; flex-grow: 1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-body-cell-content-3-1">
+        <slot>
         </slot>
       </td>
       <td
@@ -2518,7 +2518,7 @@ snapshots["vaadin-grid column reordering reordered"] =
         style="width: 100px; flex-grow: 1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-body-cell-content-3-0">
+        <slot>
         </slot>
       </td>
     </tr>
@@ -2560,7 +2560,7 @@ snapshots["vaadin-grid column reordering reordered"] =
         style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-footer-cell-content-0-1">
+        <slot>
         </slot>
       </td>
       <td
@@ -2572,7 +2572,7 @@ snapshots["vaadin-grid column reordering reordered"] =
         style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-footer-cell-content-0-0">
+        <slot>
         </slot>
       </td>
     </tr>
@@ -2602,7 +2602,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
       role="gridcell"
       style="width: 100px; flex-grow: 1;"
     >
-      <slot name="vaadin-grid-sizer-cell-content-1">
+      <slot>
       </slot>
     </td>
     <td
@@ -2612,7 +2612,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
       role="gridcell"
       style="width: 100px; flex-grow: 1;"
     >
-      <slot name="vaadin-grid-sizer-cell-content-0">
+      <slot>
       </slot>
     </td>
   </caption>
@@ -2638,7 +2638,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
         style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-header-cell-content-0-1">
+        <slot>
         </slot>
       </th>
       <th
@@ -2650,7 +2650,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
         style="width:100px;flex-grow:1;"
         tabindex="0"
       >
-        <slot name="vaadin-grid-header-cell-content-0-0">
+        <slot>
         </slot>
       </th>
     </tr>
@@ -2685,7 +2685,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
         style="width: 100px; flex-grow: 1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-body-cell-content-2-1">
+        <slot>
         </slot>
       </td>
       <td
@@ -2699,7 +2699,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
         style="width: 100px; flex-grow: 1;"
         tabindex="0"
       >
-        <slot name="vaadin-grid-body-cell-content-2-0">
+        <slot>
         </slot>
       </td>
       <td
@@ -2712,7 +2712,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
         style="transform: translate(0px, 0px);"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-details-cell-content-2">
+        <slot>
         </slot>
       </td>
     </tr>
@@ -2740,7 +2740,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
         style="width: 100px; flex-grow: 1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-body-cell-content-3-1">
+        <slot>
         </slot>
       </td>
       <td
@@ -2754,7 +2754,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
         style="width: 100px; flex-grow: 1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-body-cell-content-3-0">
+        <slot>
         </slot>
       </td>
       <td
@@ -2768,7 +2768,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
         style="transform: translate(0px, 0px);"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-details-cell-content-3">
+        <slot>
         </slot>
       </td>
     </tr>
@@ -2810,7 +2810,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
         style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-footer-cell-content-0-1">
+        <slot>
         </slot>
       </td>
       <td
@@ -2822,7 +2822,7 @@ snapshots["vaadin-grid column reordering reordered details opened"] =
         style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-footer-cell-content-0-0">
+        <slot>
         </slot>
       </td>
     </tr>
@@ -2840,44 +2840,32 @@ snapshots["vaadin-grid column text align default"] =
   </vaadin-grid-column>
   <vaadin-grid-column path="name.last">
   </vaadin-grid-column>
-  <vaadin-grid-cell-content
-    slot="vaadin-grid-header-cell-content-0-0"
-    style="text-align: right;"
-  >
+  <vaadin-grid-cell-content style="text-align: right;">
     Header
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content slot="vaadin-grid-header-cell-content-0-1">
+  <vaadin-grid-cell-content>
     Header
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content
-    slot="vaadin-grid-footer-cell-content-0-0"
-    style="text-align: right;"
-  >
+  <vaadin-grid-cell-content style="text-align: right;">
     Footer
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content slot="vaadin-grid-footer-cell-content-0-1">
+  <vaadin-grid-cell-content>
     Footer
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content slot="vaadin-grid-sizer-cell-content-0">
+  <vaadin-grid-cell-content>
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content slot="vaadin-grid-sizer-cell-content-1">
+  <vaadin-grid-cell-content>
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content
-    slot="vaadin-grid-body-cell-content-2-0"
-    style="text-align: right;"
-  >
+  <vaadin-grid-cell-content style="text-align: right;">
     Laura
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content slot="vaadin-grid-body-cell-content-2-1">
+  <vaadin-grid-cell-content>
     Arnaud
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content
-    slot="vaadin-grid-body-cell-content-3-0"
-    style="text-align: right;"
-  >
+  <vaadin-grid-cell-content style="text-align: right;">
     Fabien
   </vaadin-grid-cell-content>
-  <vaadin-grid-cell-content slot="vaadin-grid-body-cell-content-3-1">
+  <vaadin-grid-cell-content>
     Le gall
   </vaadin-grid-cell-content>
 </vaadin-grid>
@@ -2905,7 +2893,7 @@ snapshots["vaadin-grid column custom part names default"] =
       role="gridcell"
       style="width: 100px; flex-grow: 1;"
     >
-      <slot name="vaadin-grid-sizer-cell-content-1">
+      <slot>
       </slot>
     </td>
     <td
@@ -2914,7 +2902,7 @@ snapshots["vaadin-grid column custom part names default"] =
       role="gridcell"
       style="width: 100px; flex-grow: 1;"
     >
-      <slot name="vaadin-grid-sizer-cell-content-2">
+      <slot>
       </slot>
     </td>
   </caption>
@@ -2940,7 +2928,7 @@ snapshots["vaadin-grid column custom part names default"] =
         style="width:calc(100px);flex-grow:1;"
         tabindex="0"
       >
-        <slot name="vaadin-grid-header-cell-content-0-0">
+        <slot>
         </slot>
       </th>
       <th
@@ -2951,7 +2939,7 @@ snapshots["vaadin-grid column custom part names default"] =
         style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-header-cell-content-0-2">
+        <slot>
         </slot>
       </th>
     </tr>
@@ -2971,7 +2959,7 @@ snapshots["vaadin-grid column custom part names default"] =
         style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-header-cell-content-1-1">
+        <slot>
         </slot>
       </th>
       <th
@@ -2982,7 +2970,7 @@ snapshots["vaadin-grid column custom part names default"] =
         style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-header-cell-content-1-2">
+        <slot>
         </slot>
       </th>
     </tr>
@@ -3014,7 +3002,7 @@ snapshots["vaadin-grid column custom part names default"] =
         style="width: 100px; flex-grow: 1;"
         tabindex="0"
       >
-        <slot name="vaadin-grid-body-cell-content-3-1">
+        <slot>
         </slot>
       </td>
       <td
@@ -3026,7 +3014,7 @@ snapshots["vaadin-grid column custom part names default"] =
         style="width: 100px; flex-grow: 1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-body-cell-content-3-2">
+        <slot>
         </slot>
       </td>
     </tr>
@@ -3052,7 +3040,7 @@ snapshots["vaadin-grid column custom part names default"] =
         style="width: 100px; flex-grow: 1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-body-cell-content-4-1">
+        <slot>
         </slot>
       </td>
       <td
@@ -3064,7 +3052,7 @@ snapshots["vaadin-grid column custom part names default"] =
         style="width: 100px; flex-grow: 1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-body-cell-content-4-2">
+        <slot>
         </slot>
       </td>
     </tr>
@@ -3106,7 +3094,7 @@ snapshots["vaadin-grid column custom part names default"] =
         style="width:100px;flex-grow:1;"
         tabindex="0"
       >
-        <slot name="vaadin-grid-footer-cell-content-1-1">
+        <slot>
         </slot>
       </td>
       <td
@@ -3117,7 +3105,7 @@ snapshots["vaadin-grid column custom part names default"] =
         style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-footer-cell-content-1-2">
+        <slot>
         </slot>
       </td>
     </tr>
@@ -3138,7 +3126,7 @@ snapshots["vaadin-grid column custom part names default"] =
         style="width:calc(100px);flex-grow:1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-footer-cell-content-0-0">
+        <slot>
         </slot>
       </td>
       <td
@@ -3149,7 +3137,7 @@ snapshots["vaadin-grid column custom part names default"] =
         style="width:100px;flex-grow:1;"
         tabindex="-1"
       >
-        <slot name="vaadin-grid-footer-cell-content-0-2">
+        <slot>
         </slot>
       </td>
     </tr>
@@ -3181,7 +3169,7 @@ snapshots["vaadin-grid column groups with footer only on group"] =
       style="width:100px;flex-grow:1;"
       tabindex="-1"
     >
-      <slot name="vaadin-grid-footer-cell-content-1-1">
+      <slot>
       </slot>
     </td>
     <td
@@ -3192,7 +3180,7 @@ snapshots["vaadin-grid column groups with footer only on group"] =
       style="width:100px;flex-grow:1;"
       tabindex="-1"
     >
-      <slot name="vaadin-grid-footer-cell-content-1-2">
+      <slot>
       </slot>
     </td>
   </tr>
@@ -3215,7 +3203,7 @@ snapshots["vaadin-grid column groups with footer only on group"] =
       style="width:calc(100px + 100px);flex-grow:2;"
       tabindex="0"
     >
-      <slot name="vaadin-grid-footer-cell-content-0-0">
+      <slot>
       </slot>
     </td>
   </tr>
@@ -3250,7 +3238,7 @@ snapshots["vaadin-grid hidden column group with group and column footer"] =
           role="gridcell"
           style="width: 100px; flex-grow: 1;"
         >
-          <slot name="vaadin-grid-sizer-cell-content-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -3276,7 +3264,7 @@ snapshots["vaadin-grid hidden column group with group and column footer"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-header-cell-content-0-0">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -3296,7 +3284,7 @@ snapshots["vaadin-grid hidden column group with group and column footer"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-header-cell-content-1-0">
+          <slot>
           </slot>
         </th>
       </tr>
@@ -3329,7 +3317,7 @@ snapshots["vaadin-grid hidden column group with group and column footer"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-body-cell-content-3-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -3356,7 +3344,7 @@ snapshots["vaadin-grid hidden column group with group and column footer"] =
           style="width: 100px; flex-grow: 1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-body-cell-content-4-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -3399,7 +3387,7 @@ snapshots["vaadin-grid hidden column group with group and column footer"] =
           style="width:100px;flex-grow:1;"
           tabindex="0"
         >
-          <slot name="vaadin-grid-footer-cell-content-1-0">
+          <slot>
           </slot>
         </td>
       </tr>
@@ -3419,7 +3407,7 @@ snapshots["vaadin-grid hidden column group with group and column footer"] =
           style="width:100px;flex-grow:1;"
           tabindex="-1"
         >
-          <slot name="vaadin-grid-footer-cell-content-0-0">
+          <slot>
           </slot>
         </td>
       </tr>

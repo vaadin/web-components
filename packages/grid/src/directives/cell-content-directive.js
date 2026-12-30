@@ -22,8 +22,8 @@ class CellContentDirective extends AsyncDirective {
     }
   };
 
-  update(part, [grid, slotName, { textAlign, focusButton } = {}]) {
-    const deps = [grid, slotName, textAlign, focusButton];
+  update(part, [grid, { textAlign, focusButton } = {}]) {
+    const deps = [grid, textAlign, focusButton];
     if (this.#deps?.every((dep, i) => dep === deps[i]) && this.#cell._content.parentNode === grid) {
       return noChange;
     }
@@ -39,12 +39,6 @@ class CellContentDirective extends AsyncDirective {
       this.#slot.assign(this.#cell._content);
     }
 
-    // TODO: Remove the names, see vaadin/web-components#13780. Manual slot
-    // assignment ignores them, but removing them could be considered breaking.
-    if (this.#slot.name !== slotName) {
-      this.#slot.name = slotName;
-      this.#cell._content.slot = slotName;
-    }
     this.#cell._content.style.textAlign = textAlign ?? '';
 
     if (!grid.contains(this.#cell._content)) {

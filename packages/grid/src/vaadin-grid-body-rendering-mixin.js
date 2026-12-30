@@ -234,7 +234,7 @@ export const BodyRenderingMixin = (superClass) =>
                   @mouseleave="${this.__onCellMouseLeave}"
                   ${bodyCell(this, column)}
                 >
-                  ${cellContent(this, `vaadin-grid-body-cell-content-${rowId}-${column._id}`, {
+                  ${cellContent(this, {
                     textAlign: column.textAlign,
                     focusButton: column._focusButtonMode,
                   })}
@@ -263,7 +263,7 @@ export const BodyRenderingMixin = (superClass) =>
                     @mouseleave="${this.__onCellMouseLeave}"
                     ${detailsCell(this)}
                   >
-                    ${cellContent(this, `vaadin-grid-details-cell-content-${rowId}`)}
+                    ${cellContent(this)}
                   </td>
                 `
               : nothing
@@ -277,9 +277,7 @@ export const BodyRenderingMixin = (superClass) =>
         this._getColumnsInOrder(),
         (column) => column._id,
         (column) => html`
-          <td part="cell body-cell" class="cell body-cell" ${sizerCell(column)}>
-            ${cellContent(this, `vaadin-grid-sizer-cell-content-${column._id}`)}
-          </td>
+          <td part="cell body-cell" class="cell body-cell" ${sizerCell(column)}> ${cellContent(this)} </td>
         `,
       );
     };
