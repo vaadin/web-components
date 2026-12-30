@@ -66,6 +66,7 @@
   [part~='updating-cell']::after {
     content: '';
     position: absolute;
+    pointer-events: none;
     inset: var(--_cell-padding);
     margin: var(--_focus-ring-width);
     border-radius: 4px;
