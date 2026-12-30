@@ -379,7 +379,8 @@ export const GridMixin = (superClass) =>
       row.index = index;
       this.__ensureRowItem(row);
       this.__ensureRowHierarchy(row);
-      this.__renderBodyRow(row, { runRenderers: true });
+      this.__invalidateBodyRenderers(row);
+      this.__renderBodyRow(row);
     }
 
     /** @private */
@@ -414,8 +415,10 @@ export const GridMixin = (superClass) =>
       this._debouncerHiddenChanged?.cancel();
       this.__renderBodyDebouncer?.cancel();
 
+      this.__invalidateBodyRenderers();
+
       iterateChildren(this.$.items, (row) => {
-        this.__renderBodyRow(row, { runRenderers: true });
+        this.__renderBodyRow(row);
       });
 
       this.__renderHeaderFooter();
@@ -427,7 +430,6 @@ export const GridMixin = (superClass) =>
       });
 
       this.__updateHorizontalScrollPosition();
-      this.__updateHeaderAndFooter();
     }
 
     /**
@@ -485,22 +487,15 @@ export const GridMixin = (superClass) =>
      * It is not guaranteed that the update happens immediately (synchronously) after it is requested.
      */
     requestContentUpdate() {
-      // Header and footer renderers
-      this.__updateHeaderAndFooter();
+      if (!this.hasUpdated) {
+        return;
+      }
 
-      // Body and row details renderers
+      this.__invalidateHeaderRenderer();
+      this.__invalidateFooterRenderer();
+
       this.__updateVisibleRows();
-    }
-
-    /** @private */
-    __updateHeaderAndFooter() {
-      (this._columnTree || []).forEach((level) => {
-        level.forEach((column) => {
-          if (column._renderHeaderAndFooter) {
-            column._renderHeaderAndFooter();
-          }
-        });
-      });
+      this.__renderHeaderFooter();
     }
 
     /** @protected */

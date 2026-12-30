@@ -118,14 +118,7 @@ export const SelectionMixin = (superClass) =>
 
     /** @private */
     __selectedItemsChanged() {
-      this._getRenderedRows().forEach((row) => {
-        if (
-          row.hasAttribute('selected') !== this._isSelected(row._item) ||
-          row.hasAttribute('nonselectable') !== !this.__isItemSelectable(row._item)
-        ) {
-          this.__renderBodyRow(row, { runRenderers: true });
-        }
-      });
+      this.__renderBody();
     }
 
     /** @private */

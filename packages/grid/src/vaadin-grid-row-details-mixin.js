@@ -51,10 +51,7 @@ export const RowDetailsMixin = (superClass) =>
     }
 
     static get observers() {
-      return [
-        '_detailsOpenedItemsChanged(detailsOpenedItems, rowDetailsRenderer, itemIdPath)',
-        '_rowDetailsRendererChanged(rowDetailsRenderer)',
-      ];
+      return ['_detailsOpenedItemsChanged(detailsOpenedItems, rowDetailsRenderer, itemIdPath)'];
     }
 
     /** @protected */
@@ -69,29 +66,8 @@ export const RowDetailsMixin = (superClass) =>
     }
 
     /** @private */
-    _rowDetailsRendererChanged(rowDetailsRenderer) {
-      if (!this._columnTree) {
-        // Only update the rows if the column tree has already been initialized
-        return;
-      }
-
-      this._getRenderedRows().forEach((row) => {
-        // Update the rows that need the details cell added or removed,
-        // and the rows with opened details to apply the new renderer.
-        const hasDetailsCell = !!row.querySelector('.details-cell');
-        if (hasDetailsCell !== !!rowDetailsRenderer || row.hasAttribute('details-opened')) {
-          this.__renderBodyRow(row, { runRenderers: true });
-        }
-      });
-    }
-
-    /** @private */
-    _detailsOpenedItemsChanged(_detailsOpenedItems, rowDetailsRenderer) {
-      this._getRenderedRows().forEach((row) => {
-        if (row.hasAttribute('details-opened') !== !!(rowDetailsRenderer && this._isDetailsOpened(row._item))) {
-          this.__renderBodyRow(row, { runRenderers: true });
-        }
-      });
+    _detailsOpenedItemsChanged() {
+      this.__renderBody();
     }
 
     /** @protected */
