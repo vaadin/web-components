@@ -97,19 +97,22 @@ describe('app-sidebar', () => {
         `
           <vaadin-app-sidebar>
             <vaadin-side-nav>
+              <span slot="label">Label 1</span>
               <vaadin-side-nav-item>Item 1</vaadin-side-nav-item>
               <vaadin-side-nav-item>Item 2</vaadin-side-nav-item>
             </vaadin-side-nav>
             <vaadin-side-nav>
-              <span slot="label">Label</span>
+              <span slot="label">Label 2</span>
               <vaadin-side-nav-item>Item 3</vaadin-side-nav-item>
               <vaadin-side-nav-item>Item 4</vaadin-side-nav-item>
             </vaadin-side-nav>
             <vaadin-side-nav slot="footer">
+              <span slot="label">Footer label 1</span>
               <vaadin-side-nav-item>Footer item 1</vaadin-side-nav-item>
               <vaadin-side-nav-item>Footer item 2</vaadin-side-nav-item>
             </vaadin-side-nav>
             <vaadin-side-nav slot="footer">
+              <span slot="label">Footer label 2</span>
               <vaadin-side-nav-item>Footer item 3</vaadin-side-nav-item>
               <vaadin-side-nav-item>Footer item 4</vaadin-side-nav-item>
             </vaadin-side-nav>
