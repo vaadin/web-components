@@ -13,7 +13,11 @@ const passwordFieldBase = css`
     --vaadin-button-padding: 0;
     color: var(--vaadin-input-field-button-text-color, inherit);
     display: block;
+    height: auto;
+    margin: 0;
     border: none;
+    font-size: inherit;
+    line-height: inherit;
     cursor: var(--vaadin-clickable-cursor);
   }
 
