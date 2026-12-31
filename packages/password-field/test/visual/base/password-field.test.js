@@ -57,6 +57,12 @@ describe('password-field', () => {
       element.style.setProperty('--vaadin-input-field-height', '56px');
       await visualDiff(div, 'css-props-height');
     });
+
+    it('button height', async () => {
+      element.value = 'value';
+      element.style.setProperty('--vaadin-button-height', '56px');
+      await visualDiff(div, 'css-props-button-height');
+    });
   });
 
   describe('features', () => {
