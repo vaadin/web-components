@@ -101,6 +101,7 @@ describe('app-sidebar', () => {
               <vaadin-side-nav-item>Item 2</vaadin-side-nav-item>
             </vaadin-side-nav>
             <vaadin-side-nav>
+              <span slot="label">Label</span>
               <vaadin-side-nav-item>Item 3</vaadin-side-nav-item>
               <vaadin-side-nav-item>Item 4</vaadin-side-nav-item>
             </vaadin-side-nav>
@@ -121,6 +122,19 @@ describe('app-sidebar', () => {
 
     it('default', async () => {
       await visualDiff(div, 'multiple-side-navs');
+    });
+
+    it('rail icon-only', async () => {
+      sidebar.rail = true;
+      await nextRender();
+      await visualDiff(div, 'multiple-side-navs-rail-icon-only');
+    });
+
+    it('rail icon-on-top', async () => {
+      sidebar.rail = true;
+      sidebar.railMode = 'icon-on-top';
+      await nextRender();
+      await visualDiff(div, 'multiple-side-navs-rail-icon-on-top');
     });
   });
 
@@ -168,30 +182,5 @@ describe('app-sidebar', () => {
       await nextRender();
       await visualDiff(div, 'rail-icon-on-top');
     });
-  });
-
-  it('rail side nav label', async () => {
-    fixtureSync(
-      `
-        <vaadin-app-sidebar rail>
-          <vaadin-side-nav>
-            <vaadin-side-nav-item>
-              <vaadin-icon icon="vaadin:inbox" slot="prefix"></vaadin-icon>
-              Inbox
-            </vaadin-side-nav-item>
-          </vaadin-side-nav>
-          <vaadin-side-nav>
-            <span slot="label">Reports</span>
-            <vaadin-side-nav-item>
-              <vaadin-icon icon="vaadin:chart" slot="prefix"></vaadin-icon>
-              Chart
-            </vaadin-side-nav-item>
-          </vaadin-side-nav>
-        </vaadin-app-sidebar>
-      `,
-      div,
-    );
-    await nextRender();
-    await visualDiff(div, 'rail-side-nav-label');
   });
 });
