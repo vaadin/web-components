@@ -102,9 +102,6 @@ declare class AppSidebar extends ElementMixin(HTMLElement) {
    * - `icon-on-top`: the labels are shown under the icons, in a smaller font.
    *   The title is shown under the logo.
    *
-   * In both modes, the label of a `<vaadin-side-nav>` is shown as a divider
-   * line, unless the side nav is collapsible.
-   *
    * Components that support it, such as `<vaadin-side-nav>`, adapt
    * automatically, and custom content can be styled using the
    * `data-app-sidebar-rail` attribute set on each direct child.
