@@ -134,7 +134,7 @@ export const appSidebarSlotStyles = css`
       content: '';
       margin: var(--vaadin-gap-s) var(--vaadin-padding-s);
       border-top: var(--vaadin-app-sidebar-divider-width, 1px) solid
-        var(--vaadin-app-sidebar-divider-color, var(--vaadin-divider-color, var(--vaadin-border-color-secondary)));
+        var(--vaadin-app-sidebar-divider-color, var(--vaadin-border-color-secondary));
     }
   }
 `;
