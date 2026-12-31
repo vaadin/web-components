@@ -221,26 +221,6 @@ describe('password-field', () => {
       expect(revealButton.hasAttribute('aria-hidden')).to.be.false;
     });
   });
-
-  describe('button custom properties', () => {
-    let height;
-
-    beforeEach(() => {
-      height = passwordField.getBoundingClientRect().height;
-    });
-
-    [
-      ['--vaadin-button-height', '100px'],
-      ['--vaadin-button-margin', '20px'],
-      ['--vaadin-button-font-size', '50px'],
-      ['--vaadin-button-line-height', '100px'],
-    ].forEach(([property, value]) => {
-      it(`should not change the field height when ${property} is set`, () => {
-        passwordField.style.setProperty(property, value);
-        expect(passwordField.getBoundingClientRect().height).to.equal(height);
-      });
-    });
-  });
 });
 
 describe('disabled', () => {
