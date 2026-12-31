@@ -129,7 +129,7 @@ export const appSidebarStyles = css`
 `;
 
 export const appSidebarSlotStyles = css`
-  vaadin-app-sidebar[rail] > vaadin-side-nav:not([collapsible]):has(> [slot='label'])::before {
+  vaadin-app-sidebar:where([rail]) > vaadin-side-nav:where(:not([collapsible]):has(> [slot='label']))::before {
     content: '';
     margin: var(--vaadin-gap-s) var(--vaadin-padding-s);
     border-top: var(--vaadin-app-sidebar-divider-width, 1px) solid
