@@ -1,6 +1,7 @@
 :where(:root),
 :where(:host) {
   --vaadin-app-sidebar-title-font-size: var(--aura-font-size-l);
+  --vaadin-app-sidebar-divider-color: var(--vaadin-border-color);
 }
 
 vaadin-app-sidebar > vaadin-side-nav + vaadin-side-nav {
