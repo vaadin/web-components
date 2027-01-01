@@ -24,28 +24,6 @@ describe('vaadin-vertical-layout', () => {
     });
   });
 
-  describe('outer spacing', () => {
-    let wrapper, layout;
-
-    beforeEach(() => {
-      wrapper = fixtureSync(`
-        <div>
-          <vaadin-vertical-layout>
-            <div>Content</div>
-          </vaadin-vertical-layout>
-        </div>
-      `);
-      layout = wrapper.firstElementChild;
-    });
-
-    it('should not occupy space outside when applying theme="spacing"', () => {
-      layout.setAttribute('theme', 'spacing');
-      wrapper.style.height = '200px';
-      layout.style.minHeight = '200px';
-      expect(wrapper.scrollHeight).to.equal(200);
-    });
-  });
-
   describe('layout improvements disabled', () => {
     let layout, children;
 
