@@ -3,6 +3,7 @@ import { resetMouse } from '@vaadin/test-runner-commands';
 import { aTimeout, fixtureSync, nextRender, outsideClick } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../src/vaadin-date-time-picker.js';
+import { changeInputValue } from './helpers.js';
 
 const fixtures = {
   'default-inputs': `
@@ -412,16 +413,16 @@ describe('Theme attribute', () => {
         expect(dateTimePicker.contains(originalTimePicker)).to.be.false;
       });
 
-      it('should not react to changes on discarded pickers', () => {
-        sinon.spy(dateTimePicker, '__valueChangedEventHandler');
-        sinon.spy(dateTimePicker, '__changeEventHandler');
-        originalDatePicker.value = '2000-01-01';
-        originalDatePicker.dispatchEvent(new CustomEvent('change'));
-        originalTimePicker.value = '00:00';
-        originalTimePicker.dispatchEvent(new CustomEvent('change'));
+      it('should not stop change events of discarded pickers', () => {
+        const wrapper = fixtureSync('<div></div>');
+        const changeSpy = sinon.spy();
+        wrapper.addEventListener('change', changeSpy);
+        wrapper.append(originalDatePicker, originalTimePicker);
 
-        expect(dateTimePicker.__valueChangedEventHandler.called).to.be.false;
-        expect(dateTimePicker.__changeEventHandler.called).to.be.false;
+        changeInputValue(originalDatePicker, '2000-01-01');
+        changeInputValue(originalTimePicker, '00:00');
+
+        expect(changeSpy).to.be.calledTwice;
       });
     }
   });
