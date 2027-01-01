@@ -505,11 +505,13 @@ describe('vaadin-confirm-dialog', () => {
     });
 
     it('should dispatch closed event after overlay is closed', async () => {
+      let popoverOpen;
       confirm.addEventListener('closed', () => {
-        expect(confirm.$.overlay.matches(':popover-open')).to.be.false;
+        popoverOpen = confirm.$.overlay.matches(':popover-open');
       });
       confirm.opened = false;
       await nextRender();
+      expect(popoverOpen).to.be.false;
     });
   });
 

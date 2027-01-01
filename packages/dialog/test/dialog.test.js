@@ -210,11 +210,13 @@ describe('vaadin-dialog', () => {
       });
 
       it('should dispatch closed event after overlay is closed', async () => {
+        let popoverOpen;
         dialog.addEventListener('closed', () => {
-          expect(dialog._overlayElement.matches(':popover-open')).to.be.false;
+          popoverOpen = dialog._overlayElement.matches(':popover-open');
         });
         dialog.opened = false;
         await nextRender();
+        expect(popoverOpen).to.be.false;
       });
     });
   });
