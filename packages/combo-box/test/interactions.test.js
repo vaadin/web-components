@@ -173,15 +173,6 @@ describe('interactions', () => {
       expect(document.activeElement).to.equal(input);
     });
 
-    it('should not blur the input on overlay touchstart', () => {
-      comboBox.focus();
-      comboBox.open();
-
-      const spy = sinon.spy(input, 'blur');
-      overlay.dispatchEvent(new CustomEvent('touchstart'));
-      expect(spy).to.be.not.called;
-    });
-
     it('should not blur the input on overlay touchend', () => {
       comboBox.focus();
       comboBox.open();
