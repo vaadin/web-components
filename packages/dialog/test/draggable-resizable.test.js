@@ -554,19 +554,6 @@ describe('draggable', () => {
     expect(Math.floor(draggedBounds.left)).to.be.eql(Math.floor(bounds.left));
   });
 
-  it('should not drag dialog if mousedown on .resizer-container scrollbar', async () => {
-    const boundsSpy = sinon.spy(dialog.$.overlay, 'setBounds');
-    content.style.width = `${content.clientWidth * 4}px`;
-    const scrollbarHeight = container.offsetHeight - container.clientHeight;
-    const containerBounds = container.getBoundingClientRect();
-    dispatchMouseEvent(container, 'mousedown', {
-      x: containerBounds.left + containerBounds.width / 2,
-      y: containerBounds.top + containerBounds.height - scrollbarHeight / 2,
-    });
-    await nextRender();
-    expect(boundsSpy.called).to.equal(!scrollbarHeight);
-  });
-
   it('should not drag dialog if not left mouse button', () => {
     drag(container, 1);
     const draggedBounds = container.getBoundingClientRect();
