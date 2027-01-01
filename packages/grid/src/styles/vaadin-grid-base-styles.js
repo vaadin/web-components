@@ -690,10 +690,6 @@ export const gridStyles = css`
     visibility: hidden;
   }
 
-  #sizer .details-cell {
-    display: none !important;
-  }
-
   #sizer .cell {
     display: block;
     flex-shrink: 0;

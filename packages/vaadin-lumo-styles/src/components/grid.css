@@ -311,10 +311,6 @@
     visibility: hidden;
   }
 
-  #sizer .details-cell {
-    display: none !important;
-  }
-
   #sizer .cell[hidden] {
     display: none !important;
   }
