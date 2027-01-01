@@ -618,13 +618,6 @@ describe('multi selection column', () => {
     expect(selectAllCheckbox.checked).to.be.false;
   });
 
-  it('should have indeterminate when an item is selected', async () => {
-    firstBodyCheckbox.click();
-    await nextFrame();
-
-    expect(selectAllCheckbox.indeterminate).to.be.true;
-  });
-
   // IOS needs both to show the indeterminate status
   it('should have indeterminate and select-all when an item is selected', async () => {
     expect(selectAllCheckbox.checked).to.be.false;
