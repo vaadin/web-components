@@ -1,4 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
+import { aTimeout } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import { LitElement } from 'lit';
 import { flush } from '../src/debounce.js';
@@ -53,19 +54,22 @@ describe('ElementMixin', () => {
   });
 
   describe('dev mode callback', () => {
-    let ElementBar, stub;
+    let stub;
 
     before(() => {
-      stub = sinon.stub(window.Vaadin, 'developmentModeCallback').returns(undefined);
+      stub = sinon.stub(window.Vaadin, 'developmentModeCallback').value(undefined);
     });
 
     after(() => {
       stub.restore();
     });
 
-    it('should be possible to exclude development mode detector', () => {
-      ElementBar = defineCE('element-bar');
-      expect(ElementBar.is).to.equal('element-bar');
+    it('should be possible to exclude development mode detector', async () => {
+      const ElementBar = defineCE('element-bar');
+      document.createElement(ElementBar.is);
+      flush();
+      // The debouncer rethrows errors in a timeout
+      await aTimeout(0);
     });
   });
 
