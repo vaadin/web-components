@@ -224,7 +224,7 @@ describe('keyboard navigation', () => {
     it('should not open the overlay on arrow up', () => {
       timePicker.step = 0.5;
       arrowUp(inputElement);
-      expect(document.querySelector('vaadin-time-picker-overlay')).not.to.be.ok;
+      expect(timePicker.$.overlay.opened).to.be.false;
     });
   });
 });

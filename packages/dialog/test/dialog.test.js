@@ -1,15 +1,6 @@
 import { expect } from '@vaadin/chai-plugins';
 import { sendKeys, setViewport } from '@vaadin/test-runner-commands';
-import {
-  aTimeout,
-  click,
-  fixtureSync,
-  listenOnce,
-  nextFrame,
-  nextRender,
-  nextUpdate,
-  oneEvent,
-} from '@vaadin/testing-helpers';
+import { aTimeout, click, fixtureSync, nextFrame, nextRender, nextUpdate, oneEvent } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../src/vaadin-dialog.js';
 import { getDeepActiveElement } from '@vaadin/a11y-base/src/focus-utils.js';
@@ -218,17 +209,14 @@ describe('vaadin-dialog', () => {
         dialog.removeEventListener('closed', closedSpy);
       });
 
-      it('closed event should be called after overlay is closed', async () => {
-        const closedPromise = new Promise((resolve) => {
-          const closedListener = () => {
-            expect(dialog._overlayElement.parentElement).to.be.not.ok;
-            resolve();
-          };
-          listenOnce(dialog, 'closed', closedListener);
+      it('should dispatch closed event after overlay is closed', async () => {
+        let popoverOpen;
+        dialog.addEventListener('closed', () => {
+          popoverOpen = dialog._overlayElement.matches(':popover-open');
         });
         dialog.opened = false;
         await nextRender();
-        await closedPromise;
+        expect(popoverOpen).to.be.false;
       });
     });
   });
