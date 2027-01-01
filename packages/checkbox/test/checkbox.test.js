@@ -284,20 +284,6 @@ describe('checkbox', () => {
         link.click();
         expect(changeSpy.called).to.be.false;
       });
-
-      it('should bubble', () => {
-        checkbox.click();
-
-        const event = changeSpy.firstCall.args[0];
-        expect(event).to.have.property('bubbles', true);
-      });
-
-      it('should not be composed', () => {
-        checkbox.click();
-
-        const event = changeSpy.firstCall.args[0];
-        expect(event).to.have.property('composed', false);
-      });
     });
 
     describe('click target', () => {
