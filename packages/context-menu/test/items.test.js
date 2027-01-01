@@ -167,35 +167,6 @@ describe('items', () => {
       expect(subMenuRect.right).to.be.closeTo(rootMenuRect.left, 2);
     });
 
-    // TODO: Previously this test was relying on iframe which had fixed size of WCT.
-    // Consider changing it so that it no longer depends on the browser window size.
-    it.skip('should open the second subMenu on the right again if not enough space', async () => {
-      rootMenu.items[0].children[2].text = 'foo-0-2-longer';
-
-      const rootItem = getMenuItems(rootMenu)[0];
-      const rootItemRect = rootItem.getBoundingClientRect();
-      rootOverlay.style.removeProperty('left');
-      rootOverlay.style.right = `${rootItemRect.width}px`;
-      rootOverlay.setAttribute('end-aligned', '');
-
-      /* First sub-menu end-aligned */
-      await openMenu(rootItem);
-      expect(subOverlay1.hasAttribute('end-aligned')).to.be.true;
-      const rootMenuRect = rootOverlay.$.content.getBoundingClientRect();
-      const subMenuRect = subOverlay1.$.content.getBoundingClientRect();
-      expect(subMenuRect.right).to.be.closeTo(rootMenuRect.left, 1);
-
-      /* Second sub-menu left-aligned */
-      const nestedItem = getMenuItems(subMenu)[2];
-      const nestedItemRect = nestedItem.getBoundingClientRect();
-      const padding = parseFloat(getComputedStyle(subOverlay1.$.content).paddingLeft) * 2;
-      await openMenu(nestedItem);
-      const subMenu2 = getSubMenu(subMenu);
-      expect(subMenu2._overlayElement.hasAttribute('end-aligned')).to.be.false;
-      const subMenu2Rect = subMenu2._overlayElement.$.content.getBoundingClientRect();
-      expect(subMenu2Rect.left).to.be.closeTo(nestedItemRect.right + padding / 2, 1);
-    });
-
     it('should have modeless sub menus', async () => {
       await openSubMenu(rootMenu);
       const rootItemRect = getMenuItems(rootMenu)[0].getBoundingClientRect();
