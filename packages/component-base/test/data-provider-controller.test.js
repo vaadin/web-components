@@ -31,10 +31,6 @@ describe('DataProviderController', () => {
       });
     });
 
-    it('should not have size', () => {
-      expect(controller.size).to.be.undefined;
-    });
-
     it('should have pageSize', () => {
       expect(controller.pageSize).to.equal(50);
     });

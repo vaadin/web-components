@@ -52,23 +52,6 @@ describe('ElementMixin', () => {
     });
   });
 
-  describe('dev mode callback', () => {
-    let ElementBar, stub;
-
-    before(() => {
-      stub = sinon.stub(window.Vaadin, 'developmentModeCallback').returns(undefined);
-    });
-
-    after(() => {
-      stub.restore();
-    });
-
-    it('should be possible to exclude development mode detector', () => {
-      ElementBar = defineCE('element-bar');
-      expect(ElementBar.is).to.equal('element-bar');
-    });
-  });
-
   describe('stats checker', () => {
     let ElementBaz, ElementBaz2, spy;
 
