@@ -211,7 +211,7 @@ export const MultiSelectComboBoxMixin = (superClass) =>
 
     static get observers() {
       return [
-        '_selectedItemsChanged(selectedItems)',
+        '_selectedItemsChanged(selectedItems, itemLabelPath)',
         '__updateOverflowChip(_overflow, _overflowItems, disabled, readonly)',
         '__updateTopGroup(selectedItemsOnTop, selectedItems, opened)',
       ];
