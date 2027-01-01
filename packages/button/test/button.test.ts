@@ -242,7 +242,7 @@ describe('vaadin-button', () => {
       button.addEventListener('click', spy);
       button.loadingIndicator = '';
       button.click();
-      expect(spy).to.be.calledOnce;
+      expect(spy).to.have.callCount(1);
     });
 
     describe('without loading text', () => {
