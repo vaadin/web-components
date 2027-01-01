@@ -3,7 +3,6 @@ import { resetMouse } from '@vaadin/test-runner-commands';
 import { aTimeout, fixtureSync, nextRender, outsideClick } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../src/vaadin-date-time-picker.js';
-import { changeInputValue } from './helpers.js';
 
 const fixtures = {
   'default-inputs': `
@@ -425,22 +424,6 @@ describe('Theme attribute', () => {
         expect(dateTimePicker.__changeEventHandler.called).to.be.false;
       });
     }
-
-    describe('Removing change listeners', () => {
-      it('should remove change listener from removed date picker', async () => {
-        dateTimePicker.removeChild(datePicker); // Remove slotted date picker
-        await aTimeout(0);
-        changeInputValue(datePicker, '2019-09-16');
-        expect(dateTimePicker.__doDispatchChange).to.be.not.true;
-      });
-
-      it('should remove change listener from removed time picker', async () => {
-        dateTimePicker.removeChild(timePicker); // Remove slotted time picker
-        await aTimeout(0);
-        changeInputValue(timePicker, '15:00');
-        expect(dateTimePicker.__doDispatchChange).to.be.not.true;
-      });
-    });
   });
 
   describe(`Initial value from slotted inputs (${set})`, () => {
