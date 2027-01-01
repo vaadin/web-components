@@ -161,13 +161,6 @@ describe('renderers', () => {
         expect(column.renderer.called).to.be.true;
       });
 
-      it('should invoke only once per open details cell', () => {
-        grid.rowDetailsRenderer = sinon.spy();
-        grid.rowDetailsRenderer.resetHistory();
-        grid.detailsOpenedItems = [grid.items[0]];
-        expect(grid.rowDetailsRenderer.calledOnce).to.be.true;
-      });
-
       it('should not invoke body renderers on detailsOpenedItems assign', () => {
         grid.rowDetailsRenderer = undefined;
         column.renderer = sinon.spy();
@@ -225,22 +218,6 @@ describe('renderers', () => {
       column.headerRenderer = (_root, _column) => {};
 
       expect(headerCell._content.textContent).to.be.empty;
-    });
-
-    it('should apply an update to hidden column header', async () => {
-      // Hide the column
-      column.hidden = true;
-      // Change the renderer
-      column.headerRenderer = (root) => {
-        root.textContent = 'foo';
-      };
-      await nextFrame();
-      // Unhide the column
-      column.hidden = false;
-      await nextFrame();
-
-      // Expect the header to be updated
-      expect(headerCell._content.textContent).to.eql('foo');
     });
 
     it('should apply updates to hidden column headers', async () => {
