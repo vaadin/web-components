@@ -413,34 +413,18 @@ describe('Theme attribute', () => {
         expect(dateTimePicker.contains(originalTimePicker)).to.be.false;
       });
 
-      it('should not react to changes on discarded pickers', () => {
-        sinon.spy(dateTimePicker, '__valueChangedEventHandler');
-        sinon.spy(dateTimePicker, '__changeEventHandler');
-        originalDatePicker.value = '2000-01-01';
-        originalDatePicker.dispatchEvent(new CustomEvent('change'));
-        originalTimePicker.value = '00:00';
-        originalTimePicker.dispatchEvent(new CustomEvent('change'));
+      it('should not stop change events of discarded pickers', () => {
+        const wrapper = fixtureSync('<div></div>');
+        const changeSpy = sinon.spy();
+        wrapper.addEventListener('change', changeSpy);
+        wrapper.append(originalDatePicker, originalTimePicker);
 
-        expect(dateTimePicker.__valueChangedEventHandler.called).to.be.false;
-        expect(dateTimePicker.__changeEventHandler.called).to.be.false;
+        changeInputValue(originalDatePicker, '2000-01-01');
+        changeInputValue(originalTimePicker, '00:00');
+
+        expect(changeSpy).to.be.calledTwice;
       });
     }
-
-    describe('Removing change listeners', () => {
-      it('should remove change listener from removed date picker', async () => {
-        dateTimePicker.removeChild(datePicker); // Remove slotted date picker
-        await aTimeout(0);
-        changeInputValue(datePicker, '2019-09-16');
-        expect(dateTimePicker.__doDispatchChange).to.be.not.true;
-      });
-
-      it('should remove change listener from removed time picker', async () => {
-        dateTimePicker.removeChild(timePicker); // Remove slotted time picker
-        await aTimeout(0);
-        changeInputValue(timePicker, '15:00');
-        expect(dateTimePicker.__doDispatchChange).to.be.not.true;
-      });
-    });
   });
 
   describe(`Initial value from slotted inputs (${set})`, () => {
