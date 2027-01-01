@@ -18,5 +18,22 @@
       Edit
       <vaadin-tooltip slot="tooltip" text="Click to edit"></vaadin-tooltip>
     </vaadin-button>
+
+    <h3>Loading state</h3>
+    <vaadin-button id="spinner" theme="primary">Save</vaadin-button>
+    <vaadin-button id="text">Download report</vaadin-button>
+
+    <script type="module">
+      document.querySelectorAll('#spinner, #text').forEach((button) => {
+        button.addEventListener('click', () => {
+          button.disabled = true;
+          button.loadingIndicator = button.id === 'text' ? 'Preparing…' : '';
+          setTimeout(() => {
+            button.disabled = false;
+            button.loadingIndicator = null;
+          }, 2000);
+        });
+      });
+    </script>
   </body>
 </html>

@@ -51,6 +51,16 @@ describe('button', () => {
         element.disabled = true;
         await visualDiff(div, `${variant}-disabled`);
       });
+
+      it('loading', async () => {
+        element.loadingIndicator = '';
+        await visualDiff(div, `${variant}-loading`);
+      });
+
+      it('loading-text', async () => {
+        element.loadingIndicator = 'Loading';
+        await visualDiff(div, `${variant}-loading-text`);
+      });
     });
   });
 

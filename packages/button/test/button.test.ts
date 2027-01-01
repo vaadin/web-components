@@ -206,4 +206,110 @@ describe('vaadin-button', () => {
       expect(document.activeElement).to.equal(lastGlobalFocusable);
     });
   });
+
+  describe('loading indicator', () => {
+    beforeEach(async () => {
+      button = fixtureSync('<vaadin-button><span slot="prefix">+</span>Save</vaadin-button>');
+      await nextRender();
+    });
+
+    const getPart = (name: string) => button.shadowRoot!.querySelector<HTMLElement>(`[part~="${name}"]`);
+
+    it('should toggle loading and has-loading-text attributes on loadingIndicator change', () => {
+      button.loadingIndicator = '';
+      expect(button.hasAttribute('loading')).to.equal(true);
+      expect(button.hasAttribute('has-loading-text')).to.equal(false);
+
+      button.loadingIndicator = 'Saving';
+      expect(button.hasAttribute('loading')).to.equal(true);
+      expect(button.hasAttribute('has-loading-text')).to.equal(true);
+
+      button.loadingIndicator = null;
+      expect(button.hasAttribute('loading')).to.equal(false);
+      expect(button.hasAttribute('has-loading-text')).to.equal(false);
+    });
+
+    it('should toggle loading attribute on loading-indicator attribute change', () => {
+      button.setAttribute('loading-indicator', '');
+      expect(button.hasAttribute('loading')).to.equal(true);
+
+      button.removeAttribute('loading-indicator');
+      expect(button.hasAttribute('loading')).to.equal(false);
+    });
+
+    it('should not prevent clicks in the loading state', () => {
+      const spy = sinon.spy();
+      button.addEventListener('click', spy);
+      button.loadingIndicator = '';
+      button.click();
+      expect(spy).to.have.callCount(1);
+    });
+
+    describe('without loading text', () => {
+      let width: number;
+
+      beforeEach(() => {
+        width = button.getBoundingClientRect().width;
+        button.loadingIndicator = '';
+      });
+
+      it('should show the spinner', () => {
+        expect(getComputedStyle(getPart('loader')!).display).to.not.equal('none');
+      });
+
+      it('should keep the button width', () => {
+        expect(button.getBoundingClientRect().width).to.equal(width);
+      });
+
+      it('should hide the prefix content', () => {
+        expect(getComputedStyle(button.querySelector('[slot="prefix"]')!).opacity).to.equal('0');
+      });
+
+      it('should hide the spinner and show the prefix content when leaving the loading state', () => {
+        button.loadingIndicator = null;
+        expect(getPart('loader')).to.equal(null);
+        expect(getComputedStyle(button.querySelector('[slot="prefix"]')!).opacity).to.equal('1');
+      });
+
+      it('should start the spinner animation without a delay', () => {
+        const animations = getPart('loader')!.getAnimations();
+        expect(animations.length).to.be.greaterThan(0);
+        animations.forEach((animation) => {
+          expect(animation.effect!.getTiming().delay).to.equal(0);
+        });
+      });
+    });
+
+    describe('with loading text', () => {
+      beforeEach(() => {
+        button.loadingIndicator = 'Saving';
+      });
+
+      it('should hide the prefix, label and suffix', () => {
+        ['prefix', 'label', 'suffix'].forEach((part) => {
+          expect(getComputedStyle(getPart(part)!).display).to.equal('none');
+        });
+      });
+
+      it('should hide the spinner and loading text and show the label when leaving the loading state', () => {
+        button.loadingIndicator = null;
+        expect(getPart('loader')).to.equal(null);
+        expect(getPart('loading-text')).to.equal(null);
+        expect(getComputedStyle(getPart('label')!).display).to.not.equal('none');
+      });
+    });
+
+    ['', 'Saving'].forEach((loadingIndicator) => {
+      it(`should keep the baseline alignment with loadingIndicator "${loadingIndicator}"`, async () => {
+        const wrapper = fixtureSync('<div><span>Text</span> <vaadin-button>Save</vaadin-button></div>');
+        const text = wrapper.querySelector('span')!;
+        button = wrapper.querySelector('vaadin-button')!;
+        await nextRender();
+        const offset = text.getBoundingClientRect().top - button.getBoundingClientRect().top;
+        button.loadingIndicator = loadingIndicator;
+        await nextUpdate(button);
+        expect(text.getBoundingClientRect().top - button.getBoundingClientRect().top).to.equal(offset);
+      });
+    });
+  });
 });

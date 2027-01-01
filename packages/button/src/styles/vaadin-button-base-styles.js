@@ -67,6 +67,44 @@ export const buttonStyles = css`
     border-color: transparent;
   }
 
+  :host([loading]) {
+    position: relative;
+    --vaadin-spinner-color: currentColor;
+  }
+
+  /* Without a loading text, the content is kept invisible to preserve the button size and accessible name */
+  :host([loading]:not([has-loading-text])) [part~='label'],
+  :host([loading]:not([has-loading-text])) ::slotted(:is([slot='prefix'], [slot='suffix'])) {
+    opacity: 0;
+  }
+
+  :host([loading]) [part~='loader'] {
+    display: flex;
+    align-items: center;
+    animation-delay: 0s;
+  }
+
+  /* Gives the spinner a text baseline, so the button doesn't shift vertically when the spinner is shown */
+  [part~='loader']::before {
+    content: '\\2003' / '';
+    width: 0;
+  }
+
+  :host([loading]:not([has-loading-text])) [part~='loader'] {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+
+  :host([has-loading-text]) :is([part~='prefix'], [part~='label'], [part~='suffix']) {
+    display: none;
+  }
+
+  [part~='loading-text'] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   :host([disabled]) {
     pointer-events: var(--_vaadin-button-disabled-pointer-events, none);
     cursor: var(--vaadin-disabled-cursor);
