@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { fixtureSync, nextFrame, nextResize } from '@vaadin/testing-helpers';
+import { fixtureSync, nextFrame, nextRender, nextResize } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import './grid-test-styles.js';
 import '../src/vaadin-grid.js';
@@ -74,6 +74,16 @@ describe('column groups', () => {
       flushGrid(grid);
     });
 
+    it('should have empty header', () => {
+      const cells = grid.$.header.querySelectorAll('[part~="cell"]');
+      expect(cells).not.to.be.empty;
+    });
+
+    it('should have empty footer', () => {
+      const cells = grid.$.footer.querySelectorAll('[part~="cell"]');
+      expect(cells).not.to.be.empty;
+    });
+
     it('should have no visible header rows', () => {
       const headerRows = getRows(grid.$.header);
       expect(headerRows).not.to.be.empty;
@@ -97,6 +107,15 @@ describe('column groups', () => {
         emptyGroup.headerRenderer = (root) => {
           root.textContent = 'foo';
         };
+        emptyGroup.header = 'Bar';
+        expect(getHeaderCellContent(0, 1).trim()).to.equal('foo');
+      });
+
+      it('should not override header content', async () => {
+        emptyGroup.headerRenderer = (root) => {
+          root.textContent = 'foo';
+        };
+        await nextRender();
         emptyGroup.header = 'Bar';
         expect(getHeaderCellContent(0, 1).trim()).to.equal('foo');
       });

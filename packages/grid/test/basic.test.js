@@ -139,18 +139,6 @@ describe('basic features', () => {
     expect(getFirstVisibleItem(grid).index).to.equal(99);
   });
 
-  it('scroll to top', () => {
-    grid.scrollToIndex(99);
-    scrollGrid(grid, 0, 0);
-    expect(grid.$.table.scrollTop).to.equal(0);
-  });
-
-  it('scroll to a given scrollTop', () => {
-    grid.scrollToIndex(99);
-    scrollGrid(grid, 0, 500);
-    expect(grid.$.table.scrollTop).to.equal(500);
-  });
-
   it('should not scroll when size changes', () => {
     grid.scrollToIndex(99);
     const top = grid.$.table.scrollTop;

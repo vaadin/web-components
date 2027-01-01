@@ -139,6 +139,16 @@ describe('data provider', () => {
       expect(grid.dataProvider.args[0][0].page).to.eql(0);
     });
 
+    it('should not request negative pages', () => {
+      grid.dataProvider = sinon.spy(infiniteDataProvider);
+      grid.size = 10;
+
+      for (let i = 0; i < grid.dataProvider.callCount; i++) {
+        const page = grid.dataProvider.getCall(i).args[0].page;
+        expect(page).to.be.above(-1);
+      }
+    });
+
     it('should set itemHasChildren path by default', () => {
       expect(grid.itemHasChildrenPath).to.equal('children');
     });
@@ -921,6 +931,13 @@ describe('wrapped grid', () => {
       expect(row.hasAttribute('loading')).to.be.true;
       grid.scrollToIndex(0);
       expect(row.hasAttribute('loading')).to.be.false;
+    });
+
+    it('should not set virtual scroll position to 0 on size change', () => {
+      scrollToEnd(grid);
+      grid.size = 500;
+      expect(grid.$.scroller._physicalTop).not.to.equal(0);
+      expect(grid.$.scroller._virtualStart).not.to.equal(0);
     });
 
     it('should scroll to last index if size decreased beyond current viewport', () => {
