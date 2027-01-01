@@ -54,15 +54,14 @@ describe('ElementMixin', () => {
   });
 
   describe('dev mode callback', () => {
-    let callback;
+    let stub;
 
     before(() => {
-      callback = window.Vaadin.developmentModeCallback;
-      window.Vaadin.developmentModeCallback = undefined;
+      stub = sinon.stub(window.Vaadin, 'developmentModeCallback').value(undefined);
     });
 
     after(() => {
-      window.Vaadin.developmentModeCallback = callback;
+      stub.restore();
     });
 
     it('should be possible to exclude development mode detector', async () => {
