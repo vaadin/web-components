@@ -64,6 +64,22 @@ export const MapMixin = (superClass) =>
     }
 
     /**
+     * Override method inherited from `FocusMixin` to move focus to the map
+     * container. The host has no tabindex and the shadow root does not
+     * delegate focus, so `HTMLElement.prototype.focus()` would leave DOM
+     * focus unchanged while still setting `focus-ring`.
+     *
+     * @param {FocusOptions=} options
+     * @protected
+     * @override
+     */
+    focus(options) {
+      this._mapTarget.focus(options);
+
+      super.focus(options);
+    }
+
+    /**
      * Registers focus listeners on the map container to manually manage focus in
      * FocusMixin. FocusMixin currently assumes that the focusable element will
      * be in the light DOM and is available as event target.
