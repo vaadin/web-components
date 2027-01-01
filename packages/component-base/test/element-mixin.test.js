@@ -1,4 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
+import { aTimeout } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import { LitElement } from 'lit';
 import { flush } from '../src/debounce.js';
@@ -49,6 +50,27 @@ describe('ElementMixin', () => {
       flush();
       expect(window.Vaadin.registrations).to.be.instanceOf(Array);
       expect(window.Vaadin.registrations[0].is).to.equal('element-foo');
+    });
+  });
+
+  describe('dev mode callback', () => {
+    let callback;
+
+    before(() => {
+      callback = window.Vaadin.developmentModeCallback;
+      window.Vaadin.developmentModeCallback = undefined;
+    });
+
+    after(() => {
+      window.Vaadin.developmentModeCallback = callback;
+    });
+
+    it('should be possible to exclude development mode detector', async () => {
+      const ElementBar = defineCE('element-bar');
+      document.createElement(ElementBar.is);
+      flush();
+      // The debouncer rethrows errors in a timeout
+      await aTimeout(0);
     });
   });
 
