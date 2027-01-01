@@ -1,6 +1,6 @@
 import { expect } from '@vaadin/chai-plugins';
 import { sendKeys } from '@vaadin/test-runner-commands';
-import { aTimeout, fixtureSync, nextFrame, nextRender, oneEvent } from '@vaadin/testing-helpers';
+import { aTimeout, fixtureSync, listenOnce, nextFrame, nextRender, oneEvent } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import '../src/vaadin-confirm-dialog.js';
 import { getDeepActiveElement } from '@vaadin/a11y-base/src/focus-utils.js';
@@ -502,6 +502,16 @@ describe('vaadin-confirm-dialog', () => {
       await nextRender();
       expect(spy.calledOnce).to.be.true;
       confirm.removeEventListener('closed', spy);
+    });
+
+    it('closed event should be called after overlay is closed', async () => {
+      let isOverlayShown;
+      listenOnce(confirm, 'closed', () => {
+        isOverlayShown = confirm.$.overlay.matches(':popover-open');
+      });
+      confirm.opened = false;
+      await nextRender();
+      expect(isOverlayShown).to.be.false;
     });
   });
 

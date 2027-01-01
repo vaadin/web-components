@@ -683,6 +683,16 @@ describe('popover', () => {
       await nextRender();
       expect(closedSpy).to.be.calledOnce;
     });
+
+    it('should dispatch closed event after overlay is closed', async () => {
+      let isOverlayShown;
+      popover.addEventListener('closed', () => {
+        isOverlayShown = overlay.matches(':popover-open');
+      });
+      popover.opened = false;
+      await nextRender();
+      expect(isOverlayShown).to.be.false;
+    });
   });
 
   describe('exportparts', () => {
