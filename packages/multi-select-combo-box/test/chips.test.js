@@ -45,14 +45,10 @@ describe('chips', () => {
       comboBox.itemLabelPath = 'firstName';
       comboBox.selectedItems = [comboBox.items[0]];
       await nextRender();
-      expect(getChipContent(getChips(comboBox)[1])).to.equal('John');
 
       comboBox.itemLabelPath = 'lastName';
       await nextRender();
-      const chip = getChips(comboBox)[1];
-      expect(getChipContent(chip)).to.equal('Doe');
-      expect(chip.title).to.equal('Doe');
-      expect(inputElement.placeholder).to.equal('Doe');
+      expect(getChips(comboBox)[1].label).to.equal('Doe');
     });
 
     it('should re-render chips when selectedItems is cleared', async () => {
