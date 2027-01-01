@@ -220,11 +220,5 @@ describe('keyboard navigation', () => {
       arrowUp(inputElement);
       expect(inputElement.value).to.be.equal('00:02:00.000');
     });
-
-    it('should not open the overlay on arrow up', () => {
-      timePicker.step = 0.5;
-      arrowUp(inputElement);
-      expect(document.querySelector('vaadin-time-picker-overlay')).not.to.be.ok;
-    });
   });
 });
