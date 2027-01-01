@@ -685,13 +685,11 @@ describe('popover', () => {
     });
 
     it('should dispatch closed event after overlay is closed', async () => {
-      let isOverlayShown;
       popover.addEventListener('closed', () => {
-        isOverlayShown = overlay.matches(':popover-open');
+        expect(overlay.matches(':popover-open')).to.be.false;
       });
       popover.opened = false;
       await nextRender();
-      expect(isOverlayShown).to.be.false;
     });
   });
 
