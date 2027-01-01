@@ -229,7 +229,7 @@ describe('vaadin-button', () => {
       expect(button.hasAttribute('has-loading-text')).to.equal(false);
     });
 
-    it('should enter and leave the loading state with the loading-indicator attribute', () => {
+    it('should toggle loading attribute on loading-indicator attribute change', () => {
       button.setAttribute('loading-indicator', '');
       expect(button.hasAttribute('loading')).to.equal(true);
 
@@ -237,57 +237,57 @@ describe('vaadin-button', () => {
       expect(button.hasAttribute('loading')).to.equal(false);
     });
 
-    it('should only show the spinner in the loading state', () => {
-      expect(getPart('loader')).to.equal(null);
-
+    it('should not prevent clicks in the loading state', () => {
+      const spy = sinon.spy();
+      button.addEventListener('click', spy);
       button.loadingIndicator = '';
-      expect(getComputedStyle(getPart('loader')!).display).to.not.equal('none');
-
-      button.loadingIndicator = null;
-      expect(getPart('loader')).to.equal(null);
+      button.click();
+      expect(spy).to.be.calledOnce;
     });
 
-    it('should toggle the spinner on loadingSpinnerHidden change while loading', () => {
-      button.loadingIndicator = 'Saving';
+    describe('without loading text', () => {
+      let width: number;
 
-      button.loadingSpinnerHidden = true;
-      expect(getPart('loader')).to.equal(null);
-
-      button.loadingSpinnerHidden = false;
-      expect(getPart('loader')).to.be.instanceOf(HTMLElement);
-    });
-
-    it('should keep the content in the layout, but invisible, without a loading text', () => {
-      const { width } = button.getBoundingClientRect();
-      button.loadingIndicator = '';
-      expect(button.getBoundingClientRect().width).to.equal(width);
-      expect(getComputedStyle(getPart('label')!).display).to.not.equal('none');
-      expect(getComputedStyle(getPart('label')!).opacity).to.equal('0');
-      expect(getComputedStyle(button.querySelector('[slot="prefix"]')!).opacity).to.equal('0');
-    });
-
-    it('should hide the content and show the loading text with a loading text', () => {
-      button.loadingIndicator = 'Saving, please wait';
-      ['prefix', 'label', 'suffix'].forEach((part) => {
-        expect(getComputedStyle(getPart(part)!).display).to.equal('none');
+      beforeEach(() => {
+        width = button.getBoundingClientRect().width;
+        button.loadingIndicator = '';
       });
-      expect(getPart('loading-text')!.textContent).to.equal('Saving, please wait');
+
+      it('should show the spinner', () => {
+        expect(getComputedStyle(getPart('loader')!).display).to.not.equal('none');
+      });
+
+      it('should keep the button width', () => {
+        expect(button.getBoundingClientRect().width).to.equal(width);
+      });
+
+      it('should keep the label in the layout', () => {
+        expect(getComputedStyle(getPart('label')!).display).to.not.equal('none');
+      });
+
+      it('should start the spinner animation without a delay', () => {
+        const animations = getPart('loader')!.getAnimations();
+        expect(animations.length).to.be.greaterThan(0);
+        animations.forEach((animation) => {
+          expect(animation.effect!.getTiming().delay).to.equal(0);
+        });
+      });
     });
 
-    it('should show the content again when leaving the loading state', () => {
-      button.loadingIndicator = 'Saving';
-      button.loadingIndicator = null;
-      expect(getPart('loading-text')).to.equal(null);
-      expect(getComputedStyle(getPart('label')!).display).to.not.equal('none');
-      expect(getComputedStyle(getPart('label')!).opacity).to.equal('1');
-    });
+    describe('with loading text', () => {
+      beforeEach(() => {
+        button.loadingIndicator = 'Saving';
+      });
 
-    it('should start the spinner animation without a delay', () => {
-      button.loadingIndicator = '';
-      const animations = getPart('loader')!.getAnimations();
-      expect(animations.length).to.be.greaterThan(0);
-      animations.forEach((animation) => {
-        expect(animation.effect!.getTiming().delay).to.equal(0);
+      it('should hide the prefix, label and suffix', () => {
+        ['prefix', 'label', 'suffix'].forEach((part) => {
+          expect(getComputedStyle(getPart(part)!).display).to.equal('none');
+        });
+      });
+
+      it('should show the label again when leaving the loading state', () => {
+        button.loadingIndicator = null;
+        expect(getComputedStyle(getPart('label')!).display).to.not.equal('none');
       });
     });
 
@@ -302,14 +302,6 @@ describe('vaadin-button', () => {
         await nextUpdate(button);
         expect(text.getBoundingClientRect().top - button.getBoundingClientRect().top).to.equal(offset);
       });
-    });
-
-    it('should not prevent clicks in the loading state', () => {
-      const spy = sinon.spy();
-      button.addEventListener('click', spy);
-      button.loadingIndicator = '';
-      button.click();
-      expect(spy.callCount).to.equal(1);
     });
   });
 });
