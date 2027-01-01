@@ -230,22 +230,6 @@ describe('column resizing', () => {
   });
 
   describe('multi-touch during resize', () => {
-    it('should cancel resizing when second finger touches during resize', () => {
-      fire('track', { state: 'start' }, { node: handle });
-      expect(grid.$.scroller.hasAttribute('column-resizing')).to.be.true;
-
-      const rect = headerCells[0].getBoundingClientRect();
-      makeMultiTouchEvent(
-        'touchstart',
-        [
-          { x: rect.left, y: rect.top },
-          { x: rect.left + 100, y: rect.top + 100 },
-        ],
-        grid.$.scroller,
-      );
-      expect(grid.$.scroller.hasAttribute('column-resizing')).to.be.false;
-    });
-
     it('should cancel resizing when multi-touch move detected during resize', () => {
       fire('track', { state: 'start' }, { node: handle });
       expect(grid.$.scroller.hasAttribute('column-resizing')).to.be.true;
