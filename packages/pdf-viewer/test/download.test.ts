@@ -5,6 +5,7 @@ import './enable-feature-flag.js';
 import '../vaadin-pdf-viewer.js';
 import { clearWarnings } from '@vaadin/component-base/src/warnings.js';
 import type { Tooltip } from '@vaadin/tooltip';
+import { acquireWorker, loadPdfjs, releaseWorker } from '../src/pdfjs-loader.js';
 import type { PdfViewer } from '../vaadin-pdf-viewer.js';
 import {
   createPdfUrl,
@@ -19,6 +20,7 @@ describe('download', () => {
   let viewer: PdfViewer;
   let clickStub: sinon.SinonStub;
   let createObjectUrlSpy: sinon.SinonSpy;
+  let workerHandle: ReturnType<typeof acquireWorker>;
 
   function getButton() {
     return viewer.querySelector<HTMLElement & { disabled: boolean }>('[slot="toolbar-download"]');
@@ -37,6 +39,15 @@ describe('download', () => {
     const response = await fetch(fixtureUrl(name));
     return new Uint8Array(await response.arrayBuffer());
   }
+
+  before(async () => {
+    // Keep the worker alive between tests, as starting it for each test is slow
+    workerHandle = acquireWorker(await loadPdfjs());
+  });
+
+  after(() => {
+    releaseWorker(workerHandle);
+  });
 
   beforeEach(async () => {
     // The warnings are issued once per page, so that each test sees its own.

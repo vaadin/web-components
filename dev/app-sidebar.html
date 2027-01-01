@@ -11,23 +11,9 @@
     </script>
     <script type="module" src="./common.js"></script>
     <script type="module">
-      import '@vaadin/badge';
-      import '@vaadin/icon';
-      import '@vaadin/icons';
       import '@vaadin/app-sidebar';
+      import '@vaadin/icon';
       import '@vaadin/side-nav';
-
-      // Fake navigation: prevent actual navigation, update 'current' item manually
-      document.querySelector('vaadin-app-sidebar').addEventListener('click', (e) => {
-        const link = e.composedPath().find((el) => el.localName === 'a');
-        if (link && link.href) {
-          e.preventDefault();
-          document.querySelectorAll('vaadin-side-nav-item').forEach((item) => item.removeAttribute('current'));
-          e.composedPath()
-            .find((el) => el.localName === 'vaadin-side-nav-item')
-            .setAttribute('current', '');
-        }
-      });
     </script>
     <style>
       body {
@@ -43,7 +29,7 @@
 
   <body>
     <vaadin-app-sidebar header-title="HR App">
-      <svg slot="logo" viewBox="0 0 28 28" aria-hidden="true">
+      <svg slot="logo" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
         <rect width="28" height="28" rx="6" style="fill: var(--aura-accent-color, var(--vaadin-text-color))" />
         <g
           transform="translate(6 6) scale(0.6667)"
@@ -61,29 +47,17 @@
       </svg>
 
       <vaadin-side-nav>
-        <vaadin-side-nav-item path="/home">
+        <vaadin-side-nav-item path="/dev/app-sidebar.html">
           <vaadin-icon src="./assets/lucide-icons/home.svg" slot="prefix"></vaadin-icon>
           Home
-          <vaadin-side-nav-item slot="children" path="/home/dashboard">Dashboard</vaadin-side-nav-item>
-          <vaadin-side-nav-item slot="children" path="/home/announcements">Announcements</vaadin-side-nav-item>
         </vaadin-side-nav-item>
-        <vaadin-side-nav-item path="/people" expanded current>
+        <vaadin-side-nav-item path="/people">
           <vaadin-icon src="./assets/lucide-icons/users.svg" slot="prefix"></vaadin-icon>
           People
-          <vaadin-side-nav-item slot="children" path="/people/directory">Directory</vaadin-side-nav-item>
-          <vaadin-side-nav-item slot="children" path="/people/org-chart">Org Chart</vaadin-side-nav-item>
-          <vaadin-side-nav-item slot="children" path="/people/time-off">Time Off</vaadin-side-nav-item>
-          <vaadin-side-nav-item slot="children" path="/people/onboarding">Onboarding</vaadin-side-nav-item>
-          <vaadin-side-nav-item slot="children" path="/people/benefits">Benefits</vaadin-side-nav-item>
-          <vaadin-side-nav-item slot="children" path="/people/compensation">Compensation</vaadin-side-nav-item>
         </vaadin-side-nav-item>
-        <vaadin-side-nav-item path="/calendar" expanded>
+        <vaadin-side-nav-item path="/calendar">
           <vaadin-icon src="./assets/lucide-icons/calendar.svg" slot="prefix"></vaadin-icon>
           Calendar
-          <vaadin-badge slot="suffix" number="2" aria-label="(2 new events)"></vaadin-badge>
-          <vaadin-side-nav-item slot="children" path="/calendar/schedule">Schedule</vaadin-side-nav-item>
-          <vaadin-side-nav-item slot="children" path="/calendar/holidays">Holidays</vaadin-side-nav-item>
-          <vaadin-side-nav-item slot="children" path="/calendar/events">Events</vaadin-side-nav-item>
         </vaadin-side-nav-item>
       </vaadin-side-nav>
 
@@ -91,18 +65,6 @@
         <vaadin-side-nav-item path="/support">
           <vaadin-icon src="./assets/lucide-icons/life-buoy.svg" slot="prefix"></vaadin-icon>
           Support
-          <vaadin-side-nav-item slot="children" path="/support/help">Help Center</vaadin-side-nav-item>
-          <vaadin-side-nav-item slot="children" path="/support/contact">Contact Us</vaadin-side-nav-item>
-        </vaadin-side-nav-item>
-        <vaadin-side-nav-item path="/notifications">
-          <vaadin-icon src="./assets/lucide-icons/bell.svg" slot="prefix"></vaadin-icon>
-          Notifications
-          <vaadin-badge slot="suffix" theme="filled error" number="99" aria-label="(99 unread)"></vaadin-badge>
-        </vaadin-side-nav-item>
-        <vaadin-side-nav-item path="/profile">
-          <vaadin-icon icon="vaadin:user" slot="prefix"></vaadin-icon>
-          Olivia
-          <vaadin-badge slot="suffix" theme="dot success" aria-label="(online)"></vaadin-badge>
         </vaadin-side-nav-item>
       </vaadin-side-nav>
     </vaadin-app-sidebar>

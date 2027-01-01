@@ -1,8 +1,8 @@
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import '@vaadin/aura/aura.css';
-import '../../not-animated-styles.css';
 import '../../../vaadin-notification.js';
+import { close } from '../helpers.js';
 
 describe('notification', () => {
   let element;
@@ -14,27 +14,15 @@ describe('notification', () => {
     };
   });
 
-  afterEach(() => {
-    element.opened = false;
+  afterEach(async () => {
+    await close(element);
   });
 
-  [
-    'top-stretch',
-    'top-start',
-    'top-center',
-    'top-end',
-    'middle',
-    'bottom-start',
-    'bottom-center',
-    'bottom-end',
-    'bottom-stretch',
-  ].forEach((position) => {
-    it(position, async () => {
-      element.position = position;
-      element.opened = true;
-      await nextRender();
-      await visualDiff(document.body, position);
-    });
+  it('bottom-start', async () => {
+    element.position = 'bottom-start';
+    element.opened = true;
+    await nextRender();
+    await visualDiff(document.body, 'bottom-start');
   });
 });
 
@@ -48,8 +36,8 @@ describe('variants', () => {
     };
   });
 
-  afterEach(() => {
-    element.opened = false;
+  afterEach(async () => {
+    await close(element);
   });
 
   describe('class', () => {

@@ -4,6 +4,7 @@ import sinon from 'sinon';
 import './enable-feature-flag.js';
 import '../vaadin-pdf-viewer.js';
 import type { PDFPageProxy } from 'pdfjs-dist';
+import { acquireWorker, loadPdfjs, releaseWorker } from '../src/pdfjs-loader.js';
 import type { PdfViewer } from '../vaadin-pdf-viewer.js';
 import {
   createPdf,
@@ -25,6 +26,7 @@ describe('pages', () => {
   let content: HTMLElement;
   // A live collection, which follows the pages of the loaded document
   let pages: HTMLCollectionOf<HTMLElement>;
+  let workerHandle: ReturnType<typeof acquireWorker>;
 
   function getRenderedPageNumbers() {
     return [...pages].map((page, index) => (page.querySelector('canvas') ? index + 1 : 0)).filter(Boolean);
@@ -63,6 +65,15 @@ describe('pages', () => {
     await scrolled;
     await nextFrame();
   }
+
+  before(async () => {
+    // Keep the worker alive between tests, as starting it for each test is slow
+    workerHandle = acquireWorker(await loadPdfjs());
+  });
+
+  after(() => {
+    releaseWorker(workerHandle);
+  });
 
   afterEach(() => {
     sinon.restore();

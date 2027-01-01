@@ -1,6 +1,6 @@
 /**
  * @license
- * Copyright (c) 2021 - 2026 Vaadin Ltd.
+ * Copyright (c) 2021 - 2027 Vaadin Ltd.
  * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
  */
 import '@vaadin/component-base/src/styles/style-props.js';
@@ -13,7 +13,11 @@ const passwordFieldBase = css`
     --vaadin-button-padding: 0;
     color: var(--vaadin-input-field-button-text-color, inherit);
     display: block;
+    height: auto;
+    margin: 0;
     border: none;
+    font-size: inherit;
+    line-height: inherit;
     cursor: var(--vaadin-clickable-cursor);
   }
 

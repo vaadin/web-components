@@ -3,6 +3,7 @@ import { resetMouse, sendKeys, sendMouseToElement } from '@vaadin/test-runner-co
 import { fixtureSync, nextRender } from '@vaadin/testing-helpers';
 import './enable-feature-flag.js';
 import '../vaadin-pdf-viewer.js';
+import { acquireWorker, loadPdfjs, releaseWorker } from '../src/pdfjs-loader.js';
 import type { PdfViewer } from '../vaadin-pdf-viewer.js';
 import { loadDocument } from './helpers.js';
 
@@ -10,6 +11,16 @@ describe('focus', () => {
   let viewer: PdfViewer;
   let input: HTMLInputElement;
   let content: HTMLElement;
+  let workerHandle: ReturnType<typeof acquireWorker>;
+
+  before(async () => {
+    // Keep the worker alive between tests, as starting it for each test is slow
+    workerHandle = acquireWorker(await loadPdfjs());
+  });
+
+  after(() => {
+    releaseWorker(workerHandle);
+  });
 
   beforeEach(async () => {
     const wrapper = fixtureSync(`
