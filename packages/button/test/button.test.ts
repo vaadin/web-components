@@ -261,8 +261,14 @@ describe('vaadin-button', () => {
         expect(button.getBoundingClientRect().width).to.equal(width);
       });
 
-      it('should keep the label in the layout', () => {
-        expect(getComputedStyle(getPart('label')!).display).to.not.equal('none');
+      it('should hide the prefix content', () => {
+        expect(getComputedStyle(button.querySelector('[slot="prefix"]')!).opacity).to.equal('0');
+      });
+
+      it('should hide the spinner and show the prefix content when leaving the loading state', () => {
+        button.loadingIndicator = null;
+        expect(getPart('loader')).to.equal(null);
+        expect(getComputedStyle(button.querySelector('[slot="prefix"]')!).opacity).to.equal('1');
       });
 
       it('should start the spinner animation without a delay', () => {
@@ -285,8 +291,10 @@ describe('vaadin-button', () => {
         });
       });
 
-      it('should show the label again when leaving the loading state', () => {
+      it('should hide the spinner and loading text and show the label when leaving the loading state', () => {
         button.loadingIndicator = null;
+        expect(getPart('loader')).to.equal(null);
+        expect(getPart('loading-text')).to.equal(null);
         expect(getComputedStyle(getPart('label')!).display).to.not.equal('none');
       });
     });
