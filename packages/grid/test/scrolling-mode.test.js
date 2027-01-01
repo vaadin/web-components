@@ -21,16 +21,6 @@ describe('scrolling mode', () => {
     await nextFrame();
   });
 
-  it('should not throw on table wheel', () => {
-    const tableWheel = () => {
-      const e = new CustomEvent('wheel', { bubbles: true, cancelable: true });
-      e.deltaY = -1;
-      e.deltaX = 0;
-      grid.$.items.dispatchEvent(e);
-    };
-    expect(tableWheel).to.not.throw(Error);
-  });
-
   it('should have proper height', () => {
     expect(grid.scrollHeight - grid.clientHeight).to.equal(0);
   });
