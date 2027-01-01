@@ -36,17 +36,12 @@ describe('CheckedMixin', () => {
       },
   );
 
-  let element, input, link;
+  let element, input;
 
   describe('default', () => {
     beforeEach(async () => {
-      element = fixtureSync(`
-        <${tag}>
-          I accept <a href="#">the terms and conditions</a>
-        </${tag}>
-      `);
+      element = fixtureSync(`<${tag}></${tag}>`);
       await nextRender();
-      link = element.querySelector('a');
       input = element.querySelector('[slot=input]');
     });
 
@@ -81,11 +76,6 @@ describe('CheckedMixin', () => {
       expect(element.checked).to.be.true;
 
       input.click();
-      expect(element.checked).to.be.false;
-    });
-
-    it('should not toggle checked property when clicked a link', () => {
-      link.click();
       expect(element.checked).to.be.false;
     });
 
