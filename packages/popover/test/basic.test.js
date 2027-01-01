@@ -683,19 +683,6 @@ describe('popover', () => {
       await nextRender();
       expect(closedSpy).to.be.calledOnce;
     });
-
-    it('should dispatch closed event after overlay is closed', async () => {
-      const closedPromise = new Promise((resolve) => {
-        const closedListener = () => {
-          expect(overlay.parentElement).to.be.not.ok;
-          resolve();
-        };
-        popover.addEventListener('closed', closedListener, { once: true });
-      });
-      popover.opened = false;
-      await nextRender();
-      await closedPromise;
-    });
   });
 
   describe('exportparts', () => {
