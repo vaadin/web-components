@@ -40,6 +40,17 @@ describe('chips', () => {
       expect(getChipContent(chips[2])).to.equal('banana');
     });
 
+    it('should update chip labels when itemLabelPath changes', async () => {
+      comboBox.items = [{ firstName: 'John', lastName: 'Doe' }];
+      comboBox.itemLabelPath = 'firstName';
+      comboBox.selectedItems = [comboBox.items[0]];
+      await nextRender();
+
+      comboBox.itemLabelPath = 'lastName';
+      await nextRender();
+      expect(getChips(comboBox)[1].label).to.equal('Doe');
+    });
+
     it('should re-render chips when selectedItems is cleared', async () => {
       comboBox.selectedItems = [];
       await nextRender();
