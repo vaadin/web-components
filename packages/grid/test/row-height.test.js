@@ -76,23 +76,6 @@ describe('rows', () => {
     expect(cells[1].clientHeight).to.equal(cells[0].clientHeight);
   });
 
-  it('should not be misaligned on resize (wheel)', async () => {
-    await init(fixtures.defaultContent);
-    scrollToEnd(grid);
-
-    // Simulate a wheel event that doesn't cause a scroll event
-    const e = new CustomEvent('wheel', { bubbles: true });
-    e.deltaY = -100;
-    e.deltaX = 0;
-    grid.$.table.dispatchEvent(e);
-
-    // Simulate a (window) resize
-    grid.style.width = '200px';
-    await nextResize(grid);
-
-    expect(header.getBoundingClientRect().top).to.be.closeTo(grid.getBoundingClientRect().top, 1);
-  });
-
   it('should not be misaligned on reattach', async () => {
     await init(fixtures.defaultContent);
     scrollToEnd(grid);

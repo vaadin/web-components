@@ -58,15 +58,6 @@ export const buildItem = (index) => {
   };
 };
 
-export const wheel = (target, deltaX, deltaY, ctrlKey) => {
-  const e = new CustomEvent('wheel', { bubbles: true, cancelable: true });
-  e.deltaX = deltaX;
-  e.deltaY = deltaY;
-  e.ctrlKey = ctrlKey;
-  target.dispatchEvent(e);
-  return e;
-};
-
 export const buildDataSet = (size) => {
   const data = [];
   while (data.length < size) {

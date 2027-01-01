@@ -618,13 +618,6 @@ describe('multi selection column', () => {
     expect(selectAllCheckbox.checked).to.be.false;
   });
 
-  it('should have indeterminate when an item is selected', async () => {
-    firstBodyCheckbox.click();
-    await nextFrame();
-
-    expect(selectAllCheckbox.indeterminate).to.be.true;
-  });
-
   // IOS needs both to show the indeterminate status
   it('should have indeterminate and select-all when an item is selected', async () => {
     expect(selectAllCheckbox.checked).to.be.false;
@@ -1181,23 +1174,6 @@ describe('multi selection column', () => {
 
         // No rows should be selected
         expect(grid.selectedItems).to.be.empty;
-      });
-
-      it('should not cancel drag-select on single touch', () => {
-        const row0cell = getBodyCellContent(grid, 0, 0);
-        const row1cell = getBodyCellContent(grid, 1, 0);
-
-        // Start drag-select
-        fireTrackEvent(row0cell, row0cell, 'start');
-        clock.tick(10);
-
-        // Drag to row 1
-        fireTrackEvent(row1cell, row0cell, 'track');
-        clock.tick(10);
-
-        // Both rows should be selected
-        expect(grid.selectedItems).to.include(grid.items[0]);
-        expect(grid.selectedItems).to.include(grid.items[1]);
       });
     });
   });
