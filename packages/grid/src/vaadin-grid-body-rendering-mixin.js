@@ -276,11 +276,7 @@ export const BodyRenderingMixin = (superClass) =>
       return repeat(
         this._getColumnsInOrder(),
         (column) => column._id,
-        (column) => html`
-          <td part="cell body-cell" class="cell body-cell" ${sizerCell(column)}>
-            ${cellContent(this, `vaadin-grid-sizer-cell-content-${column._id}`)}
-          </td>
-        `,
+        (column) => html`<td part="cell body-cell" class="cell body-cell" ${sizerCell(column)}></td>`,
       );
     };
   };

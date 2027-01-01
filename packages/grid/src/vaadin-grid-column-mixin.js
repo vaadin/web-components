@@ -512,7 +512,7 @@ export const ColumnBaseMixin = (superClass) =>
       }
 
       cells.forEach((cell) => {
-        if (!cell.parentElement) {
+        if (!cell.parentElement || !cell._content) {
           return;
         }
 

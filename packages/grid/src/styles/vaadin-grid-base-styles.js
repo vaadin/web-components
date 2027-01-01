@@ -690,8 +690,7 @@ export const gridStyles = css`
     visibility: hidden;
   }
 
-  #sizer .details-cell,
-  #sizer ::slotted(vaadin-grid-cell-content) {
+  #sizer .details-cell {
     display: none !important;
   }
 

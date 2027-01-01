@@ -334,10 +334,6 @@
     content: '-';
   }
 
-  #sizer .cell ::slotted(vaadin-grid-cell-content) {
-    display: none !important;
-  }
-
   /* RTL specific styles */
 
   :host([dir='rtl']) #items,
