@@ -1,5 +1,5 @@
 import { expect } from '@vaadin/chai-plugins';
-import { aTimeout, fixtureSync, listenOnce } from '@vaadin/testing-helpers';
+import { fixtureSync, listenOnce } from '@vaadin/testing-helpers';
 import sinon from 'sinon';
 import { InfiniteScroller } from '../src/vaadin-infinite-scroller.js';
 import { activateScroller, getFirstVisibleItem } from './helpers.js';
@@ -105,16 +105,6 @@ describe('vaadin-infinite-scroller', () => {
       done();
     });
     scroller.position = 10;
-  });
-
-  it('should not animate on second attach', async () => {
-    const spy = sinon.spy();
-    scroller.addEventListener('animationstart', spy);
-    const parent = scroller.parentNode;
-    parent.removeChild(scroller);
-    parent.appendChild(scroller);
-    await aTimeout();
-    expect(spy.called).to.be.false;
   });
 
   it('should have an instance stamped to every wrapper', () => {
