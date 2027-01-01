@@ -311,10 +311,6 @@
     visibility: hidden;
   }
 
-  #sizer .details-cell {
-    display: none !important;
-  }
-
   #sizer .cell[hidden] {
     display: none !important;
   }
@@ -332,10 +328,6 @@
 
   #sizer .cell::before {
     content: '-';
-  }
-
-  #sizer .cell ::slotted(vaadin-grid-cell-content) {
-    display: none !important;
   }
 
   /* RTL specific styles */

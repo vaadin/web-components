@@ -690,11 +690,6 @@ export const gridStyles = css`
     visibility: hidden;
   }
 
-  #sizer .details-cell,
-  #sizer ::slotted(vaadin-grid-cell-content) {
-    display: none !important;
-  }
-
   #sizer .cell {
     display: block;
     flex-shrink: 0;
