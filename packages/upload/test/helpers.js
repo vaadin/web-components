@@ -70,13 +70,17 @@ export function createUnreadableFileSystemFileEntry() {
  * Creates a FileSystemDirectoryEntry object suitable to be used in a DataTransferItem.
  */
 export function createFileSystemDirectoryEntry(fileEntries) {
+  const batchSize = 100;
   return {
     isFile: false,
     isDirectory: true,
     createReader() {
+      let index = 0;
       return {
         readEntries(callback) {
-          callback(fileEntries);
+          const batch = fileEntries.slice(index, index + batchSize);
+          index += batch.length;
+          callback(batch);
         },
       };
     },

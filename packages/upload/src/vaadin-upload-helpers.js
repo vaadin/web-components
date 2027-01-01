@@ -164,9 +164,14 @@ export function getFilesFromDropEvent(dropEvent) {
       });
     } else if (entry.isDirectory) {
       const reader = entry.createReader();
-      const entries = await new Promise((resolve) => {
-        reader.readEntries(resolve, () => resolve([]));
-      });
+      const entries = [];
+      let batch;
+      do {
+        batch = await new Promise((resolve) => {
+          reader.readEntries(resolve, () => resolve([]));
+        });
+        entries.push(...batch);
+      } while (batch.length > 0);
       const files = await Promise.all(entries.map(getFilesFromEntry));
       return files.flat();
     }

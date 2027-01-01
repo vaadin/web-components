@@ -337,6 +337,20 @@ describe('adding files', () => {
       expect(upload.files).to.include(subDirectoryFileEntry2._file);
     });
 
+    it('should add all files from a directory with more than 100 files on drop', async () => {
+      const subDirectoryEntries = Array.from({ length: 120 }, () => createFileSystemFileEntry(100, 'text/plain'));
+      const subDirectoryEntry = createFileSystemDirectoryEntry(subDirectoryEntries);
+      const directoryEntries = Array.from({ length: 150 }, () => createFileSystemFileEntry(100, 'text/plain'));
+      const directoryEntry = createFileSystemDirectoryEntry([...directoryEntries, subDirectoryEntry]);
+
+      const dropEvent = createDndEvent('drop', [directoryEntry]);
+      upload.dispatchEvent(dropEvent);
+      await nextUpdate(upload);
+      await nextFrame();
+
+      expect(upload.files.length).to.equal(270);
+    });
+
     it('should handle non-file entries on drop', async () => {
       const fileEntry = createFileSystemFileEntry(100, 'text/plain');
       const dropEvent = createDndEvent('drop', [fileEntry, null]);
