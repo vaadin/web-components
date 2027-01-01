@@ -91,6 +91,12 @@ describe('styling', () => {
       });
     });
 
+    it(`should not throw when cellPartNameGenerator returns falsy value`, () => {
+      expect(() => {
+        grid.cellPartNameGenerator = () => {};
+      }).not.to.throw(Error);
+    });
+
     it(`should clear generated parts with falsy return value`, () => {
       grid.cellPartNameGenerator = () => 'test-foo';
       grid.cellPartNameGenerator = () => {}; // NOSONAR

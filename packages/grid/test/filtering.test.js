@@ -391,3 +391,14 @@ describe('array data provider', () => {
     expect(getBodyCellContent(grid, 1, 0).innerText).to.equal('foo');
   });
 });
+
+describe('lazy init', () => {
+  it('should not filter if there is no data yet', () => {
+    const grid = gridFiltersFixture();
+    grid.size = 100;
+    grid.dataProvider = () => {
+      // Don't provide any data
+    };
+    expect(flushFilters.bind(window, grid)).to.not.throw(Error);
+  });
+});

@@ -1,5 +1,6 @@
 import { expect } from '@vaadin/chai-plugins';
 import { fixtureSync, nextFrame, nextRender } from '@vaadin/testing-helpers';
+import sinon from 'sinon';
 import './grid-test-styles.js';
 import '../all-imports.js';
 import {
@@ -10,6 +11,7 @@ import {
   getHeaderCellContent,
   getRows,
   infiniteDataProvider,
+  scrollToEnd,
 } from './helpers.js';
 
 class GridWrapper extends HTMLElement {
@@ -148,6 +150,38 @@ describe('light dom observing', () => {
         flushGrid(grid);
 
         expect(getHeaderCellContent(grid, 0, 0).textContent).to.equal('second header');
+      });
+
+      it('should invoke column observer once when adding columns', () => {
+        const column = createColumn();
+        const spy = sinon.spy(grid._observer, '__callback');
+        grid.insertBefore(column, grid.firstChild);
+        flushGrid(grid);
+
+        // Once the column is added
+        expect(spy.callCount).to.equal(1);
+      });
+
+      it('should invoke column observer once when removing columns', () => {
+        const column = grid.querySelector('vaadin-grid-column');
+        const spy = sinon.spy(grid._observer, '__callback');
+        grid.removeChild(column);
+        flushGrid(grid);
+
+        // Once the column is removed
+        expect(spy.callCount).to.equal(1);
+      });
+
+      it('should not invoke on row reorder', (done) => {
+        grid.size = 100;
+        flushGrid(grid);
+        requestAnimationFrame(() => {
+          const spy = sinon.spy(grid._observer, '__callback');
+          scrollToEnd(grid, () => {
+            expect(spy.called).to.be.false;
+            done();
+          });
+        });
       });
 
       it('should reuse column cells', () => {

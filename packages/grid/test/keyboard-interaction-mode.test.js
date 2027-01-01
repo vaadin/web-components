@@ -466,6 +466,17 @@ describe('keyboard interaction mode', () => {
     expect(grid.hasAttribute('interacting')).to.be.false;
   });
 
+  it('should remove focus from cell with escape', () => {
+    const input = focusFirstBodyInput(0);
+
+    escape(input); // Revert to navigation first
+
+    escape(); // Unfortunately this does not trigger native blur
+    focusable.focus(); // Simulate native blur on escape
+
+    expect(grid.hasAttribute('navigating')).to.be.false;
+  });
+
   it('should revert to navigation from interaction mode with escape', () => {
     const input = focusFirstBodyInput(0);
 
@@ -481,6 +492,16 @@ describe('keyboard interaction mode', () => {
 
     expect(grid.hasAttribute('interacting')).to.be.false;
     expect(grid.hasAttribute('navigating')).to.be.true;
+  });
+
+  it('should cancel navigation mode with escape', () => {
+    grid.setAttribute('navigating', '');
+    grid.removeAttribute('interacting');
+
+    escape();
+    focusable.focus(); // Simulate native blur on escape
+
+    expect(grid.hasAttribute('navigating')).to.be.false;
   });
 
   it('should enter interaction mode when cell contents are focused', () => {

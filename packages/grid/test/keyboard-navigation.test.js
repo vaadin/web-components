@@ -609,12 +609,28 @@ describe('keyboard navigation', () => {
       expect(grid.hasAttribute('navigating')).to.be.true;
     });
 
+    it('should navigate on down when navigation mode is off', () => {
+      focusItem(0);
+
+      down();
+
+      expect(getFocusedRowIndex(grid)).to.equal(1);
+    });
+
     it('should enable navigation mode on up', () => {
       focusItem(0);
 
       up();
 
       expect(grid.hasAttribute('navigating')).to.be.true;
+    });
+
+    it('should navigate on up when navigation mode is off', () => {
+      focusItem(1);
+
+      up();
+
+      expect(getFocusedRowIndex(grid)).to.equal(0);
     });
 
     it('should enable navigation mode on left', () => {

@@ -297,6 +297,15 @@ describe('scroll to column', () => {
     });
   });
 
+  describe('already visible column', () => {
+    it('should not scroll when column is already fully visible', () => {
+      const initialScrollLeft = grid.$.table.scrollLeft;
+      expect(isColumnInViewport(columns[0])).to.be.true;
+      grid.scrollToColumn(0);
+      expect(grid.$.table.scrollLeft).to.equal(initialScrollLeft);
+    });
+  });
+
   describe('RTL', () => {
     beforeEach(async () => {
       document.documentElement.setAttribute('dir', 'rtl');

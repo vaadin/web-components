@@ -131,6 +131,13 @@ describe('column', () => {
         expect(column.hidden).to.be.false;
       });
 
+      it('should not be bound to column-group header cells', () => {
+        column.hidden = true;
+        flushGrid(grid);
+
+        expect(getContainerCell(grid.$.header, 0, 0).style.display).to.eql('');
+      });
+
       it('should bind colSpan to column-group header cells', () => {
         expect(getContainerCell(grid.$.header, 0, 0).colSpan).to.eql(2);
 
@@ -159,6 +166,14 @@ describe('column', () => {
         flushGrid(grid);
 
         expect(column._footerCell.parentElement).to.be.not.ok;
+      });
+
+      it('should detach cells from a hidden column', () => {
+        const childCountBefore = grid.childElementCount;
+        column.hidden = true;
+        flushGrid(grid);
+        const childCountAfter = grid.childElementCount;
+        expect(childCountAfter).to.be.below(childCountBefore);
       });
 
       it('should update the structure of hidden rows', async () => {
@@ -430,6 +445,65 @@ describe('column', () => {
         emptyColumn.header = 'Foo';
         await nextFrame();
         expect(spy.callCount).to.equal(callCount);
+      });
+    });
+  });
+
+  describe('observing', () => {
+    let grid, column;
+
+    beforeEach(() => {
+      grid = fixtureSync(`
+        <vaadin-grid>
+          <vaadin-grid-column></vaadin-grid-column>
+        </vaadin-grid>
+      `);
+
+      grid.items = ['item1', 'item2'];
+      column = grid.firstElementChild;
+
+      flushGrid(grid);
+    });
+
+    ['header', 'body', 'footer'].forEach((sectionName) => {
+      let cell;
+
+      beforeEach(() => {
+        if (sectionName === 'header') {
+          cell = getContainerCell(grid.$.header, 0, 0);
+        }
+        if (sectionName === 'footer') {
+          cell = getContainerCell(grid.$.footer, 0, 0);
+        }
+        if (sectionName === 'body') {
+          cell = getContainerCell(grid.$.items, 0, 0);
+        }
+      });
+
+      it(`should observe for adding ${sectionName} renderer`, async () => {
+        column[sectionName === 'body' ? 'renderer' : `${sectionName}Renderer`] = (root) => {
+          root.textContent = 'content';
+        };
+        await nextRender();
+
+        expect(cell._content.textContent).to.equal('content');
+      });
+
+      it(`should observe for replacing ${sectionName} renderer`, async () => {
+        const rendererName = sectionName === 'body' ? 'renderer' : `${sectionName}Renderer`;
+        column[rendererName] = (root) => {
+          root.textContent = 'content1';
+        };
+        await nextFrame();
+
+        expect(cell._content.textContent).to.equal('content1');
+
+        column[rendererName] = (root) => {
+          root.textContent = 'content2';
+        };
+        await nextFrame();
+
+        expect(cell._content.textContent).to.equal('content2');
       });
     });
   });
