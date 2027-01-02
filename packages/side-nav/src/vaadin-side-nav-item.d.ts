@@ -129,8 +129,8 @@ declare class SideNavItem extends SideNavChildrenMixin(
    *   font. The suffix is visually hidden but stays in the accessibility tree.
    *
    * In both icon modes, an item without a prefix shows a placeholder icon
-   * instead. The child items show in a popover that opens on click.
-   * The popover shows the link to `path` above the child items.
+   * instead. The child items show in a popover that opens on hover and
+   * on click. The popover shows the link to `path` above the child items.
    */
   mode: SideNavMode | null | undefined;
 
