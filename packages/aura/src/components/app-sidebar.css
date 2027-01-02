@@ -6,3 +6,21 @@
 vaadin-app-sidebar > vaadin-side-nav + vaadin-side-nav {
   margin-top: 0;
 }
+
+vaadin-app-sidebar-rail-toggle::part(button) {
+  transition: color 80ms;
+}
+
+vaadin-app-sidebar-rail-toggle::part(button):active {
+  --vaadin-app-sidebar-rail-toggle-background: var(--vaadin-background-container);
+}
+
+@media (any-hover: hover) {
+  vaadin-app-sidebar-rail-toggle::part(button):hover {
+    --vaadin-app-sidebar-rail-toggle-text-color: var(--vaadin-text-color);
+  }
+}
+
+vaadin-app-sidebar-rail-toggle::part(icon) {
+  opacity: 0.8;
+}

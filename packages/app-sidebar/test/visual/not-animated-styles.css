@@ -1,0 +1,3 @@
+vaadin-app-sidebar-rail-toggle::part(button) {
+  transition: none !important;
+}

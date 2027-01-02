@@ -149,6 +149,10 @@
       "types": "./AppSidebar.d.ts",
       "default": "./AppSidebar.js"
     },
+    "./AppSidebarRailToggle.js": {
+      "types": "./AppSidebarRailToggle.d.ts",
+      "default": "./AppSidebarRailToggle.js"
+    },
     "./Avatar.js": {
       "types": "./Avatar.d.ts",
       "default": "./Avatar.js"
@@ -482,6 +486,7 @@
     "./AccordionPanel": "./AccordionPanel.js",
     "./AppLayout": "./AppLayout.js",
     "./AppSidebar": "./AppSidebar.js",
+    "./AppSidebarRailToggle": "./AppSidebarRailToggle.js",
     "./Avatar": "./Avatar.js",
     "./AvatarGroup": "./AvatarGroup.js",
     "./Badge": "./Badge.js",

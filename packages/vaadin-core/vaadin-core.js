@@ -5,6 +5,7 @@ import '@vaadin/accordion/vaadin-accordion-panel.js';
 import '@vaadin/app-layout';
 import '@vaadin/app-layout/vaadin-drawer-toggle.js';
 import '@vaadin/app-sidebar';
+import '@vaadin/app-sidebar/vaadin-app-sidebar-rail-toggle.js';
 import '@vaadin/avatar';
 import '@vaadin/avatar-group';
 import '@vaadin/badge';

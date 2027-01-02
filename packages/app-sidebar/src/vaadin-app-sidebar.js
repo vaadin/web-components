@@ -14,6 +14,7 @@ import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
 import { SideNav } from '@vaadin/side-nav/src/vaadin-side-nav.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
 import { appSidebarStyles } from './styles/vaadin-app-sidebar-base-styles.js';
+import { AppSidebarRailToggle } from './vaadin-app-sidebar-rail-toggle.js';
 
 /**
  * `<vaadin-app-sidebar>` is a sidebar for application navigation, with a header,
@@ -160,6 +161,12 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     };
   }
 
+  constructor() {
+    super();
+
+    this.addEventListener('click', (e) => this.#onClick(e));
+  }
+
   /** @protected */
   render() {
     return html`
@@ -217,12 +224,23 @@ class AppSidebar extends ElementMixin(PolylitMixin(LumoInjectionMixin(LitElement
     this.#updateChildren();
   }
 
+  #onClick({ target }) {
+    if (target instanceof AppSidebarRailToggle) {
+      this.rail = !this.rail;
+    }
+  }
+
   #updateChildren() {
     [...this.children].forEach((child) => {
       setOrRemoveAttribute(child, 'data-app-sidebar-rail', this.rail && this.railMode);
 
       if (child instanceof SideNav) {
         child.mode = this.rail ? this.railMode : undefined;
+      }
+
+      if (child instanceof AppSidebarRailToggle) {
+        child.toggleAttribute('rail', this.rail);
+        child.setAttribute('rail-mode', this.railMode);
       }
     });
   }
