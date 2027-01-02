@@ -122,6 +122,69 @@ describe('app-sidebar', () => {
     it('default', async () => {
       await visualDiff(div, 'multiple-side-navs');
     });
+
+    it('rail icon-only', async () => {
+      sidebar.rail = true;
+      await nextRender();
+      await visualDiff(div, 'multiple-side-navs-rail-icon-only');
+    });
+
+    it('rail icon-on-top', async () => {
+      sidebar.rail = true;
+      sidebar.railMode = 'icon-on-top';
+      await nextRender();
+      await visualDiff(div, 'multiple-side-navs-rail-icon-on-top');
+    });
+  });
+
+  describe('multiple side navs with labels', () => {
+    beforeEach(async () => {
+      sidebar = fixtureSync(
+        `
+          <vaadin-app-sidebar>
+            <vaadin-side-nav>
+              <span slot="label">Label 1</span>
+              <vaadin-side-nav-item>Item 1</vaadin-side-nav-item>
+              <vaadin-side-nav-item>Item 2</vaadin-side-nav-item>
+            </vaadin-side-nav>
+            <vaadin-side-nav>
+              <span slot="label">Label 2</span>
+              <vaadin-side-nav-item>Item 3</vaadin-side-nav-item>
+              <vaadin-side-nav-item>Item 4</vaadin-side-nav-item>
+            </vaadin-side-nav>
+            <vaadin-side-nav slot="footer">
+              <span slot="label">Footer label 1</span>
+              <vaadin-side-nav-item>Footer item 1</vaadin-side-nav-item>
+              <vaadin-side-nav-item>Footer item 2</vaadin-side-nav-item>
+            </vaadin-side-nav>
+            <vaadin-side-nav slot="footer">
+              <span slot="label">Footer label 2</span>
+              <vaadin-side-nav-item>Footer item 3</vaadin-side-nav-item>
+              <vaadin-side-nav-item>Footer item 4</vaadin-side-nav-item>
+            </vaadin-side-nav>
+          </vaadin-app-sidebar>
+        `,
+        div,
+      );
+      await nextRender();
+    });
+
+    it('default', async () => {
+      await visualDiff(div, 'multiple-side-navs-with-labels');
+    });
+
+    it('rail icon-only', async () => {
+      sidebar.rail = true;
+      await nextRender();
+      await visualDiff(div, 'multiple-side-navs-with-labels-rail-icon-only');
+    });
+
+    it('rail icon-on-top', async () => {
+      sidebar.rail = true;
+      sidebar.railMode = 'icon-on-top';
+      await nextRender();
+      await visualDiff(div, 'multiple-side-navs-with-labels-rail-icon-on-top');
+    });
   });
 
   describe('rail', () => {
