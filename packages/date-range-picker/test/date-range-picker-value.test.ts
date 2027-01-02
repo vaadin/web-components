@@ -400,12 +400,11 @@ describe('value', () => {
     });
 
     it('should validate once when focus leaves the field after a change', async () => {
-      await type(startInput, '3/10/2026');
-      await type(endInput, '3/15/2026');
-      picker.close();
+      picker.value = '2026-03-10/2026-03-15';
+      await type(endInput, '');
       await sendKeys({ press: 'Tab' });
       expect(validatedSpy).to.be.calledOnce;
-      expect(picker.invalid).to.be.false;
+      expect(picker.invalid).to.be.true;
     });
 
     it('should not validate when read-only and focus leaves the field', async () => {

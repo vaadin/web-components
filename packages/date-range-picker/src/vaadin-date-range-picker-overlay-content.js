@@ -13,8 +13,10 @@ import { defineCustomElement } from '@vaadin/component-base/src/define.js';
 import { DirMixin } from '@vaadin/component-base/src/dir-mixin.js';
 import { PolylitMixin } from '@vaadin/component-base/src/polylit-mixin.js';
 import { overlayContentStyles } from '@vaadin/date-picker/src/styles/vaadin-date-picker-overlay-content-base-styles.js';
+import { dateEquals } from '@vaadin/date-picker/src/vaadin-date-picker-helper.js';
 import { DatePickerOverlayContentMixin } from '@vaadin/date-picker/src/vaadin-date-picker-overlay-content-mixin.js';
 import { LumoInjectionMixin } from '@vaadin/vaadin-themable-mixin/lumo-injection-mixin.js';
+import { pickRangeDate } from './vaadin-date-range-picker-helper.js';
 
 /**
  * An element used internally by `<vaadin-date-range-picker>`. Not intended to be used separately.
@@ -61,6 +63,22 @@ class DateRangePickerOverlayContent extends DatePickerOverlayContentMixin(
         type: String,
         sync: true,
       },
+
+      /** @private */
+      __hoveredDate: {
+        type: Object,
+        value: null,
+        attribute: false,
+        sync: true,
+      },
+
+      /** @private */
+      __calendarFocused: {
+        type: Boolean,
+        value: false,
+        attribute: false,
+        sync: true,
+      },
     };
   }
 
@@ -92,19 +110,91 @@ class DateRangePickerOverlayContent extends DatePickerOverlayContentMixin(
     this.setAttribute('role', 'dialog');
 
     this._initControllers();
+
+    this._monthScroller.addEventListener('mousemove', (event) => {
+      const date = event.composedPath()[0].closest?.('[part~="date"]')?.date ?? null;
+      if (!dateEquals(date, this.__hoveredDate)) {
+        this.__hoveredDate = date;
+      }
+    });
+
+    this._monthScroller.addEventListener('mouseleave', () => {
+      this.__hoveredDate = null;
+    });
+
+    this._monthScroller.addEventListener('focusin', () => {
+      this.__calendarFocused = true;
+    });
+
+    this._monthScroller.addEventListener('focusout', () => {
+      this.__calendarFocused = false;
+    });
   }
 
   /** @protected */
   updated(props) {
     super.updated(props);
 
-    if (props.has('calendars') || props.has('rangeStart') || props.has('rangeEnd') || props.has('activeRangeEnd')) {
+    if (
+      props.has('calendars') ||
+      props.has('rangeStart') ||
+      props.has('rangeEnd') ||
+      props.has('activeRangeEnd') ||
+      props.has('focusedDate') ||
+      props.has('__hoveredDate') ||
+      props.has('__calendarFocused')
+    ) {
+      const { rangeStart, rangeEnd, activeRangeEnd } = this.#getPreviewedRange() ?? this;
       this.calendars.forEach((calendar) => {
-        calendar.rangeStart = this.rangeStart;
-        calendar.rangeEnd = this.rangeEnd;
-        calendar.activeRangeEnd = this.activeRangeEnd;
+        calendar.rangeStart = rangeStart;
+        calendar.rangeEnd = rangeEnd;
+        calendar.activeRangeEnd = activeRangeEnd;
       });
     }
+  }
+
+  /**
+   * Override method from `DatePickerOverlayContentMixin` to notify the date range picker.
+   *
+   * @protected
+   * @override
+   */
+  _onDatePick(date, source) {
+    if (!date) {
+      return false;
+    }
+
+    /** @internal to not document it in CEM */
+    this.dispatchEvent(new CustomEvent('date-pick', { detail: { date, source } }));
+    return true;
+  }
+
+  /**
+   * Override method from `DatePickerOverlayContentMixin` to notify the date range picker.
+   *
+   * @protected
+   * @override
+   */
+  _cancel() {
+    /** @internal to not document it in CEM */
+    this.dispatchEvent(new CustomEvent('cancel'));
+  }
+
+  /**
+   * Returns the range after a pick of the hovered date, or of the focused date
+   * while the calendar has focus. Only a range with a single date is
+   * previewed, and only while the other end is active.
+   */
+  #getPreviewedRange() {
+    const date = this.__hoveredDate || (this.__calendarFocused ? this.focusedDate : null);
+    const [activeDate, otherDate] =
+      this.activeRangeEnd === 'end' ? [this.rangeEnd, this.rangeStart] : [this.rangeStart, this.rangeEnd];
+    if (!date || activeDate || !otherDate) {
+      return undefined;
+    }
+
+    const { start, end } = pickRangeDate(date, this.rangeStart, this.rangeEnd, this.activeRangeEnd);
+    return { rangeStart: start, rangeEnd: end, activeRangeEnd: dateEquals(end, date) ? 'end' : 'start' };
   }
 }
 

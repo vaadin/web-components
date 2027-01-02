@@ -1,10 +1,10 @@
 import { expect } from '@vaadin/chai-plugins';
-import { sendKeys } from '@vaadin/test-runner-commands';
+import { resetMouse, sendKeys, sendMouseToElement } from '@vaadin/test-runner-commands';
 import { fixtureSync, nextRender, nextUpdate } from '@vaadin/testing-helpers';
 import './enable-feature-flag.js';
 import '../vaadin-date-range-picker.js';
 import type { DateRangePicker } from '../vaadin-date-range-picker.js';
-import { getRangeParts, open, setInputValue, untilOverlayRendered } from './helpers.js';
+import { getRangeParts, hoverDate, open, openWithTypedDates, setInputValue, untilOverlayRendered } from './helpers.js';
 
 describe('overlay range', () => {
   let picker: DateRangePicker;
@@ -125,6 +125,127 @@ describe('overlay range', () => {
       await nextUpdate(picker);
       expect(getRangeParts(picker, new Date(2020, 2, 10))).to.not.include('active-range-end');
       expect(getRangeParts(picker, new Date(2020, 2, 14))).to.include('active-range-end');
+    });
+  });
+
+  describe('preview', () => {
+    function march(day: number) {
+      return new Date(2020, 2, day);
+    }
+
+    /**
+     * Opens the calendar with March 10, 2020 as the only date, and moves focus from the end input to that date.
+     */
+    async function focusCalendarWithStart() {
+      await openWithTypedDates(picker, '3/10/2020', '', 'end');
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
+    }
+
+    afterEach(async () => {
+      await resetMouse();
+    });
+
+    it('should extend the range to the hovered date when picking the end', async () => {
+      await openWithTypedDates(picker, '3/10/2020', '', 'end');
+      await hoverDate(picker, march(14));
+      expect(getRangeParts(picker, march(10))).to.have.members(['range-start', 'in-range']);
+      expect(getRangeParts(picker, march(12))).to.have.members(['in-range']);
+      expect(getRangeParts(picker, march(14))).to.have.members(['range-end', 'in-range', 'active-range-end']);
+    });
+
+    it('should show the hovered date as a new start when it is before the start', async () => {
+      await openWithTypedDates(picker, '3/10/2020', '', 'end');
+      await hoverDate(picker, march(8));
+      expect(getRangeParts(picker, march(8))).to.have.members(['range-start', 'active-range-end']);
+      expect(getRangeParts(picker, march(10))).to.be.empty;
+    });
+
+    it('should extend the range back to the hovered date when picking the start', async () => {
+      await openWithTypedDates(picker, '', '3/14/2020', 'start');
+      await hoverDate(picker, march(10));
+      expect(getRangeParts(picker, march(10))).to.have.members(['range-start', 'in-range', 'active-range-end']);
+      expect(getRangeParts(picker, march(12))).to.have.members(['in-range']);
+      expect(getRangeParts(picker, march(14))).to.have.members(['range-end', 'in-range']);
+    });
+
+    it('should show the hovered date as a new start when it is after the end', async () => {
+      await openWithTypedDates(picker, '', '3/14/2020', 'start');
+      await hoverDate(picker, march(16));
+      expect(getRangeParts(picker, march(16))).to.have.members(['range-start', 'active-range-end']);
+      expect(getRangeParts(picker, march(14))).to.be.empty;
+    });
+
+    it('should follow the hovered date', async () => {
+      await openWithTypedDates(picker, '3/10/2020', '', 'end');
+      await hoverDate(picker, march(14));
+      await hoverDate(picker, march(12));
+      expect(getRangeParts(picker, march(12))).to.include('range-end');
+      expect(getRangeParts(picker, march(14))).to.be.empty;
+    });
+
+    it('should remove the preview when the pointer leaves the calendar', async () => {
+      await openWithTypedDates(picker, '3/10/2020', '', 'end');
+      await hoverDate(picker, march(14));
+      await sendMouseToElement({ type: 'move', element: startInput });
+      await nextRender();
+      expect(getRangeParts(picker, march(10))).to.have.members(['range-start']);
+      expect(getRangeParts(picker, march(14))).to.be.empty;
+    });
+
+    it('should keep a complete range on display when hovering another date', async () => {
+      await openWithTypedDates(picker, '3/10/2020', '3/14/2020', 'end');
+      await hoverDate(picker, march(18));
+      expect(getRangeParts(picker, march(14))).to.have.members(['range-end', 'in-range', 'active-range-end']);
+      expect(getRangeParts(picker, march(18))).to.be.empty;
+    });
+
+    it('should not preview when the active input has the only date', async () => {
+      await openWithTypedDates(picker, '3/10/2020', '', 'start');
+      await hoverDate(picker, march(14));
+      expect(getRangeParts(picker, march(10))).to.have.members(['range-start', 'active-range-end']);
+      expect(getRangeParts(picker, march(14))).to.be.empty;
+    });
+
+    it('should not preview when the field is empty', async () => {
+      const date = new Date();
+      await openWithTypedDates(picker, '', '', 'start');
+      await hoverDate(picker, date);
+      expect(getRangeParts(picker, date)).to.be.empty;
+    });
+
+    it('should extend the range to the focused date while the calendar has focus', async () => {
+      await focusCalendarWithStart();
+      await sendKeys({ press: 'ArrowRight' });
+      await sendKeys({ press: 'ArrowRight' });
+      await untilOverlayRendered(picker);
+      expect(getRangeParts(picker, march(10))).to.have.members(['range-start', 'in-range']);
+      expect(getRangeParts(picker, march(12))).to.have.members(['range-end', 'in-range', 'active-range-end']);
+    });
+
+    it('should preview the hovered date instead of the focused date', async () => {
+      await focusCalendarWithStart();
+      await sendKeys({ press: 'ArrowDown' });
+      await untilOverlayRendered(picker);
+      expect(getRangeParts(picker, march(17))).to.include('range-end');
+      await hoverDate(picker, march(14));
+      expect(getRangeParts(picker, march(14))).to.have.members(['range-end', 'in-range', 'active-range-end']);
+      expect(getRangeParts(picker, march(17))).to.be.empty;
+    });
+
+    it('should not preview the focused date while an input has focus', async () => {
+      await openWithTypedDates(picker, '3/10/2020', '', 'end');
+      expect(getRangeParts(picker, march(10))).to.have.members(['range-start']);
+    });
+
+    it('should remove the preview of the focused date when focus returns to the input', async () => {
+      await focusCalendarWithStart();
+      await sendKeys({ press: 'ArrowRight' });
+      await untilOverlayRendered(picker);
+      await sendKeys({ press: 'Shift+Tab' });
+      await nextRender();
+      expect(getRangeParts(picker, march(10))).to.have.members(['range-start']);
+      expect(getRangeParts(picker, march(11))).to.be.empty;
     });
   });
 });
